@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FBF4E6">
+<title>WGI Learn — Interactive economics books | White Globe Initiative</title>
+<meta name="description" content="WGI Learn: free interactive textbooks in economics, mathematics, statistics and econometrics from White Globe Initiative.">
+<link rel="icon" href="assets/img/wgi-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<link rel="stylesheet" href="assets/css/wgi.css">
+<script>try{var t=localStorage.getItem('wgi-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="home">
+<header class="topbar">
+  <a class="brand" href="index.html"><img src="assets/img/wgi-mark.svg" alt="" width="30" height="30"><span>WGI <b>Learn</b></span></a>
+  <nav class="topnav">
+    <a href="index.html">Home</a>
+    <a href="bookshelf.html">Bookshelf</a>
+    <a href="lab.html">Virtual Lab</a>
+    <a href="my-learning.html">My learning</a>
+    <a href="https://whiteglobeinitiative.org">WGI website</a>
+  </nav>
+  <div class="tools">
+    <button class="tbtn" data-act="theme" title="Dark / light mode" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="tbtn menu-btn" data-act="menu" aria-label="Open menu">&#9776;</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="home-hero">
+    <div>
+      <span class="pill">Education Without Borders</span>
+      <h1>Learn economics from books that <em>move</em>.</h1>
+      <p class="lead">WGI Learn is a free library of textbooks in economics, mathematics, statistics and econometrics. Every book is written for the web: equations you can read clearly, graphs you can play with, and progress that follows you.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="bookshelf.html">Open the bookshelf</a>
+        <a class="btn" href="books/public-finance/index.html">Read <i>Public Finance</i></a>
+      </div>
+    </div>
+    <div class="hero-art" id="hero-covers" aria-hidden="true"></div>
+  </section>
+
+  <section class="steps">
+    <div class="step"><div class="n">1</div><h3>Choose a shelf</h3><p>Books are arranged on shelves by subject: microeconomics, macroeconomics, public economics and more.</p></div>
+    <div class="step"><div class="n">2</div><h3>Pick a book</h3><p>Open a book to see its chapters, reading times and interactive figures, or download the PDF edition.</p></div>
+    <div class="step"><div class="n">3</div><h3>Read, play, practise</h3><p>Move the sliders in each graph, work through the examples and mark chapters complete as you go.</p></div>
+  </section>
+
+  <div class="section-title"><h2>On the shelves</h2><a href="bookshelf.html">See all shelves &rarr;</a></div>
+  <div id="shelves" data-filled="1"></div>
+
+  <div class="section-title"><h2>What's in WGI Learn</h2></div>
+  <section class="features">
+    <div class="feature"><div class="ic">📚</div><h3>Bookshelf</h3><p>Open textbooks written by the WGI team, free to read on any device.</p></div>
+    <div class="feature"><div class="ic">📈</div><h3>Interactive graphs</h3><p>Change elasticities, tax rates and interest rates and watch the model respond.</p></div>
+    <div class="feature"><div class="ic">🧪</div><h3>Virtual Lab</h3><p>A grapher for your own equations. Calculator, whiteboard and code console<span class="soon">coming soon</span></p></div>
+    <div class="feature"><div class="ic">✅</div><h3>My learning</h3><p>Your progress is saved in your browser, so you can always continue where you stopped.</p></div>
+  </section>
+</main>
+
+<footer class="foot"><div>&copy; 2026 White Globe Initiative &middot; <i>Education Without Borders</i></div><div><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org</a></div></footer>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/wgi.js"></script>
+</body>
+</html>

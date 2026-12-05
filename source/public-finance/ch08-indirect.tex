@@ -1,0 +1,227 @@
+% =====================================================================
+\chapter{Indirect Taxation: Import Duties and the Value Added Tax}\label{ch:indirect}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item describe the base and the mode of payment of indirect taxes;
+  \item list the import-based and domestic components of indirect taxation;
+  \item compute customs duty, import VAT and supplementary duty on imported goods;
+  \item explain why import-based revenue has declined in Bangladesh;
+  \item compute VAT along a production chain and explain the cascading effect of a sales tax;
+  \item explain how a tariff value system truncates the VAT base.
+\end{itemize}
+\end{objectives}
+
+% ---------------------------------------------------------------------
+\section{The theory of indirect taxation}
+% ---------------------------------------------------------------------
+
+\begin{definition}[Indirect tax]
+An \textbf{indirect tax} is a tax whose base is consumption, imports or output (GDP), and which taxpayers pay
+to the government \emph{through an agent}. For example, under VAT a restaurant owner acts as an agent nominated
+by the government: the owner collects VAT from customers and deposits it with the government.
+\end{definition}
+
+\subsection{Components of indirect taxation}
+
+\begin{center}
+\begin{tabular}{@{}p{0.45\textwidth}p{0.45\textwidth}@{}}
+\toprule
+\textbf{(1) Import-based} & \textbf{(2) Domestic-based}\\
+\midrule
+A. Customs duty (CD) / import duty & A. Domestic VAT\\
+B. Import VAT (VAT on imported items) & B. Supplementary duty on domestic goods\\
+C. Supplementary import duty (SD) & C. Export duty / excise duty\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Import-based taxes are always calculated on the \emph{nominal value in local currency}: the value of imports
+must first be converted from foreign currency into taka.
+
+% ---------------------------------------------------------------------
+\section{Import-based indirect taxes}
+% ---------------------------------------------------------------------
+
+Every indirect tax follows the identity
+\[
+  T = b\times t ,
+\]
+where for import taxes $b$ is the value of imports in local currency (a nominal value, not a real value) and $t$
+is the tax or tariff rate. Tariff rates follow a structure called the \textbf{tariff schedule}, under which the
+government imposes different rates on different commodities.
+
+The bases of the three import taxes build on one another:
+\begin{align*}
+  \text{CD base} &= \text{Import value},\\
+  \text{Import VAT base} &= \text{Import value} + CD,\\
+  \text{SD base} &= \text{Import value} + CD + \text{Import VAT}.
+\end{align*}
+The import VAT base is therefore always larger than the CD base.
+
+\begin{example}[Import taxes in the ABC economy]
+The tariff schedule of the ABC economy for two commodities is:
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Commodity & Imports (USD) & CD rate & Import VAT rate & SD rate\\
+\midrule
+A & 20 million & 10\% & 5\% & 0\%\\
+B & 12 million & 10\% & 15\% & 200\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Estimate the tax incidence for each commodity. The local currency is the taka and the exchange rate is
+85 taka per USD.
+
+\paragraph{Commodity A.} Import value $=20\times85 = 1{,}700$ million taka.
+\begin{align*}
+  CD_A &= 1{,}700\times10\% = 170 \text{ million taka},\\
+  \text{Import VAT}_A &= (1{,}700+170)\times5\% = 1{,}870\times5\% = 93.5 \text{ million taka},\\
+  SD_A &= (1{,}700+170+93.5)\times0\% = 1{,}963.5\times0\% = 0,\\
+  \text{Total}_A &= 170 + 93.5 + 0 = 263.5 \text{ million taka}.
+\end{align*}
+
+\paragraph{Commodity B.} Import value $=12\times85 = 1{,}020$ million taka.
+\begin{align*}
+  CD_B &= 1{,}020\times10\% = 102 \text{ million taka},\\
+  \text{Import VAT}_B &= (1{,}020+102)\times15\% = 1{,}122\times15\% = 168.3 \text{ million taka},\\
+  SD_B &= (1{,}020+102+168.3)\times200\% = 1{,}290.3\times200\% = 2{,}580.6 \text{ million taka},\\
+  \text{Total}_B &= 102 + 168.3 + 2{,}580.6 = 2{,}850.9 \text{ million taka}.
+\end{align*}
+Although less of B is imported, B yields more than ten times the revenue of A, because of its 200\%
+supplementary duty.
+\end{example}
+
+\subsection{The role of supplementary duty}
+
+Commodity A is exempt from supplementary import duty, while B faces a rate of 200\%. By design, necessity
+goods are exempted. The government imposes supplementary duty mainly to maintain \emph{equity}, levying
+extremely high rates on luxury goods, and also because it needs revenue.
+
+\begin{policybox}[Why has import-based revenue fallen in Bangladesh?]
+Over time, the share of tax collected from import-based taxes, especially customs duty, has gradually fallen in
+Bangladesh. The import base has grown, but tariff rates have been cut by more. The main reasons are:
+\begin{itemize}
+  \item \textbf{Export dependence on imported inputs.} Bangladesh's exports, notably ready-made garments, rely
+        heavily on imported raw materials; high tariffs would raise the cost of exports.
+  \item \textbf{Export-oriented growth.} Bangladesh has followed an export-led growth strategy, treating trade
+        as an engine of growth; import substitution behind high tariffs does not always work in the long run.
+  \item \textbf{WTO membership.} As a member of the World Trade Organization, Bangladesh is committed to
+        reducing its tariff rates gradually, and graduation from Least Developed Country status implies further
+        reductions in tariff protection over time.
+\end{itemize}
+As customs revenue declines, domestic taxes, especially VAT and income tax, must carry more of the revenue
+burden.
+\end{policybox}
+
+% ---------------------------------------------------------------------
+\section{The value added tax}
+% ---------------------------------------------------------------------
+
+\begin{definition}[Value addition]
+\textbf{Value addition} is the difference between the value of output and the value of inputs:
+\[
+  \text{Value addition} = \text{Output} - \text{Input} = \text{Sale price} - \text{Purchase price}.
+\]
+Value addition is the base of the value added tax, a domestic tax. Measuring it requires an extensive
+database of firms' sales and purchases.
+\end{definition}
+
+\begin{keyresult}[VAT liability]
+\[
+  \text{Gross incidence of VAT} = b\times t ,
+\]
+where $b$ is value addition and $t$ is the VAT rate, which is exogenous (fixed by the government) and may
+follow a commodity-wise structure.
+\end{keyresult}
+
+In Bangladesh, VAT was introduced on 1 July 1991. The agricultural sector is exempt from VAT; the VAT base
+covers manufacturing industry and services.
+
+\subsection{VAT along a production chain}
+
+\begin{example}[VAT at 20\% along a timber--furniture chain]
+A logger sells timber to a furniture manufacturer, who sells furniture to a retailer, who sells it to the final
+consumer. The VAT rate is 20\%.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Agent & Purchase price & Sale price & Value addition & VAT paid (20\%)\\
+\midrule
+Logger & 0 & 100 & 100 & 20\\
+Manufacturer & 100 & 300 & 200 & 40\\
+Retailer & 300 & 350 & 50 & 10\\
+\midrule
+\textbf{Total} & & & \textbf{350} & \textbf{70}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Total VAT paid is 70, which equals 20\% of the final sale price of 350. Each seller collects VAT on its sales
+and deducts the VAT already paid on its purchases (the \emph{input credit}), so tax is levied only on the value
+it adds. The producers act as agents of the government; the tax is ultimately paid by the consumer.
+\end{example}
+
+\subsection{The cascading effect}
+
+A \emph{sales} (turnover) tax that is levied on the full sale price at every stage, with no credit for tax paid
+on inputs, taxes tax already paid. This is the \textbf{cascading effect}---tax on tax, or double taxation.
+
+\begin{example}[Sales tax versus VAT]
+In the chain above, a 20\% sales tax on gross sales at each stage would yield
+\[
+  20\%\times(100 + 300 + 350) = 20 + 60 + 70 = 150 ,
+\]
+more than twice the VAT of 70 on the same final sale. The burden of a sales tax is higher than that of a VAT,
+and it grows with the number of stages in the chain. Under VAT the initial input credit is zero (the logger
+buys nothing), and each subsequent stage is credited for the tax already paid.
+\end{example}
+
+\subsection{A truncated VAT base: the tariff value system}
+
+VAT revenue is $b\times t$. If the base is narrow, revenue is lower than expected. In Bangladesh the effective
+VAT base has been narrowed by the \textbf{tariff value system}.
+
+\begin{definition}[Tariff value]
+A \textbf{tariff value} is a value for a commodity set by the government on an ad hoc basis, on which VAT is
+charged in place of the actual market value. Under the VAT law the base should be determined by the market.
+\end{definition}
+
+\begin{example}[A truncated base]
+Suppose soybean oil sells at 140 taka per litre, but its tariff value is set at 20 taka per litre. VAT is then
+charged on 20 rather than 140 taka per litre: the base is truncated to one-seventh of its market value, and VAT
+revenue is correspondingly lower.
+\end{example}
+
+% ---------------------------------------------------------------------
+\begin{summarybox}
+\begin{itemize}
+  \item Indirect taxes are levied on consumption, imports or output and are paid through agents.
+  \item Import taxes are computed on the taka value of imports, with each tax's base including the taxes
+        before it: CD on imports; import VAT on imports plus CD; SD on imports plus CD plus import VAT.
+  \item Customs revenue has fallen in Bangladesh because of export dependence on imported inputs, export-led
+        growth and WTO commitments.
+  \item VAT is levied on value addition; with input credits the total equals the rate times the final price.
+        A sales tax without credits cascades.
+  \item Tariff values truncate the VAT base and reduce revenue.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item List the import-based and domestic components of indirect taxation.
+  \item Why is the import VAT base always larger than the customs duty base?
+  \item A country imports 5 million USD of commodity C at 110 taka per USD. The CD rate is 25\%, import VAT is
+        15\% and SD is 45\%. Compute each tax and the total.
+  \item Why has revenue from import-based taxes declined in Bangladesh?
+  \item Construct a three-stage production chain and compute the VAT paid at each stage at a 15\% rate. Compare
+        with a 15\% sales tax levied at every stage.
+  \item What is a tariff value? How does it affect VAT revenue?
+\end{enumerate}
+\end{exercises}

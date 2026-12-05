@@ -1,0 +1,232 @@
+% =====================================================================
+\chapter{Taxation and Saving Behaviour}\label{ch:saving}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item set up the two-period (working and retirement) model of intertemporal choice;
+  \item derive the intertemporal budget line and its slope;
+  \item characterise the consumer's optimum before tax;
+  \item show how a tax on interest income changes the budget line;
+  \item decompose the effect of the tax on saving into income and substitution effects.
+\end{itemize}
+\end{objectives}
+
+% ---------------------------------------------------------------------
+\section{Behavioural effects of taxation}
+% ---------------------------------------------------------------------
+
+Taxes change behaviour. This chapter asks how taxpayers behave when the government taxes saving. In practice
+the tax is levied not on saving itself but on the \emph{interest income} earned on saving.
+
+\subsection{Intertemporal choice}
+
+\begin{definition}[Intertemporal choice theory]
+\textbf{Intertemporal choice theory} explains how individuals allocate their resources between current
+consumption and future consumption.
+\end{definition}
+
+The theory can be developed in a two-period model or an $n$-period model. In the two-period model the periods
+are (1) the \textbf{working period} ($W$) and (2) the \textbf{retirement period} ($R$); in an $n$-period model
+we consider decisions year by year. The \emph{market interest rate} is crucial: it determines how the
+individual allocates resources between current and future consumption. We abstract from inflation throughout.
+
+\begin{assumption}[The two-period model]
+\begin{enumerate}
+  \item The individual earns his or her entire income $Y$ during the working period and has no income during
+        retirement.
+  \item The individual's objective is to smooth consumption over the life span.
+\end{enumerate}
+\end{assumption}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& Working period ($W$) & Retirement period ($R$)\\
+\midrule
+Income & $Y$ & $0$\\
+Consumption & $c^W$ & $c^R = S(1+r)$\\
+Saving & $S = Y - c^W$ & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Retirement consumption is financed entirely by saving with interest:
+\[
+  c^R = (Y - c^W)(1+r)^t ,
+\]
+where $t=1$ in the two-period model and $t=n-1$ in an $n$-period model. In the two-period model,
+$c^R = S(1+r)$.
+
+% ---------------------------------------------------------------------
+\section{The consumer's equilibrium}
+% ---------------------------------------------------------------------
+
+\subsection{The static benchmark}
+
+Recall the static consumer problem
+\[
+  \max\; U(x,y)\qquad\text{subject to}\qquad P_x x + P_y y = M ,
+\]
+where $P_x$ and $P_y$ are unit prices. The budget line is $y = \frac{M}{P_y} - \frac{P_x}{P_y}x$, with slope
+$-P_x/P_y$. An indifference curve is the set of bundles giving the same constant utility, $U(x,y)=K$; its
+slope is $-MU_x/MU_y$. The optimum is where the indifference curve is tangent to the budget line.
+
+\subsection{The intertemporal budget line}
+
+The intertemporal budget line shows the combinations of current consumption ($c^W$) and retirement
+consumption ($c^R$) available at the given market interest rate. Since $c^W + S = Y$ and $c^R = S(1+r)$,
+\begin{equation}\label{eq:sav-bl}
+  c^W + \frac{c^R}{1+r} = Y
+  \qquad\Longleftrightarrow\qquad
+  c^R = (1+r)(Y - c^W).
+\end{equation}
+
+\begin{itemize}
+  \item If the individual consumes nothing while working ($c^W=0$), the entire income is saved and
+        $c^R = Y(1+r)$: the vertical intercept.
+  \item If the individual saves nothing ($S=0$), then $c^W = Y$ and $c^R=0$: the horizontal intercept.
+\end{itemize}
+Moving along the line to the right, $c^W$ rises and saving falls; moving to the left, $c^W$ falls and saving
+rises.
+
+\begin{keyresult}[Slope of the intertemporal budget line]
+\[
+  \frac{\partial c^R}{\partial c^W} = -(1+r).
+\]
+The opportunity cost of one more unit of current consumption is $(1+r)$ units of retirement consumption. If
+the market interest rate is 10\%, one more taka of consumption today costs 1.1 taka of consumption in
+retirement.
+\end{keyresult}
+
+\subsection{The optimum before tax}
+
+The individual chooses the point on the budget line that reaches the highest indifference curve. At the
+optimum $E_1$ the slope of the indifference curve equals the slope of the budget line:
+\begin{equation}\label{eq:sav-opt}
+  -\frac{MU_{c^W}}{MU_{c^R}} = -(1+r).
+\end{equation}
+The optimal bundle at the given $r$ is $(c^{W*}, c^{R*})$, before tax.
+
+% ---------------------------------------------------------------------
+\section{The impact of a tax on interest income}
+% ---------------------------------------------------------------------
+
+\begin{question}
+\textbf{If the government taxes interest income, will saving rise or fall?}
+\end{question}
+
+Suppose the government levies a tax at rate $t$ on interest income. Each taka saved now yields
+$1+r(1-t)$ in retirement instead of $1+r$.
+
+\begin{keyresult}[The budget line before and after tax]
+\begin{align}
+  \text{Before tax:}\quad & c^R = (1+r)\,(Y - c^W), \label{eq:sav-b0}\\
+  \text{After tax:}\quad & c^R = \big[1+r(1-t)\big]\,(Y - c^W). \label{eq:sav-b1}
+\end{align}
+\end{keyresult}
+
+The budget line pivots around the point $c^W=Y$ on the horizontal axis (where nothing is saved, so the tax
+has no effect). The vertical intercept falls from $Y(1+r)$ to $Y[1+r(1-t)]$, and the line becomes flatter: the
+absolute value of the slope falls from $1+r$ to $1+r(1-t)$. Part of the return to saving is now taken by the
+government, so fewer resources are available for the future.
+
+\subsection{Income and substitution effects}
+
+After the tax, saving behaviour depends on the relative magnitudes of two effects.
+\begin{itemize}
+  \item \textbf{Substitution effect (SE).} The tax makes future consumption more expensive relative to current
+        consumption. Holding utility constant, the individual substitutes towards current consumption:
+        $c^W\uparrow$, saving $\downarrow$.
+  \item \textbf{Income effect (IE).} The tax makes the individual poorer. To keep retirement consumption from
+        falling too far---that is, to keep consumption smooth---the individual consumes less today and saves
+        more: $c^W\downarrow$, saving $\uparrow$.
+\end{itemize}
+
+\paragraph{Case 1: $|SE|>|IE|$.} Current consumption rises, saving falls and retirement consumption falls:
+\[
+  c^W\uparrow,\qquad S\downarrow,\qquad c^R\downarrow .
+\]
+The new equilibrium lies to the right of the original one.
+
+\paragraph{Case 2: $|IE|>|SE|$.} Current consumption falls and saving rises:
+\[
+  c^W\downarrow,\qquad S\uparrow .
+\]
+The new equilibrium lies to the left of the original one.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=10cm,height=7cm,xlabel={$c^W$},ylabel={$c^R$},xmin=0,xmax=11.5,ymin=0,ymax=16,
+  title={\small Case 1: $|SE|>|IE|$}]
+  \addplot[curveA,domain=0:10] {1.5*(10-x)};
+  \addplot[curveA,dashed,domain=0:10] {1.25*(10-x)};
+  \addplot[thick,wgigrey,domain=1:11] {(5-sqrt(x))^2};
+  \addplot[thick,wgigold,domain=0.6:11] {(4.743-sqrt(x))^2};
+  \fill (axis cs:4,9) circle (1.6pt) node[above right,font=\scriptsize] {$E_1$};
+  \fill (axis cs:4.444,6.944) circle (1.6pt) node[below left,font=\scriptsize] {$E_2$};
+  \draw[guide] (axis cs:4,0) -- (axis cs:4,9);
+  \draw[guide] (axis cs:4.444,0) -- (axis cs:4.444,6.944);
+  \node[below,font=\scriptsize] at (axis cs:3.8,0) {$c^W_1$};
+  \node[below,font=\scriptsize] at (axis cs:4.75,0) {$c^W_2$};
+  \node[below,font=\scriptsize] at (axis cs:10,0) {$Y$};
+\end{axis}
+\end{tikzpicture}\\[4mm]
+\begin{tikzpicture}
+\begin{axis}[econ,width=10cm,height=7cm,xlabel={$c^W$},ylabel={$c^R$},xmin=0,xmax=11.5,ymin=0,ymax=16,
+  title={\small Case 2: $|IE|>|SE|$}]
+  \addplot[curveA,domain=0:10] {1.5*(10-x)};
+  \addplot[curveA,dashed,domain=0:10] {1.25*(10-x)};
+  \addplot[thick,wgigrey,domain=3.75:11] {1/(0.32997-1/x)};
+  \addplot[thick,wgigold,domain=3.4:11] {1/(0.35886-1/x)};
+  \fill (axis cs:5.505,6.742) circle (1.6pt) node[above right,font=\scriptsize] {$E_1$};
+  \fill (axis cs:5.279,5.902) circle (1.6pt) node[below left,font=\scriptsize] {$E_2$};
+  \draw[guide] (axis cs:5.505,0) -- (axis cs:5.505,6.742);
+  \draw[guide] (axis cs:5.279,0) -- (axis cs:5.279,5.902);
+  \node[below,font=\scriptsize] at (axis cs:5.0,0) {$c^W_2$};
+  \node[below,font=\scriptsize] at (axis cs:5.85,0) {$c^W_1$};
+  \node[below,font=\scriptsize] at (axis cs:10,0) {$Y$};
+\end{axis}
+\end{tikzpicture}
+\caption{A tax on interest income pivots the budget line (solid to dashed). Top: the substitution effect
+dominates and saving falls. Bottom: the income effect dominates and saving rises.}
+\label{fig:sav-tax}
+\end{figure}
+
+\begin{intuition}[Who saves less, and who saves more?]
+The response differs from person to person. One common interpretation links it to resources. Individuals with
+high initial endowments (the rich) can afford to respond to the lower after-tax return by consuming more today,
+so for them the substitution effect tends to dominate and saving falls. Individuals with few resources (the
+poor) cannot maintain a smooth consumption path when the return to saving falls; to protect their retirement
+consumption they save more, so the income effect dominates. The overall effect of a tax on interest income on
+aggregate saving is therefore an empirical question.
+\end{intuition}
+
+% ---------------------------------------------------------------------
+\begin{summarybox}
+\begin{itemize}
+  \item In the two-period model income is earned only while working, and retirement consumption is financed by
+        saving: $c^R=S(1+r)$.
+  \item The intertemporal budget line $c^W + c^R/(1+r) = Y$ has slope $-(1+r)$; at the optimum
+        $MU_{c^W}/MU_{c^R}=1+r$.
+  \item A tax $t$ on interest income pivots the budget line around $c^W=Y$, lowering its slope to
+        $-[1+r(1-t)]$.
+  \item The substitution effect lowers saving; the income effect raises it. Saving falls if $|SE|>|IE|$ and
+        rises if $|IE|>|SE|$.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item State the assumptions of the two-period model of intertemporal choice.
+  \item Derive the intertemporal budget line and explain the meaning of its slope. If $r=10\%$, what is the
+        opportunity cost of one more taka of current consumption?
+  \item Write down the budget line after a tax at rate $t$ on interest income. Show the change in a diagram.
+  \item Explain the income and substitution effects of a tax on interest income. Under what conditions does
+        saving fall?
+  \item An individual earns $Y=1{,}00{,}000$ taka, the interest rate is 20\%, and the tax on interest income is
+        25\%. Compute the maximum possible retirement consumption before and after the tax.
+\end{enumerate}
+\end{exercises}

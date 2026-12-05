@@ -1,0 +1,152 @@
+% ===================== Preamble =====================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sc,osf]{mathpazo}
+\linespread{1.06}
+\usepackage[scaled=0.86]{helvet}
+\usepackage{amsmath,amssymb,bm}
+\usepackage[a4paper,inner=30mm,outer=24mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{emptypage}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,decorations.pathreplacing,patterns,shapes.symbols}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Colours (WGI brand) ----------
+\definecolor{wgiblue}{HTML}{0B5CAD}
+\definecolor{wgilight}{HTML}{E8F0FA}
+\definecolor{wgigold}{HTML}{C8962E}
+\definecolor{wgigreen}{HTML}{2E7D4F}
+\definecolor{wgigrey}{HTML}{5A6270}
+\definecolor{corrbg}{HTML}{FFF6E5}
+\definecolor{corrline}{HTML}{D98A00}
+
+\hypersetup{colorlinks=true,linkcolor=wgiblue,urlcolor=wgiblue,citecolor=wgiblue}
+
+% ---------- Chapter & section styles ----------
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily}
+  {\begin{tikzpicture}[remember picture,overlay]
+     \fill[wgiblue] (current page.north west) rectangle ([yshift=-62mm]current page.north east);
+     \node[anchor=south east,text=white,font=\sffamily\bfseries\fontsize{70}{70}\selectfont]
+        at ([xshift=-22mm,yshift=-58mm]current page.north east) {\thechapter};
+     \node[anchor=south west,text=white!80!wgiblue,font=\sffamily\large\scshape]
+        at ([xshift=30mm,yshift=-26mm]current page.north west) {Chapter};
+   \end{tikzpicture}}
+  {0pt}
+  {\vspace*{6mm}\color{wgiblue}\bfseries\Huge\raggedright}
+  [\vspace{2mm}{\color{wgigold}\rule{0.35\textwidth}{1.4pt}}]
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\sffamily}
+  {}
+  {0pt}
+  {\color{wgiblue}\bfseries\Huge}
+  [\vspace{2mm}{\color{wgigold}\rule{0.35\textwidth}{1.4pt}}]
+\titlespacing*{\chapter}{0pt}{30mm}{14mm}
+
+\titleformat{\section}
+  {\normalfont\sffamily\Large\bfseries\color{wgiblue}}
+  {\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\sffamily\large\bfseries\color{wgiblue!85!black}}
+  {\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}
+  {\normalfont\sffamily\normalsize\bfseries\color{wgigrey}}
+  {}{0em}{}
+\titlespacing*{\section}{0pt}{3.2ex plus 1ex minus .2ex}{1.4ex}
+\titlespacing*{\subsection}{0pt}{2.6ex plus 1ex minus .2ex}{1.0ex}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+% ---------- Headers ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ \ #1}}
+\fancyhead[LE]{\sffamily\small\color{wgigrey}\leftmark}
+\fancyhead[RO]{\sffamily\small\color{wgigrey}\rightmark}
+\fancyfoot[LE,RO]{\sffamily\small\bfseries\color{wgiblue}\thepage}
+\fancyfoot[RE,LO]{\sffamily\scriptsize\color{wgigrey}Public Finance: Theory and Policy}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{wgiblue!40}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[LE,RO]{\sffamily\small\bfseries\color{wgiblue}\thepage}}
+
+% ---------- Captions ----------
+\captionsetup{font={small,sf},labelfont={bf,color=wgiblue},labelsep=period,justification=centering}
+
+% ---------- Lists ----------
+\setlist{itemsep=2pt,topsep=4pt}
+\setlist[itemize,1]{label=\textcolor{wgiblue}{\small$\blacktriangleright$}}
+
+% ---------- Boxes ----------
+\tcbset{
+  wgibase/.style={enhanced,breakable,arc=1.5mm,boxrule=0.6pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+     fonttitle=\sffamily\bfseries,before skip=10pt,after skip=10pt}
+}
+\newtcolorbox{objectives}{wgibase,colback=wgilight,colframe=wgiblue,
+  title={Learning objectives},coltitle=white}
+\newtcolorbox[auto counter,number within=chapter]{definition}[1][]{wgibase,colback=white,colframe=wgiblue,
+  colbacktitle=wgiblue,coltitle=white,title={Definition~\thetcbcounter\ifx\relax#1\relax\else: #1\fi}}
+\newtcolorbox[auto counter,number within=chapter]{assumption}[1][]{wgibase,colback=wgigreen!5,colframe=wgigreen,
+  colbacktitle=wgigreen,coltitle=white,title={Assumption~\thetcbcounter\ifx\relax#1\relax\else: #1\fi}}
+\newtcolorbox{keyresult}[1][Key result]{wgibase,colback=wgigold!8,colframe=wgigold,
+  colbacktitle=wgigold,coltitle=white,title={#1}}
+\newtcolorbox{intuition}[1][Economic intuition]{wgibase,colback=white,colframe=wgiblue!50,
+  borderline west={3pt}{0pt}{wgiblue},boxrule=0pt,frame hidden,
+  coltitle=wgiblue,colbacktitle=white,title={#1},attach title to upper={\ \ },fonttitle=\sffamily\bfseries}
+\newtcolorbox[auto counter,number within=chapter]{example}[1][]{wgibase,colback=wgigrey!6,colframe=wgigrey,
+  colbacktitle=wgigrey,coltitle=white,title={Worked example~\thetcbcounter\ifx\relax#1\relax\else: #1\fi}}
+\newtcolorbox{question}{wgibase,colback=white,colframe=wgiblue!35,boxrule=0.5pt,
+  title={Key question},colbacktitle=wgiblue!10,coltitle=wgiblue}
+\newtcolorbox{correction}{wgibase,colback=corrbg,colframe=corrline,boxrule=0.5pt,
+  colbacktitle=corrbg,coltitle=corrline!80!black,title={\small Editor's correction},
+  fontupper=\small}
+\newtcolorbox{summarybox}{wgibase,colback=wgilight,colframe=wgiblue,colbacktitle=wgiblue,coltitle=white,
+  title={Chapter summary}}
+\newtcolorbox{exercises}{wgibase,colback=white,colframe=wgiblue,colbacktitle=white,coltitle=wgiblue,
+  title={Review questions},boxrule=0.8pt}
+
+% ---------- Maths shortcuts ----------
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\numberwithin{equation}{chapter}
+
+% ---------- pgfplots defaults ----------
+\pgfplotsset{
+  econ/.style={axis lines=left,axis line style={-{Stealth[length=2.2mm]},thick},
+     xtick=\empty,ytick=\empty,clip=false,
+     every axis x label/.style={at={(current axis.right of origin)},anchor=north east,yshift=-2pt},
+     every axis y label/.style={at={(current axis.above origin)},anchor=south west,xshift=-2pt},
+     label style={font=\small},width=8.6cm,height=6.4cm,samples=120},
+  curveA/.style={very thick,wgiblue},
+  curveB/.style={very thick,wgigold},
+  curveC/.style={thick,wgigreen},
+  guide/.style={densely dashed,gray,thin},
+}
+\tikzset{guide/.style={densely dashed,gray,thin}}
+
+\newtcolorbox{policybox}[1][Policy focus]{wgibase,colback=wgigreen!4,colframe=wgigreen!70!black,
+  colbacktitle=wgigreen!70!black,coltitle=white,title={#1}}
+\titleformat{\part}[display]
+  {\normalfont\sffamily\centering}
+  {\color{wgigold}\large\scshape Part \thepart}
+  {4mm}
+  {\color{wgiblue}\bfseries\Huge}
+  [\vspace{3mm}{\color{wgigold}\rule{0.3\textwidth}{1.4pt}}]
+\renewcommand{\thepart}{\Roman{part}}
+\tikzset{curveA/.style={very thick,wgiblue},curveB/.style={very thick,wgigold}}

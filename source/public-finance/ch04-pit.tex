@@ -1,0 +1,324 @@
+% =====================================================================
+\chapter{Personal Income Taxation}\label{ch:pit}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item list the main direct taxes and explain the structure of the personal income tax;
+  \item compute gross income, taxable income, gross tax liability and net tax due;
+  \item define the average and marginal tax rates and use them to classify tax structures;
+  \item apply the Ramsey model to the personal income tax and show that it supports a progressive structure.
+\end{itemize}
+\end{objectives}
+
+% ---------------------------------------------------------------------
+\section{Direct taxes}
+% ---------------------------------------------------------------------
+
+The theory of direct taxation focuses on four main taxes:
+\begin{enumerate}
+  \item the personal income tax (PIT);
+  \item the corporate income tax (CIT);
+  \item the property tax;
+  \item taxes on saving (interest income) and on wages.
+\end{enumerate}
+This chapter studies the PIT. The CIT is treated in Chapter~\ref{ch:cit} and taxes on saving in
+Chapter~\ref{ch:saving}.
+
+% ---------------------------------------------------------------------
+\section{The basic theory of income taxation}
+% ---------------------------------------------------------------------
+
+The income tax is the most important direct tax and a major source of public revenue in every country.
+Applying the tax identity,
+\begin{equation}\label{eq:pit-bt}
+  T_{PIT} = b\times t ,
+\end{equation}
+where $T_{PIT}$ is PIT revenue, $b$ is the PIT base (personal net income) and $t$ is the PIT rate. The rate is
+exogenous: taxpayers cannot influence it, and it is determined by the government when the budget is prepared.
+It follows a specific \emph{structure} of rates, determined by people's incomes and by the objectives of fiscal
+policy.
+
+\begin{keyresult}[Two ways to raise PIT revenue]
+\begin{enumerate}
+  \item \textbf{Raise the tax rate.} Higher rates increase the deadweight loss (Chapter~\ref{ch:efficiency}) and
+        the incentive to evade (Chapter~\ref{ch:evasion}).
+  \item \textbf{Widen the tax base} (base expansion). Bringing more income and more taxpayers into the net
+        raises revenue without raising rates. This is generally the better policy.
+\end{enumerate}
+\end{keyresult}
+
+% ---------------------------------------------------------------------
+\section{Computing tax liability}
+% ---------------------------------------------------------------------
+
+\begin{definition}[The components of a PIT computation]
+\begin{align*}
+  \text{Gross income} &= \textstyle\sum_{i=1}^{n} y_i \quad\text{(the sum of income from all sources)},\\
+  \text{Taxable income} &= \text{Gross income} - \text{deductions and exemptions},\\
+  \text{Gross tax liability} &= \text{tax on taxable income, applying the rate structure},\\
+  \text{Net tax due} &= \text{Gross tax liability} - \text{tax rebate} - \text{tax deducted at source}.
+\end{align*}
+Taxable income is the amount of personal income that is allowed to be taxed.
+\end{definition}
+
+A \textbf{tax rebate} is an incentive under which the government reduces the tax liability of those who
+undertake approved investment (for example, in savings instruments or pension schemes). \textbf{Tax at
+source} is tax already withheld during the year, for example by an employer or a bank.
+
+\begin{example}[Computing the income tax of Mr X]
+Mr X has the following annual income (in taka):
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Source & Amount \\
+\midrule
+Basic salary & 50{,}000 \\
+House rent allowance & 20{,}000 \\
+Medical allowance & 5{,}000 \\
+Festival bonus & 30{,}000 \\
+Interest income from bank account & 10{,}000 \\
+Other sources & 5{,}000 \\
+\midrule
+\textbf{Gross income} & \textbf{1{,}20{,}000} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Exemptions.} House rent allowance is exempt up to 15{,}000 and medical allowance up to 5{,}000.
+
+\noindent\textbf{Rebate.} Mr X may invest up to 30\% of gross income (subject to a ceiling of 1{,}00{,}000 taka)
+in approved instruments, and the rebate rate is 20\% of the allowable investment.
+
+\noindent\textbf{Tax at source.} 1{,}500 taka has already been deducted at source by his employer, ABC
+Company.
+
+\paragraph{Step 1: taxable income.}
+\begin{align*}
+  \text{Taxable income} &= 50{,}000 + (20{,}000-15{,}000) + (5{,}000-5{,}000)\\
+                        &\quad + 30{,}000 + 10{,}000 + 5{,}000\\
+                        &= 1{,}00{,}000 .
+\end{align*}
+
+\paragraph{Step 2: gross tax liability.} The rate structure is applied slab by slab:
+
+\begin{center}
+\begin{tabular}{@{}lccr@{}}
+\toprule
+Income range (taka) & Rate & Income in slab & Liability \\
+\midrule
+0 -- 30{,}000 & 0\% & 30{,}000 & 0 \\
+30{,}001 -- 40{,}000 & 10\% & 10{,}000 & 1{,}000 \\
+40{,}001 -- 60{,}000 & 15\% & 20{,}000 & 3{,}000 \\
+60{,}001 -- 90{,}000 & 20\% & 30{,}000 & 6{,}000 \\
+Above 90{,}000 & 30\% & 10{,}000 & 3{,}000 \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Gross tax liability}} & \textbf{13{,}000} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Step 3: tax rebate.}
+\begin{align*}
+  \text{Rebate} &= \text{allowable investment}\times\text{rebate rate}\\
+  &= (1{,}20{,}000\times30\%)\times20\% = 36{,}000\times20\% = 7{,}200 .
+\end{align*}
+
+\paragraph{Step 4: net tax due.}
+\[
+  \text{Net tax due} = 13{,}000 - 7{,}200 - 1{,}500 = 4{,}300 .
+\]
+
+\paragraph{Step 5: actual tax incidence.} The total tax actually borne by Mr X for the year is the net tax due
+plus the tax already deducted at source:
+\[
+  4{,}300 + 1{,}500 = 5{,}800 \text{ taka}.
+\]
+His average tax rate on gross income is $5{,}800/1{,}20{,}000\approx4.8\%$, while the marginal rate on his last
+taka of taxable income is 30\%.
+\end{example}
+
+% ---------------------------------------------------------------------
+\section{The structure of the income tax}
+% ---------------------------------------------------------------------
+
+\begin{definition}[Average and marginal tax rates]
+\begin{align*}
+  \text{Average tax rate (ATR)} &= \frac{\text{Total tax paid}}{\text{Total income}}\times100\%,\\[1mm]
+  \text{Marginal tax rate (MTR)} &= \frac{\text{Additional tax paid}}{\text{Additional income}}\times100\%.
+\end{align*}
+\end{definition}
+
+The structure of an income tax is classified by comparing the two rates.
+
+\begin{keyresult}[Classifying tax structures]
+\begin{enumerate}[label=(\roman*)]
+  \item $ATR < MTR$: \textbf{progressive} tax structure (the average rate rises with income);
+  \item $ATR = MTR$: \textbf{proportional} tax structure (a flat rate);
+  \item $ATR > MTR$: \textbf{regressive} tax structure (the average rate falls with income).
+\end{enumerate}
+\end{keyresult}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=5.2cm,height=4.4cm,xlabel={Income},ylabel={Rate},domain=0:10,xmin=0,xmax=10.5,ymin=0,ymax=10,
+  title={\small Progressive}]
+  \addplot[curveA] {0.8*x};
+  \addplot[curveB,domain=0.5:10] {0.8*x-2.5+2.5/(0.3*x+1)};
+  \node[font=\scriptsize,wgiblue,anchor=west] at (axis cs:7,8.6) {MTR};
+  \node[font=\scriptsize,wgigold!80!black,anchor=north west] at (axis cs:8,5.3) {ATR};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[econ,width=5.2cm,height=4.4cm,xlabel={Income},ylabel={Rate},domain=0:10,xmin=0,xmax=10.5,ymin=0,ymax=10,
+  title={\small Proportional}]
+  \addplot[curveA] {5};
+  \node[font=\scriptsize,anchor=south] at (axis cs:5,5.2) {ATR $=$ MTR};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[econ,width=5.2cm,height=4.4cm,xlabel={Income},ylabel={Rate},domain=0.5:10,xmin=0,xmax=10.5,ymin=0,ymax=10,
+  title={\small Regressive}]
+  \addplot[curveB] {2+6/(0.4*x+1)};
+  \addplot[curveA] {1+4/(0.4*x+1)^2};
+  \node[font=\scriptsize,wgigold!80!black,anchor=south] at (axis cs:8,3.9) {ATR};
+  \node[font=\scriptsize,wgiblue,anchor=north] at (axis cs:8,1.2) {MTR};
+\end{axis}
+\end{tikzpicture}
+\caption{Progressive, proportional and regressive income tax structures.}
+\label{fig:pit-structure}
+\end{figure}
+
+Most countries use a progressive personal income tax, implemented, as in the example above, through a
+schedule of slabs with rising marginal rates.
+
+% ---------------------------------------------------------------------
+\section{The Ramsey model of optimal income taxation}
+% ---------------------------------------------------------------------
+
+How should the PIT rates be set across income groups? The Ramsey approach chooses rates to maximise social
+welfare subject to raising the required revenue.
+
+\begin{assumption}[Ramsey model of PIT]
+\begin{enumerate}
+  \item There are $n$ people (or income groups) in society.
+  \item Each has a utility function $u_1,u_2,\dots,u_n$, and preferences are identical.
+  \item Utility is a function of income, $u=f(y)$, with $MU = \frac{\partial u}{\partial y}>0$ and
+        $\frac{\partial MU}{\partial y}<0$: utility increases at a decreasing rate.
+\end{enumerate}
+\end{assumption}
+
+The social welfare function (SWF) aggregates individual utilities. The government solves
+\[
+  \max\; V = \sum_{i=1}^{n} u_i = u_1 + u_2 + \cdots + u_n
+  \qquad\text{subject to}\qquad R_1 + R_2 + \cdots + R_n = R .
+\]
+
+\paragraph{Solution.} The Lagrangian is
+\begin{equation}\label{eq:pit-lag}
+  \mathcal{L} = \big[u_1 + u_2 + \cdots + u_n\big] + \lambda\big[R - R_1 - R_2 - \cdots - R_n\big].
+\end{equation}
+Differentiating with respect to $t_1$, the tax rate on the first income slab,
+\[
+  \frac{\partial\mathcal{L}}{\partial t_1}
+  = \left[\frac{\partial u_1}{\partial t_1}+\frac{\partial u_2}{\partial t_1}+\cdots+\frac{\partial u_n}{\partial t_1}\right]
+   + \lambda\left[\frac{\partial R}{\partial t_1}-\frac{\partial R_1}{\partial t_1}-\cdots-\frac{\partial R_n}{\partial t_1}\right]=0 .
+\]
+Only group 1's utility and revenue depend on $t_1$, so
+\[
+  \frac{\partial u_1}{\partial t_1} - \lambda\frac{\partial R_1}{\partial t_1} = 0
+  \;\Longrightarrow\; MU_1 - \lambda MR_1 = 0
+  \;\Longrightarrow\; \lambda = \frac{MU_1}{MR_1},
+\]
+where $MU_1$ is the marginal utility lost by group 1 when its tax rises and $MR_1$ is the marginal revenue
+collected from group 1. The same holds for every group.
+
+\begin{keyresult}[Ramsey rule for the PIT]
+\begin{equation}\label{eq:pit-ramsey}
+  \frac{MU_1}{MR_1} = \frac{MU_2}{MR_2} = \cdots = \frac{MU_n}{MR_n} = \lambda .
+\end{equation}
+The PIT rates are optimal when the ratio of marginal utility (sacrificed) to marginal revenue (collected) is
+the same across all income groups.
+\end{keyresult}
+
+\subsection{Does the Ramsey PIT satisfy equity?}
+
+Because marginal utility of income diminishes, an extra taka taken from a poor household costs more utility
+than an extra taka taken from a rich household. Figure~\ref{fig:pit-ramsey} plots the ratio $MU/MR$ for a poor
+and a rich group against the tax rate. The ratio is higher for the poor at every rate. To equalise the
+ratios at the common level $\lambda$, the poor must face a lower rate (10\% in the figure) than the rich
+(15\%).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=8.5cm,height=6.2cm,xlabel={PIT rate},ylabel={$MU/MR$},domain=0:25,xmin=0,xmax=26,ymin=0,ymax=10]
+  \addplot[curveA] {2+0.02*x^2};
+  \addplot[curveB,domain=0:24] {0.5+0.015556*x^2};
+  \draw[guide] (axis cs:0,4) -- (axis cs:22,4);
+  \draw[guide] (axis cs:10,0) -- (axis cs:10,4);
+  \draw[guide] (axis cs:15,0) -- (axis cs:15,4);
+  \fill (axis cs:10,4) circle (1.5pt);
+  \fill (axis cs:15,4) circle (1.5pt);
+  \node[left,font=\small] at (axis cs:0,4) {$\lambda$};
+  \node[below,font=\small] at (axis cs:10,0) {10\%};
+  \node[below,font=\small] at (axis cs:15,0) {15\%};
+  \node[wgiblue,font=\small,anchor=west] at (axis cs:20,10) {Poor};
+  \node[wgigold!80!black,font=\small,anchor=west] at (axis cs:24,9.4) {Rich};
+\end{axis}
+\end{tikzpicture}
+\caption{The Ramsey PIT: equalising $MU/MR$ across groups requires a lower rate for the poor than for the rich
+(illustrative).}
+\label{fig:pit-ramsey}
+\end{figure}
+
+\begin{intuition}
+Unlike the Ramsey rule for commodity taxes, the Ramsey model of the PIT is consistent with equity: when the
+first-order condition $MU_i/MR_i=\lambda$ holds, the income tax structure should be \emph{progressive}. If it
+were not---if poor and rich faced the same rate---the poor group's $MU/MR$ would be above that of the rich, and
+welfare could be raised by shifting the burden towards the rich.
+\end{intuition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=8.5cm,height=6.2cm,xlabel={PIT rate},ylabel={$MU/MR$},domain=0:25,xmin=0,xmax=26,ymin=0,ymax=10]
+  \addplot[curveA] {2+0.02*x^2};
+  \addplot[curveB,domain=0:24] {0.5+0.015556*x^2};
+  \draw[guide] (axis cs:10,0) -- (axis cs:10,4);
+  \fill (axis cs:10,4) circle (1.5pt) node[left,font=\scriptsize] {$(MU/MR)_P$};
+  \fill (axis cs:10,2.056) circle (1.5pt) node[right,font=\scriptsize] {$(MU/MR)_R$};
+  \node[below,font=\small] at (axis cs:10,0) {10\%};
+  \node[wgiblue,font=\small,anchor=west] at (axis cs:20,10) {Poor};
+  \node[wgigold!80!black,font=\small,anchor=west] at (axis cs:24,9.4) {Rich};
+\end{axis}
+\end{tikzpicture}
+\caption{A flat 10\% rate on both groups leaves $(MU/MR)_P > (MU/MR)_R$, violating the Ramsey condition.}
+\label{fig:pit-flat}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\begin{summarybox}
+\begin{itemize}
+  \item PIT revenue is $T=b\times t$; widening the base is a better route to revenue than raising rates.
+  \item Net tax due $=$ gross tax liability $-$ rebate $-$ tax at source, where gross liability is computed
+        slab by slab on taxable income.
+  \item A tax is progressive if $ATR<MTR$, proportional if $ATR=MTR$ and regressive if $ATR>MTR$.
+  \item The Ramsey PIT equalises $MU_i/MR_i$ across income groups; with diminishing marginal utility this
+        requires a progressive structure.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item What are the two ways in which a government can raise PIT revenue? Which is preferable, and why?
+  \item Define gross income, taxable income, gross tax liability and net tax due.
+  \item Repeat the computation for Mr X assuming his festival bonus is 50{,}000 taka. What are his new net tax
+        due, average tax rate and marginal tax rate?
+  \item Distinguish progressive, proportional and regressive tax structures using ATR and MTR.
+  \item Set up the Ramsey model of optimal PIT and derive the first-order condition. Does it satisfy equity?
+\end{enumerate}
+\end{exercises}

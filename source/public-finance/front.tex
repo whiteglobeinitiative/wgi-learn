@@ -1,0 +1,110 @@
+% ===================== Title page =====================
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[wgiblue] (current page.north west) rectangle ([yshift=-118mm]current page.north east);
+  \fill[wgigold] ([yshift=-118mm]current page.north west) rectangle ([yshift=-121mm]current page.north east);
+  % decorative bars (a stylised budget)
+  \foreach \i/\h in {0/18,1/28,2/22,3/36,4/30,5/44}{
+    \fill[white!25!wgiblue] ([xshift=128mm+\i*11mm,yshift=-112mm]current page.north west) rectangle ++(7mm,\h mm);
+  }
+  \draw[white!75!wgiblue,line width=1pt] ([xshift=126mm,yshift=-80mm]current page.north west)
+     -- ([xshift=196mm,yshift=-58mm]current page.north west);
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{38}{44}\selectfont,align=left]
+     at ([xshift=25mm,yshift=-30mm]current page.north west) {Public\\Finance};
+  \node[anchor=north west,text=white!85!wgiblue,font=\sffamily\Large,align=left]
+     at ([xshift=25mm,yshift=-80mm]current page.north west)
+     {Theory and Policy};
+  \node[anchor=north west,text=white!70!wgiblue,font=\sffamily\normalsize,align=left]
+     at ([xshift=25mm,yshift=-92mm]current page.north west)
+     {Taxation, Budget Deficits and Public Debt};
+  \node[anchor=north west,font=\sffamily,align=left,text width=150mm]
+     at ([xshift=25mm,yshift=-145mm]current page.north west)
+     {{\color{wgiblue}\bfseries\LARGE Biplob Kumar Nandi}\\[1mm]
+      {\color{wgigrey}Department of Economics\\East West University}\\[14mm]
+      {\color{wgigrey}\small\scshape Prepared and typeset by}\\[1mm]
+      {\bfseries\large Atikur Rahman}};
+  \node[anchor=south west,font=\sffamily,align=left]
+     at ([xshift=25mm,yshift=22mm]current page.south west)
+     {{\color{wgiblue}\bfseries\Large White Globe Initiative}\\[1mm]
+      {\color{wgigold}\itshape Education Without Borders}};
+  \node[anchor=south east,font=\sffamily\small,align=right,text=wgigrey]
+     at ([xshift=-22mm,yshift=22mm]current page.south east)
+     {First edition\\2026};
+\end{tikzpicture}
+\end{titlepage}
+
+% ===================== Copyright page =====================
+\thispagestyle{empty}
+\vspace*{\fill}
+{\small\sffamily\color{wgigrey}
+\noindent\textbf{\color{wgiblue}Public Finance: Theory and Policy}\\
+Taxation, Budget Deficits and Public Debt\\[3mm]
+\noindent Biplob Kumar Nandi\\
+Prepared and typeset by Atikur Rahman\\[3mm]
+\noindent First edition, 2026.\\[3mm]
+\noindent Published as part of the learning resources of \textbf{White Globe Initiative (WGI)}, an initiative
+devoted to spreading affordable education across borders.\\
+\url{https://whiteglobeinitiative.org}\\[3mm]
+\noindent All numerical examples in this book that refer to the hypothetical ``ABC economy'' or to named
+individuals are constructed for teaching purposes. Tax rates, slabs and allowances used in examples are
+illustrative and should not be read as the law of any country.\par}
+
+% ===================== Preface =====================
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+
+Every government taxes, spends and borrows. How it does so shapes who bears the cost of public services,
+how efficiently markets work, how much people save and invest, and whether the public finances remain
+sustainable. \emph{Public finance} is the branch of economics that studies these questions.
+
+This book offers a compact, analytical introduction to the subject for undergraduate students of economics.
+It is written with a particular eye on developing economies, and many of its examples and policy
+discussions draw on the experience of Bangladesh. The emphasis throughout is on building a small number of
+simple models carefully, working through their algebra step by step, and then asking what they imply for
+policy.
+
+\section*{Organisation of the book}
+
+\paragraph{Part I: Foundations.} Chapter~\ref{ch:intro} sets out the role of government in a market economy:
+the objectives of public finance, the reasons for intervention, and the indicators used to judge fiscal
+performance.
+
+\paragraph{Part II: The theory of taxation.} Chapter~\ref{ch:incidence} asks who really bears the burden of a
+tax. Chapter~\ref{ch:efficiency} measures the efficiency cost of taxation and derives the Ramsey rule for
+optimal commodity taxes. Chapters~\ref{ch:pit} and~\ref{ch:cit} turn to direct taxes on personal and corporate
+income, including the computation of tax liabilities and the effect of corporate taxation on investment.
+Chapter~\ref{ch:evasion} analyses the taxpayer's decision to evade. Chapter~\ref{ch:saving} studies how a tax on
+interest income affects saving. Chapter~\ref{ch:indirect} covers indirect taxes---customs duty, import VAT,
+supplementary duty and the value added tax---and Chapter~\ref{ch:reform} shows how to evaluate a tax system
+as a whole.
+
+\paragraph{Part III: Budget deficits and public debt.} Chapter~\ref{ch:deficit} explains how deficits are
+financed and what each source of finance costs. Chapter~\ref{ch:debt} develops the debt-dynamics equation, solves
+it, and derives the conditions under which public debt is sustainable.
+
+\section*{Features}
+Each chapter opens with learning objectives and closes with a summary and review questions. Inside the
+chapters, a few kinds of boxes are used:
+
+\begin{tcolorbox}[wgibase,colback=white,colframe=wgiblue,colbacktitle=wgiblue,coltitle=white,title={Definition}]
+Precise statements of the central concepts.
+\end{tcolorbox}
+\begin{keyresult}
+The most important equations and conclusions.
+\end{keyresult}
+\begin{intuition}
+What the mathematics means in economic terms.
+\end{intuition}
+\begin{tcolorbox}[wgibase,colback=wgigrey!6,colframe=wgigrey,colbacktitle=wgigrey,coltitle=white,title={Worked example}]
+Numerical applications solved step by step.
+\end{tcolorbox}
+\begin{policybox}
+Applications to tax and budget policy, with reference to Bangladesh.
+\end{policybox}
+
+The mathematical prerequisites are modest: elementary calculus (partial derivatives and the Lagrange method)
+and first-order difference equations, which are explained where they are used.
+
+\tableofcontents
+\listoffigures

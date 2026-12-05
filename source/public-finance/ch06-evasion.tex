@@ -1,0 +1,200 @@
+% =====================================================================
+\chapter{The Economics of Tax Evasion}\label{ch:evasion}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item describe the conflicting objectives of the tax authority and the taxpayer;
+  \item analyse the strategic interaction between them with a simple game;
+  \item identify the marginal benefit and marginal cost of evasion;
+  \item derive the optimal level of tax evasion and show how it responds to the tax rate.
+\end{itemize}
+\end{objectives}
+
+% ---------------------------------------------------------------------
+\section{Two players with opposite objectives}
+% ---------------------------------------------------------------------
+
+Tax evasion---the illegal non-payment or under-payment of tax---involves two parties.
+\begin{itemize}
+  \item \textbf{The government}, represented by the tax authority (in Bangladesh, the National Board of
+        Revenue, NBR). Its motive is to collect as much tax revenue as possible.
+  \item \textbf{The taxpayer}, for whom paying less tax is better, but who faces costs if caught: monetary
+        penalties, other charges, or even imprisonment.
+\end{itemize}
+
+\subsection{A simple evasion game}
+
+Table~\ref{tab:ev-game} gives the payoffs (tax authority, taxpayer) of a simple game. The tax authority
+chooses whether to \emph{enforce} (audit and pursue evaders) or \emph{not enforce}; the taxpayer chooses
+whether to \emph{evade} or \emph{not evade}.
+
+\begin{table}[ht]
+\centering
+\caption{An illustrative evasion game. Payoffs are (tax authority, taxpayer).}
+\label{tab:ev-game}
+\begin{tabular}{@{}l|cc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Taxpayer}}\\
+\textbf{Tax authority} & Evade & Not evade\\
+\midrule
+Enforce & \fbox{(10, 20)} & (10, 0)\\
+Not enforce & (0, 20) & (0, 0)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Whatever the authority does, the taxpayer obtains 20 by evading and 0 by not evading, so evading is a dominant
+strategy. Whatever the taxpayer does, the authority obtains 10 by enforcing and 0 by not enforcing, so
+enforcing is dominant for the authority. The Nash equilibrium is (Enforce, Evade) with payoffs $(10,20)$,
+while $(0,0)$ is an inferior outcome for both.
+
+\begin{intuition}
+The game captures the basic tension. Both sides would benefit from a cooperative relationship in which taxes
+are paid and enforcement is predictable. But if the taxpayer expects the authority to be lax---or corrupt---the
+gain from evasion is large. Whether evasion actually occurs depends on its benefits and costs, which we now
+model explicitly.
+\end{intuition}
+
+% ---------------------------------------------------------------------
+\section{The optimal level of tax evasion}
+% ---------------------------------------------------------------------
+
+Let $N_y$ denote \emph{non-reported income} and $T$ the tax amount.
+
+\begin{definition}[Benefit and cost of evasion]
+From the taxpayer's perspective:
+\begin{itemize}
+  \item the \textbf{benefit} of evasion is the tax payment saved;
+  \item the \textbf{cost} of evasion depends on the probability of being caught and on the punishment if
+        caught---penalties and charges, imprisonment, and the bribes that may have to be paid.
+\end{itemize}
+\end{definition}
+
+\paragraph{Marginal benefit.} One more taka of non-reported income saves the tax that would have been paid on
+it:
+\begin{equation}\label{eq:ev-mb}
+  MB = \frac{\partial T}{\partial N_y} = t .
+\end{equation}
+Under a proportional tax the rate is the same across income slabs, so $MB$ is a horizontal line at $t$. Under a
+progressive tax the rate rises across slabs, so $MB$ slopes upward.
+
+\paragraph{Marginal cost.}
+\begin{equation}\label{eq:ev-mc}
+  MC = \frac{\partial C_{tax}}{\partial N_y} > 0 ,
+\end{equation}
+where $C_{tax}$ is the expected cost of evasion. $MC$ slopes upward because the more income is hidden, the
+higher the probability of being caught.
+
+\begin{keyresult}[Optimal evasion]
+The optimal level of tax evasion occurs where
+\begin{equation}\label{eq:ev-opt}
+  MB = MC .
+\end{equation}
+At the optimal non-reported income $N_y^*$, the tax evaded is $N_y^*\times t$.
+\end{keyresult}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=6.8cm,height=5.6cm,xlabel={$N_y$},ylabel={$MB$, $MC$},domain=0:10,xmin=0,xmax=11,ymin=0,ymax=10,
+  title={\small Proportional tax}]
+  \addplot[curveB] {4};
+  \addplot[curveA] {0.8*x};
+  \fill (axis cs:5,4) circle (1.6pt) node[above left,font=\small] {$E$};
+  \draw[guide] (axis cs:5,0) -- (axis cs:5,4);
+  \draw[guide] (axis cs:2.5,0) -- (axis cs:2.5,4);
+  \draw[guide] (axis cs:7.5,0) -- (axis cs:7.5,6);
+  \node[below,font=\small] at (axis cs:5,0) {$N_y^*$};
+  \node[below,font=\small] at (axis cs:2.5,0) {$y_1$};
+  \node[below,font=\small] at (axis cs:7.5,0) {$y_2$};
+  \node[left,font=\small] at (axis cs:0,4) {$t$};
+  \node[wgigold!80!black,font=\small,anchor=west] at (axis cs:10,4) {$MB$};
+  \node[wgiblue,font=\small,anchor=west] at (axis cs:10,8) {$MC$};
+\end{axis}
+\end{tikzpicture}\hspace{4mm}
+\begin{tikzpicture}
+\begin{axis}[econ,width=6.8cm,height=5.6cm,xlabel={$N_y$},ylabel={$MB$, $MC$},domain=0:10,xmin=0,xmax=11,ymin=0,ymax=10,
+  title={\small Progressive tax}]
+  \addplot[curveB] {2+0.4*x};
+  \addplot[curveA] {0.9*x};
+  \fill (axis cs:4,3.6) circle (1.6pt) node[above left,font=\small] {$E$};
+  \draw[guide] (axis cs:4,0) -- (axis cs:4,3.6);
+  \node[below,font=\small] at (axis cs:4,0) {$N_y^*$};
+  \node[wgigold!80!black,font=\small,anchor=west] at (axis cs:10,6) {$MB$};
+  \node[wgiblue,font=\small,anchor=west] at (axis cs:10,9) {$MC$};
+\end{axis}
+\end{tikzpicture}
+\caption{The optimal level of tax evasion under proportional and progressive taxes.}
+\label{fig:ev-opt}
+\end{figure}
+
+\begin{itemize}
+  \item For $y_1<N_y^*$, $MB>MC$: hiding more income is worthwhile.
+  \item For $y_2>N_y^*$, $MC>MB$: the taxpayer would gain by reporting more.
+\end{itemize}
+Under a progressive tax an interior optimum requires the $MC$ curve to be steeper than the $MB$ curve, with
+the vertical intercept of $MB$ above that of $MC$.
+
+% ---------------------------------------------------------------------
+\section{The effect of a higher tax rate}
+% ---------------------------------------------------------------------
+
+Suppose the government raises the tax rate from 25\% to 50\%. The marginal benefit of evasion shifts up from
+$MB_1$ to $MB_2$, and the optimal non-reported income rises from $N_{y1}$ to $N_{y2}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=8.5cm,height=6cm,xlabel={$N_y$},ylabel={$MB$, $MC$},domain=0:10,xmin=0,xmax=11,ymin=0,ymax=7]
+  \addplot[curveB] {2.5};
+  \addplot[curveB,dashed] {5};
+  \addplot[curveA] {0.6*x};
+  \fill (axis cs:4.167,2.5) circle (1.6pt) node[above left,font=\small] {$E_1$};
+  \fill (axis cs:8.333,5) circle (1.6pt) node[above left,font=\small] {$E_2$};
+  \draw[guide] (axis cs:4.167,0) -- (axis cs:4.167,2.5);
+  \draw[guide] (axis cs:8.333,0) -- (axis cs:8.333,5);
+  \draw[-{Stealth},thick,gray] (axis cs:2,2.7) -- (axis cs:2,4.8);
+  \node[below,font=\small] at (axis cs:4.167,0) {$N_{y1}$};
+  \node[below,font=\small] at (axis cs:8.333,0) {$N_{y2}$};
+  \node[left,font=\small] at (axis cs:0,2.5) {$t=25\%$};
+  \node[left,font=\small] at (axis cs:0,5) {$t=50\%$};
+  \node[font=\small,anchor=west] at (axis cs:10,2.5) {$MB_1$};
+  \node[font=\small,anchor=west] at (axis cs:10,5) {$MB_2$};
+  \node[wgiblue,font=\small,anchor=west] at (axis cs:10,6.2) {$MC$};
+\end{axis}
+\end{tikzpicture}
+\caption{A higher tax rate raises the marginal benefit of evasion and increases evasion.}
+\label{fig:ev-rate}
+\end{figure}
+
+\begin{policybox}
+With a higher tax rate, taxpayers have a stronger incentive to evade, because the marginal benefit of evasion
+rises relative to its marginal cost. Raising rates may therefore yield less additional revenue than expected.
+Policies that raise the \emph{cost} of evasion---better detection, credible penalties, less scope for bribery,
+digital records---shift the $MC$ curve up and reduce evasion without discouraging honest activity.
+\end{policybox}
+
+% ---------------------------------------------------------------------
+\begin{summarybox}
+\begin{itemize}
+  \item The tax authority wants to maximise revenue; the taxpayer wants to minimise tax, subject to the risk of
+        punishment.
+  \item The marginal benefit of evasion is the tax rate; its marginal cost rises with the amount evaded because
+        detection becomes more likely.
+  \item Optimal evasion occurs where $MB=MC$; the tax evaded is $t\times N_y^*$.
+  \item Higher tax rates increase evasion; stronger enforcement reduces it.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item Find the Nash equilibrium of the game in Table~\ref{tab:ev-game}. Why is $(0,0)$ an inferior outcome?
+  \item What are the benefits and costs of tax evasion from the taxpayer's perspective?
+  \item Derive and illustrate the optimal level of tax evasion under a proportional tax.
+  \item Suppose $MC = 0.05\,N_y$ (in percentage points per thousand taka) and $t=25\%$. Find $N_y^*$ and the tax
+        evaded. What happens if $t$ rises to 50\%?
+  \item Why might raising tax rates fail to raise revenue? What policies reduce evasion?
+\end{enumerate}
+\end{exercises}

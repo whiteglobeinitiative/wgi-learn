@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FBF4E6">
+<title>Virtual Lab | WGI Learn</title>
+<link rel="icon" href="assets/img/wgi-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<link rel="stylesheet" href="assets/css/wgi.css">
+<script>try{var t=localStorage.getItem('wgi-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="labpage">
+<header class="topbar">
+  <a class="brand" href="index.html"><img src="assets/img/wgi-mark.svg" alt="" width="30" height="30"><span>WGI <b>Learn</b></span></a>
+  <nav class="topnav">
+    <a href="index.html">Home</a>
+    <a href="bookshelf.html">Bookshelf</a>
+    <a href="lab.html">Virtual Lab</a>
+    <a href="my-learning.html">My learning</a>
+    <a href="https://whiteglobeinitiative.org">WGI website</a>
+  </nav>
+  <div class="tools">
+    <button class="tbtn" data-act="theme" title="Dark / light mode" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="tbtn menu-btn" data-act="menu" aria-label="Open menu">&#9776;</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="page-head">
+    <h1>Virtual Lab</h1>
+    <p>Plot your own demand, supply and cost curves. A calculator, whiteboard and code console are on the way.</p>
+  </div>
+  <section class="lab-card" style="margin-top:24px">
+    <h2>Grapher</h2>
+    <p>Type functions of <b>x</b>. You can use + − * / ^, parentheses, and sqrt, ln, log (base 10), exp, sin, cos, abs, pi, e.</p>
+    <div class="lab-layout">
+      <div>
+        <div id="fn-list"></div>
+        <button class="btn" id="fn-add" style="padding:7px 14px;font-size:14px">+ Add function</button>
+        <div class="controls" style="grid-template-columns:1fr 1fr;margin-top:16px">
+          <div class="ctl"><label>x from</label><input type="number" id="xmin" value="0"></div>
+          <div class="ctl"><label>x to</label><input type="number" id="xmax" value="10"></div>
+          <div class="ctl"><label>y from</label><input type="number" id="ymin" value="0"></div>
+          <div class="ctl"><label>y to</label><input type="number" id="ymax" value="10"></div>
+        </div>
+      </div>
+      <div id="plot"></div>
+    </div>
+  </section>
+  <section class="features" style="grid-template-columns:repeat(3,1fr)">
+    <div class="feature"><div class="ic">🧮</div><h3>Calculator <span class="soon">soon</span></h3><p>Differentiation and integration with step-by-step visuals.</p></div>
+    <div class="feature"><div class="ic">✏️</div><h3>Whiteboard <span class="soon">soon</span></h3><p>Take notes and sketch diagrams while you read.</p></div>
+    <div class="feature"><div class="ic">💻</div><h3>Code console <span class="soon">soon</span></h3><p>Run R, Python and Stata-style exercises in the browser.</p></div>
+  </section>
+</main>
+<footer class="foot"><div>&copy; 2026 White Globe Initiative &middot; <i>Education Without Borders</i></div><div><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org</a></div></footer>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/plot.js"></script>
+<script src="assets/js/wgi.js"></script>
+<script>
+(function () {
+  var COLORS = ["c-blue", "c-gold", "c-green", "c-red", "c-grey"];
+  var SW = ["var(--blue)", "var(--gold)", "var(--green)", "var(--red)", "var(--grey)"];
+  var list = document.getElementById("fn-list"), plotEl = document.getElementById("plot");
+  var fns = ["10 - 0.7*x", "1.5 + 0.5*x", "10 - 1.4*x"];
+  function compile(src) {
+    var s = src.toLowerCase().replace(/\s+/g, "");
+    if (!s) return null;
+    if (!/^[0-9x+\-*/^().,a-z]*$/.test(s)) throw new Error("unsupported character");
+    var words = s.match(/[a-z]+/g) || [];
+    var ok = ["x", "sqrt", "ln", "log", "exp", "sin", "cos", "tan", "abs", "pi", "e", "min", "max", "pow"];
+    words.forEach(function (w) { if (ok.indexOf(w) < 0) throw new Error("unknown name “" + w + "”"); });
+    s = s.replace(/\^/g, "**").replace(/(\d)(x|\()/g, "$1*$2").replace(/\bln\(/g, "LN(").replace(/\blog\(/g, "LOGT(")
+         .replace(/\bpi\b/g, "PI").replace(/\be\b/g, "E");
+    s = s.replace(/LN\(/g, "Math.log(").replace(/LOGT\(/g, "Math.log10(").replace(/\b(sqrt|exp|sin|cos|tan|abs|min|max|pow)\(/g, "Math.$1(").replace(/\bPI\b/g, "Math.PI").replace(/\bE\b/g, "Math.E");
+    return new Function("x", "return " + s + ";");
+  }
+  function draw() {
+    plotEl.innerHTML = "";
+    var g = function (id) { return parseFloat(document.getElementById(id).value); };
+    var xmin = g("xmin"), xmax = g("xmax"), ymin = g("ymin"), ymax = g("ymax");
+    if (!(xmax > xmin) || !(ymax > ymin)) return;
+    var c = WGIPlot.chart(plotEl, { xmin: xmin, xmax: xmax, ymin: ymin, ymax: ymax, xlabel: "x", ylabel: "y", w: 600, h: 420,
+      xticks: ticks(xmin, xmax), yticks: ticks(ymin, ymax) });
+    list.querySelectorAll(".fn-row").forEach(function (row, i) {
+      var inp = row.querySelector("input"), err = row.nextElementSibling;
+      err.textContent = "";
+      try { var f = compile(inp.value); if (f) c.fn(f, { cls: COLORS[i % COLORS.length], samples: 400 }); }
+      catch (e) { err.textContent = "Cannot read this function: " + e.message; }
+    });
+  }
+  function ticks(a, b) { var step = Math.pow(10, Math.floor(Math.log10((b - a) / 2))); var n = (b - a) / step; if (n > 10) step *= 2; if ((b - a) / step > 10) step *= 2.5; var out = []; for (var v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) if (Math.abs(v) > 1e-9) out.push(+v.toFixed(6)); return out; }
+  function render() {
+    list.innerHTML = "";
+    fns.forEach(function (src, i) {
+      var row = document.createElement("div"); row.className = "fn-row";
+      row.innerHTML = '<span class="sw" style="background:' + SW[i % SW.length] + '"></span><input type="text" aria-label="function ' + (i + 1) + '" spellcheck="false"><button title="Remove" aria-label="Remove function">✕</button>';
+      row.querySelector("input").value = src;
+      row.querySelector("input").addEventListener("input", function (e) { fns[i] = e.target.value; draw(); });
+      row.querySelector("button").addEventListener("click", function () { fns.splice(i, 1); render(); });
+      list.appendChild(row);
+      var err = document.createElement("div"); err.className = "err"; list.appendChild(err);
+    });
+    draw();
+  }
+  document.getElementById("fn-add").addEventListener("click", function () { fns.push(""); render(); });
+  ["xmin", "xmax", "ymin", "ymax"].forEach(function (id) { document.getElementById(id).addEventListener("input", draw); });
+  document.addEventListener("DOMContentLoaded", render);
+})();
+</script>
+</body>
+</html>

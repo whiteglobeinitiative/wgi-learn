@@ -1,0 +1,245 @@
+% =====================================================================
+\chapter{The Inefficiency of Taxation and Optimal Commodity Taxes}\label{ch:efficiency}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item explain why taxation creates a deadweight loss;
+  \item compute the consumer burden, producer burden, government revenue and deadweight loss of a tax;
+  \item derive the deadweight loss formula in terms of elasticities and the tax rate;
+  \item set up and solve the Ramsey problem of optimal commodity taxation;
+  \item derive the inverse elasticity rule and discuss its implications for equity.
+\end{itemize}
+\end{objectives}
+
+% ---------------------------------------------------------------------
+\section{The inefficiency of taxation}
+% ---------------------------------------------------------------------
+
+\begin{definition}[Inefficiency of taxation]
+The \textbf{inefficiency of taxation} is the loss of economic welfare caused by the reduction in output that a
+tax induces. This loss is measured by the \textbf{deadweight loss} (DWL).
+\end{definition}
+
+\begin{itemize}
+  \item The larger the reduction in output caused by the tax ($\Delta Q<0$ and large in absolute value), the
+        greater the inefficiency.
+  \item If the tax causes no reduction in output ($\Delta Q=0$), the inefficiency is zero.
+\end{itemize}
+The \emph{distortion} caused by a tax refers to how much inefficiency it creates.
+
+\subsection{A numerical illustration}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=10cm,height=7.8cm,xlabel={$Q$},ylabel={$P$},xmin=0,xmax=170,ymin=0,ymax=26,domain=0:160]
+  \fill[wgiblue!15] (axis cs:0,10) rectangle (axis cs:80,13);
+  \fill[wgigold!20] (axis cs:0,8) rectangle (axis cs:80,10);
+  \fill[red!30] (axis cs:80,13) -- (axis cs:100,10) -- (axis cs:80,8) -- cycle;
+  \addplot[curveA] {25-0.15*x};
+  \addplot[curveB] {0.1*x};
+  \addplot[curveB,dashed] {5+0.1*x};
+  \draw[guide] (axis cs:80,0) -- (axis cs:80,13);
+  \draw[guide] (axis cs:100,0) -- (axis cs:100,10);
+  \fill (axis cs:100,10) circle (1.6pt) node[right,font=\small] {$E_1$};
+  \fill (axis cs:80,13) circle (1.6pt) node[above right,font=\small] {$E_2$};
+  \node[left,font=\small] at (axis cs:0,13) {13};
+  \node[left,font=\small] at (axis cs:0,10) {10};
+  \node[left,font=\small] at (axis cs:0,8) {8};
+  \node[below,font=\small] at (axis cs:78,0) {80};
+  \node[below,font=\small] at (axis cs:102,0) {100};
+  \node[font=\scriptsize,align=center] at (axis cs:40,11.5) {consumer burden};
+  \node[font=\scriptsize,align=center] at (axis cs:40,9) {producer burden};
+  \draw[-{Stealth},thin] (axis cs:120,19) node[above,font=\scriptsize] {deadweight loss} -- (axis cs:88,10.5);
+  \node[wgiblue,font=\small,anchor=west] at (axis cs:160,1.5) {$D$};
+  \node[wgigold!80!black,font=\small,anchor=west] at (axis cs:160,16) {$S_1$};
+  \node[wgigold!80!black,font=\small,anchor=west] at (axis cs:160,21) {$S_2$};
+\end{axis}
+\end{tikzpicture}
+\caption{The burden and deadweight loss of a tax of 5 per unit.}
+\label{fig:eff-dwl}
+\end{figure}
+
+\begin{example}[Burden, revenue and deadweight loss]
+Before the tax, the market is in equilibrium at $E_1$ with price 10 and quantity 100. A tax of $t=5$ per unit
+shifts supply from $S_1$ to $S_2$. In the new equilibrium $E_2$ consumers pay 13, producers receive 8, and the
+quantity falls to 80 ($\Delta Q = -20$).
+
+\begin{align*}
+  \text{Loss in consumer surplus (triangle)} &= \tfrac12\times(100-80)\times(13-10) = 30,\\
+  \text{Loss in producer surplus (triangle)} &= \tfrac12\times(100-80)\times(10-8) = 20,\\
+  \text{Deadweight loss} &= 30 + 20 = 50,\\
+  \text{Government revenue} &= Q\times t = 80\times5 = 400 .
+\end{align*}
+The burden per unit is shared as follows:
+\begin{align*}
+  \text{Consumer burden} &= (\text{post-tax price} - \text{pre-tax price}) = 13-10 = 3 \text{ per unit},\\
+  \text{Producer burden} &= (\text{pre-tax price} - \text{post-tax price received}) = 10-8 = 2 \text{ per unit}.
+\end{align*}
+Consumers bear $3/5$ of the tax and producers $2/5$.
+\end{example}
+
+% ---------------------------------------------------------------------
+\section{The deadweight loss formula}
+% ---------------------------------------------------------------------
+
+The inefficiency of a tax comes from the reduction in output. Recall the elasticities before the tax,
+\[
+  \varepsilon_D = \frac{\Delta Q}{\Delta P}\times\frac{P}{Q}, \qquad
+  \varepsilon_S = \frac{\Delta Q}{\Delta P}\times\frac{P}{Q},
+\]
+and suppose the government imposes a unit tax $t$ on the demand side, so that
+$\varepsilon_D = \frac{\Delta Q}{\Delta P + t}\times\frac{P}{Q}$.
+
+The deadweight loss is the area of a triangle with height $t$ and base $|\Delta Q|$:
+\begin{equation}\label{eq:eff-dwl1}
+  DWL = -\tfrac12\, t\,\Delta Q, \qquad \Delta Q<0 .
+\end{equation}
+
+From Chapter~\ref{ch:incidence} we know that
+\[
+  \frac{\Delta Q}{Q} = \frac{\varepsilon_D(\Delta P+t)}{P}, \qquad
+  \frac{\Delta Q}{Q} = \frac{\varepsilon_S\Delta P}{P}, \qquad
+  \Delta P = \frac{\varepsilon_D}{\varepsilon_S-\varepsilon_D}\,t .
+\]
+Putting $\Delta P$ into the supply-side expression,
+\[
+  \frac{\Delta Q}{Q} = \frac{\varepsilon_S}{P}\cdot\frac{\varepsilon_D}{\varepsilon_S-\varepsilon_D}\,t
+  \quad\Longrightarrow\quad
+  \Delta Q = \frac{\varepsilon_S\,\varepsilon_D}{\varepsilon_S-\varepsilon_D}\cdot\frac{Q}{P}\cdot t .
+\]
+Substituting into \eqref{eq:eff-dwl1}:
+
+\begin{keyresult}[Deadweight loss of a tax]
+\begin{equation}\label{eq:eff-dwl}
+  DWL = -\frac12\,\frac{\varepsilon_S\,\varepsilon_D}{\varepsilon_S-\varepsilon_D}\;t^2\;\frac{Q}{P} .
+\end{equation}
+Since $\varepsilon_D\le0\le\varepsilon_S$, the expression is non-negative. The deadweight loss depends on the
+elasticity of supply, the elasticity of demand and the \emph{square} of the tax rate.
+\end{keyresult}
+
+\begin{itemize}
+  \item When demand is perfectly inelastic ($\varepsilon_D=0$), the tax does not change the quantity
+        ($\Delta Q=0$), so the inefficiency is zero: $DWL=0$.
+  \item Because DWL rises with $t^2$, doubling a tax rate roughly quadruples its efficiency cost. Many small
+        taxes on broad bases are less distorting than a few high taxes on narrow bases.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{The theory of optimal taxation}
+% ---------------------------------------------------------------------
+
+The theory of optimal taxation asks how a government should design its taxes. The classic framework is the
+\textbf{Ramsey model}, which can be applied to indirect taxes (commodity taxes) and to direct taxes (income
+taxes, Chapter~\ref{ch:pit}). Recall that a direct tax is paid by the taxpayer directly to the government (for
+example, income tax or corporate tax), while an indirect tax is collected by an agent who deposits it in the
+government account (for example, VAT or supplementary duty).
+
+\subsection{The optimal commodity tax problem}
+
+\begin{definition}[Optimal tax rate]
+The \textbf{optimal tax rates} are the rates at which the total inefficiency due to taxation is minimised,
+subject to the government collecting a given amount of revenue.
+\end{definition}
+
+Suppose the government taxes $n$ commodities, $i=1,2,\dots,n$, at rates $t_1,\dots,t_n$, and must raise total
+revenue $R$. The problem is
+\[
+  \min_{t_1,\dots,t_n}\;\sum_{i=1}^{n} DWL_i
+  \qquad\text{subject to}\qquad R_1 + R_2 + \cdots + R_n = R .
+\]
+
+\paragraph{Solution.} The Lagrangian is
+\begin{equation}\label{eq:eff-lag}
+  \mathcal{L} = \big(DWL_1 + DWL_2 + \cdots + DWL_n\big) + \lambda\big(R - R_1 - R_2 - \cdots - R_n\big).
+\end{equation}
+The first-order condition for $t_1$ is
+\[
+  \frac{\partial\mathcal{L}}{\partial t_1} = \frac{\partial DWL_1}{\partial t_1} - \lambda\frac{\partial R_1}{\partial t_1} = 0
+  \;\Longrightarrow\; MDWL_1 - \lambda MR_1 = 0
+  \;\Longrightarrow\; \lambda = \frac{MDWL_1}{MR_1},
+\]
+where $MDWL_1$ is the marginal deadweight loss and $MR_1$ the marginal revenue from taxing good 1. The same
+condition holds for every commodity.
+
+\begin{keyresult}[The Ramsey rule]
+\begin{equation}\label{eq:eff-ramsey}
+  \frac{MDWL_1}{MR_1} = \frac{MDWL_2}{MR_2} = \cdots = \frac{MDWL_n}{MR_n} = \lambda .
+\end{equation}
+At the optimum, the marginal deadweight loss per taka of marginal revenue must be the same for all taxed
+commodities. $\lambda$ measures the efficiency cost of raising one more unit of revenue.
+\end{keyresult}
+
+\begin{intuition}
+If the ratio were higher for good 1 than for good 2, the government could lower $t_1$ slightly and raise $t_2$
+to collect the same revenue with a smaller total deadweight loss. Only when the ratios are equal is no such
+gain possible.
+\end{intuition}
+
+\subsection{The inverse elasticity rule}
+
+Normalise $P=1$ and assume perfectly elastic supply ($\varepsilon_S\to\infty$), so that consumers bear the
+tax. The deadweight loss \eqref{eq:eff-dwl} becomes
+\[
+  DWL = -\frac12\,\frac{\varepsilon_D\,\varepsilon_S}{\varepsilon_S-\varepsilon_D}\,t^2Q
+  \;\xrightarrow{\;\varepsilon_S\to\infty\;}\; -\frac12\,\varepsilon_D\,t^2 Q .
+\]
+The marginal deadweight loss is
+\[
+  MDWL = \frac{\partial DWL}{\partial t} = -\frac12\times2t\times\varepsilon_D Q = -\varepsilon_D\,t\,Q .
+\]
+Revenue is $R = Q\times t$, where $Q$ is the tax base and $t$ the rate; ignoring the second-order change in
+the base, marginal revenue is $MR = \partial R/\partial t = Q$. Using the first-order condition,
+\[
+  \frac{MDWL}{MR} = \lambda
+  \;\Longrightarrow\; \frac{-\varepsilon_D\,t\,Q}{Q} = \lambda
+  \;\Longrightarrow\;
+\]
+\begin{keyresult}[Inverse elasticity rule]
+\begin{equation}\label{eq:eff-ier}
+  t_i^* = -\frac{\lambda}{\varepsilon_{D,i}} = \frac{\lambda}{|\varepsilon_{D,i}|} .
+\end{equation}
+Optimal commodity tax rates are inversely proportional to the elasticity of demand.
+\end{keyresult}
+
+\paragraph{Implications.}
+\begin{itemize}
+  \item \textbf{Case 1: perfectly inelastic demand ($\varepsilon_D=0$).} $t^* = \lambda/0\to\infty$: since the
+        tax causes no distortion, efficiency alone would justify taxing the good very heavily.
+  \item \textbf{Case 2: inelastic demand ($0<|\varepsilon_D|<1$).} Maintaining the Ramsey condition, the
+        government must impose higher taxes on goods with inelastic demand.
+\end{itemize}
+
+\begin{policybox}[Efficiency versus equity]
+The Ramsey rule does not satisfy the requirement of \emph{tax equity}. Goods with inelastic demand are
+typically necessities---food, fuel, basic medicines---on which low-income households spend a large share of
+their budgets. Imposing higher taxes on them makes the burden on lower-income groups heavier than on
+higher-income groups. From a public finance perspective this is a serious weakness, because fiscal policy
+must give priority to equity (redistribution) and not to efficiency alone. In practice, governments temper the
+Ramsey rule: necessities are often exempted or taxed at low rates, while luxuries face high rates.
+\end{policybox}
+
+% ---------------------------------------------------------------------
+\begin{summarybox}
+\begin{itemize}
+  \item A tax reduces output; the resulting loss of consumer and producer surplus is the deadweight loss.
+  \item $DWL = -\frac12\frac{\varepsilon_S\varepsilon_D}{\varepsilon_S-\varepsilon_D}t^2\frac{Q}{P}$: it rises with
+        the elasticities and with the square of the tax rate, and is zero when demand is perfectly inelastic.
+  \item Ramsey optimal commodity taxes equalise $MDWL_i/MR_i$ across goods.
+  \item With perfectly elastic supply this gives the inverse elasticity rule $t_i^*=\lambda/|\varepsilon_{D,i}|$,
+        which conflicts with equity because inelastic goods are usually necessities.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item What is meant by the inefficiency of taxation? When is it zero?
+  \item In Figure~\ref{fig:eff-dwl}, compute the consumer burden, producer burden, government revenue and
+        deadweight loss. Verify that the burdens add up to the tax.
+  \item Derive the deadweight loss formula \eqref{eq:eff-dwl}. What happens to DWL if the tax rate doubles?
+  \item State and interpret the Ramsey rule for optimal commodity taxation.
+  \item Derive the inverse elasticity rule. Why does it conflict with tax equity?
+\end{enumerate}
+\end{exercises}

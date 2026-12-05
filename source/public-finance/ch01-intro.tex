@@ -1,0 +1,239 @@
+% =====================================================================
+\chapter{Public Finance and the Role of Government}\label{ch:intro}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item define public finance and state its main objectives;
+  \item distinguish direct and indirect methods of redistributing income;
+  \item explain why market power and externalities cause market failure and justify government
+        intervention;
+  \item measure the deadweight loss of monopoly;
+  \item describe the ways in which governments intervene, and list the main indicators of fiscal
+        performance.
+\end{itemize}
+\end{objectives}
+
+% ---------------------------------------------------------------------
+\section{What is public finance?}
+% ---------------------------------------------------------------------
+
+\begin{definition}[Public finance]
+\textbf{Public finance} is the study of the role and activities of government in the economy, and in
+particular of how government uses \emph{fiscal policy}---taxation, public expenditure and borrowing---to
+redistribute income, to improve the efficiency of resource allocation, and to promote economic growth and
+productivity.
+\end{definition}
+
+\subsection{Objectives of public finance}
+
+The objectives of public finance can be grouped under three headings.
+\begin{enumerate}
+  \item \textbf{Redistribution of income.} Transferring income from one agent to another within the economic
+        system, using tax policy or expenditure policy, in order to reduce inequality.
+  \item \textbf{Efficiency.} Correcting the situations in which markets, left to themselves, fail to allocate
+        resources efficiently.
+  \item \textbf{Growth and productivity.} Creating the conditions, through public investment and a sound
+        fiscal framework, for sustained economic growth.
+\end{enumerate}
+
+\subsection{Methods of redistribution}
+
+Redistribution can be carried out in two ways (Figure~\ref{fig:intro-redistribution}).
+
+\begin{itemize}
+  \item \textbf{Indirect method.} The government taxes the rich and uses the revenue to finance expenditure
+        that benefits the poor. Income passes from rich to poor \emph{through} the budget.
+  \item \textbf{Direct method.} The government transfers resources directly to those who need them, as in
+        \emph{social safety net} programmes (cash transfers, allowances, food assistance).
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,
+  house/.style={draw=wgiblue,thick,fill=wgilight,minimum width=18mm,minimum height=8mm},
+  gov/.style={draw=wgigold,thick,fill=wgigold!12,ellipse,minimum width=22mm,minimum height=10mm}]
+  \node[house] (r) at (0,0) {Rich};
+  \node[gov] (g) at (4.8,0) {Government};
+  \node[house] (p) at (9.6,0) {Poor};
+  \draw[-{Stealth[length=2.5mm]},thick] (r) -- node[below,font=\scriptsize] {taxes} (g);
+  \draw[-{Stealth[length=2.5mm]},thick] (g) -- node[below,font=\scriptsize] {expenditure} (p);
+  \foreach \n in {r,p}{\draw[thick,wgiblue] (\n.north west) -- ($(\n.north)+(0,0.45)$) -- (\n.north east);}
+  \node[gov] (g2) at (4.8,-2.4) {Government};
+  \node[house] (p2) at (9.6,-2.4) {Poor};
+  \draw[thick,wgiblue] (p2.north west) -- ($(p2.north)+(0,0.45)$) -- (p2.north east);
+  \draw[-{Stealth[length=2.5mm]},thick] (g2) -- node[below,font=\scriptsize] {direct transfers} (p2);
+  \node[anchor=east,text=wgigrey] at (-1.2,0) {Indirect method};
+  \node[anchor=east,text=wgigrey] at (-1.2,-2.4) {Direct method};
+\end{tikzpicture}
+\caption{Indirect and direct methods of redistribution.}
+\label{fig:intro-redistribution}
+\end{figure}
+
+Redistribution through the tax-and-spend system is aimed at reducing inequity in society. The greatest
+possible equity is achieved when the government is able to balance the position of the high-income and the
+low-income groups of society.
+
+% ---------------------------------------------------------------------
+\section{When should government intervene?}
+% ---------------------------------------------------------------------
+
+The first reason for intervention is to ensure \emph{market efficiency}. In a perfectly competitive market
+price equals marginal cost, and resources are allocated efficiently. Market failure occurs when this
+condition breaks down.
+
+\subsection{Market power}
+
+\begin{definition}[Market power]
+A firm has \textbf{market power} when it can set its price above marginal cost. The mark-up
+\[
+  P - MC > 0
+\]
+measures market power and gives rise to positive economic profit ($\pi>0$). In perfect competition
+$P - MC = 0$, i.e.\ $P = MC$, and market power is zero. Market power is greatest for a monopolist.
+\end{definition}
+
+Inefficiency arises whenever perfect competition does not exist. The condition for market failure can be
+summarised as
+\[
+  P \neq MC, \qquad\text{where } P \text{ measures marginal utility (the demand curve)}.
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=9cm,height=7cm,xlabel={$Q$},ylabel={$P$},xmin=0,xmax=11,ymin=0,ymax=11,domain=0:10]
+  \addplot[curveA] {10-0.7*x};
+  \addplot[curveB] {1.5+0.5*x};
+  \addplot[thick,wgigreen,domain=0:6.07] {10-1.4*x};
+  % competitive eq: 10-0.7Q = 1.5+0.5Q -> Q=7.083, P=5.04
+  % monopoly: MR=MC: 10-1.4Q = 1.5+0.5Q -> Q=4.474; P=6.868; MC=3.737
+  \fill[red!25] (axis cs:4.474,6.868) -- (axis cs:7.083,5.042) -- (axis cs:4.474,3.737) -- cycle;
+  \draw[guide] (axis cs:0,6.868) -- (axis cs:4.474,6.868) -- (axis cs:4.474,0);
+  \draw[guide] (axis cs:0,5.042) -- (axis cs:7.083,5.042) -- (axis cs:7.083,0);
+  \fill (axis cs:7.083,5.042) circle (1.6pt) node[above right,font=\small] {$E_1$};
+  \fill (axis cs:4.474,6.868) circle (1.6pt) node[above right,font=\small] {$D$};
+  \fill (axis cs:4.474,3.737) circle (1.6pt) node[below right,font=\small] {$E_2$};
+  \node[font=\scriptsize] at (axis cs:5.4,5.2) {DWL};
+  \node[left,font=\small] at (axis cs:0,6.868) {$P_M$};
+  \node[left,font=\small] at (axis cs:0,5.042) {$P_C$};
+  \node[below,font=\small] at (axis cs:4.474,0) {$Q_M$};
+  \node[below,font=\small] at (axis cs:7.083,0) {$Q_C$};
+  \node[left,font=\small] at (axis cs:0,10) {$A$};
+  \node[left,font=\small] at (axis cs:0,1.5) {$B$};
+  \node[wgiblue,font=\small,anchor=west] at (axis cs:10,3) {Demand $=MU$};
+  \node[wgigold!80!black,font=\small,anchor=west] at (axis cs:10,6.5) {$MC$};
+  \node[wgigreen,font=\small,anchor=west] at (axis cs:6.1,1.4) {$MR$};
+\end{axis}
+\end{tikzpicture}
+\caption{The deadweight loss of monopoly.}
+\label{fig:intro-monopoly}
+\end{figure}
+
+In Figure~\ref{fig:intro-monopoly}, the competitive equilibrium is at $E_1$, where $P = MC = MU$. Consumer
+surplus is the area $AE_1P_C$ and producer surplus is the area $BE_1P_C$; there is no deadweight loss and no
+inefficiency. A monopolist instead produces where marginal revenue equals marginal cost, at $Q_M$, and
+charges $P_M$. Output falls from $Q_C$ to $Q_M$. The triangle $E_2DE_1$ is the \textbf{deadweight loss}
+(DWL): surplus lost by consumers and producers together because of the reduction in output, which no one
+gains.
+
+\subsection{Other sources of market failure}
+
+\begin{itemize}
+  \item \textbf{Externalities.} When production or consumption imposes costs on others (a negative
+        externality, such as pollution) or confers benefits on others (a positive externality, such as
+        education or vaccination), market prices do not reflect social costs and benefits.
+  \item \textbf{Harmful and illegal activities.} Where markets arise for activities that damage society,
+        government intervenes to restrict or prohibit them.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{How might government intervene?}
+% ---------------------------------------------------------------------
+
+\paragraph{The size and growth of government.} The weight of government in the economy is usually measured by
+\begin{itemize}
+  \item the size of government, measured by the ratio of public expenditure to GDP;
+  \item the growth of government, the change in that ratio over time;
+  \item the budget deficit ratio.
+\end{itemize}
+
+\paragraph{Decentralization.} Delegating spending and revenue responsibilities to local government brings
+public services closer to citizens and can be an effective instrument for reducing poverty.
+
+\paragraph{The budget balance.} The budget balance is tax revenue minus expenditure,
+\[
+  \text{Budget balance} = TR - E .
+\]
+When $TR < E$ the government runs a \emph{deficit}, and deficits lead to public debt.
+
+\begin{keyresult}[Indicators of fiscal performance]
+\begin{enumerate}
+  \item The size of government expenditure relative to GDP.
+  \item The tax-to-GDP ratio.
+  \item The budget-deficit-to-GDP ratio.
+  \item The sources of deficit financing.
+  \item The public-debt-to-GDP ratio.
+\end{enumerate}
+\end{keyresult}
+
+These indicators recur throughout the book: tax revenue in Part~II, and deficits, their financing and the
+resulting debt in Part~III.
+
+% ---------------------------------------------------------------------
+\section{Taxes: basic concepts}
+% ---------------------------------------------------------------------
+
+Taxes are classified by the way they are paid.
+
+\begin{center}
+\begin{tabular}{@{}p{0.45\textwidth}p{0.45\textwidth}@{}}
+\toprule
+\textbf{Direct taxes} & \textbf{Indirect taxes}\\
+\midrule
+Income tax, corporate income tax, property tax & VAT, customs duty, supplementary duty \\
+Paid by the taxpayer directly to the government & Paid indirectly, through agents nominated by the
+government (for example, a shop or restaurant collects VAT from its customers) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All taxes share one basic structure.
+
+\begin{keyresult}[The tax revenue identity]
+\begin{equation}\label{eq:intro-bt}
+  T = b \times t ,
+\end{equation}
+where $b$ is the tax \textbf{base}---the economic quantity on which the tax is levied---and $t$ is the tax
+\textbf{rate}. The rate is exogenous to the taxpayer: it is set by the government and cannot be influenced by
+the person who pays.
+\end{keyresult}
+
+Equation \eqref{eq:intro-bt} is the starting point for much of the analysis that follows. Revenue can be
+raised either by increasing the rate or by widening the base, and the two routes have very different
+consequences. In many economies, most tax bases are ultimately linked to consumption.
+
+% ---------------------------------------------------------------------
+\begin{summarybox}
+\begin{itemize}
+  \item Public finance studies how government uses fiscal policy to redistribute income, improve efficiency
+        and promote growth.
+  \item Redistribution can be indirect (tax the rich, spend on the poor) or direct (social safety nets).
+  \item Market power ($P>MC$) reduces output below the competitive level and creates a deadweight loss;
+        externalities are another source of market failure.
+  \item Fiscal performance is judged by expenditure/GDP, tax/GDP, deficit/GDP, the sources of deficit
+        financing and debt/GDP.
+  \item Every tax can be written as $T=b\times t$: base times rate.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item Define public finance. What are its main objectives?
+  \item Distinguish between direct and indirect methods of redistribution, with examples.
+  \item Why does market power lead to inefficiency? Use a diagram to show the deadweight loss of monopoly.
+  \item List the main indicators of fiscal performance and explain what each measures.
+  \item Distinguish direct and indirect taxes. Explain the identity $T=b\times t$.
+\end{enumerate}
+\end{exercises}

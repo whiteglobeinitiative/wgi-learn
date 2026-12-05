@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/wgi-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<script>try{var t=localStorage.getItem('wgi-theme');if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Public Debt Dynamics and Fiscal Sustainability — Public Finance | WGI Learn</title>
+</head>
+<body class="reader" data-book="public-finance" data-page="ch-11">
+<header class="topbar">
+  <a class="brand" href="../../index.html"><img src="../../assets/img/wgi-mark.svg" alt="" width="30" height="30"><span>WGI <b>Learn</b></span></a>
+  <nav class="topnav">
+    <a href="../../index.html">Home</a>
+    <a href="../../bookshelf.html">Bookshelf</a>
+    <a href="../../lab.html">Virtual Lab</a>
+    <a href="../../my-learning.html">My learning</a>
+  </nav>
+  <div class="tools">
+    <button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button>
+    <button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button>
+    <button class="tbtn" data-act="theme" title="Dark / light mode" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  </div>
+</header>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="public-finance"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Public Finance</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Foundations</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span> Public Finance and the Role of Government</a></li>
+<li class="side-part">Part II &middot; The Theory of Taxation</li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span> The Theory of Tax Incidence</a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span> The Inefficiency of Taxation and Optimal Commodity Taxes</a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span> Personal Income Taxation</a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span> Corporate Income Taxation and Investment</a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span> The Economics of Tax Evasion</a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span> Taxation and Saving Behaviour</a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span> Indirect Taxation: Import Duties and the Value Added Tax</a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span> Evaluating a Tax System: Tax Reform in Bangladesh</a></li>
+<li class="side-part">Part III &middot; Budget Deficits and Public Debt</li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span> Budget Deficits and Their Financing</a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span> Public Debt Dynamics and Fiscal Sustainability</a></li>
+<li class="side-part">&nbsp;</li>
+<li><a href="further-reading.html" data-page="further-reading">Further Reading</a></li>
+</ul></nav>
+    <a class="side-pdf" href="Public-Finance-Theory-and-Policy.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Chapter 11</div><h1>Public Debt Dynamics and Fiscal Sustainability</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">Learning objectives</div><div class="box-body">
+<p>After studying this chapter you should be able to:</p>
+<ul>
+<li><p>derive the debt-dynamics equation for the debt-to-GDP ratio;</p></li>
+<li><p>solve the equation as a first-order difference equation (complementary, particular, general and definite solutions);</p></li>
+<li><p>state the condition for stable debt dynamics and interpret it;</p></li>
+<li><p>construct and solve the debt-dynamics equation for a numerical economy.</p></li>
+</ul>
+</div></div>
+<h2 data-number="11.1" id="from-deficits-to-debt"><span class="header-section-number">11.1</span> From deficits to debt</h2>
+<p>From <a href="ch-10.html">Chapter 10</a>, a deficit must be financed: <span class="math display">\[B_d = (T - E) &lt; 0 \quad\Longrightarrow\quad \text{financing} = \text{domestic borrowing} + \text{external borrowing},\]</span> where domestic borrowing comes from the central bank (money creation), commercial banks and non-bank sources.</p>
+<div class="box box-definition"><div class="box-title">Definition 11.1: Debt dynamics</div><div class="box-body">
+<p><strong>Debt dynamics</strong> describes the evolution of public debt over time that results from a given path of fiscal deficits.</p>
+</div></div>
+<p>The chain of causation is</p>
+<div class="center">
+<p>Fiscal deficit <span class="math inline">\(\longrightarrow\)</span> Government borrowing <span class="math inline">\(\longrightarrow\)</span> Public debt <span class="math inline">\(\longrightarrow\)</span> Fiscal sustainability,</p>
+</div>
+<p>and the debt dynamics may turn out to be <em>stable</em> or <em>unstable</em>.</p>
+<h2 data-number="11.2" id="the-debt-dynamics-equation"><span class="header-section-number">11.2</span> The debt-dynamics equation</h2>
+<p>Assume that government debt has a maturity of one year: bonds bought this year are repaid, with interest, at the end of the year. Then the debt stock evolves as</p>
+<p><span class="eq-anchor" id="eq-eq-debt-B"></span> <span class="math display">\[B_t = B_{t-1}(1+i) + D_t ,
+\tag{11.1}\]</span> where</p>
+<ul>
+<li><p><span class="math inline">\(B_t\)</span> is the debt stock at the end of period <span class="math inline">\(t\)</span>;</p></li>
+<li><p><span class="math inline">\(B_{t-1}\)</span> is the debt stock at the end of period <span class="math inline">\(t-1\)</span> (the initial debt stock);</p></li>
+<li><p><span class="math inline">\(i\)</span> is the interest rate on debt;</p></li>
+<li><p><span class="math inline">\(D_t\)</span> is the primary deficit in period <span class="math inline">\(t\)</span>.</p></li>
+</ul>
+<h3 data-number="11.2.1" id="the-debt-to-gdp-ratio"><span class="header-section-number">11.2.1</span> The debt-to-GDP ratio</h3>
+<p>What matters for sustainability is not the size of the debt but its size relative to the economy. Divide both sides of <a href="ch-11.html#eq-eq-debt-B">(11.1)</a> by nominal GDP, <span class="math inline">\(Y^N_t\)</span>: <span class="math display">\[\frac{B_t}{Y^N_t} = \frac{B_{t-1}}{Y^N_t}(1+i) + \frac{D_t}{Y^N_t}
+  = \frac{B_{t-1}}{Y^N_{t-1}}\times\frac{Y^N_{t-1}}{Y^N_t}(1+i) + \frac{D_t}{Y^N_t}.\]</span> Let nominal GDP grow at rate <span class="math inline">\(n\)</span>: <span class="math inline">\(Y^N_t = Y^N_{t-1}(1+n)\)</span>, so that <span class="math display">\[\frac{Y^N_t}{Y^N_{t-1}} = 1+n \quad\Longrightarrow\quad \frac{Y^N_{t-1}}{Y^N_t} = \frac{1}{1+n}.\]</span> Writing <span class="math inline">\(b_t\equiv B_t/Y^N_t\)</span> for the debt ratio and <span class="math inline">\(d_t\equiv D_t/Y^N_t\)</span> for the primary deficit ratio:</p>
+<div class="box box-key"><div class="box-title">The debt-dynamics equation</div><div class="box-body">
+<p><span class="eq-anchor" id="eq-eq-debt-dyn"></span> <span class="math display">\[b_t = d_t + \left(\frac{1+i}{1+n}\right) b_{t-1} .
+\tag{11.2}\]</span> The debt-to-GDP ratio evolves over time depending on nominal GDP growth <span class="math inline">\(n\)</span>, the interest rate <span class="math inline">\(i\)</span> and the primary deficit <span class="math inline">\(d_t\)</span>. The coefficient <span class="math inline">\(\frac{1+i}{1+n}\)</span> is the slope of the debt-dynamics equation.</p>
+</div></div>
+<h2 data-number="11.3" id="solving-the-debt-dynamics-equation"><span class="header-section-number">11.3</span> Solving the debt-dynamics equation</h2>
+<p>Take the primary deficit ratio as a positive constant, <span class="math inline">\(d_t = d&gt;0\)</span>, and note that <span class="math inline">\(\frac{1+i}{1+n}\)</span> is also a constant. Since <span class="math inline">\(b_t\)</span> depends on its own previous value, <a href="ch-11.html#eq-eq-debt-dyn">(11.2)</a> is a <strong>first-order difference equation</strong>. Shifting it forward one period and writing <span class="math display">\[a \equiv \frac{1+i}{1+n},\]</span> we have</p>
+<p><span class="eq-anchor" id="eq-eq-debt-de"></span> <span class="math display">\[b_{t+1} = d + a\,b_t \qquad\Longleftrightarrow\qquad b_{t+1} - a\,b_t = d .
+\tag{11.3}\]</span> The general solution is the sum of a <em>complementary</em> solution <span class="math inline">\(b_c\)</span> and a <em>particular</em> solution <span class="math inline">\(b_p\)</span>: <span class="math display">\[b_t = b_c + b_p .\]</span></p>
+<h3 data-number="11.3.1" id="the-complementary-homogeneous-solution"><span class="header-section-number">11.3.1</span> The complementary (homogeneous) solution</h3>
+<p>Set <span class="math inline">\(d=0\)</span>: <span class="math inline">\(b_{t+1} - a b_t = 0\)</span>.</p>
+<p><strong>By iteration.</strong> Starting from <span class="math inline">\(b_0\)</span>, <span class="math display">\[b_1 = ab_0,\qquad b_2 = ab_1 = a^2b_0,\qquad b_3 = ab_2 = a^3b_0,\qquad\dots,\qquad b_t = a^t b_0 .\]</span></p>
+<p><strong>By a trial solution.</strong> Try <span class="math inline">\(b_t = Ak^t\)</span>, so <span class="math inline">\(b_{t+1} = Ak^{t+1}\)</span>. Substituting, <span class="math display">\[Ak^{t+1} - aAk^t = 0 \;\Longrightarrow\; Ak^t(k - a) = 0 .\]</span> Since <span class="math inline">\(Ak^t=0\)</span> would be trivial, <span class="math inline">\(k=a\)</span>, and the complementary solution is <span class="math display">\[b_c = A\,a^t ,\]</span> where <span class="math inline">\(A\)</span> is an arbitrary constant.</p>
+<h3 data-number="11.3.2" id="the-particular-steady-state-solution"><span class="header-section-number">11.3.2</span> The particular (steady-state) solution</h3>
+<p>In the steady state the debt ratio is constant: <span class="math inline">\(b_{t+1} = b_t = \bar b\)</span>. Then <span class="math display">\[\bar b = a\bar b + d \;\Longrightarrow\; \bar b(1-a) = d \;\Longrightarrow\; \bar b = \frac{d}{1-a}, \qquad a\neq1 .\]</span> Substituting <span class="math inline">\(a=\frac{1+i}{1+n}\)</span>,</p>
+<p><span class="eq-anchor" id="eq-eq-debt-ss"></span> <span class="math display">\[\bar b = \frac{d}{1-\frac{1+i}{1+n}} = \frac{d}{\frac{n-i}{1+n}} = \frac{d\,(1+n)}{n-i} .
+\tag{11.4}\]</span></p>
+<h3 data-number="11.3.3" id="the-general-and-definite-solutions"><span class="header-section-number">11.3.3</span> The general and definite solutions</h3>
+<p>The general solution is <span class="math display">\[b_t = A\,a^t + \frac{d}{1-a} .\]</span> To find <span class="math inline">\(A\)</span>, use the initial debt ratio at <span class="math inline">\(t=0\)</span>: <span class="math display">\[b_0 = A\,a^0 + \frac{d}{1-a} = A + \frac{d}{1-a} \quad\Longrightarrow\quad A = b_0 - \frac{d}{1-a}.\]</span></p>
+<div class="box box-key"><div class="box-title">The complete solution</div><div class="box-body">
+<p><span class="eq-anchor" id="eq-eq-debt-sol"></span> <span class="math display">\[b_t = \left[b_0 - \frac{d}{1-a}\right]a^t + \frac{d}{1-a},
+  \qquad a = \frac{1+i}{1+n}, \qquad \bar b = \frac{d}{1-a} = \frac{d(1+n)}{n-i}.
+\tag{11.5}\]</span></p>
+</div></div>
+<h2 data-number="11.4" id="stability-and-fiscal-sustainability"><span class="header-section-number">11.4</span> Stability and fiscal sustainability</h2>
+<p>Fiscal sustainability depends on the debt-dynamics equation, and in particular on the value of <span class="math inline">\(a^t = \left(\frac{1+i}{1+n}\right)^t\)</span>, which determines whether the debt dynamics are stable.</p>
+<div class="box box-key"><div class="box-title">Stability condition</div><div class="box-body">
+<ul>
+<li><p>If <span class="math inline">\(|a|&lt;1\)</span>, i.e. <span class="math inline">\(i&lt;n\)</span> (the cost of borrowing is below the growth rate of the economy), then <span class="math inline">\(a^t\to0\)</span> as <span class="math inline">\(t\to\infty\)</span>. The deviation of debt from its steady state dies out and <span class="math inline">\(b_t\)</span> converges to <span class="math inline">\(\bar b\)</span>: <strong>stable debt dynamics</strong> (a convergent solution).</p></li>
+<li><p>If <span class="math inline">\(|a|&gt;1\)</span>, i.e. <span class="math inline">\(i&gt;n\)</span>, then <span class="math inline">\(a^t\to\infty\)</span>. With a persistent primary deficit the debt ratio grows without limit: <strong>unstable debt dynamics</strong> (a divergent solution). Debt rises so fast that it cannot be repaid.</p></li>
+</ul>
+</div></div>
+<div class="box box-intuition"><div class="box-title">Economic intuition</div><div class="box-body">
+<p>The interest rate makes debt grow; GDP growth shrinks it relative to the economy. When the economy grows faster than the interest rate on its debt, a constant primary deficit leads the debt ratio to settle at a finite level. When the interest rate exceeds growth, the debt ratio snowballs unless the government runs primary surpluses.</p>
+</div></div>
+<div class="box box-example"><div class="box-title">Worked example 11.1: Constructing and solving the debt-dynamics equation</div><div class="box-body">
+<p>An economy has the following fiscal indicators:</p>
+<div class="center">
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Tax-to-GDP ratio (<span class="math inline">\(T/Y\)</span>)</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Government-expenditure-to-GDP ratio (<span class="math inline">\(G/Y\)</span>)</td>
+<td style="text-align: right;">15%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Interest-payments-to-GDP ratio</td>
+<td style="text-align: right;">2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Average interest rate on debt (<span class="math inline">\(i\)</span>)</td>
+<td style="text-align: right;">9%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Average nominal GDP growth (<span class="math inline">\(n\)</span>)</td>
+<td style="text-align: right;">12%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Initial debt-to-GDP ratio (<span class="math inline">\(b_0\)</span>)</td>
+<td style="text-align: right;">40%</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Construct the debt-dynamics equation. Will the debt dynamics satisfy the stability condition?</p>
+<p><strong>Step 1: primary deficit.</strong> The overall balance is <span class="math inline">\(10-15=-5\%\)</span> of GDP, of which interest is 2%. The primary balance is <span class="math inline">\((T-G)+\text{interest} = (10-15)+2=-3\%\)</span>, so the primary deficit is <span class="math inline">\(d=0.03\)</span>.</p>
+<p><strong>Step 2: the equation.</strong> <span class="math display">\[b_t = 0.03 + \left(\frac{1+0.09}{1+0.12}\right)b_{t-1} = 0.03 + 0.9732\,b_{t-1}.\]</span></p>
+<p><strong>Step 3: complementary solution.</strong> With <span class="math inline">\(d=0\)</span>, the trial solution <span class="math inline">\(b_t=Ak^t\)</span> gives <span class="math inline">\(Ak^t(k-0.9732)=0\)</span>, so <span class="math inline">\(k=0.9732\)</span> and <span class="math inline">\(b_c = A(0.9732)^t\)</span>.</p>
+<p><strong>Step 4: steady state.</strong> <span class="math display">\[\bar b = \frac{d(1+n)}{n-i} = \frac{0.03\times1.12}{0.12-0.09} = 1.12 ,\]</span> i.e. a debt ratio of 112% of GDP.</p>
+<p><strong>Step 5: definite solution.</strong> With <span class="math inline">\(b_0=0.40\)</span>, <span class="math inline">\(A = 0.40-1.12 = -0.72\)</span>, so <span class="math display">\[b_t = 1.12 - 0.72\,(0.9732)^t .\]</span></p>
+<p><strong>Interpretation.</strong> Since <span class="math inline">\(a=\frac{1+i}{1+n}\approx0.973&lt;1\)</span> (that is, <span class="math inline">\(n&gt;i\)</span>), the debt dynamics are stable. Starting from 40%, the debt ratio rises—but at a diminishing rate—and converges to its steady-state value of 112% of GDP as <span class="math inline">\(t\to\infty\)</span>:</p>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">10</th>
+<th style="text-align: center;">20</th>
+<th style="text-align: center;">50</th>
+<th style="text-align: center;">100</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(b_t\)</span> (%)</td>
+<td style="text-align: center;">40.0</td>
+<td style="text-align: center;">41.9</td>
+<td style="text-align: center;">43.8</td>
+<td style="text-align: center;">49.1</td>
+<td style="text-align: center;">57.1</td>
+<td style="text-align: center;">70.2</td>
+<td style="text-align: center;">93.5</td>
+<td style="text-align: center;">107.2</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Stability does not mean the outcome is comfortable: a steady-state ratio of 112% is very high, and reaching it requires lenders to remain willing to finance the deficit at 9%.</p>
+</div></div>
+<figure class="wgi-figure" id="fig-fig-debt-paths"><div class="widget" data-widget="debt-paths"></div><figcaption><span class="fig-num">Figure 11.1.</span> Debt dynamics <span class="math inline">\(b_t = d + \frac{1+i}{1+n}b_{t-1}\)</span>. With the default values the figure reproduces Worked example 11.1; make <span class="math inline">\(i&gt;n\)</span> to see the debt ratio explode.</figcaption></figure>
+<p>For comparison, <a href="ch-11.html#fig-fig-debt-paths">Figure 11.1</a> also shows the same economy with the interest rate and growth rate reversed (<span class="math inline">\(i=12\%\)</span>, <span class="math inline">\(n=9\%\)</span>). Now <span class="math inline">\(a=1.12/1.09\approx1.028&gt;1\)</span>; the formula would give a negative “steady state” (<span class="math inline">\(\bar b=-1.09\)</span>), which the economy can never reach, and the debt ratio grows without limit.</p>
+<div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
+<ul>
+<li><p>With one-year debt, <span class="math inline">\(B_t = (1+i)B_{t-1}+D_t\)</span>; as a share of GDP, <span class="math inline">\(b_t = d_t + \frac{1+i}{1+n}b_{t-1}\)</span>.</p></li>
+<li><p>The equation is a first-order difference equation with solution <span class="math inline">\(b_t = \big[b_0 - \frac{d}{1-a}\big]a^t + \frac{d}{1-a}\)</span>, where <span class="math inline">\(a=\frac{1+i}{1+n}\)</span>.</p></li>
+<li><p>The steady-state debt ratio is <span class="math inline">\(\bar b = \frac{d(1+n)}{n-i}\)</span>.</p></li>
+<li><p>Debt dynamics are stable if <span class="math inline">\(i&lt;n\)</span> and unstable if <span class="math inline">\(i&gt;n\)</span>.</p></li>
+</ul>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Review questions</div><div class="box-body">
+<ol>
+<li><p>Derive the debt-dynamics equation for the debt-to-GDP ratio from <span class="math inline">\(B_t = B_{t-1}(1+i)+D_t\)</span>.</p></li>
+<li><p>Solve <span class="math inline">\(b_{t+1} - ab_t = d\)</span>, deriving the complementary, particular, general and definite solutions.</p></li>
+<li><p>For each equation below, find the steady state (if any) and state whether the debt dynamics are stable:</p>
+<ol>
+<li><p><span class="math inline">\(b_t = 5.0 + 1.02\,b_{t-1}\)</span> (in percentage points of GDP);</p></li>
+<li><p><span class="math inline">\(b_t = 2.2 + 0.85\,b_{t-1}\)</span> (in percentage points of GDP).</p></li>
+</ol></li>
+<li><p>In the worked example, how would the steady-state debt ratio change if the primary deficit were cut to 1% of GDP?</p></li>
+<li><p>Explain why fiscal sustainability depends on the gap between the interest rate and the growth rate.</p></li>
+</ol>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-10.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Budget Deficits and Their Financing</span></a><a class="pn next" href="further-reading.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Further Reading</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="foot"><div>&copy; 2026 White Globe Initiative &middot; <i>Education Without Borders</i></div><div><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org</a></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-public-finance.js"></script>
+<script src="../../assets/js/plot.js"></script>
+<script src="../../assets/js/widgets-public-finance.js"></script>
+<script src="../../assets/js/wgi.js"></script>
+</body>
+</html>
