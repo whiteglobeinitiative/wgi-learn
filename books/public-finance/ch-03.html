@@ -12,7 +12,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="../../assets/css/wgi.css">
 <script>try{var t=localStorage.getItem('wgi-theme');if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
-<title>The Inefficiency of Taxation and Optimal Commodity Taxes — Public Finance | WGI Learn</title>
+<title>Tax Incidence — Public Finance | WGI Learn</title>
 </head>
 <body class="reader" data-book="public-finance" data-page="ch-03">
 <header class="topbar">
@@ -39,137 +39,175 @@
 <li><a href="preface.html" data-page="preface">Preface</a></li>
 <li class="side-part">Part I &middot; Foundations</li>
 <li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span> Public Finance and the Role of Government</a></li>
-<li class="side-part">Part II &middot; The Theory of Taxation</li>
-<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span> The Theory of Tax Incidence</a></li>
-<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span> The Inefficiency of Taxation and Optimal Commodity Taxes</a></li>
-<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span> Personal Income Taxation</a></li>
-<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span> Corporate Income Taxation and Investment</a></li>
-<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span> The Economics of Tax Evasion</a></li>
-<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span> Taxation and Saving Behaviour</a></li>
-<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span> Indirect Taxation: Import Duties and the Value Added Tax</a></li>
-<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span> Evaluating a Tax System: Tax Reform in Bangladesh</a></li>
-<li class="side-part">Part III &middot; Budget Deficits and Public Debt</li>
-<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span> Budget Deficits and Their Financing</a></li>
-<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span> Public Debt Dynamics and Fiscal Sustainability</a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span> Microeconomic Tools for Public Finance</a></li>
+<li class="side-part">Part II &middot; Taxation: Incidence and Efficiency</li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span> Tax Incidence</a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span> Taxation and Economic Efficiency</a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span> Optimal Taxation</a></li>
+<li class="side-part">Part III &middot; Taxes and Economic Behaviour</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span> Taxes and Labour Supply</a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span> Taxes and Saving</a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span> Corporate Income Taxation and Investment</a></li>
+<li class="side-part">Part IV &middot; The Tax System</li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span> Personal Income Taxation</a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span> Indirect Taxation: Import Duties and the Value Added Tax</a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span> Tax Evasion and Compliance</a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span> Evaluating the Tax System and Tax Reform</a></li>
+<li class="side-part">Part V &middot; Budget Deficits and Public Debt</li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span> Budget Deficits and Their Financing</a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span> Public Debt Dynamics and Fiscal Sustainability</a></li>
+<li class="side-part">Appendix</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span> Mathematical Appendix</a></li>
 <li class="side-part">&nbsp;</li>
 <li><a href="further-reading.html" data-page="further-reading">Further Reading</a></li>
 </ul></nav>
     <a class="side-pdf" href="Public-Finance-Theory-and-Policy.pdf" download>&#8681; Download PDF</a>
   </aside>
   <main class="content" id="content">
-    <header class="chapter-head"><div class="chapter-kicker">Chapter 3</div><h1>The Inefficiency of Taxation and Optimal Commodity Taxes</h1></header>
+    <header class="chapter-head"><div class="chapter-kicker">Chapter 3</div><h1>Tax Incidence</h1></header>
     <article class="chapter">
 
 <div class="box box-objectives"><div class="box-title">Learning objectives</div><div class="box-body">
 <p>After studying this chapter you should be able to:</p>
 <ul>
-<li><p>explain why taxation creates a deadweight loss;</p></li>
-<li><p>compute the consumer burden, producer burden, government revenue and deadweight loss of a tax;</p></li>
-<li><p>derive the deadweight loss formula in terms of elasticities and the tax rate;</p></li>
-<li><p>set up and solve the Ramsey problem of optimal commodity taxation;</p></li>
-<li><p>derive the inverse elasticity rule and discuss its implications for equity.</p></li>
+<li><p>distinguish statutory incidence from economic incidence;</p></li>
+<li><p>state the three rules of tax incidence;</p></li>
+<li><p>compute the burden of a per-unit tax on consumers and producers in a linear market;</p></li>
+<li><p>model per-unit and ad valorem taxes;</p></li>
+<li><p>derive the incidence formula from the elasticities of demand and supply;</p></li>
+<li><p>analyse incidence in factor markets—labour, capital and land;</p></li>
+<li><p>distinguish partial from general equilibrium incidence.</p></li>
 </ul>
 </div></div>
-<h2 data-number="3.1" id="the-inefficiency-of-taxation"><span class="header-section-number">3.1</span> The inefficiency of taxation</h2>
-<div class="box box-definition"><div class="box-title">Definition 3.1: Inefficiency of taxation</div><div class="box-body">
-<p>The <strong>inefficiency of taxation</strong> is the loss of economic welfare caused by the reduction in output that a tax induces. This loss is measured by the <strong>deadweight loss</strong> (DWL).</p>
-</div></div>
+<h2 data-number="3.1" id="statutory-and-economic-incidence"><span class="header-section-number">3.1</span> Statutory and economic incidence</h2>
+<p>Taxes raise revenue, but they also take resources away from someone. The first question of tax analysis is therefore <em>who</em> actually pays.</p>
+<div class="box box-definition"><div class="box-title">Definition 3.1: Tax incidence</div><div class="box-body">
+<p><strong>Tax incidence</strong> is the distribution of the burden of a tax among economic agents—in a single market, between consumers and producers; in factor markets, between workers, owners of capital and owners of land.</p>
 <ul>
-<li><p>The larger the reduction in output caused by the tax (<span class="math inline">\(\Delta Q&lt;0\)</span> and large in absolute value), the greater the inefficiency.</p></li>
-<li><p>If the tax causes no reduction in output (<span class="math inline">\(\Delta Q=0\)</span>), the inefficiency is zero.</p></li>
+<li><p><strong>Statutory incidence</strong> identifies who is legally required to pay the tax to the government.</p></li>
+<li><p><strong>Economic incidence</strong> measures the actual change in the resources available to each agent as a result of the tax.</p></li>
 </ul>
-<p>The <em>distortion</em> caused by a tax refers to how much inefficiency it creates.</p>
-<h3 data-number="3.1.1" id="a-numerical-illustration"><span class="header-section-number">3.1.1</span> A numerical illustration</h3>
-<figure class="wgi-figure" id="fig-fig-eff-dwl"><div class="widget" data-widget="eff-dwl"></div><figcaption><span class="fig-num">Figure 3.1.</span> The burden and deadweight loss of a per-unit tax. At <span class="math inline">\(t=5\)</span> the figure reproduces Worked example 3.1; raise the tax to see the deadweight loss grow with <span class="math inline">\(t^2\)</span>.</figcaption></figure>
-<div class="box box-example"><div class="box-title">Worked example 3.1: Burden, revenue and deadweight loss</div><div class="box-body">
-<p>Before the tax, the market is in equilibrium at <span class="math inline">\(E_1\)</span> with price 10 and quantity 100. A tax of <span class="math inline">\(t=5\)</span> per unit shifts supply from <span class="math inline">\(S_1\)</span> to <span class="math inline">\(S_2\)</span>. In the new equilibrium <span class="math inline">\(E_2\)</span> consumers pay 13, producers receive 8, and the quantity falls to 80 (<span class="math inline">\(\Delta Q = -20\)</span>).</p>
-<p><span class="math display">\[\begin{aligned}
-  \text{Loss in consumer surplus (triangle)} &amp;= \tfrac12\times(100-80)\times(13-10) = 30,\\
-  \text{Loss in producer surplus (triangle)} &amp;= \tfrac12\times(100-80)\times(10-8) = 20,\\
-  \text{Deadweight loss} &amp;= 30 + 20 = 50,\\
-  \text{Government revenue} &amp;= Q\times t = 80\times5 = 400 .
-\end{aligned}\]</span> The burden per unit is shared as follows: <span class="math display">\[\begin{aligned}
-  \text{Consumer burden} &amp;= (\text{post-tax price} - \text{pre-tax price}) = 13-10 = 3 \text{ per unit},\\
-  \text{Producer burden} &amp;= (\text{pre-tax price} - \text{post-tax price received}) = 10-8 = 2 \text{ per unit}.
-\end{aligned}\]</span> Consumers bear <span class="math inline">\(3/5\)</span> of the tax and producers <span class="math inline">\(2/5\)</span>.</p>
 </div></div>
-<h2 data-number="3.2" id="the-deadweight-loss-formula"><span class="header-section-number">3.2</span> The deadweight loss formula</h2>
-<p>The inefficiency of a tax comes from the reduction in output. Recall the elasticities before the tax, <span class="math display">\[\varepsilon_D = \frac{\Delta Q}{\Delta P}\times\frac{P}{Q}, \qquad
-  \varepsilon_S = \frac{\Delta Q}{\Delta P}\times\frac{P}{Q},\]</span> and suppose the government imposes a unit tax <span class="math inline">\(t\)</span> on the demand side, so that <span class="math inline">\(\varepsilon_D = \frac{\Delta Q}{\Delta P + t}\times\frac{P}{Q}\)</span>.</p>
-<p>The deadweight loss is the area of a triangle with height <span class="math inline">\(t\)</span> and base <span class="math inline">\(|\Delta Q|\)</span>:</p>
-<p><span class="eq-anchor" id="eq-eq-eff-dwl1"></span> <span class="math display">\[DWL = -\tfrac12\, t\,\Delta Q, \qquad \Delta Q&lt;0 .
-\tag{3.1}\]</span></p>
-<p>From <a href="ch-02.html">Chapter 2</a> we know that <span class="math display">\[\frac{\Delta Q}{Q} = \frac{\varepsilon_D(\Delta P+t)}{P}, \qquad
-  \frac{\Delta Q}{Q} = \frac{\varepsilon_S\Delta P}{P}, \qquad
-  \Delta P = \frac{\varepsilon_D}{\varepsilon_S-\varepsilon_D}\,t .\]</span> Putting <span class="math inline">\(\Delta P\)</span> into the supply-side expression, <span class="math display">\[\frac{\Delta Q}{Q} = \frac{\varepsilon_S}{P}\cdot\frac{\varepsilon_D}{\varepsilon_S-\varepsilon_D}\,t
-  \quad\Longrightarrow\quad
-  \Delta Q = \frac{\varepsilon_S\,\varepsilon_D}{\varepsilon_S-\varepsilon_D}\cdot\frac{Q}{P}\cdot t .\]</span> Substituting into <a href="ch-03.html#eq-eq-eff-dwl1">(3.1)</a>:</p>
-<div class="box box-key"><div class="box-title">Deadweight loss of a tax</div><div class="box-body">
-<p><span class="eq-anchor" id="eq-eq-eff-dwl"></span> <span class="math display">\[DWL = -\frac12\,\frac{\varepsilon_S\,\varepsilon_D}{\varepsilon_S-\varepsilon_D}\;t^2\;\frac{Q}{P} .
-\tag{3.2}\]</span> Since <span class="math inline">\(\varepsilon_D\le0\le\varepsilon_S\)</span>, the expression is non-negative. The deadweight loss depends on the elasticity of supply, the elasticity of demand and the <em>square</em> of the tax rate.</p>
+<p>The two can differ sharply. A seller who remits a tax to the revenue authority may recover most of it through a higher price; a buyer who pays nothing to the authority may nonetheless bear most of the burden.</p>
+<div class="box box-key"><div class="box-title">The three rules of tax incidence</div><div class="box-body">
+<ol>
+<li><p><strong>Statutory burden does not describe economic burden.</strong> Who writes the cheque to the government says little about who bears the tax.</p></li>
+<li><p><strong>The side of the market on which the tax is imposed is irrelevant</strong> to the distribution of the burden: a tax levied on buyers and an identical tax levied on sellers have the same economic incidence.</p></li>
+<li><p><strong>Parties with inelastic supply or demand bear the larger share.</strong> The side of the market that is less able to change its behaviour bears the greater part of the tax.</p></li>
+</ol>
 </div></div>
+<h2 data-number="3.2" id="per-unit-and-ad-valorem-taxes"><span class="header-section-number">3.2</span> Per-unit and ad valorem taxes</h2>
+<p>Commodity taxes come in two forms, each of which may be levied on consumers or on producers.</p>
 <ul>
-<li><p>When demand is perfectly inelastic (<span class="math inline">\(\varepsilon_D=0\)</span>), the tax does not change the quantity (<span class="math inline">\(\Delta Q=0\)</span>), so the inefficiency is zero: <span class="math inline">\(DWL=0\)</span>.</p></li>
-<li><p>Because DWL rises with <span class="math inline">\(t^2\)</span>, doubling a tax rate roughly quadruples its efficiency cost. Many small taxes on broad bases are less distorting than a few high taxes on narrow bases.</p></li>
+<li><p>A <strong>per-unit</strong> (specific) tax is a fixed amount <span class="math inline">\(t\)</span> per unit sold, for example 10 taka per litre.</p></li>
+<li><p>An <strong>ad valorem</strong> tax is a percentage <span class="math inline">\(\tau\)</span> of the price, for example a 15% value added tax.</p></li>
 </ul>
-<h2 data-number="3.3" id="the-theory-of-optimal-taxation"><span class="header-section-number">3.3</span> The theory of optimal taxation</h2>
-<p>The theory of optimal taxation asks how a government should design its taxes. The classic framework is the <strong>Ramsey model</strong>, which can be applied to indirect taxes (commodity taxes) and to direct taxes (income taxes, <a href="ch-04.html">Chapter 4</a>). Recall that a direct tax is paid by the taxpayer directly to the government (for example, income tax or corporate tax), while an indirect tax is collected by an agent who deposits it in the government account (for example, VAT or supplementary duty).</p>
-<h3 data-number="3.3.1" id="the-optimal-commodity-tax-problem"><span class="header-section-number">3.3.1</span> The optimal commodity tax problem</h3>
-<div class="box box-definition"><div class="box-title">Definition 3.2: Optimal tax rate</div><div class="box-body">
-<p>The <strong>optimal tax rates</strong> are the rates at which the total inefficiency due to taxation is minimised, subject to the government collecting a given amount of revenue.</p>
-</div></div>
-<p>Suppose the government taxes <span class="math inline">\(n\)</span> commodities, <span class="math inline">\(i=1,2,\dots,n\)</span>, at rates <span class="math inline">\(t_1,\dots,t_n\)</span>, and must raise total revenue <span class="math inline">\(R\)</span>. The problem is <span class="math display">\[\min_{t_1,\dots,t_n}\;\sum_{i=1}^{n} DWL_i
-  \qquad\text{subject to}\qquad R_1 + R_2 + \cdots + R_n = R .\]</span></p>
-<p><strong>Solution.</strong> The Lagrangian is</p>
-<p><span class="eq-anchor" id="eq-eq-eff-lag"></span> <span class="math display">\[\mathcal{L} = \big(DWL_1 + DWL_2 + \cdots + DWL_n\big) + \lambda\big(R - R_1 - R_2 - \cdots - R_n\big).
-\tag{3.3}\]</span> The first-order condition for <span class="math inline">\(t_1\)</span> is <span class="math display">\[\frac{\partial\mathcal{L}}{\partial t_1} = \frac{\partial DWL_1}{\partial t_1} - \lambda\frac{\partial R_1}{\partial t_1} = 0
-  \;\Longrightarrow\; MDWL_1 - \lambda MR_1 = 0
-  \;\Longrightarrow\; \lambda = \frac{MDWL_1}{MR_1},\]</span> where <span class="math inline">\(MDWL_1\)</span> is the marginal deadweight loss and <span class="math inline">\(MR_1\)</span> the marginal revenue from taxing good 1. The same condition holds for every commodity.</p>
-<div class="box box-key"><div class="box-title">The Ramsey rule</div><div class="box-body">
-<p><span class="eq-anchor" id="eq-eq-eff-ramsey"></span> <span class="math display">\[\frac{MDWL_1}{MR_1} = \frac{MDWL_2}{MR_2} = \cdots = \frac{MDWL_n}{MR_n} = \lambda .
-\tag{3.4}\]</span> At the optimum, the marginal deadweight loss per taka of marginal revenue must be the same for all taxed commodities. <span class="math inline">\(\lambda\)</span> measures the efficiency cost of raising one more unit of revenue.</p>
-</div></div>
-<div class="box box-intuition"><div class="box-title">Economic intuition</div><div class="box-body">
-<p>If the ratio were higher for good 1 than for good 2, the government could lower <span class="math inline">\(t_1\)</span> slightly and raise <span class="math inline">\(t_2\)</span> to collect the same revenue with a smaller total deadweight loss. Only when the ratios are equal is no such gain possible.</p>
-</div></div>
-<h3 data-number="3.3.2" id="the-inverse-elasticity-rule"><span class="header-section-number">3.3.2</span> The inverse elasticity rule</h3>
-<p>Normalise <span class="math inline">\(P=1\)</span> and assume perfectly elastic supply (<span class="math inline">\(\varepsilon_S\to\infty\)</span>), so that consumers bear the tax. The deadweight loss <a href="ch-03.html#eq-eq-eff-dwl">(3.2)</a> becomes <span class="math display">\[DWL = -\frac12\,\frac{\varepsilon_D\,\varepsilon_S}{\varepsilon_S-\varepsilon_D}\,t^2Q
-  \;\xrightarrow{\;\varepsilon_S\to\infty\;}\; -\frac12\,\varepsilon_D\,t^2 Q .\]</span> The marginal deadweight loss is <span class="math display">\[MDWL = \frac{\partial DWL}{\partial t} = -\frac12\times2t\times\varepsilon_D Q = -\varepsilon_D\,t\,Q .\]</span> Revenue is <span class="math inline">\(R = Q\times t\)</span>, where <span class="math inline">\(Q\)</span> is the tax base and <span class="math inline">\(t\)</span> the rate; ignoring the second-order change in the base, marginal revenue is <span class="math inline">\(MR = \partial R/\partial t = Q\)</span>. Using the first-order condition, <span class="math display">\[\frac{MDWL}{MR} = \lambda
-  \;\Longrightarrow\; \frac{-\varepsilon_D\,t\,Q}{Q} = \lambda
-  \;\Longrightarrow\;\]</span></p>
-<div class="box box-key"><div class="box-title">Inverse elasticity rule</div><div class="box-body">
-<p><span class="eq-anchor" id="eq-eq-eff-ier"></span> <span class="math display">\[t_i^* = -\frac{\lambda}{\varepsilon_{D,i}} = \frac{\lambda}{|\varepsilon_{D,i}|} .
-\tag{3.5}\]</span> Optimal commodity tax rates are inversely proportional to the elasticity of demand.</p>
-</div></div>
-<p><strong>Implications.</strong></p>
+<p>Suppose supply is <span class="math inline">\(Q_S = c + dP\)</span>, where <span class="math inline">\(P\)</span> is the price paid by buyers.</p>
 <ul>
-<li><p><strong>Case 1: perfectly inelastic demand (<span class="math inline">\(\varepsilon_D=0\)</span>).</strong> <span class="math inline">\(t^* = \lambda/0\to\infty\)</span>: since the tax causes no distortion, efficiency alone would justify taxing the good very heavily.</p></li>
-<li><p><strong>Case 2: inelastic demand (<span class="math inline">\(0&lt;|\varepsilon_D|&lt;1\)</span>).</strong> Maintaining the Ramsey condition, the government must impose higher taxes on goods with inelastic demand.</p></li>
+<li><p>With a per-unit tax <span class="math inline">\(t\)</span> collected from suppliers, sellers keep <span class="math inline">\(P-t\)</span> of each sale, so <span class="math display">\[Q_S = c + d\,(P - t).\]</span></p></li>
+<li><p>With an ad valorem tax at rate <span class="math inline">\(\tau\)</span> collected from suppliers, sellers keep <span class="math inline">\((1-\tau)P\)</span>, so <span class="math display">\[Q_S = c + d\,(1-\tau)\,P .\]</span></p></li>
 </ul>
-<div class="box box-policy"><div class="box-title">Efficiency versus equity</div><div class="box-body">
-<p>The Ramsey rule does not satisfy the requirement of <em>tax equity</em>. Goods with inelastic demand are typically necessities—food, fuel, basic medicines—on which low-income households spend a large share of their budgets. Imposing higher taxes on them makes the burden on lower-income groups heavier than on higher-income groups. From a public finance perspective this is a serious weakness, because fiscal policy must give priority to equity (redistribution) and not to efficiency alone. In practice, governments temper the Ramsey rule: necessities are often exempted or taxed at low rates, while luxuries face high rates.</p>
+<p>A per-unit tax shifts the supply curve up in parallel by <span class="math inline">\(t\)</span>; an ad valorem tax rotates it, so that the vertical distance between the curves grows with the price.</p>
+<h2 data-number="3.3" id="a-worked-market-example"><span class="header-section-number">3.3</span> A worked market example</h2>
+<div class="box box-example"><div class="box-title">Worked example 3.1: A per-unit tax on suppliers</div><div class="box-body">
+<p>Demand and supply in a market are <span class="math display">\[Q_D = 500 - 2P, \qquad Q_S = 100 + 3P .\]</span> <strong>Before the tax.</strong> Setting <span class="math inline">\(Q_D=Q_S\)</span>: <span class="math inline">\(500-2P=100+3P\)</span>, so <span class="math inline">\(5P=400\)</span>, <span class="math inline">\(P_E=80\)</span> and <span class="math inline">\(Q_E=500-2(80)=340\)</span>.</p>
+<p><strong>The tax.</strong> The government imposes a tax of 10 taka per unit on suppliers. The inverse supply curve is <span class="math inline">\(P = -100/3 + Q/3\)</span>; with the tax, suppliers require 10 taka more at every quantity: <span class="math display">\[P = -\frac{100}{3} + \frac13 Q + 10 = -\frac{70}{3} + \frac13 Q
+  \quad\Longleftrightarrow\quad Q_S^T = 100 + 3(P-10) = 70 + 3P .\]</span> <strong>After the tax.</strong> <span class="math inline">\(500-2P = 70+3P\)</span> gives <span class="math inline">\(5P=430\)</span>, so <span class="math display">\[P_E^T = 86, \qquad Q_E^T = 500 - 2(86) = 328 .\]</span> Consumers now pay 86 taka; producers receive <span class="math inline">\(86-10=76\)</span> taka.</p>
+<p><strong>The burden.</strong> <span class="math display">\[\begin{aligned}
+  \text{Consumer burden} &amp;= (\text{price after tax} - \text{price before tax}) + \text{tax remitted by consumers}\\
+                         &amp;= (86-80) + 0 = 6,\\
+  \text{Producer burden} &amp;= (\text{price before tax} - \text{price after tax}) + \text{tax remitted by producers}\\
+                         &amp;= (80-86) + 10 = 4 .
+\end{aligned}\]</span> Although producers hand over the full 10 taka, consumers bear 6 taka and producers 4 taka of each unit’s tax.</p>
 </div></div>
+<figure class="wgi-figure" id="fig-fig-inc-example"><div class="fig-static"><img src="fig/inc-example.svg" alt="A tax of 10 taka on suppliers: the consumer price rises from 80 to 86 and the producer price falls to 76." loading="lazy" style="width:686px"></div><figcaption><span class="fig-num">Figure 3.1.</span> A tax of 10 taka on suppliers: the consumer price rises from 80 to 86 and the producer price falls to 76.</figcaption></figure>
+<h3 data-number="3.3.1" id="the-same-tax-levied-on-consumers"><span class="header-section-number">3.3.1</span> The same tax levied on consumers</h3>
+<div class="box box-example"><div class="box-title">Worked example 3.2: A per-unit tax on consumers</div><div class="box-body">
+<p>Now let the 10-taka tax be collected from buyers. If producers receive <span class="math inline">\(P\)</span>, buyers pay <span class="math inline">\(P+10\)</span>, so demand in terms of the producer price is <span class="math display">\[Q_D^T = 500 - 2(P+10) = 480 - 2P .\]</span> Setting <span class="math inline">\(480-2P = 100+3P\)</span> gives <span class="math inline">\(P=76\)</span> and <span class="math inline">\(Q=480-152=328\)</span>. Producers receive 76; consumers pay <span class="math inline">\(76+10=86\)</span>. <span class="math display">\[\begin{aligned}
+  \text{Consumer burden} &amp;= 86-80 = 6,\\
+  \text{Producer burden} &amp;= 80-76 = 4 .
+\end{aligned}\]</span> Buyers now pay 86 in total: 76 to sellers plus 10 to the government. The outcome is identical to the tax on suppliers, exactly as the second rule predicts.</p>
+</div></div>
+<h2 data-number="3.4" id="the-incidence-formula"><span class="header-section-number">3.4</span> The incidence formula</h2>
+<p>Why do consumers bear 6 taka and producers 4 in this example? The answer lies in the elasticities.</p>
+<p>Suppose the government levies a per-unit tax <span class="math inline">\(t\)</span> on consumers. Let <span class="math inline">\(\Delta P\)</span> be the resulting change in the market price received by sellers. Consumers pay the market price plus the tax, so the price they face changes by <span class="math inline">\(\Delta P + t\)</span>.</p>
+<p><strong>Step 1: elasticities.</strong> The elasticity of demand responds to the price consumers face, and the elasticity of supply to the price producers receive:</p>
+<p><span class="eq-anchor" id="eq-eq-inc-ed"></span> <span class="math display">\[\varepsilon_D = \frac{\Delta Q}{\Delta P + t}\times\frac{P}{Q}, \qquad
+  \varepsilon_S = \frac{\Delta Q}{\Delta P}\times\frac{P}{Q},
+\tag{3.1}\]</span> with <span class="math inline">\(\varepsilon_D\le0\)</span> and <span class="math inline">\(\varepsilon_S\ge0\)</span>.</p>
+<p><strong>Step 2: relative change in quantity.</strong> Rearranging, <span class="math display">\[\frac{\Delta Q}{Q} = \frac{\varepsilon_D(\Delta P + t)}{P}, \qquad \frac{\Delta Q}{Q} = \frac{\varepsilon_S\,\Delta P}{P}.\]</span></p>
+<p><strong>Step 3: equating.</strong> In the new equilibrium the quantity demanded equals the quantity supplied, so <span class="math display">\[\varepsilon_D(\Delta P + t) = \varepsilon_S\,\Delta P
+  \;\Longrightarrow\; \Delta P(\varepsilon_S - \varepsilon_D) = \varepsilon_D t .\]</span></p>
+<div class="box box-key"><div class="box-title">The tax incidence formula</div><div class="box-body">
+<p><span class="eq-anchor" id="eq-eq-inc-formula"></span> <span class="math display">\[\Delta P_{\text{producers}} = \frac{\varepsilon_D}{\varepsilon_S - \varepsilon_D}\, t ,
+  \qquad
+  \Delta P_{\text{consumers}} = \frac{\varepsilon_S}{\varepsilon_S - \varepsilon_D}\, t .
+\tag{3.2}\]</span> Because <span class="math inline">\(\varepsilon_D\le 0\)</span>, the burden of the tax is shared as follows: <span class="math display">\[\text{producers&#39; share} = \frac{|\varepsilon_D|}{\varepsilon_S+|\varepsilon_D|}, \qquad
+  \text{consumers&#39; share} = \frac{\varepsilon_S}{\varepsilon_S+|\varepsilon_D|}.\]</span> The shares depend only on the elasticities—not on which side of the market the tax is levied.</p>
+</div></div>
+<div class="box box-example"><div class="box-title">Worked example 3.3: Checking the formula</div><div class="box-body">
+<p>In the market <span class="math inline">\(Q_D=500-2P\)</span>, <span class="math inline">\(Q_S=100+3P\)</span> at <span class="math inline">\(P=80\)</span>, <span class="math inline">\(Q=340\)</span>: <span class="math display">\[\varepsilon_D = -2\times\frac{80}{340} \approx -0.47, \qquad \varepsilon_S = 3\times\frac{80}{340}\approx 0.71 .\]</span> The consumers’ share is <span class="math inline">\(\frac{0.71}{0.71+0.47}=\frac{3}{5}=0.6\)</span>, i.e. 6 taka of a 10-taka tax, as found above. (With linear curves the shares equal the slope ratio <span class="math inline">\(\frac{d}{b+d}=\frac{3}{2+3}\)</span>.)</p>
+</div></div>
+<h2 data-number="3.5" id="limiting-cases-and-examples"><span class="header-section-number">3.5</span> Limiting cases and examples</h2>
+<p><strong>Perfectly elastic demand (<span class="math inline">\(\varepsilon_D\to-\infty\)</span>).</strong> The producers’ price falls by the full amount of the tax: producers bear the <em>entire</em> burden, and output falls. Think of a street-food snack such as <em>jhalmuri</em>: if one seller’s price rose, buyers would simply buy from the next stall.</p>
+<p><strong>Perfectly inelastic demand (<span class="math inline">\(\varepsilon_D=0\)</span>).</strong> The producers’ price does not change, and consumers bear the entire burden; quantity does not fall at all. Insulin for a diabetic patient is the classic example: the patient needs a fixed quantity whatever the price.</p>
+<p><strong>Relatively inelastic demand.</strong> When demand is more inelastic than supply, consumers bear more of the tax than producers; when it is more elastic, producers bear more.</p>
+<figure class="wgi-figure" id="fig-fig-inc-cases"><div class="widget" data-widget="inc-cases"></div><figcaption><span class="fig-num">Figure 3.2.</span> Incidence of a per-unit tax <span class="math inline">\(t\)</span> levied on suppliers. Change the elasticities and the tax, or use the buttons for the two limiting cases: with <span class="math inline">\(\varepsilon_D=-\infty\)</span> producers bear the entire burden (<span class="math inline">\(\Delta P=0\)</span>); with <span class="math inline">\(\varepsilon_D=0\)</span> consumers bear it all (<span class="math inline">\(\Delta P=t\)</span>).</figcaption></figure>
+<figure class="wgi-figure" id="fig-fig-inc-supplyelas"><div class="fig-static"><img src="fig/inc-supplyelas.svg" alt="The same per-unit tax with elastic and inelastic supply. Blue: consumer burden; gold: producer burden. The less elastic side bears more." loading="lazy" style="width:623px"></div><figcaption><span class="fig-num">Figure 3.3.</span> The same per-unit tax with elastic and inelastic supply. Blue: consumer burden; gold: producer burden. The less elastic side bears more.</figcaption></figure>
+<div class="box box-example"><div class="box-title">Worked example 3.4: Restaurants in Uttara and Mirpur</div><div class="box-body">
+<p>Suppose a city corporation levies a tax on restaurant meals in one neighbourhood, Uttara, but not in another, Mirpur. For diners who can easily travel, Uttara meals and Mirpur meals are close substitutes, so demand for Uttara meals is close to perfectly elastic. Uttara restaurants cannot raise their prices without losing their customers to Mirpur. They bear almost the whole tax, and the number of meals sold in Uttara falls.</p>
+</div></div>
+<h2 data-number="3.6" id="incidence-in-factor-markets"><span class="header-section-number">3.6</span> Incidence in factor markets</h2>
+<p>The same logic applies to taxes on factors of production: <strong>labour</strong> (physical or intellectual effort), <strong>capital</strong> and <strong>land</strong> (including natural resources).</p>
+<h3 data-number="3.6.1" id="taxes-on-labour"><span class="header-section-number">3.6.1</span> Taxes on labour</h3>
+<p>Consider a payroll tax in the labour market. Workers supply labour (<span class="math inline">\(L_S\)</span>) and firms demand it (<span class="math inline">\(L_D\)</span>).</p>
+<ul>
+<li><p>A tax collected from <em>workers</em> shifts the labour supply curve up: workers need a higher gross wage to supply the same hours.</p></li>
+<li><p>A tax collected from <em>firms</em> shifts the labour demand curve down: firms will pay a lower wage for the same hours.</p></li>
+</ul>
+<p>Either way, the gross wage paid by firms rises, the net wage received by workers falls, employment falls, and the burden is shared according to the elasticities. Because labour supply is usually much less elastic than labour demand, workers typically bear most of a payroll tax.</p>
+<figure class="wgi-figure" id="fig-fig-inc-labour"><div class="fig-static"><img src="fig/inc-labour.svg" alt="A payroll tax levied on workers (left) and on firms (right) leads to the same gross wage, net wage and employment." loading="lazy" style="width:686px"></div><figcaption><span class="fig-num">Figure 3.4.</span> A payroll tax levied on workers (left) and on firms (right) leads to the same gross wage, net wage and employment.</figcaption></figure>
+<h3 data-number="3.6.2" id="who-bears-a-tax-on-business"><span class="header-section-number">3.6.2</span> Who bears a tax on business?</h3>
+<p>The extreme cases are instructive.</p>
+<ul>
+<li><p>If labour supply is <strong>perfectly elastic</strong>, because workers can always find the same wage elsewhere, a tax on firms leaves the wage unchanged and reduces employment; workers bear none of the burden.</p></li>
+<li><p>If the supply of capital to a sector is <strong>perfectly inelastic</strong> in the short run, a tax on the return to capital lowers the return received by its owners by the full amount of the tax; capital owners bear the whole burden.</p></li>
+<li><p>In the long run labour and capital are mobile, but <strong>land</strong> is not: its supply is fixed. A tax on a region or sector that labour and capital can escape by moving is therefore ultimately borne by landowners, through lower rents and land values.</p></li>
+</ul>
+<h2 data-number="3.7" id="partial-and-general-equilibrium-incidence"><span class="header-section-number">3.7</span> Partial and general equilibrium incidence</h2>
+<div class="box box-definition"><div class="box-title">Definition 3.2: Partial and general incidence</div><div class="box-body">
+<p><strong>Partial equilibrium</strong> incidence analysis focuses on the specific market in which a tax is imposed and ignores related markets. <strong>General equilibrium</strong> incidence is determined by considering all the related markets together with the specific market in which the tax is initially imposed.</p>
+</div></div>
+<div class="box box-example"><div class="box-title">Worked example 3.5: Taxing an input</div><div class="box-body">
+<p>In the ABC economy there are two industries: crude oil (<span class="math inline">\(X\)</span>) and ready-made garments, RMG (<span class="math inline">\(Z\)</span>). Crude oil is needed to produce RMG. The government imposes a tax only on crude oil producers.</p>
+<p>In the crude oil market the supply curve shifts up from <span class="math inline">\(S_1\)</span> to <span class="math inline">\(S_2\)</span>: the price rises from 10 to 13 and the quantity falls from 100 to 80. Because crude oil is an input into RMG, the cost of producing RMG also rises, so the supply of RMG shifts up as well; its price rises and its quantity falls (<a href="ch-03.html#fig-fig-inc-general">Figure 3.5</a>). How much RMG demand falls depends on the availability of substitute goods. Part of the burden of a tax on crude oil is therefore borne by buyers and sellers in a market that is not taxed at all.</p>
+</div></div>
+<figure class="wgi-figure" id="fig-fig-inc-general"><div class="widget" data-widget="inc-general"></div><figcaption><span class="fig-num">Figure 3.5.</span> General equilibrium incidence: a tax on crude oil also raises the cost, and the price, of garments.</figcaption></figure>
 <div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
 <ul>
-<li><p>A tax reduces output; the resulting loss of consumer and producer surplus is the deadweight loss.</p></li>
-<li><p><span class="math inline">\(DWL = -\frac12\frac{\varepsilon_S\varepsilon_D}{\varepsilon_S-\varepsilon_D}t^2\frac{Q}{P}\)</span>: it rises with the elasticities and with the square of the tax rate, and is zero when demand is perfectly inelastic.</p></li>
-<li><p>Ramsey optimal commodity taxes equalise <span class="math inline">\(MDWL_i/MR_i\)</span> across goods.</p></li>
-<li><p>With perfectly elastic supply this gives the inverse elasticity rule <span class="math inline">\(t_i^*=\lambda/|\varepsilon_{D,i}|\)</span>, which conflicts with equity because inelastic goods are usually necessities.</p></li>
+<li><p>Statutory incidence (who pays the government) differs from economic incidence (who is made worse off).</p></li>
+<li><p>The three rules: statutory burden is not economic burden; the side of the market is irrelevant; the less elastic side bears more.</p></li>
+<li><p>In the market <span class="math inline">\(Q_D=500-2P\)</span>, <span class="math inline">\(Q_S=100+3P\)</span>, a 10-taka tax raises the consumer price from 80 to 86 and lowers the producer price to 76, whichever side pays it.</p></li>
+<li><p><span class="math inline">\(\Delta P_{\text{producers}} = \frac{\varepsilon_D}{\varepsilon_S-\varepsilon_D}\,t\)</span>; with perfectly elastic demand producers bear the whole tax, with perfectly inelastic demand consumers do.</p></li>
+<li><p>In factor markets the least mobile factor bears the most; in the long run, land.</p></li>
+<li><p>General equilibrium incidence traces a tax through related markets.</p></li>
 </ul>
 </div></div>
 <div class="box box-exercises"><div class="box-title">Review questions</div><div class="box-body">
 <ol>
-<li><p>What is meant by the inefficiency of taxation? When is it zero?</p></li>
-<li><p>In <a href="ch-03.html#fig-fig-eff-dwl">Figure 3.1</a>, compute the consumer burden, producer burden, government revenue and deadweight loss. Verify that the burdens add up to the tax.</p></li>
-<li><p>Derive the deadweight loss formula <a href="ch-03.html#eq-eq-eff-dwl">(3.2)</a>. What happens to DWL if the tax rate doubles?</p></li>
-<li><p>State and interpret the Ramsey rule for optimal commodity taxation.</p></li>
-<li><p>Derive the inverse elasticity rule. Why does it conflict with tax equity?</p></li>
+<li><p>Distinguish statutory and economic incidence, and state the three rules of tax incidence.</p></li>
+<li><p>In the market <span class="math inline">\(Q_D=500-2P\)</span>, <span class="math inline">\(Q_S=100+3P\)</span>, find the burden on consumers and producers of a tax of 20 taka per unit (a) on suppliers, (b) on consumers.</p></li>
+<li><p>Write the supply function after an ad valorem tax of 15% on suppliers when <span class="math inline">\(Q_S=100+3P\)</span>, and find the new equilibrium with <span class="math inline">\(Q_D=500-2P\)</span>.</p></li>
+<li><p>Derive <span class="math inline">\(\Delta P = \frac{\varepsilon_D}{\varepsilon_S-\varepsilon_D}\,t\)</span>. Suppose <span class="math inline">\(\varepsilon_D=-0.5\)</span>, <span class="math inline">\(\varepsilon_S=1.5\)</span> and <span class="math inline">\(t=8\)</span>; what share of the tax do consumers bear?</p></li>
+<li><p>Why would a tax on restaurant meals in only one neighbourhood fall mostly on its restaurants?</p></li>
+<li><p>Explain why, in the long run, a tax that labour and capital can escape falls on land.</p></li>
+<li><p>Distinguish partial and general equilibrium incidence, using the example of a tax on crude oil.</p></li>
 </ol>
 </div></div>
 
     </article>
     <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
-    <nav class="prevnext"><a class="pn prev" href="ch-02.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">The Theory of Tax Incidence</span></a><a class="pn next" href="ch-04.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Personal Income Taxation</span></a></nav>
+    <nav class="prevnext"><a class="pn prev" href="ch-02.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Microeconomic Tools for Public Finance</span></a><a class="pn next" href="ch-04.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Taxation and Economic Efficiency</span></a></nav>
   </main>
   <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
 </div>

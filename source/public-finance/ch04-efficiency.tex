@@ -1,0 +1,424 @@
+% =====================================================================
+\chapter{Taxation and Economic Efficiency}\label{ch:efficiency}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item account for the effect of a tax on consumer surplus, producer surplus and government revenue;
+  \item compute the deadweight loss of a tax and derive it in terms of elasticities and the tax rate;
+  \item explain why the deadweight loss grows with the square of the tax rate;
+  \item show, with indifference curves, that a commodity tax imposes an excess burden compared with a lump-sum
+        tax raising the same revenue;
+  \item explain how a tax can \emph{improve} efficiency when there is a negative externality.
+\end{itemize}
+\end{objectives}
+
+\section{The inefficiency of taxation}
+% ---------------------------------------------------------------------
+
+\begin{definition}[Inefficiency of taxation]
+The \textbf{inefficiency of taxation} is the loss of economic welfare caused by the reduction in output that a
+tax induces. This loss is measured by the \textbf{deadweight loss} (DWL).
+\end{definition}
+
+\begin{itemize}
+  \item The larger the reduction in output caused by the tax ($\Delta Q<0$ and large in absolute value), the
+        greater the inefficiency.
+  \item If the tax causes no reduction in output ($\Delta Q=0$), the inefficiency is zero.
+\end{itemize}
+The \emph{distortion} caused by a tax refers to how much inefficiency it creates.
+
+\subsection{A numerical illustration}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=10cm,height=7.8cm,xlabel={$Q$},ylabel={$P$},xmin=0,xmax=170,ymin=0,ymax=26,domain=0:160]
+  \fill[wgiblue!15] (axis cs:0,10) rectangle (axis cs:80,13);
+  \fill[wgigold!20] (axis cs:0,8) rectangle (axis cs:80,10);
+  \fill[red!30] (axis cs:80,13) -- (axis cs:100,10) -- (axis cs:80,8) -- cycle;
+  \addplot[curveA] {25-0.15*x};
+  \addplot[curveB] {0.1*x};
+  \addplot[curveB,dashed] {5+0.1*x};
+  \draw[guide] (axis cs:80,0) -- (axis cs:80,13);
+  \draw[guide] (axis cs:100,0) -- (axis cs:100,10);
+  \fill (axis cs:100,10) circle (1.6pt) node[right,font=\small] {$E_1$};
+  \fill (axis cs:80,13) circle (1.6pt) node[above right,font=\small] {$E_2$};
+  \node[left,font=\small] at (axis cs:0,13) {13};
+  \node[left,font=\small] at (axis cs:0,10) {10};
+  \node[left,font=\small] at (axis cs:0,8) {8};
+  \node[below,font=\small] at (axis cs:78,0) {80};
+  \node[below,font=\small] at (axis cs:102,0) {100};
+  \node[font=\scriptsize,align=center] at (axis cs:40,11.5) {consumer burden};
+  \node[font=\scriptsize,align=center] at (axis cs:40,9) {producer burden};
+  \draw[-{Stealth},thin] (axis cs:120,19) node[above,font=\scriptsize] {deadweight loss} -- (axis cs:88,10.5);
+  \node[wgiblue,font=\small,anchor=west] at (axis cs:160,1.5) {$D$};
+  \node[wgigold!80!black,font=\small,anchor=west] at (axis cs:160,16) {$S_1$};
+  \node[wgigold!80!black,font=\small,anchor=west] at (axis cs:160,21) {$S_2$};
+\end{axis}
+\end{tikzpicture}
+\caption{The burden and deadweight loss of a tax of 5 per unit.}
+\label{fig:eff-dwl}
+\end{figure}
+
+\begin{example}[Burden, revenue and deadweight loss]
+Before the tax, the market is in equilibrium at $E_1$ with price 10 and quantity 100. A tax of $t=5$ per unit
+shifts supply from $S_1$ to $S_2$. In the new equilibrium $E_2$ consumers pay 13, producers receive 8, and the
+quantity falls to 80 ($\Delta Q = -20$).
+
+\begin{align*}
+  \text{Consumer side of the DWL triangle} &= \tfrac12\times(100-80)\times(13-10) = 30,\\
+  \text{Producer side of the DWL triangle} &= \tfrac12\times(100-80)\times(10-8) = 20,\\
+  \text{Deadweight loss} &= 30 + 20 = 50,\\
+  \text{Government revenue} &= Q\times t = 80\times5 = 400 .
+\end{align*}
+The burden per unit is shared as follows:
+\begin{align*}
+  \text{Consumer burden} &= (\text{post-tax price} - \text{pre-tax price}) = 13-10 = 3 \text{ per unit},\\
+  \text{Producer burden} &= (\text{pre-tax price} - \text{post-tax price received}) = 10-8 = 2 \text{ per unit}.
+\end{align*}
+Consumers bear $3/5$ of the tax and producers $2/5$. In total, consumer surplus falls by
+$3\times80+30=270$ and producer surplus by $2\times80+20=180$; of this loss of 450, the government collects 400
+as revenue and the remaining 50 is the deadweight loss.
+\end{example}
+
+% ---------------------------------------------------------------------
+\section{The deadweight loss formula}
+% ---------------------------------------------------------------------
+
+The inefficiency of a tax comes from the reduction in output. As in
+Chapter~\ref{ch:incidence}, suppose the government imposes a unit tax $t$ on the demand side, and let $\Delta P$ be
+the change in the price received by producers, so that the price paid by consumers changes by $\Delta P+t$. The
+elasticities are then
+\[
+  \varepsilon_D = \frac{\Delta Q}{\Delta P + t}\times\frac{P}{Q}, \qquad
+  \varepsilon_S = \frac{\Delta Q}{\Delta P}\times\frac{P}{Q}.
+\]
+
+The deadweight loss is the area of a triangle with height $t$ and base $|\Delta Q|$:
+\begin{equation}\label{eq:eff-dwl1}
+  DWL = -\tfrac12\, t\,\Delta Q, \qquad\text{where } \Delta Q<0 .
+\end{equation}
+
+From Chapter~\ref{ch:incidence} we know that
+\[
+  \frac{\Delta Q}{Q} = \frac{\varepsilon_D(\Delta P+t)}{P}, \qquad
+  \frac{\Delta Q}{Q} = \frac{\varepsilon_S\Delta P}{P}, \qquad
+  \Delta P = \frac{\varepsilon_D}{\varepsilon_S-\varepsilon_D}\,t .
+\]
+Putting $\Delta P$ into the supply-side expression,
+\[
+  \frac{\Delta Q}{Q} = \frac{\varepsilon_S}{P}\cdot\frac{\varepsilon_D}{\varepsilon_S-\varepsilon_D}\,t
+  \quad\Longrightarrow\quad
+  \Delta Q = \frac{\varepsilon_S\,\varepsilon_D}{\varepsilon_S-\varepsilon_D}\cdot\frac{Q}{P}\cdot t .
+\]
+Substituting into \eqref{eq:eff-dwl1}:
+
+\begin{keyresult}[Deadweight loss of a tax]
+\begin{equation}\label{eq:eff-dwl}
+  DWL = -\frac12\,\frac{\varepsilon_S\,\varepsilon_D}{\varepsilon_S-\varepsilon_D}\;t^2\;\frac{Q}{P} .
+\end{equation}
+Since $\varepsilon_D\le0\le\varepsilon_S$, the expression is non-negative. The deadweight loss depends on the
+elasticity of supply, the elasticity of demand and the \emph{square} of the tax rate.
+\end{keyresult}
+
+\begin{itemize}
+  \item When demand is perfectly inelastic ($\varepsilon_D=0$), the tax does not change the quantity
+        ($\Delta Q=0$), so the inefficiency is zero: $DWL=0$.
+  \item Because DWL rises with $t^2$, doubling a tax rate roughly quadruples its efficiency cost. Many small
+        taxes on broad bases are less distorting than a few high taxes on narrow bases.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+
+\section{Welfare accounting of a tax}
+
+Figure~\ref{fig:eff-welfare} labels the areas in a market with a per-unit tax. Before the tax the market is at
+$E_1$, consumer surplus is the area between the demand curve and the price $P_1$, and producer surplus the area
+between $P_1$ and the supply curve. After the tax:
+\begin{itemize}
+  \item consumer surplus shrinks to the area above the new consumer price $P_c$;
+  \item producer surplus shrinks to the area below the new producer price $P_p$;
+  \item the government collects revenue equal to the rectangle $t\times Q_2$;
+  \item the triangle between $Q_2$ and $Q_1$ is lost to everyone: it is the \textbf{deadweight loss}.
+\end{itemize}
+\[
+  \text{Total surplus after tax} = CS + PS + \text{Revenue} = \text{Total surplus before tax} - DWL .
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=9.5cm,height=7cm,xlabel={$Q$},ylabel={$P$},xmin=0,xmax=11,ymin=0,ymax=11]
+  \fill[wgiblue!10] (axis cs:0,10) -- (axis cs:3.75,6.25) -- (axis cs:0,6.25) -- cycle;
+  \fill[wgigreen!20] (axis cs:0,6.25) rectangle (axis cs:3.75,3.75);
+  \fill[wgigold!15] (axis cs:0,3.75) -- (axis cs:3.75,3.75) -- (axis cs:0,0) -- cycle;
+  \fill[red!35] (axis cs:3.75,6.25) -- (axis cs:5,5) -- (axis cs:3.75,3.75) -- cycle;
+  \addplot[curveA,domain=0:10] {10-x};
+  \addplot[curveB,domain=0:10] {x};
+  \addplot[curveB,dashed,domain=0:8.5] {2.5+x};
+  \draw[guide] (axis cs:5,0) -- (axis cs:5,5) -- (axis cs:0,5);
+  \draw[guide] (axis cs:3.75,0) -- (axis cs:3.75,6.25);
+  \node[left,font=\small] at (axis cs:0,6.25) {$P_c$};
+  \node[left,font=\small] at (axis cs:0,5) {$P_1$};
+  \node[left,font=\small] at (axis cs:0,3.75) {$P_p$};
+  \node[below,font=\small] at (axis cs:3.75,0) {$Q_2$};
+  \node[below,font=\small] at (axis cs:5,0) {$Q_1$};
+  \node[font=\scriptsize] at (axis cs:1.2,7.3) {CS};
+  \node[font=\scriptsize] at (axis cs:1.9,5) {Revenue};
+  \node[font=\scriptsize] at (axis cs:1.2,2.6) {PS};
+  \draw[-{Stealth},thin] (axis cs:7.5,7.5) node[above,font=\scriptsize] {DWL} -- (axis cs:4.15,5);
+  \fill (axis cs:5,5) circle (1.5pt) node[right,font=\small] {$E_1$};
+  \fill (axis cs:3.75,6.25) circle (1.5pt) node[above right,font=\small] {$E_2$};
+  \node[wgiblue,font=\small,anchor=west] at (axis cs:10,0.3) {$D$};
+  \node[wgigold!80!black,font=\small,anchor=west] at (axis cs:10,10) {$S$};
+  \node[wgigold!80!black,font=\small,anchor=south] at (axis cs:8.5,11) {$S^T$};
+\end{axis}
+\end{tikzpicture}
+\caption{Welfare accounting of a per-unit tax.}
+\label{fig:eff-welfare}
+\end{figure}
+
+\begin{example}[Deadweight loss in a linear market]
+In the market of Chapter~\ref{ch:incidence}, $Q_D=500-2P$ and $Q_S=100+3P$, a 10-taka tax reduced the quantity
+from 340 to 328. The deadweight loss and revenue are
+\[
+  DWL = \tfrac12\times10\times(340-328) = 60, \qquad \text{Revenue} = 10\times328 = 3{,}280 .
+\]
+Each taka of revenue costs society about two paisa in lost surplus.
+\end{example}
+
+% ---------------------------------------------------------------------
+\section{Elasticities, tax rates and the size of the deadweight loss}
+% ---------------------------------------------------------------------
+
+\paragraph{Elasticity.} For a given tax, the more elastic demand (or supply), the larger the fall in quantity
+and hence the larger the deadweight loss (Figure~\ref{fig:eff-elas}). Taxing goods with inelastic demand is
+therefore relatively efficient---a point developed in Chapter~\ref{ch:optimal}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=6.6cm,height=5.6cm,xlabel={$Q$},ylabel={$P$},xmin=0,xmax=10,ymin=0,ymax=10,
+  title={\small Inelastic demand}]
+  \fill[red!35] (axis cs:4.4,7.4) -- (axis cs:5,5) -- (axis cs:4.4,4.4) -- cycle;
+  \addplot[curveA,domain=3.75:6.25] {25-4*x};
+  \addplot[curveB,domain=0:9.5] {x};
+  \addplot[curveB,dashed,domain=0:7] {3+x};
+  \fill (axis cs:5,5) circle (1.4pt);
+\end{axis}
+\end{tikzpicture}\hspace{4mm}
+\begin{tikzpicture}
+\begin{axis}[econ,width=6.6cm,height=5.6cm,xlabel={$Q$},ylabel={$P$},xmin=0,xmax=10,ymin=0,ymax=10,
+  title={\small Elastic demand}]
+  \fill[red!35] (axis cs:2.75,5.75) -- (axis cs:5,5) -- (axis cs:2.75,2.75) -- cycle;
+  \addplot[curveA,domain=0:9.5] {6.667-x/3};
+  \addplot[curveB,domain=0:9.5] {x};
+  \addplot[curveB,dashed,domain=0:7] {3+x};
+  \fill (axis cs:5,5) circle (1.4pt);
+\end{axis}
+\end{tikzpicture}
+\caption{The same tax creates a much larger deadweight loss when demand is elastic.}
+\label{fig:eff-elas}
+\end{figure}
+
+\paragraph{The tax rate.} Because the deadweight loss is a triangle whose height and base both grow with the tax,
+it rises with the \emph{square} of the tax rate.
+
+\begin{example}[Doubling the tax]
+In the market of Figure~\ref{fig:eff-welfare}, with demand $P=10-Q$ and supply $P=Q$, a tax of $t$ reduces output
+by $t/2$, so $DWL=\tfrac12\cdot t\cdot \tfrac t2 = t^2/4$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Tax per unit & Revenue & Deadweight loss & DWL per taka of revenue\\
+\midrule
+1 taka & $1\times4.5=4.5$ & $0.25$ & 0.06\\
+2 taka & $2\times4.0=8.0$ & $1.00$ & 0.13\\
+4 taka & $4\times3.0=12.0$ & $4.00$ & 0.33\\
+\bottomrule
+\end{tabular}
+\end{center}
+Doubling the tax from 1 to 2 taka less than doubles revenue but quadruples the deadweight loss.
+\end{example}
+
+\begin{policybox}[Broad bases and low rates]
+Since the efficiency cost rises with the square of the rate, it is cheaper to raise a given revenue through low
+rates on broad bases than through high rates on narrow bases. This principle underlies the case for fundamental
+tax reform (Chapter~\ref{ch:reform}).
+\end{policybox}
+
+% ---------------------------------------------------------------------
+\section{Excess burden: commodity tax versus lump-sum tax}
+% ---------------------------------------------------------------------
+
+The deadweight loss can also be seen at the level of a single consumer, using the tools of
+Chapter~\ref{ch:tools}. Consider again the consumer choosing between fried rice $F$ and dessert $D$.
+
+\paragraph{A per-unit tax.} A tax $t$ per plate of fried rice raises its price to $P_F+t$, and the budget line
+becomes
+\[
+  (P_F+t)F + P_DD = m .
+\]
+It rotates inward around the dessert intercept, and the consumer moves from $E_1$ on $IC_1$ to $E_2$ on $IC_2$,
+buying $F_2$ plates. The government collects $R=tF_2$.
+
+\paragraph{A lump-sum (income) tax raising the same revenue.} Suppose instead the government takes the same
+amount $R=tF_2$ as a lump sum from income, leaving prices unchanged:
+\[
+  P_FF + P_DD = m - tF_2 .
+\]
+This budget line is parallel to the original one, and it passes through $E_2$ (the bundle $E_2$ costs exactly
+$m-tF_2$ at the original prices). But at $E_2$ it is \emph{not} tangent to $IC_2$, because its slope is $-P_F/P_D$
+rather than $-(P_F+t)/P_D$. The consumer can therefore move along it to a point $E_3$ on a higher indifference
+curve, $IC_3$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=9.5cm,height=7.2cm,xlabel={Fried rice $F$},ylabel={Dessert $D$},xmin=0,xmax=11,ymin=0,ymax=6.5]
+  % original: slope -0.5, D-int 5 ; CD a=b: E1=(5,2.5) U=12.5
+  \addplot[curveA,domain=0:10] {5-0.5*x};
+  % tax: price of F rises 50%: slope -0.75 F-int 6.667; E2=(3.333,2.5) U=8.333 ; revenue in D units=t*F2/P_D = 0.25*3.333=0.8333
+  \addplot[curveA,domain=0:6.667] {5-0.75*x};
+  % lump sum: D-int 5-0.8333=4.1667 slope -0.5 ; E3: F=4.1667, D=2.0833 U=8.68
+  \addplot[curveA,dashed,domain=0:8.333] {4.1667-0.5*x};
+  \addplot[thick,wgigrey,domain=2.2:10.6] {12.5/x};
+  \addplot[thick,wgigold,domain=1.45:10.6] {8.333/x};
+  \addplot[thick,wgigreen,domain=1.5:10.6] {8.68/x};
+  \fill (axis cs:5,2.5) circle (1.5pt) node[above right,font=\small] {$E_1$};
+  \fill (axis cs:3.333,2.5) circle (1.5pt); \node[font=\small,anchor=north east] at (axis cs:3.2,2.4) {$E_2$};
+  \fill (axis cs:4.167,2.083) circle (1.5pt) node[below left,font=\small] {$E_3$};
+  \node[font=\small,anchor=west] at (axis cs:10.6,1.18) {$IC_1$};
+  \node[font=\small,anchor=west,wgigreen] at (axis cs:10.6,0.82) {$IC_3$};
+  \node[font=\small,anchor=east,wgigold] at (axis cs:1.42,5.75) {$IC_2$};
+\end{axis}
+\end{tikzpicture}
+\caption{A per-unit tax (solid inner line) and a lump-sum tax raising the same revenue (dashed line). The
+lump-sum tax allows the consumer to reach $E_3$ on the higher curve $IC_3$.}
+\label{fig:eff-lumpsum}
+\end{figure}
+
+\begin{keyresult}[Excess burden]
+For the same revenue, a lump-sum tax leaves the consumer better off than a commodity tax. The difference in
+welfare between $IC_3$ and $IC_2$ is the \textbf{excess burden} of the commodity tax---the consumer-level
+counterpart of the deadweight loss. It arises because the commodity tax distorts a relative price and therefore
+causes a substitution effect; a lump-sum tax has only an income effect.
+\end{keyresult}
+
+The same argument shows that a per-unit \emph{subsidy} is a more costly way of helping a consumer than a lump-sum
+transfer of equal cost. Lump-sum taxes are rarely feasible in practice---they cannot be related to ability to
+pay---so governments must choose among distorting taxes. Chapter~\ref{ch:optimal} shows how to do so at least cost.
+
+% ---------------------------------------------------------------------
+\section{Taxes that improve efficiency: externalities}
+% ---------------------------------------------------------------------
+
+The analysis so far assumed that, before the tax, the market was efficient. When there is a pre-existing
+distortion, a tax can \emph{reduce} inefficiency.
+
+\begin{definition}[Externality]
+An \textbf{externality} arises when one agent's production or consumption affects the welfare of others who are
+not compensated through the market. It is \emph{negative} when it imposes costs (pollution) and \emph{positive}
+when it confers benefits (education, a public park).
+\end{definition}
+
+\subsection{A negative externality: brick kilns}
+
+Brick kilns burn coal and emit smoke that damages health and crops nearby. The private supply curve $S$ reflects
+only the kilns' own costs; the \emph{social} marginal cost curve $SMC$ lies above it by the marginal external
+damage. The market produces $Q_1$, where demand meets $S$, but the efficient output is $Q^*$, where demand meets
+$SMC$. Between $Q^*$ and $Q_1$ the cost to society of each brick exceeds its value to buyers.
+
+A \textbf{Pigouvian tax} equal to the marginal external damage shifts private supply up to coincide with $SMC$
+(the curve $S^T$). The market then produces the efficient quantity $Q^*$: the tax \emph{internalises} the
+externality and eliminates the deadweight loss instead of creating one.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=6.6cm,height=5.8cm,xlabel={$Q$},ylabel={$P$},xmin=0,xmax=10,ymin=0,ymax=10,
+  title={\small Negative externality}]
+  \fill[red!30] (axis cs:4,6) -- (axis cs:5,5) -- (axis cs:5,7) -- cycle;
+  \addplot[curveA,domain=0:9.5] {10-x};
+  \addplot[curveB,domain=0:9.5] {x};
+  \addplot[curveB,dashed,domain=0:8] {2+x};
+  \fill (axis cs:5,5) circle (1.4pt) node[below right,font=\scriptsize] {$E_1$};
+  \fill (axis cs:4,6) circle (1.4pt) node[above left,font=\scriptsize] {$E^*$};
+  \draw[guide] (axis cs:4,0) -- (axis cs:4,6); \draw[guide] (axis cs:5,0) -- (axis cs:5,5);
+  \node[below,font=\scriptsize] at (axis cs:4,0) {$Q^*$};
+  \node[below,font=\scriptsize] at (axis cs:5,0) {$Q_1$};
+  \node[font=\scriptsize,anchor=west] at (axis cs:9.5,9.2) {$S$};
+  \node[font=\scriptsize,anchor=south west] at (axis cs:7.6,9.7) {$SMC = S^{T}$};
+  \node[font=\scriptsize,anchor=west] at (axis cs:9.5,0.6) {$D$};
+\end{axis}
+\end{tikzpicture}\hspace{4mm}
+\begin{tikzpicture}
+\begin{axis}[econ,width=6.6cm,height=5.8cm,xlabel={$Q$},ylabel={$P$},xmin=0,xmax=10,ymin=0,ymax=10,
+  title={\small Positive externality}]
+  \fill[red!30] (axis cs:5,5) -- (axis cs:6,4) -- (axis cs:5,3) -- cycle;
+  \addplot[curveA,domain=0:9.5] {10-x};
+  \addplot[curveB,domain=0:9.5] {x};
+  \addplot[curveB,dashed,domain=2:9.5] {-2+x};
+  \fill (axis cs:5,5) circle (1.4pt) node[above left,font=\scriptsize] {$E_1$};
+  \fill (axis cs:6,4) circle (1.4pt) node[above right,font=\scriptsize] {$E^*$};
+  \draw[guide] (axis cs:5,0) -- (axis cs:5,5); \draw[guide] (axis cs:6,0) -- (axis cs:6,4);
+  \node[below,font=\scriptsize] at (axis cs:5,0) {$Q_1$};
+  \node[below,font=\scriptsize] at (axis cs:6,0) {$Q^*$};
+  \node[font=\scriptsize,anchor=west] at (axis cs:9.5,9.2) {$S$};
+  \node[font=\scriptsize,anchor=west] at (axis cs:9.5,7.5) {$SMC$};
+  \node[font=\scriptsize,anchor=west] at (axis cs:9.5,0.6) {$D$};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: a negative externality leads to over-production; a Pigouvian tax moves the market from $E_1$ to the
+efficient point $E^*$. Right: with a positive production externality the market under-produces; a tax would make matters
+worse, and a subsidy is needed.}
+\label{fig:eff-extern}
+\end{figure}
+
+\subsection{A positive externality: beekeeping and orchards}
+
+Some activities create external benefits in \emph{production}. A beekeeper's bees pollinate the fruit trees of
+neighbouring orchards, raising their yield, but the beekeeper is not paid for this service. Because part of the
+benefit of each hive goes to others, the social marginal cost of honey production lies \emph{below} the private
+supply curve ($SMC = PMC - MEB$, where $MEB$ is the marginal external benefit), and the market produces too little.
+(A positive \emph{consumption} externality, such as education or a neighbourhood park, is shown instead by a social
+marginal benefit curve lying above the private demand curve; the conclusion is the same.) Taxing
+such an activity would push output further below the efficient level and enlarge the deadweight loss. The efficient
+policy is a \emph{subsidy} equal to the marginal external benefit.
+
+\begin{keyresult}[Pre-existing distortions]
+A tax on a market with a negative externality can raise efficiency; a tax on a market with a positive externality
+reduces it further. The efficiency cost of any tax must be judged against the distortions already present.
+\end{keyresult}
+
+% ---------------------------------------------------------------------
+\begin{summarybox}
+\begin{itemize}
+  \item A tax reduces consumer and producer surplus by more than the revenue it raises; the difference is the
+        deadweight loss.
+  \item $DWL = -\frac12\frac{\varepsilon_S\varepsilon_D}{\varepsilon_S-\varepsilon_D}t^2\frac{Q}{P}$: it rises with the
+        elasticities and with the square of the tax rate, and is zero if demand or supply is perfectly inelastic.
+  \item For the same revenue, a lump-sum tax leaves the consumer on a higher indifference curve than a commodity
+        tax; the gap is the excess burden, caused by the substitution effect.
+  \item A Pigouvian tax equal to marginal external damage corrects a negative externality; positive
+        externalities call for subsidies, not taxes.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item In Figure~\ref{fig:eff-dwl}, compute the consumer burden, producer burden, government revenue and deadweight
+        loss. Verify that the burdens add up to the tax.
+  \item For $Q_D=500-2P$ and $Q_S=100+3P$, compute the deadweight loss of taxes of 10 and 20 taka per unit. By what
+        factor does it rise?
+  \item Derive the deadweight loss formula \eqref{eq:eff-dwl}. Why is the deadweight loss zero when demand is
+        perfectly inelastic?
+  \item Use indifference curves to show that a lump-sum tax is preferred to a per-unit tax raising the same revenue.
+        What causes the excess burden?
+  \item Show that a per-unit subsidy is more costly than a lump-sum transfer that gives the consumer the same
+        utility.
+  \item Explain how a tax on brick kilns could improve efficiency. Why would a tax on beekeeping reduce it?
+\end{enumerate}
+\end{exercises}

@@ -2,16 +2,16 @@
   "slug": "public-finance",
   "title": "Public Finance",
   "subtitle": "Theory and Policy",
-  "tagline": "Taxation, Budget Deficits and Public Debt",
-  "author": "Biplob Kumar Nandi",
-  "author_affiliation": "Department of Economics, East West University",
-  "prepared_by": "Atikur Rahman",
+  "tagline": "Taxation, Behaviour, Deficits and Public Debt",
+  "author": "Biplob Kumar Nandi and Gazi Quamrul Hasan",
+  "author_affiliation": "",
+  "prepared_by": "Atikur Rahman and Anisur Rahman",
   "edition": "First edition, 2026",
   "shelf": "Public Economics",
   "cover_color": "#0B5CAD",
   "pdf": "Public-Finance-Theory-and-Policy.pdf",
   "widgets": "widgets-public-finance.js",
-  "description": "A compact, analytical introduction to taxation, budget deficits and public debt, with examples from Bangladesh and interactive graphs.",
+  "description": "An analytical introduction to public finance: tax incidence and efficiency, optimal taxation, taxes and behaviour, the tax system of a developing economy, and budget deficits and public debt, with examples from Bangladesh and interactive graphs.",
   "front": {
     "file": "front.tex",
     "start": "\\chapter*{Preface}",
@@ -28,27 +28,40 @@
     {
       "title": "Foundations",
       "chapters": [
-        "ch01-intro.tex"
+        "ch01-intro.tex",
+        "ch02-tools.tex"
       ]
     },
     {
-      "title": "The Theory of Taxation",
+      "title": "Taxation: Incidence and Efficiency",
       "chapters": [
-        "ch02-incidence.tex",
-        "ch03-efficiency.tex",
-        "ch04-pit.tex",
-        "ch05-cit.tex",
-        "ch06-evasion.tex",
+        "ch03-incidence.tex",
+        "ch04-efficiency.tex",
+        "ch05-optimal.tex"
+      ]
+    },
+    {
+      "title": "Taxes and Economic Behaviour",
+      "chapters": [
+        "ch06-labour.tex",
         "ch07-saving.tex",
-        "ch08-indirect.tex",
-        "ch09-reform.tex"
+        "ch08-cit.tex"
+      ]
+    },
+    {
+      "title": "The Tax System",
+      "chapters": [
+        "ch09-pit.tex",
+        "ch10-indirect.tex",
+        "ch11-evasion.tex",
+        "ch12-reform.tex"
       ]
     },
     {
       "title": "Budget Deficits and Public Debt",
       "chapters": [
-        "ch10-deficit.tex",
-        "ch11-debt.tex"
+        "ch13-deficit.tex",
+        "ch14-debt.tex"
       ]
     }
   ],
@@ -82,20 +95,44 @@
   "web_captions": {
     "fig:intro-monopoly": "The deadweight loss of monopoly. Move the marginal cost curve to see how the monopoly price, the competitive price and the deadweight loss change.",
     "fig:inc-cases": "Incidence of a per-unit tax $t$ levied on suppliers. Change the elasticities and the tax, or use the buttons for the two limiting cases: with $\\varepsilon_D=-\\infty$ producers bear the entire burden ($\\Delta P=0$); with $\\varepsilon_D=0$ consumers bear it all ($\\Delta P=t$).",
-    "fig:eff-dwl": "The burden and deadweight loss of a per-unit tax. At $t=5$ the figure reproduces Worked example 3.1; raise the tax to see the deadweight loss grow with $t^2$.",
-    "fig:pit-structure": "Average and marginal tax rates under the slab schedule of Worked example 4.1 (progressive: ATR below MTR), compared with a flat tax (proportional: ATR equal to MTR).",
-    "fig:pit-ramsey": "The Ramsey PIT: choose the common value of $\\lambda$; equalising $MU/MR$ across groups always requires a lower rate for the poor than for the rich (illustrative curves).",
-    "fig:pit-flat": "A flat rate on both groups leaves $(MU/MR)_P > (MU/MR)_R$, violating the Ramsey condition.",
+    "fig:eff-dwl": "The burden and deadweight loss of a per-unit tax. At $t=5$ the figure reproduces Worked example 4.1; raise the tax to see the deadweight loss grow with $t^2$.",
+    "fig:pit-structure": "Average and marginal tax rates under the slab schedule of Worked example 9.1 (progressive: ATR below MTR), compared with a flat tax (proportional: ATR equal to MTR).",
+    "fig:pit-ramsey": "The optimal income tax: choose the common value of $\\lambda$; equalising $MU/MR$ across groups always requires a lower rate for the poor than for the rich (illustrative curves).",
+    "fig:pit-flat": "A flat rate on both groups leaves $(MU/MR)_P > (MU/MR)_R$, violating the optimality condition.",
     "fig:cit-opt": "The optimal capital stock $K^*$, where $MB_{inv}=MC_{inv}=\\rho+\\delta$. Change the interest and depreciation rates.",
     "fig:cit-tax": "A corporate income tax lowers the marginal benefit of investment to $MB(1-t)$ and reduces the capital stock.",
     "fig:cit-incentive": "Investment incentives lower the effective marginal cost of capital and raise investment (CIT rate fixed at 25\\%).",
     "fig:ev-rate": "A higher tax rate raises the marginal benefit of evasion and increases evasion. Change the tax rate and the steepness of the marginal cost curve (enforcement).",
     "fig:sav-tax": "A tax on interest income pivots the budget line (solid to dashed). The elasticity of substitution $\\sigma$ decides which effect dominates: for $\\sigma>1$ the substitution effect wins and saving falls; for $\\sigma<1$ the income effect wins and saving rises.",
-    "fig:debt-paths": "Debt dynamics $b_t = d + \\frac{1+i}{1+n}b_{t-1}$. With the default values the figure reproduces Worked example 11.1; make $i>n$ to see the debt ratio explode."
+    "fig:debt-paths": "Debt dynamics $b_t = d + \\frac{1+i}{1+n}b_{t-1}$. With the default values the figure reproduces Worked example 14.1; make $i>n$ to see the debt ratio explode."
   },
   "static_widgets": [
-    "intro-redistribution",
-    "inc-general",
+    "intro-redistribution"
+  ],
+  "appendix": {
+    "file": "appA-math.tex",
+    "letter": "A",
+    "page": "appendix-a.html"
+  },
+  "svg_figures": [
+    "tools-budget",
+    "tools-kink",
+    "tools-icmap",
+    "tools-eq",
+    "tools-slutsky",
+    "tools-linear",
+    "inc-example",
+    "inc-supplyelas",
+    "inc-labour",
+    "opt-laffer",
+    "eff-welfare",
+    "eff-elas",
+    "eff-lumpsum",
+    "eff-extern",
+    "lab-budget",
+    "lab-decomp",
+    "lab-supply",
+    "ev-enforce",
     "ev-opt"
   ]
 }

@@ -1,0 +1,511 @@
+% =====================================================================
+\chapter{Microeconomic Tools for Public Finance}\label{ch:tools}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item construct budget constraints, including kinked constraints created by discounts, taxes and subsidies;
+  \item use a numeraire good to simplify a budget constraint;
+  \item state the axioms of rational preference and the properties of indifference curves;
+  \item derive the consumer's optimum, both graphically and with the Lagrange method;
+  \item derive Marshallian demand functions for Cobb--Douglas preferences;
+  \item decompose the effect of a price change into substitution and income effects;
+  \item compute and interpret price, income and cross-price elasticities;
+  \item measure consumer and producer surplus.
+\end{itemize}
+\end{objectives}
+
+Public finance is applied microeconomics. To ask how a tax changes behaviour or welfare, we need a model of
+how people choose. This chapter assembles the tools used throughout the book. The running example is a
+consumer choosing between two goods: \emph{fried rice} ($F$) and \emph{dessert} ($D$).
+
+% ---------------------------------------------------------------------
+\section{The budget constraint}
+% ---------------------------------------------------------------------
+
+\begin{definition}[Budget constraint]
+The \textbf{budget constraint} is the economic limit on the goods and services a consumer can afford, given
+income and current prices. With prices $P_F$ and $P_D$ and income $m$, the \textbf{budget line} is the set of
+bundles that exactly exhaust income:
+\begin{equation}\label{eq:tools-bl}
+  P_F F + P_D D = m .
+\end{equation}
+\end{definition}
+
+Dividing \eqref{eq:tools-bl} by $m$ puts the budget line in \emph{intercept form},
+\[
+  \frac{F}{m/P_F} + \frac{D}{m/P_D} = 1 .
+\]
+The horizontal intercept $m/P_F$ is the amount of fried rice the consumer could buy by spending the whole
+budget on it; the vertical intercept $m/P_D$ is the corresponding amount of dessert. Solving for $D$,
+$D = \frac{m}{P_D} - \frac{P_F}{P_D}F$, so the slope of the budget line is
+\[
+  \frac{\dd D}{\dd F} = -\frac{P_F}{P_D},
+\]
+the \emph{relative price} of fried rice: the amount of dessert that must be given up to buy one more plate of
+fried rice.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=7cm,height=5.6cm,xlabel={Fried rice $F$},ylabel={Dessert $D$},xmin=0,xmax=11.5,ymin=0,ymax=6.2,domain=0:10]
+  \addplot[name path=bl,curveA] {5-0.5*x};
+  \path[name path=ax] (axis cs:0,0) -- (axis cs:10,0);
+  \addplot[wgiblue!12] fill between[of=bl and ax];
+  \node[left,font=\small] at (axis cs:0,5) {$\frac{m}{P_D}$};
+  \node[below,font=\small] at (axis cs:10,0) {$\frac{m}{P_F}$};
+  \node[font=\small,anchor=west,wgiblue] at (axis cs:5.3,3.0) {slope $=-\dfrac{P_F}{P_D}$};
+  \node[font=\small] at (axis cs:2.4,1.3) {affordable};
+\end{axis}
+\end{tikzpicture}
+\caption{The budget line and the budget set.}
+\label{fig:tools-budget}
+\end{figure}
+
+\subsection{Kinked budget constraints}
+
+Discounts, quotas, taxes and subsidies that apply to only some units of a good create \emph{kinks} in the
+budget constraint. Kinked constraints appear repeatedly in public finance---in income tax schedules, in
+transfer programmes and in subsidised rations.
+
+\begin{example}[A quantity discount]
+Let $P_F=100$, $P_D=200$ and $m=1{,}000$ taka. The initial budget line is
+\[
+  100F + 200D = 1{,}000 \quad\Longleftrightarrow\quad \frac{F}{10}+\frac{D}{5}=1,
+\]
+with intercepts $F=10$ and $D=5$. Now suppose a restaurant charges only half price, 50 taka, for the
+\emph{first five} plates of fried rice.
+
+\paragraph{The first five units.} Up to $F=5$ the budget line is $50F+200D=1{,}000$, i.e.\
+$F/20+D/5=1$: it starts at the same vertical intercept but is only half as steep.
+
+\paragraph{The kink.} Five plates cost $5\times50=250$ taka, leaving $750$ taka, enough for
+$3.75$ desserts ($750/200 = 3.75$). The kink is at $(5,\ 3.75)$.
+
+\paragraph{Beyond five units.} Each further plate costs the full 100 taka, so the line again has slope
+$-100/200=-\tfrac12$, parallel to the original. Its horizontal intercept is
+\[
+  F = 5 + \frac{750}{100} = 12.5 .
+\]
+The discount expands the budget set by the area between the two lines (Figure~\ref{fig:tools-kink}).
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=8.5cm,height=6cm,xlabel={$F$},ylabel={Dessert $D$},xmin=0,xmax=17,ymin=0,ymax=6.2,
+  xtick={5,10,12.5},xticklabels={5,10,12.5},ytick={3.75,5},yticklabels={$3.75$,$5$},tick label style={font=\small}]
+  \addplot[curveB,domain=0:10] {5-0.5*x};
+  \addplot[curveA,domain=0:5] {5-0.25*x};
+  \addplot[curveA,domain=5:12.5] {3.75-0.5*(x-5)};
+  \addplot[curveA,dashed,thin,domain=5:15] {5-0.25*x};
+  \draw[guide] (axis cs:5,0) -- (axis cs:5,3.75);
+  \fill (axis cs:5,3.75) circle (1.6pt) node[above right,font=\small] {kink};
+  \node[wgigold!80!black,font=\small,anchor=north east] at (axis cs:7,1.4) {initial line};
+  \node[wgiblue,font=\small,anchor=south west] at (axis cs:8,2.0) {with discount};
+\end{axis}
+\end{tikzpicture}
+\caption{A budget line kinked by a discount on the first five units.}
+\label{fig:tools-kink}
+\end{figure}
+
+The same method handles other cases: the first few units given free (the budget line shifts horizontally
+outward until the free units are used up), the first few units costing more (a steeper first segment), a tax
+on a good (the line rotates inward) and a subsidy (the line rotates outward).
+
+\subsection{The numeraire}
+
+\begin{definition}[Numeraire]
+A \textbf{numeraire} is a good whose price is set equal to one, so that it serves as the unit of account in
+which all other prices and income are measured.
+\end{definition}
+
+If dessert is the numeraire, $P_D=1$ and the budget line becomes
+\[
+  \frac{F}{m/P_F} + \frac{D}{m} = 1 .
+\]
+The vertical intercept now equals income $m$ itself, which can be read directly off the axis. The numeraire
+is especially useful when one ``good'' is a composite of all other consumption, as in the labour supply model of
+Chapter~\ref{ch:labour}.
+
+% ---------------------------------------------------------------------
+\section{Preferences and utility}
+% ---------------------------------------------------------------------
+
+A \emph{bundle} is a combination of goods, for example $(F_1,D_1)$ and $(F_2,D_2)$. Preferences describe how
+the consumer ranks bundles.
+
+\begin{definition}[Preference relations]
+\begin{itemize}
+  \item \textbf{Strict preference}: $(F_1,D_1)\succ(F_2,D_2)$, bundle 1 is strictly preferred to bundle 2.
+  \item \textbf{Indifference}: $(F_1,D_1)\sim(F_2,D_2)$, the two bundles are equally good.
+  \item \textbf{Weak preference}: $(F_1,D_1)\succeq(F_2,D_2)$, bundle 1 is at least as good as bundle 2.
+\end{itemize}
+\end{definition}
+
+\begin{assumption}[Rational preferences]
+\begin{enumerate}
+  \item \textbf{Completeness.} Any two bundles can be compared: for all $x,y$, either $x\succeq y$ or
+        $y\succeq x$, or both.
+  \item \textbf{Reflexivity.} Every bundle is at least as good as itself: $x\succeq x$.
+  \item \textbf{Transitivity.} If $x\succeq y$ and $y\succeq z$, then $x\succeq z$.
+\end{enumerate}
+We also assume \textbf{monotonicity} (non-satiation): more of a good is preferred to less.
+\end{assumption}
+
+Preferences satisfying these axioms (and a continuity condition) can be represented by a \textbf{utility
+function} $U(F,D)$, in the sense that
+\[
+  (F_1,D_1)\succeq(F_2,D_2) \quad\text{if and only if}\quad U(F_1,D_1)\ge U(F_2,D_2).
+\]
+
+\subsection{Indifference curves}
+
+\begin{definition}[Indifference curve and map]
+An \textbf{indifference curve} (IC) is the set of bundles between which the consumer is indifferent, i.e.\ all
+bundles giving the same utility. A family of indifference curves is an \textbf{indifference map}; curves further
+from the origin represent higher utility.
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=7.5cm,height=6cm,xlabel={Fried rice $F$},ylabel={Dessert $D$},xmin=0,xmax=11,ymin=0,ymax=9]
+  \addplot[thick,wgigrey,domain=0.9:10.5] {6/x};
+  \addplot[thick,wgiblue,domain=1.5:9] {12/x};
+  \addplot[thick,wgigreen,domain=2.4:7.5] {20/x};
+  \node[font=\small,anchor=west] at (axis cs:10.5,0.6) {$IC_1$};
+  \node[font=\small,anchor=west] at (axis cs:9,1.33) {$IC_2$};
+  \node[font=\small,anchor=west] at (axis cs:7.5,2.67) {$IC_3$};
+  \draw[-{Stealth},thick,gray] (axis cs:2.3,2.3) -- (axis cs:4.2,4.2);
+  \node[font=\scriptsize,anchor=west] at (axis cs:4.2,4.4) {higher utility};
+\end{axis}
+\end{tikzpicture}
+\caption{An indifference map: $IC_3\succ IC_2\succ IC_1$.}
+\label{fig:tools-icmap}
+\end{figure}
+
+\paragraph{Properties of indifference curves.} With rational, monotonic preferences:
+\begin{enumerate}
+  \item \textbf{They slope downward.} To keep utility constant, more of one good must be offset by less of the
+        other.
+  \item \textbf{They cannot be thick.} A thick curve would contain two bundles with the same amount of dessert
+        but different amounts of fried rice. By monotonicity the bundle with more fried rice is strictly
+        preferred, so the two cannot lie on the same indifference curve.
+  \item \textbf{They cannot intersect.} Suppose $IC_1$ and $IC_2$ crossed at a point $X$. Take $A$ on $IC_1$ and
+        $C$ on $IC_2$ with $A$ above and to the right of $C$, so $A\succ C$. Since $A\sim X$ and $X\sim C$,
+        transitivity requires $A\sim C$---a contradiction.
+  \item \textbf{They are convex to the origin} (for typical preferences). As the consumer has more fried rice
+        and less dessert, she is willing to give up less and less dessert for an extra plate of fried rice.
+\end{enumerate}
+
+The (absolute) slope of an indifference curve is the \textbf{marginal rate of substitution},
+\[
+  MRS = -\frac{\dd D}{\dd F}\bigg|_{U\ \text{const}} = \frac{MU_F}{MU_D},
+\]
+where $MU_F=\partial U/\partial F$ and $MU_D=\partial U/\partial D$ are marginal utilities.
+
+% ---------------------------------------------------------------------
+\section{Consumer equilibrium}
+% ---------------------------------------------------------------------
+
+The consumer chooses the affordable bundle on the highest indifference curve. At an interior optimum the
+indifference curve is \emph{tangent} to the budget line:
+\begin{equation}\label{eq:tools-tangency}
+  MRS = \frac{MU_F}{MU_D} = \frac{P_F}{P_D}
+  \qquad\Longleftrightarrow\qquad
+  \frac{MU_F}{P_F} = \frac{MU_D}{P_D}.
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=8cm,height=6.3cm,xlabel={Fried rice $F$},ylabel={Dessert $D$},xmin=0,xmax=11,ymin=0,ymax=6.5]
+  \addplot[curveA,domain=0:10] {5-0.5*x};
+  \addplot[thick,wgigrey,domain=0.6:10.8] {3.5/x};
+  \addplot[thick,wgigold,domain=2.2:10.8] {12.5/x};
+  \addplot[thick,wgigreen,domain=3.5:10.8] {20/x};
+  \fill (axis cs:5,2.5) circle (1.7pt) node[above right,font=\small] {$B$};
+  \fill (axis cs:9.24,0.379) circle (1.7pt) node[above,font=\small] {$A$};
+  \draw[guide] (axis cs:5,0) -- (axis cs:5,2.5) -- (axis cs:0,2.5);
+  \node[below,font=\small] at (axis cs:5,0) {$F^*$};
+  \node[left,font=\small] at (axis cs:0,2.5) {$D^*$};
+  \node[font=\small,anchor=west] at (axis cs:10.8,0.32) {$IC_1$};
+  \node[font=\small,anchor=west] at (axis cs:10.8,1.16) {$IC_2$};
+  \node[font=\small,anchor=west] at (axis cs:10.8,1.85) {$IC_3$};
+\end{axis}
+\end{tikzpicture}
+\caption{Consumer equilibrium. Bundles $A$ and $B$ are both affordable, but $B$ lies on a higher indifference
+curve; $IC_3$ is unattainable.}
+\label{fig:tools-eq}
+\end{figure}
+
+The second form of \eqref{eq:tools-tangency} is the \textbf{equimarginal principle}: at the optimum the last taka
+spent on each good yields the same marginal utility. If $MU_F/P_F > MU_D/P_D$, shifting a taka from dessert to
+fried rice would raise utility.
+
+\subsection{The Lagrange method: Cobb--Douglas preferences}
+
+\begin{assumption}[Cobb--Douglas utility]
+\[
+  U(F,D) = F^{\alpha}D^{\beta}, \qquad \alpha,\beta>0 .
+\]
+The exponent $\alpha$ is the elasticity of utility with respect to $F$: the percentage change in utility from a
+one per cent increase in fried rice. Likewise for $\beta$.
+\end{assumption}
+
+The consumer solves
+\[
+  \max_{F,D}\; F^{\alpha}D^{\beta} \quad\text{subject to}\quad P_FF+P_DD=m .
+\]
+
+\paragraph{Step 1: the Lagrangian.} Write the constraint as $m-P_FF-P_DD=0$ and form
+\begin{equation}\label{eq:tools-lag}
+  \mathcal{L} = F^{\alpha}D^{\beta} + \lambda\big(m - P_FF - P_DD\big),
+\end{equation}
+where the Lagrange multiplier $\lambda$ measures the \emph{marginal utility of income}: the approximate increase
+in maximum utility from one extra taka of income.
+
+\paragraph{Step 2: first-order conditions.}
+\begin{align}
+  \mathcal{L}_F &= \alpha F^{\alpha-1}D^{\beta} - \lambda P_F = 0, \label{eq:tools-foc1}\\
+  \mathcal{L}_D &= \beta F^{\alpha}D^{\beta-1} - \lambda P_D = 0, \label{eq:tools-foc2}\\
+  \mathcal{L}_\lambda &= m - P_FF - P_DD = 0. \label{eq:tools-foc3}
+\end{align}
+From \eqref{eq:tools-foc1} and \eqref{eq:tools-foc2},
+\[
+  \frac{\alpha F^{\alpha-1}D^{\beta}}{P_F} = \frac{\beta F^{\alpha}D^{\beta-1}}{P_D} = \lambda,
+\]
+which is exactly the equimarginal principle $MU_F/P_F=MU_D/P_D=\lambda$.
+
+\paragraph{Step 3: solve.} Dividing the two conditions,
+\[
+  \frac{\alpha F^{\alpha-1}D^{\beta}}{\beta F^{\alpha}D^{\beta-1}} = \frac{P_F}{P_D}
+  \;\Longrightarrow\; \frac{\alpha D}{\beta F} = \frac{P_F}{P_D}
+  \;\Longrightarrow\; D = \frac{\beta}{\alpha}\,\frac{P_F}{P_D}\,F .
+\]
+Substituting into the budget constraint \eqref{eq:tools-foc3}:
+\[
+  P_FF + P_D\cdot\frac{\beta}{\alpha}\frac{P_F}{P_D}F = m
+  \;\Longrightarrow\; \left(1+\frac{\beta}{\alpha}\right)P_FF = m
+  \;\Longrightarrow\; \frac{\alpha+\beta}{\alpha}P_FF = m .
+\]
+
+\begin{keyresult}[Marshallian demand functions]
+\begin{equation}\label{eq:tools-demand}
+  F^* = \frac{\alpha}{\alpha+\beta}\,\frac{m}{P_F}, \qquad
+  D^* = \frac{\beta}{\alpha+\beta}\,\frac{m}{P_D}.
+\end{equation}
+With Cobb--Douglas preferences the consumer spends the constant share $\alpha/(\alpha+\beta)$ of income on
+fried rice and the share $\beta/(\alpha+\beta)$ on dessert.
+\end{keyresult}
+
+\begin{example}[Computing demand]
+Let $\alpha=\beta=1$, $m=1{,}000$, $P_F=100$ and $P_D=200$. Then $F^*=\frac12\cdot\frac{1000}{100}=5$ and
+$D^*=\frac12\cdot\frac{1000}{200}=2.5$. The consumer spends 500 taka on each good. (This is bundle $B$ in
+Figure~\ref{fig:tools-eq}.)
+\end{example}
+
+% ---------------------------------------------------------------------
+\section{Income and substitution effects}
+% ---------------------------------------------------------------------
+
+When the price of a good changes, the consumer's choice changes for two reasons.
+\begin{itemize}
+  \item \textbf{Substitution effect (SE).} The good becomes relatively more (or less) expensive, so the consumer
+        substitutes away from (or towards) it, holding her standard of living constant.
+  \item \textbf{Income effect (IE).} A higher price reduces the purchasing power of a given income, making the
+        consumer effectively poorer (or richer).
+\end{itemize}
+The total \textbf{price effect} is the sum of the two.
+
+There are two standard ways of holding the standard of living constant.
+\begin{definition}[Hicks and Slutsky compensation]
+\begin{itemize}
+  \item \textbf{Hicksian} compensation adjusts income so that the consumer can just reach her \emph{original
+        level of utility} at the new prices.
+  \item \textbf{Slutsky} compensation adjusts income so that the consumer can just afford her \emph{original
+        bundle} at the new prices.
+\end{itemize}
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=9.5cm,height=7cm,xlabel={Fried rice $F$},ylabel={Dessert $D$},xmin=0,xmax=11,ymin=0,ymax=6.5]
+  % original: P_F/P_D=0.5, m/P_D=5 ; CD alpha=beta: F=5, D=2.5, U=12.5
+  \addplot[curveA,domain=0:10] {5-0.5*x};
+  % new price P_F doubles: slope -1, F-int 5 ; opt F=2.5 D=2.5 U=6.25
+  \addplot[curveA,domain=0:5] {5-x};
+  % compensated (Hicks): slope -1 tangent to xy=12.5: F=D=sqrt(12.5)=3.536, intercept 7.07
+  \addplot[curveA,dashed,thin,domain=0:7.07] {7.071-x};
+  \addplot[thick,wgigrey,domain=2.2:10.6] {12.5/x};
+  \addplot[thick,wgigold,domain=1.1:10.6] {6.25/x};
+  \fill (axis cs:5,2.5) circle (1.6pt) node[above right,font=\small] {$E_1$};
+  \fill (axis cs:3.536,3.536) circle (1.6pt) node[above right,font=\small] {$E_3$};
+  \fill (axis cs:2.5,2.5) circle (1.6pt) node[below left,font=\small] {$E_2$};
+  \draw[guide] (axis cs:5,0) -- (axis cs:5,2.5);
+  \draw[guide] (axis cs:3.536,0) -- (axis cs:3.536,3.536);
+  \draw[guide] (axis cs:2.5,0) -- (axis cs:2.5,2.5);
+  \node[below,font=\small] at (axis cs:5,0) {$F_1$};
+  \node[below,font=\small] at (axis cs:3.536,0) {$F_3$};
+  \node[below,font=\small] at (axis cs:2.5,0) {$F_2$};
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},thick] (axis cs:3.6,-0.75) -- (axis cs:5,-0.75) node[midway,below=4pt,font=\scriptsize] {SE};
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},thick] (axis cs:2.5,-0.75) -- (axis cs:3.47,-0.75) node[midway,below=4pt,font=\scriptsize] {IE};
+  \node[font=\small,anchor=west] at (axis cs:10.6,1.18) {$IC_1$};
+  \node[font=\small,anchor=west] at (axis cs:10.6,0.59) {$IC_2$};
+\end{axis}
+\end{tikzpicture}
+\caption{Decomposing a rise in $P_F$ (Hicks): the move from $E_1$ to $E_3$ along $IC_1$ is the substitution
+effect; the move from $E_3$ to $E_2$ is the income effect.}
+\label{fig:tools-slutsky}
+\end{figure}
+
+In Figure~\ref{fig:tools-slutsky} the price of fried rice doubles. The budget line rotates inward and the
+consumer moves from $E_1$ to $E_2$. The dashed line has the new slope but is shifted out just enough to reach
+the original indifference curve; its tangency $E_3$ separates the two effects:
+\[
+  \underbrace{F_1\to F_2}_{\text{price effect}} = \underbrace{F_1\to F_3}_{\text{substitution effect}}
+  + \underbrace{F_3\to F_2}_{\text{income effect}} .
+\]
+
+\begin{keyresult}[Signs of the effects for a price rise]
+\begin{itemize}
+  \item The substitution effect always reduces consumption of the good whose price has risen.
+  \item \textbf{Normal good}: the income effect also reduces consumption; both effects reinforce each other.
+  \item \textbf{Inferior good}: the income effect increases consumption, but it is smaller in absolute value than
+        the substitution effect ($|IE|<|SE|$), so demand still falls.
+  \item \textbf{Giffen good}: the income effect increases consumption and outweighs the substitution effect
+        ($|IE|>|SE|$), so demand rises with price.
+\end{itemize}
+\end{keyresult}
+
+This decomposition is the central tool of Part~III: a tax on wages or on interest income changes a price
+(of leisure, or of future consumption), and its effect on work or saving depends on which effect dominates.
+
+% ---------------------------------------------------------------------
+\section{Elasticities}
+% ---------------------------------------------------------------------
+
+\begin{definition}[Elasticities]
+\begin{align*}
+  \text{Price elasticity of demand (supply)} &= \frac{\%\Delta Q_{D}\ (\%\Delta Q_S)}{\%\Delta P},\\[1mm]
+  \text{Income elasticity of demand} &= \frac{\%\Delta Q_D}{\%\Delta I},\\[1mm]
+  \text{Cross-price elasticity of demand for $A$ with respect to $B$} &= \frac{\%\Delta Q_{D,A}}{\%\Delta P_B}.
+\end{align*}
+\end{definition}
+
+\begin{itemize}
+  \item The \emph{price elasticity} measures how strongly quantity demanded or supplied reacts to a change in
+        price. Demand is \textbf{elastic} if $|\varepsilon|>1$ and \textbf{inelastic} if $|\varepsilon|<1$.
+  \item The \emph{income elasticity} is positive for normal goods and negative for inferior goods; normal goods
+        with income elasticity above one are luxuries.
+  \item The \emph{cross-price elasticity} tells us whether two goods are \textbf{substitutes} (positive) or
+        \textbf{complements} (negative). Tea and sugar, for instance, are complements: a rise in the price of
+        tea reduces the demand for sugar.
+\end{itemize}
+
+\begin{example}[Elasticity along a demand curve]
+The demand for burgers at a food stall (burgers per hour) is:
+
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Point & $A$ & $B$ & $C$ & $D$ & $E$ & $F$\\
+\midrule
+Price (taka, hundreds) & 9 & 8 & 5.5 & 4.5 & 2 & 1\\
+Quantity & 2 & 4 & 9 & 11 & 16 & 18\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Using percentage changes measured from the initial point,
+\begin{align*}
+  A\to B:&\quad \varepsilon = \frac{(4-2)/2}{(8-9)/9} = \frac{100\%}{-11.1\%} = -9,\\
+  B\to C:&\quad \varepsilon = \frac{(9-4)/4}{(5.5-8)/8} = \frac{125\%}{-31.25\%} = -4,\\
+  E\to F:&\quad \varepsilon = \frac{(18-16)/16}{(1-2)/2} = \frac{12.5\%}{-50\%} = -0.25 .
+\end{align*}
+Demand is elastic at high prices ($|\varepsilon|=9>1$) and inelastic at low prices ($|\varepsilon|=0.25<1$),
+although the demand curve is a straight line.
+\end{example}
+
+\begin{intuition}[The midpoint formula]
+Because a percentage change depends on the starting point, moving from $A$ to $B$ and from $B$ to $A$ gives
+different answers. The \emph{midpoint (arc) formula} divides each change by the average of the two values; for
+$A\to B$ it gives $\varepsilon=\frac{2/3}{-1/8.5}\approx-5.7$ in either direction. For small changes the two
+methods coincide with the \emph{point elasticity} $\varepsilon = \frac{\dd Q}{\dd P}\frac{P}{Q}$.
+\end{intuition}
+
+\subsection{Elasticity of linear and constant-elasticity curves}
+
+For a linear demand curve $Q=a-bP$, the point elasticity is $\varepsilon = -bP/Q$. It is $-\infty$ at the price
+intercept, $-1$ at the midpoint and $0$ at the quantity intercept: the upper half of a linear demand curve is
+elastic and the lower half inelastic.
+
+A \textbf{constant-elasticity} demand curve has the form $Q_D = aP^{-c}$, whose elasticity is $-c$ at every
+point; a constant-elasticity supply curve is $Q_S=bP^{d}$, with elasticity $d$. For a linear supply curve, a line
+that meets the price axis is elastic, one that meets the quantity axis is inelastic, and one through the origin
+has unit elasticity.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=7.5cm,height=5.8cm,xlabel={$Q$},ylabel={$P$},xmin=0,xmax=11,ymin=0,ymax=11,domain=0:10]
+  \addplot[curveA] {10-x};
+  \fill (axis cs:5,5) circle (1.6pt);
+  \node[font=\small,anchor=west] at (axis cs:5.2,5.3) {$|\varepsilon|=1$};
+  \node[font=\small,anchor=west] at (axis cs:2.3,8.4) {elastic, $|\varepsilon|>1$};
+  \node[font=\small,anchor=west] at (axis cs:7.6,2.6) {inelastic};
+  \node[font=\scriptsize,anchor=west] at (axis cs:0.2,10.4) {$|\varepsilon|=\infty$};
+  \node[font=\scriptsize,anchor=west] at (axis cs:10.4,0.25) {$\varepsilon=0$};
+\end{axis}
+\end{tikzpicture}
+\caption{Elasticity varies along a linear demand curve.}
+\label{fig:tools-linear}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Consumer and producer surplus}
+% ---------------------------------------------------------------------
+
+\begin{definition}[Surplus]
+\textbf{Consumer surplus} is the difference between what consumers are willing to pay for each unit (the height
+of the demand curve) and what they actually pay, summed over all units bought: the area below the demand curve
+and above the price. \textbf{Producer surplus} is the area above the supply curve and below the price.
+\textbf{Total surplus} is their sum.
+\end{definition}
+
+In a competitive market without distortions, equilibrium maximises total surplus. Taxes, as we shall see in
+Chapter~\ref{ch:efficiency}, reduce total surplus by more than the revenue they raise; the difference is the
+\emph{deadweight loss}.
+
+% ---------------------------------------------------------------------
+\begin{summarybox}
+\begin{itemize}
+  \item The budget line $P_FF+P_DD=m$ has slope $-P_F/P_D$; discounts, taxes and subsidies on some units kink it.
+        A numeraire has price one, so income can be read off its axis.
+  \item Rational preferences are complete, reflexive and transitive; with monotonicity, indifference curves
+        slope down, are thin and never cross.
+  \item At the optimum $MRS=P_F/P_D$, equivalently $MU_F/P_F=MU_D/P_D=\lambda$.
+  \item With $U=F^\alpha D^\beta$, demands are $F^*=\frac{\alpha}{\alpha+\beta}\frac{m}{P_F}$ and
+        $D^*=\frac{\beta}{\alpha+\beta}\frac{m}{P_D}$.
+  \item A price change has a substitution and an income effect; their relative size determines the response.
+  \item Elasticities measure responsiveness; surplus measures welfare.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item With $P_F=100$, $P_D=200$ and $m=1{,}000$, draw the budget line when (a) the first two plates of fried rice
+        are free; (b) the first five plates cost 150 taka each; (c) the government levies a tax of 25 taka per plate.
+  \item Explain why two indifference curves cannot cross.
+  \item Derive the Marshallian demand functions for $U=F^{0.3}D^{0.7}$. How much is spent on each good if
+        $m=2{,}000$?
+  \item Using a diagram, decompose the effect of a fall in the price of a normal good into income and
+        substitution effects. How would the diagram differ for a Giffen good?
+  \item For the burger demand schedule, compute the elasticity from $C$ to $D$ and from $D$ to $E$, using both
+        the simple and the midpoint formula.
+  \item Are tea and sugar substitutes or complements? Which elasticity would you estimate to find out?
+\end{enumerate}
+\end{exercises}

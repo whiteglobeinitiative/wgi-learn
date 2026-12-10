@@ -42,7 +42,7 @@ When a company buys a machine, the cost is not deducted all at once. Instead the
 more than a taka of deduction in the future, the timing of these allowances matters.
 
 \begin{example}[Present value of depreciation allowances]
-A company purchases a machine for 1{,}00{,}000 taka. The interest rate is $r=10\%$. Compare two depreciation
+A company purchases a machine for 100{,}000 taka. The interest rate is $r=10\%$. Compare two depreciation
 schedules, each starting with an allowance in year 1 (undiscounted).
 
 \paragraph{Tax life of 10 years.} The firm deducts 10{,}000 taka a year for 10 years:
@@ -59,12 +59,12 @@ schedules, each starting with an allowance in year 1 (undiscounted).
 \end{example}
 
 \begin{intuition}
-The nominal total deducted is 1{,}00{,}000 taka in both cases, but the shorter schedule gives allowances
+The nominal total deducted is 100{,}000 taka in both cases, but the shorter schedule gives allowances
 earlier, so their present value is larger. When the depreciation life is longer, the PDV of allowances falls,
 the effective CIT base rises, and the present value of tax liability rises:
 \[
-  \text{tax life}\uparrow \;\Longrightarrow\; PDV\downarrow \;\Longrightarrow\; \text{CIT base}\uparrow
-  \;\Longrightarrow\; \text{tax liability}\uparrow .
+  \text{tax life rises} \;\Longrightarrow\; \text{PDV falls} \;\Longrightarrow\; \text{CIT base rises}
+  \;\Longrightarrow\; \text{tax liability rises} .
 \]
 Accelerated depreciation is therefore a powerful investment incentive.
 \end{intuition}
@@ -90,8 +90,9 @@ line.
 \paragraph{Marginal benefit.} The marginal benefit comes from the production function and the firm's
 profit-maximising condition. With $y=f(L,K)$ the firm maximises
 \[
-  \pi = p\,y - rK - wL .
+  \pi = p\,y - rK - wL ,
 \]
+where $r$ is the \emph{user cost of capital}---the cost of holding one unit of capital for a year, $r=\rho+\delta$.
 In a perfectly competitive market the price is fixed, $\partial p/\partial K=0$, so
 \[
   \frac{\partial\pi}{\partial K} = p\frac{\partial y}{\partial K} + y\frac{\partial p}{\partial K} - r
@@ -100,7 +101,8 @@ In a perfectly competitive market the price is fixed, $\partial p/\partial K=0$,
   MPV_K = p\,MPP_K = r .
 \]
 The marginal benefit of capital is the value of its marginal product. Because output increases at a
-decreasing rate as capital rises, the $MB$ curve slopes downward.
+decreasing rate as capital rises, the $MB$ curve slopes downward. At the optimum the value of the marginal product
+equals the user cost: $p\,MPP_K = \rho+\delta$.
 
 \begin{figure}[ht]
 \centering
@@ -147,8 +149,8 @@ capital, so the marginal benefit falls to
   \node[below,font=\small] at (axis cs:6.25,0) {$K^*$};
   \node[below,font=\small] at (axis cs:4.583,0) {$K^*_t$};
   \node[wgigold!80!black,font=\small,anchor=west] at (axis cs:10,4) {$\rho+\delta$};
-  \node[wgiblue,font=\small,anchor=west] at (axis cs:10,1) {$MB$};
-  \node[wgiblue,font=\small,anchor=west] at (axis cs:9.4,0.3) {$MB^t$};
+  \node[wgiblue,font=\small,anchor=south west] at (axis cs:9.6,1.4) {$MB$};
+  \node[wgiblue,font=\small,anchor=west] at (axis cs:10.3,0.35) {$MB^{t}$};
 \end{axis}
 \end{tikzpicture}
 \caption{A corporate income tax lowers the marginal benefit of investment and reduces the capital stock.}
@@ -182,7 +184,7 @@ capital stock (Figure~\ref{fig:cit-incentive}).
   \node[below,font=\small] at (axis cs:7.083,0) {$K^{**}$};
   \node[font=\small,anchor=west] at (axis cs:10,4) {$MC$};
   \node[font=\small,anchor=west] at (axis cs:10,2.5) {$MC'$};
-  \node[wgiblue,font=\small,anchor=west] at (axis cs:9.4,0.3) {$MB^t$};
+  \node[wgiblue,font=\small,anchor=west] at (axis cs:10.3,0.35) {$MB^{t}$};
 \end{axis}
 \end{tikzpicture}
 \caption{Investment incentives lower the effective marginal cost of capital and raise investment.}
@@ -192,7 +194,7 @@ capital stock (Figure~\ref{fig:cit-incentive}).
 % ---------------------------------------------------------------------
 \begin{summarybox}
 \begin{itemize}
-  \item CIT liability is $T=(R-E)\,t$ minus any investment tax credit, where $E$ includes operating costs and
+  \item CIT liability is $T=(R-E)\times t$ minus any investment tax credit, where $E$ includes operating costs and
         depreciation allowances.
   \item Faster depreciation raises the PDV of allowances and lowers the present value of tax; a longer tax
         life raises it.
@@ -205,7 +207,7 @@ capital stock (Figure~\ref{fig:cit-incentive}).
 \begin{exercises}
 \begin{enumerate}
   \item Write down the CIT liability and explain each component.
-  \item A firm buys a machine for 2{,}00{,}000 taka. With $r=8\%$, compute the PDV of depreciation allowances
+  \item A firm buys a machine for 200{,}000 taka. With $r=8\%$, compute the PDV of depreciation allowances
         under a 4-year and an 8-year straight-line schedule. Which is better for the firm, and why?
   \item Derive the condition for the optimal capital stock. Why is the marginal benefit curve downward sloping?
   \item Use a diagram to show the effect of a CIT on investment.

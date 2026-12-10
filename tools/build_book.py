@@ -70,7 +70,13 @@ class Book:
         for pi, part in enumerate(self.cfg["parts"]):
             for f in part["chapters"]:
                 n += 1
-                self.chapters.append({"file": f, "num": n, "part": pi})
+                self.chapters.append({"file": f, "num": n, "part": pi, "disp": str(n),
+                                      "page": "ch-%02d.html" % n, "kicker": "Chapter %d" % n})
+        apx = self.cfg.get("appendix")
+        if apx:
+            n += 1
+            self.chapters.append({"file": apx["file"], "num": n, "part": None, "disp": apx["letter"],
+                                  "page": apx["page"], "kicker": "Appendix %s" % apx["letter"], "appendix": True})
         self.labels = {}  # label -> (kind, number, page)
 
     # ------------------------------------------------------------------
@@ -79,20 +85,19 @@ class Book:
     def collect_labels(self):
         for ch in self.chapters:
             tex = read(self.src / ch["file"])
-            page = "ch-%02d.html" % ch["num"]
-            ch["page"] = page
+            page = ch["page"]
             ch["title"] = braced_arg(tex, "\\chapter{")
             m = re.search(r"\\chapter\{.*?\}\\label\{(.*?)\}", tex)
             if m:
-                self.labels[m.group(1)] = ("chapter", str(ch["num"]), page)
+                self.labels[m.group(1)] = ("chapter", ch["disp"], page)
             # figures and tables
             fig = tab = 0
             for env in re.finditer(r"\\begin\{(figure|table)\}(.*?)\\end\{\1\}", tex, re.S):
                 lab = re.search(r"\\label\{(.*?)\}", env.group(2))
                 if env.group(1) == "figure":
-                    fig += 1; num = "%d.%d" % (ch["num"], fig); kind = "figure"
+                    fig += 1; num = "%s.%d" % (ch["disp"], fig); kind = "figure"
                 else:
-                    tab += 1; num = "%d.%d" % (ch["num"], tab); kind = "table"
+                    tab += 1; num = "%s.%d" % (ch["disp"], tab); kind = "table"
                 if lab:
                     self.labels[lab.group(1)] = (kind, num, page)
             # equations: numbered in order of appearance
@@ -100,8 +105,14 @@ class Book:
             for m in re.finditer(r"\\begin\{(equation|align)\}(.*?)\\end\{\1\}", tex, re.S):
                 for lab in re.findall(r"\\label\{(.*?)\}", m.group(2)):
                     eq += 1
-                    self.labels[lab] = ("equation", "%d.%d" % (ch["num"], eq), page)
-            # sections (for \ref to sections, rarely used)
+                    self.labels[lab] = ("equation", "%s.%d" % (ch["disp"], eq), page)
+            # sections: \section{Title}\label{...}
+            sec = 0
+            for m in re.finditer(r"\\section\{(.*?)\}(\\label\{(.*?)\})?", tex):
+                sec += 1
+                if m.group(3):
+                    slug = re.sub(r"[^a-z0-9 -]", "", re.sub(r"\$.*?\$", "", m.group(1)).lower()).strip().replace(" ", "-")
+                    self.labels[m.group(3)] = ("section", "%s.%d" % (ch["disp"], sec), page + "#" + m.group(3))
 
     # ------------------------------------------------------------------
     # Pre-processing of LaTeX before pandoc
@@ -114,7 +125,10 @@ class Book:
         if paren:
             t = "(%s)" % t
         anchor = {"figure": "fig-", "table": "tab-", "equation": "eq-"}.get(kind)
-        href = page if kind == "chapter" else "%s#%s%s" % (page, anchor, label.replace(":", "-"))
+        if kind in ("chapter", "section"):
+            href = page
+        else:
+            href = "%s#%s%s" % (page, anchor, label.replace(":", "-"))
         return "@@LINK:%s|%s@@" % (href, t)
 
     def preprocess(self, tex, chnum=None):
@@ -239,7 +253,7 @@ class Book:
             cls, label, numbered = BOX_ENVS[env]
             if numbered and chnum:
                 counters[env] = counters.get(env, 0) + 1
-                label = "%s %d.%d" % (label, chnum, counters[env])
+                label = "%s %s.%d" % (label, chnum, counters[env])
             title = label + (": " + rest if rest else "")
             if env == "keyresult" and rest:
                 title = rest
@@ -258,6 +272,13 @@ class Book:
         def fig(m):
             lab, num, cap = m.group(1), m.group(2), m.group(3).strip()
             wid = lab.split(":", 1)[-1]
+            if wid in self.cfg.get("svg_figures", []):
+                alt = html.escape(re.sub(r"<[^>]+>", "", cap))
+                svg = (self.out / "fig" / (wid + ".svg")).read_text()[:600]
+                wpt = float(re.search(r'width="([\d.]+)(?:pt)?"', svg).group(1))
+                wpx = int(round(wpt * 4 / 3 * 1.35))
+                return ('<figure class="wgi-figure" id="fig-%s"><div class="fig-static"><img src="fig/%s.svg" alt="%s" loading="lazy" style="width:%dpx"></div>'
+                        '<figcaption><span class="fig-num">Figure %s.</span> %s</figcaption></figure>') % (lab.replace(":", "-"), wid, alt, wpx, num, cap)
             return ('<figure class="wgi-figure" id="fig-%s"><div class="widget" data-widget="%s"></div>'
                     '<figcaption><span class="fig-num">Figure %s.</span> %s</figcaption></figure>') % (lab.replace(":", "-"), wid, num, cap)
         h = re.sub(r"<p>@@FIG:([\w:-]+):([\d.]*)@@(.*?)</p>", fig, h, flags=re.S)
@@ -288,8 +309,13 @@ class Book:
             side.append('<li class="side-part">Part %s &middot; %s</li>' % (["I", "II", "III", "IV", "V", "VI"][pi], html.escape(part["title"])))
             for ch in self.chapters:
                 if ch["part"] == pi:
-                    side.append('<li><a href="%s" data-page="%s"><span class="side-num">%d</span> %s</a></li>' % (
-                        ch["page"], ch["page"].replace(".html", ""), ch["num"], ch["title"]))
+                    side.append('<li><a href="%s" data-page="%s"><span class="side-num">%s</span> %s</a></li>' % (
+                        ch["page"], ch["page"].replace(".html", ""), ch["disp"], ch["title"]))
+        for ch in self.chapters:
+            if ch.get("appendix"):
+                side.append('<li class="side-part">Appendix</li>')
+                side.append('<li><a href="%s" data-page="%s"><span class="side-num">%s</span> %s</a></li>' % (
+                    ch["page"], ch["page"].replace(".html", ""), ch["disp"], ch["title"]))
         side.append('<li class="side-part">&nbsp;</li>')
         side.append('<li><a href="further-reading.html" data-page="further-reading">Further Reading</a></li>')
         side.append('</ul></nav>')
@@ -326,11 +352,13 @@ class Book:
 
         for ch in self.chapters:
             tex = read(self.src / ch["file"])
-            tex = self.preprocess(tex, ch["num"])
+            tex = self.preprocess(tex, ch["disp"])
             h = self.pandoc(tex, ch["num"] - 1)
             h = re.sub(r"<h1[^>]*>.*?</h1>", "", h, count=1, flags=re.S)
-            h = self.postprocess(h, ch["num"])
-            pages.append((ch["page"], ch["title"], h, "Chapter %d" % ch["num"]))
+            if ch.get("appendix"):
+                h = re.sub(r'(data-number="|header-section-number">)%d\.' % ch["num"], r"\g<1>%s." % ch["disp"], h)
+            h = self.postprocess(h, ch["disp"])
+            pages.append((ch["page"], ch["title"], h, ch["kicker"]))
 
         bk = self.cfg["back"]
         btex = read(self.src / bk["file"])
@@ -362,11 +390,16 @@ class Book:
         toc = []
         toc.append(self.toc_item("preface.html", "", "Preface", pages[0][2]))
         for pi, part in enumerate(self.cfg["parts"]):
-            toc.append('<li class="toc-part">Part %s &middot; %s</li>' % (["I", "II", "III", "IV"][pi], html.escape(part["title"])))
+            toc.append('<li class="toc-part">Part %s &middot; %s</li>' % (["I", "II", "III", "IV", "V", "VI"][pi], html.escape(part["title"])))
             for ch in self.chapters:
                 if ch["part"] == pi:
                     ph = [p for p in pages if p[0] == ch["page"]][0][2]
                     toc.append(self.toc_item(ch["page"], str(ch["num"]), ch["title"], ph))
+        for ch in self.chapters:
+            if ch.get("appendix"):
+                toc.append('<li class="toc-part">Appendix</li>')
+                ph = [p for p in pages if p[0] == ch["page"]][0][2]
+                toc.append(self.toc_item(ch["page"], ch["disp"], ch["title"], ph))
         toc.append(self.toc_item("further-reading.html", "", "Further Reading", pages[-1][2]))
         c = self.cfg
         landing = TEMPLATE_LANDING.format(
@@ -374,7 +407,7 @@ class Book:
             author=html.escape(c["author"]), aff=html.escape(c["author_affiliation"]),
             prepared=html.escape(c["prepared_by"]), edition=html.escape(c["edition"]),
             description=html.escape(c["description"]), pdf=c["pdf"], slug=self.slug,
-            nch=len(self.chapters), toc="\n".join(toc), cover_color=c["cover_color"],
+            nch=len([c for c in self.chapters if not c.get("appendix")]), toc="\n".join(toc), cover_color=c["cover_color"],
             first=self.chapters[0]["page"])
         (self.out / "index.html").write_text(landing, encoding="utf-8")
 
@@ -479,7 +512,7 @@ TEMPLATE_LANDING = ("""<!DOCTYPE html>
       <div class="kicker">Public Economics &middot; {edition}</div>
       <h1>{title}<span>{subtitle}</span></h1>
       <p class="tagline">{tagline}</p>
-      <p class="byline"><b>{author}</b><br><span>{aff}</span><br><span>Prepared and typeset by {prepared}</span></p>
+      <p class="byline"><b>{author}</b><br><span>Prepared by {prepared}</span></p>
       <p class="desc">{description}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" data-continue href="{first}">Start reading</a>

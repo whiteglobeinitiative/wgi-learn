@@ -1,11 +1,12 @@
 % ===================== Preamble =====================
 \usepackage[T1]{fontenc}
+
 \usepackage[utf8]{inputenc}
-\usepackage[sc,osf]{mathpazo}
+\usepackage[sc]{mathpazo}
 \linespread{1.06}
 \usepackage[scaled=0.86]{helvet}
 \usepackage{amsmath,amssymb,bm}
-\usepackage[a4paper,inner=30mm,outer=24mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[a4paper,inner=30mm,outer=24mm,top=28mm,bottom=28mm,headheight=22pt]{geometry}
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{graphicx}
@@ -130,7 +131,8 @@
 \pgfplotsset{
   econ/.style={axis lines=left,axis line style={-{Stealth[length=2.2mm]},thick},
      xtick=\empty,ytick=\empty,clip=false,
-     every axis x label/.style={at={(current axis.right of origin)},anchor=north east,yshift=-2pt},
+     every axis x label/.style={at={(current axis.right of origin)},anchor=north east,yshift=-15pt},
+     title style={yshift=14pt},
      every axis y label/.style={at={(current axis.above origin)},anchor=south west,xshift=-2pt},
      label style={font=\small},width=8.6cm,height=6.4cm,samples=120},
   curveA/.style={very thick,wgiblue},

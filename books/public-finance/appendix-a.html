@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/wgi-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<script>try{var t=localStorage.getItem('wgi-theme');if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Mathematical Appendix — Public Finance | WGI Learn</title>
+</head>
+<body class="reader" data-book="public-finance" data-page="appendix-a">
+<header class="topbar">
+  <a class="brand" href="../../index.html"><img src="../../assets/img/wgi-mark.svg" alt="" width="30" height="30"><span>WGI <b>Learn</b></span></a>
+  <nav class="topnav">
+    <a href="../../index.html">Home</a>
+    <a href="../../bookshelf.html">Bookshelf</a>
+    <a href="../../lab.html">Virtual Lab</a>
+    <a href="../../my-learning.html">My learning</a>
+  </nav>
+  <div class="tools">
+    <button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button>
+    <button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button>
+    <button class="tbtn" data-act="theme" title="Dark / light mode" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  </div>
+</header>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="public-finance"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Public Finance</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Foundations</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span> Public Finance and the Role of Government</a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span> Microeconomic Tools for Public Finance</a></li>
+<li class="side-part">Part II &middot; Taxation: Incidence and Efficiency</li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span> Tax Incidence</a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span> Taxation and Economic Efficiency</a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span> Optimal Taxation</a></li>
+<li class="side-part">Part III &middot; Taxes and Economic Behaviour</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span> Taxes and Labour Supply</a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span> Taxes and Saving</a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span> Corporate Income Taxation and Investment</a></li>
+<li class="side-part">Part IV &middot; The Tax System</li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span> Personal Income Taxation</a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span> Indirect Taxation: Import Duties and the Value Added Tax</a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span> Tax Evasion and Compliance</a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span> Evaluating the Tax System and Tax Reform</a></li>
+<li class="side-part">Part V &middot; Budget Deficits and Public Debt</li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span> Budget Deficits and Their Financing</a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span> Public Debt Dynamics and Fiscal Sustainability</a></li>
+<li class="side-part">Appendix</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span> Mathematical Appendix</a></li>
+<li class="side-part">&nbsp;</li>
+<li><a href="further-reading.html" data-page="further-reading">Further Reading</a></li>
+</ul></nav>
+    <a class="side-pdf" href="Public-Finance-Theory-and-Policy.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Appendix A</div><h1>Mathematical Appendix</h1></header>
+    <article class="chapter">
+
+<p>This appendix collects the mathematical tools used in the text.</p>
+<h2 data-number="A.1" id="straight-lines-and-intercepts"><span class="header-section-number">A.1</span> Straight lines and intercepts</h2>
+<p>A line with horizontal intercept <span class="math inline">\(a\)</span> and vertical intercept <span class="math inline">\(b\)</span> can be written in <em>intercept form</em> <span class="math display">\[\frac{x}{a} + \frac{y}{b} = 1 .\]</span> The line through two points <span class="math inline">\((x_1,y_1)\)</span> and <span class="math inline">\((x_2,y_2)\)</span> is <span class="math display">\[\frac{y-y_1}{y_1-y_2} = \frac{x-x_1}{x_1-x_2},\]</span> and its slope is <span class="math inline">\(\dfrac{y_1-y_2}{x_1-x_2}\)</span>. A demand curve <span class="math inline">\(Q=a-bP\)</span> has the <em>inverse</em> form <span class="math inline">\(P=\frac ab-\frac1bQ\)</span>; economists usually plot the inverse form, with price on the vertical axis.</p>
+<h2 data-number="A.2" id="derivatives-and-elasticities"><span class="header-section-number">A.2</span> Derivatives and elasticities</h2>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Derivative</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x^n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(nx^{n-1}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\ln x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/x\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(e^{x}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(e^{x}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(f(x)g(x)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(f&#39;g + fg&#39;\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(f(g(x))\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(f&#39;(g(x))\,g&#39;(x)\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>For a function of several variables, the <em>partial derivative</em> <span class="math inline">\(\partial f/\partial x\)</span> treats all other variables as constants. The <strong>point elasticity</strong> of <span class="math inline">\(y\)</span> with respect to <span class="math inline">\(x\)</span> is <span class="math display">\[\varepsilon_{y,x} = \frac{\dd y}{\dd x}\cdot\frac{x}{y} = \frac{\dd\ln y}{\dd\ln x}.\]</span> For <span class="math inline">\(y=Ax^{c}\)</span> the elasticity is the constant <span class="math inline">\(c\)</span>; this is why Cobb–Douglas exponents and constant-elasticity demand curves are so convenient.</p>
+<h2 data-number="A.3" id="constrained-optimisation-the-lagrange-method"><span class="header-section-number">A.3</span> Constrained optimisation: the Lagrange method</h2>
+<p>To maximise (or minimise) <span class="math inline">\(f(x_1,\dots,x_n)\)</span> subject to <span class="math inline">\(g(x_1,\dots,x_n)=c\)</span>:</p>
+<ol>
+<li><p>Form the Lagrangian <span class="math inline">\(\mathcal{L} = f(x_1,\dots,x_n) + \lambda\,[c - g(x_1,\dots,x_n)]\)</span>.</p></li>
+<li><p>Set the partial derivatives with respect to each <span class="math inline">\(x_i\)</span> and to <span class="math inline">\(\lambda\)</span> equal to zero.</p></li>
+<li><p>Solve the resulting equations for the <span class="math inline">\(x_i\)</span> and <span class="math inline">\(\lambda\)</span>.</p></li>
+</ol>
+<p>The multiplier <span class="math inline">\(\lambda\)</span> measures how much the optimal value of <span class="math inline">\(f\)</span> changes when the constraint is relaxed by one unit, <span class="math inline">\(\lambda = \partial f^*/\partial c\)</span>. In consumer theory it is the marginal utility of income (<a href="ch-02.html">Chapter 2</a>); in optimal taxation, the marginal efficiency cost of public funds (<a href="ch-05.html">Chapter 5</a>).</p>
+<h2 data-number="A.4" id="present-values"><span class="header-section-number">A.4</span> Present values</h2>
+<p>A payment <span class="math inline">\(X\)</span> received <span class="math inline">\(k\)</span> years from now is worth <span class="math inline">\(X/(1+r)^k\)</span> today at interest rate <span class="math inline">\(r\)</span>. The present value of a stream of equal payments <span class="math inline">\(X\)</span> starting today and lasting <span class="math inline">\(L\)</span> years is <span class="math display">\[PV = \sum_{k=0}^{L-1}\frac{X}{(1+r)^k} = X\,\frac{1-(1+r)^{-L}}{1-(1+r)^{-1}} .\]</span> This formula gives the present value of depreciation allowances in <a href="ch-08.html">Chapter 8</a>.</p>
+<h2 data-number="A.5" id="first-order-linear-difference-equations"><span class="header-section-number">A.5</span> First-order linear difference equations</h2>
+<p>The equation <span class="math inline">\(y_{t+1} = a\,y_t + c\)</span> with <span class="math inline">\(a\neq1\)</span> has the solution <span class="math display">\[y_t = \left(y_0 - \frac{c}{1-a}\right)a^t + \frac{c}{1-a},\]</span> where <span class="math inline">\(\overline{y} = c/(1-a)\)</span> is the steady state.</p>
+<ul>
+<li><p>If <span class="math inline">\(|a|&lt;1\)</span>, <span class="math inline">\(a^t\to0\)</span> and <span class="math inline">\(y_t\)</span> converges to <span class="math inline">\(\overline{y}\)</span> (stable).</p></li>
+<li><p>If <span class="math inline">\(|a|&gt;1\)</span>, <span class="math inline">\(a^t\)</span> explodes and <span class="math inline">\(y_t\)</span> moves ever further from <span class="math inline">\(\overline{y}\)</span> (unstable).</p></li>
+<li><p>If <span class="math inline">\(a&lt;0\)</span>, the path oscillates.</p></li>
+</ul>
+<p>This result is the basis of the debt-dynamics analysis in <a href="ch-14.html">Chapter 14</a>.</p>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-14.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Public Debt Dynamics and Fiscal Sustainability</span></a><a class="pn next" href="further-reading.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Further Reading</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="foot"><div>&copy; 2026 White Globe Initiative &middot; <i>Education Without Borders</i></div><div><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org</a></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-public-finance.js"></script>
+<script src="../../assets/js/plot.js"></script>
+<script src="../../assets/js/widgets-public-finance.js"></script>
+<script src="../../assets/js/wgi.js"></script>
+</body>
+</html>

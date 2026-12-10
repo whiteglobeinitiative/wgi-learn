@@ -1,5 +1,5 @@
 % =====================================================================
-\chapter{Taxation and Saving Behaviour}\label{ch:saving}
+\chapter{Taxes and Saving}\label{ch:saving}
 % =====================================================================
 
 \begin{objectives}
@@ -9,15 +9,17 @@ After studying this chapter you should be able to:
   \item derive the intertemporal budget line and its slope;
   \item characterise the consumer's optimum before tax;
   \item show how a tax on interest income changes the budget line;
-  \item decompose the effect of the tax on saving into income and substitution effects.
+  \item decompose the effect of the tax on saving into income and substitution effects;
+  \item distinguish nominal and real interest rates using the Fisher equation;
+  \item compare the traditional, precautionary and self-control theories of saving and their policy implications.
 \end{itemize}
 \end{objectives}
 
 % ---------------------------------------------------------------------
-\section{Behavioural effects of taxation}
+\section{Why taxes on saving matter}
 % ---------------------------------------------------------------------
 
-Taxes change behaviour. This chapter asks how taxpayers behave when the government taxes saving. In practice
+Taxes change behaviour. Chapter~\ref{ch:labour} studied how taxes affect work; this chapter asks how people respond when the government taxes saving. In practice
 the tax is levied not on saving itself but on the \emph{interest income} earned on saving.
 
 \subsection{Intertemporal choice}
@@ -30,7 +32,7 @@ consumption and future consumption.
 The theory can be developed in a two-period model or an $n$-period model. In the two-period model the periods
 are (1) the \textbf{working period} ($W$) and (2) the \textbf{retirement period} ($R$); in an $n$-period model
 we consider decisions year by year. The \emph{market interest rate} is crucial: it determines how the
-individual allocates resources between current and future consumption. We abstract from inflation throughout.
+individual allocates resources between current and future consumption. We abstract from inflation until Section~\ref{sec:sav-fisher}.
 
 \begin{assumption}[The two-period model]
 \begin{enumerate}
@@ -54,9 +56,9 @@ Saving & $S = Y - c^W$ & --\\
 
 Retirement consumption is financed entirely by saving with interest:
 \[
-  c^R = (Y - c^W)(1+r)^t ,
+  c^R = (Y - c^W)(1+r)^k ,
 \]
-where $t=1$ in the two-period model and $t=n-1$ in an $n$-period model. In the two-period model,
+where $k=1$ in the two-period model and $k=n-1$ in an $n$-period model. In the two-period model,
 $c^R = S(1+r)$.
 
 % ---------------------------------------------------------------------
@@ -138,21 +140,21 @@ After the tax, saving behaviour depends on the relative magnitudes of two effect
 \begin{itemize}
   \item \textbf{Substitution effect (SE).} The tax makes future consumption more expensive relative to current
         consumption. Holding utility constant, the individual substitutes towards current consumption:
-        $c^W\uparrow$, saving $\downarrow$.
+        $c^W$ rises and saving falls.
   \item \textbf{Income effect (IE).} The tax makes the individual poorer. To keep retirement consumption from
         falling too far---that is, to keep consumption smooth---the individual consumes less today and saves
-        more: $c^W\downarrow$, saving $\uparrow$.
+        more: $c^W$ falls and saving rises.
 \end{itemize}
 
 \paragraph{Case 1: $|SE|>|IE|$.} Current consumption rises, saving falls and retirement consumption falls:
 \[
-  c^W\uparrow,\qquad S\downarrow,\qquad c^R\downarrow .
+  c^W\text{ rises},\qquad S\text{ falls},\qquad c^R\text{ falls} .
 \]
 The new equilibrium lies to the right of the original one.
 
 \paragraph{Case 2: $|IE|>|SE|$.} Current consumption falls and saving rises:
 \[
-  c^W\downarrow,\qquad S\uparrow .
+  c^W\text{ falls},\qquad S\text{ rises} .
 \]
 The new equilibrium lies to the left of the original one.
 
@@ -204,6 +206,66 @@ consumption they save more, so the income effect dominates. The overall effect o
 aggregate saving is therefore an empirical question.
 \end{intuition}
 
+
+% ---------------------------------------------------------------------
+\section{Nominal and real interest rates}\label{sec:sav-fisher}
+% ---------------------------------------------------------------------
+
+The interest rate that matters for the saving decision is the \emph{real} rate: the increase in the purchasing
+power of savings. Let $i$ be the nominal interest rate, $\pi$ the rate of inflation and $r$ the real interest rate.
+One taka saved grows to $1+i$ taka, but prices rise by the factor $1+\pi$, so its purchasing power grows by
+\begin{keyresult}[The Fisher equation]
+\begin{equation}\label{eq:sav-fisher}
+  1 + r = \frac{1+i}{1+\pi}
+  \qquad\Longrightarrow\qquad
+  r = \frac{1+i}{1+\pi} - 1 \;\approx\; i - \pi .
+\end{equation}
+The real interest rate is approximately the nominal rate minus inflation.
+\end{keyresult}
+
+\begin{example}[Real returns and the tax on interest]
+A savings deposit pays $i=9\%$ while inflation is $\pi=6\%$. The real return is $\frac{1.09}{1.06}-1\approx2.8\%$. If a
+tax of 20\% is levied on \emph{nominal} interest, the saver keeps $9\%\times0.8=7.2\%$ nominal, a real return of only
+$\frac{1.072}{1.06}-1\approx1.1\%$. Measured against the real return, the effective tax rate is
+$(2.8-1.1)/2.8\approx 60\%$, three times the statutory rate.
+\end{example}
+
+\begin{policybox}[Taxing nominal interest under inflation]
+Because tax is levied on nominal interest, inflation raises the effective tax rate on the real return to saving. In
+countries with persistent inflation, a modest statutory tax on interest can absorb most of the real return, and can
+even make the after-tax real return negative.
+\end{policybox}
+
+% ---------------------------------------------------------------------
+\section{Alternative theories of saving}
+% ---------------------------------------------------------------------
+
+The two-period model of this chapter is the \textbf{traditional, intertemporal theory} of saving: people save to
+smooth consumption between working life and retirement, and the interest rate is the relative price that governs
+the choice. Two other theories change its policy implications.
+
+\paragraph{Precautionary saving.} People also save as insurance against uncertain events---illness, job loss, a
+bad harvest. Precautionary savings respond to the \emph{risk} people face more than to the interest rate. Policies that
+reduce risk, such as health insurance or social safety nets, can reduce precautionary saving; the after-tax interest
+rate matters less.
+
+\paragraph{Self-control models.} Many people would like to save more than they actually do, but find it hard to resist
+spending today. They value commitment devices---pension schemes with penalties for early withdrawal, automatic payroll
+deductions, fixed-term deposits. For such savers, the \emph{design} of saving vehicles (defaults, commitment and
+convenience) can matter more than a change in the tax rate on interest.
+
+\begin{center}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.33\textwidth}p{0.33\textwidth}@{}}
+\toprule
+\textbf{Theory} & \textbf{Why people save} & \textbf{Key policy lever}\\
+\midrule
+Intertemporal & To smooth consumption over the life cycle & After-tax interest rate\\
+Precautionary & To insure against risk & Social insurance and safety nets\\
+Self-control & Want to save but struggle to commit & Commitment devices, defaults\\
+\bottomrule
+\end{tabular}
+\end{center}
+
 % ---------------------------------------------------------------------
 \begin{summarybox}
 \begin{itemize}
@@ -215,6 +277,9 @@ aggregate saving is therefore an empirical question.
         $-[1+r(1-t)]$.
   \item The substitution effect lowers saving; the income effect raises it. Saving falls if $|SE|>|IE|$ and
         rises if $|IE|>|SE|$.
+  \item The real interest rate is $r=\frac{1+i}{1+\pi}-1\approx i-\pi$; taxing nominal interest raises the effective
+        tax on real returns.
+  \item Precautionary and self-control theories imply that risk and commitment matter as much as the interest rate.
 \end{itemize}
 \end{summarybox}
 
@@ -226,7 +291,11 @@ aggregate saving is therefore an empirical question.
   \item Write down the budget line after a tax at rate $t$ on interest income. Show the change in a diagram.
   \item Explain the income and substitution effects of a tax on interest income. Under what conditions does
         saving fall?
-  \item An individual earns $Y=1{,}00{,}000$ taka, the interest rate is 20\%, and the tax on interest income is
+  \item An individual earns $Y=100{,}000$ taka, the interest rate is 20\%, and the tax on interest income is
         25\%. Compute the maximum possible retirement consumption before and after the tax.
+  \item The nominal interest rate is 10\% and inflation is 7\%. Compute the real interest rate exactly and
+        approximately. What is the effective tax rate on the real return if nominal interest is taxed at 25\%?
+  \item Compare the intertemporal, precautionary and self-control theories of saving. Which policies would each
+        recommend to raise household saving?
 \end{enumerate}
 \end{exercises}

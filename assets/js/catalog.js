@@ -14,13 +14,13 @@ window.WGI_CATALOG = {
       slug: "public-finance",
       title: "Public Finance",
       subtitle: "Theory and Policy",
-      author: "Biplob Kumar Nandi",
+      author: "Biplob Kumar Nandi and Gazi Quamrul Hasan",
       shelf: "Public Economics",
       color: "#0B5CAD",
       href: "books/public-finance/index.html",
-      chapters: ["preface","ch-01","ch-02","ch-03","ch-04","ch-05","ch-06","ch-07","ch-08","ch-09","ch-10","ch-11","further-reading"],
+      chapters: ["preface","ch-01","ch-02","ch-03","ch-04","ch-05","ch-06","ch-07","ch-08","ch-09","ch-10","ch-11","ch-12","ch-13","ch-14","appendix-a","further-reading"],
       interactive: true,
-      blurb: "Tax incidence, optimal taxation, income and corporate taxes, VAT, deficits and debt dynamics."
+      blurb: "Tax incidence and efficiency, optimal taxation, taxes on work, saving and investment, the tax system, deficits and debt dynamics."
     },
     {
       slug: "eco477-macro",

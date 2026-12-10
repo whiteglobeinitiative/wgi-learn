@@ -14,7 +14,7 @@ A learning platform of [White Globe Initiative](https://whiteglobeinitiative.org
 
 Books available now:
 
-- **Public Finance: Theory and Policy**, Biplob Kumar Nandi (interactive web edition + PDF)
+- **Public Finance: Theory and Policy** (First edition), Biplob Kumar Nandi and Gazi Quamrul Hasan (interactive web edition + PDF)
 - **Intermediate Macroeconomics II**, Biplob Kumar Nandi (PDF edition)
 
 The whole site is plain HTML, CSS and JavaScript. It needs no server, no database and no build step to run, so it can be hosted free on GitHub Pages.
@@ -48,7 +48,7 @@ wgi-learn/
 ---
 
 ## Credits
-*Public Finance: Theory and Policy* — Biplob Kumar Nandi, Department of Economics, East West University. Prepared and typeset by Atikur Rahman.
+*Public Finance: Theory and Policy* (First edition) — Biplob Kumar Nandi and Gazi Quamrul Hasan. Prepared by Atikur Rahman and Anisur Rahman; typeset by Atikur Rahman.
 Site design and interactive figures: White Globe Initiative. Mathematics rendered with [KaTeX](https://katex.org).
 
 © 2026 White Globe Initiative. All rights reserved unless a licence is added.

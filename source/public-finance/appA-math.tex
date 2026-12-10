@@ -1,0 +1,82 @@
+% =====================================================================
+\chapter{Mathematical Appendix}\label{app:math}
+% =====================================================================
+
+This appendix collects the mathematical tools used in the text.
+
+% ---------------------------------------------------------------------
+\section{Straight lines and intercepts}
+% ---------------------------------------------------------------------
+A line with horizontal intercept $a$ and vertical intercept $b$ can be written in \emph{intercept form}
+\[
+  \frac{x}{a} + \frac{y}{b} = 1 .
+\]
+The line through two points $(x_1,y_1)$ and $(x_2,y_2)$ is
+\[
+  \frac{y-y_1}{y_1-y_2} = \frac{x-x_1}{x_1-x_2},
+\]
+and its slope is $\dfrac{y_1-y_2}{x_1-x_2}$. A demand curve $Q=a-bP$ has the \emph{inverse} form $P=\frac ab-\frac1bQ$;
+economists usually plot the inverse form, with price on the vertical axis.
+
+% ---------------------------------------------------------------------
+\section{Derivatives and elasticities}
+% ---------------------------------------------------------------------
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Function & Derivative\\
+\midrule
+$x^n$ & $nx^{n-1}$\\
+$\ln x$ & $1/x$\\
+$e^{x}$ & $e^{x}$\\
+$f(x)g(x)$ & $f'g + fg'$\\
+$f(g(x))$ & $f'(g(x))\,g'(x)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a function of several variables, the \emph{partial derivative} $\partial f/\partial x$ treats all other variables
+as constants. The \textbf{point elasticity} of $y$ with respect to $x$ is
+\[
+  \varepsilon_{y,x} = \frac{\dd y}{\dd x}\cdot\frac{x}{y} = \frac{\dd\ln y}{\dd\ln x}.
+\]
+For $y=Ax^{c}$ the elasticity is the constant $c$; this is why Cobb--Douglas exponents and constant-elasticity demand
+curves are so convenient.
+
+% ---------------------------------------------------------------------
+\section{Constrained optimisation: the Lagrange method}
+% ---------------------------------------------------------------------
+To maximise (or minimise) $f(x_1,\dots,x_n)$ subject to $g(x_1,\dots,x_n)=c$:
+\begin{enumerate}
+  \item Form the Lagrangian $\mathcal{L} = f(x_1,\dots,x_n) + \lambda\,[c - g(x_1,\dots,x_n)]$.
+  \item Set the partial derivatives with respect to each $x_i$ and to $\lambda$ equal to zero.
+  \item Solve the resulting equations for the $x_i$ and $\lambda$.
+\end{enumerate}
+The multiplier $\lambda$ measures how much the optimal value of $f$ changes when the constraint is relaxed by one unit,
+$\lambda = \partial f^*/\partial c$. In consumer theory it is the marginal utility of income
+(Chapter~\ref{ch:tools}); in optimal taxation, the marginal efficiency cost of public funds
+(Chapter~\ref{ch:optimal}).
+
+% ---------------------------------------------------------------------
+\section{Present values}
+% ---------------------------------------------------------------------
+A payment $X$ received $k$ years from now is worth $X/(1+r)^k$ today at interest rate $r$. The present value of a
+stream of equal payments $X$ starting today and lasting $L$ years is
+\[
+  PV = \sum_{k=0}^{L-1}\frac{X}{(1+r)^k} = X\,\frac{1-(1+r)^{-L}}{1-(1+r)^{-1}} .
+\]
+This formula gives the present value of depreciation allowances in Chapter~\ref{ch:cit}.
+
+% ---------------------------------------------------------------------
+\section{First-order linear difference equations}
+% ---------------------------------------------------------------------
+The equation $y_{t+1} = a\,y_t + c$ with $a\neq1$ has the solution
+\[
+  y_t = \left(y_0 - \frac{c}{1-a}\right)a^t + \frac{c}{1-a},
+\]
+where $\overline{y} = c/(1-a)$ is the steady state.
+\begin{itemize}
+  \item If $|a|<1$, $a^t\to0$ and $y_t$ converges to $\overline{y}$ (stable).
+  \item If $|a|>1$, $a^t$ explodes and $y_t$ moves ever further from $\overline{y}$ (unstable).
+  \item If $a<0$, the path oscillates.
+\end{itemize}
+This result is the basis of the \mbox{debt-dynamics} analysis in Chapter~\ref{ch:debt}.

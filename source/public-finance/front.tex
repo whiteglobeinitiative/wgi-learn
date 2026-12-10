@@ -3,7 +3,6 @@
 \begin{tikzpicture}[remember picture,overlay]
   \fill[wgiblue] (current page.north west) rectangle ([yshift=-118mm]current page.north east);
   \fill[wgigold] ([yshift=-118mm]current page.north west) rectangle ([yshift=-121mm]current page.north east);
-  % decorative bars (a stylised budget)
   \foreach \i/\h in {0/18,1/28,2/22,3/36,4/30,5/44}{
     \fill[white!25!wgiblue] ([xshift=128mm+\i*11mm,yshift=-112mm]current page.north west) rectangle ++(7mm,\h mm);
   }
@@ -16,13 +15,13 @@
      {Theory and Policy};
   \node[anchor=north west,text=white!70!wgiblue,font=\sffamily\normalsize,align=left]
      at ([xshift=25mm,yshift=-92mm]current page.north west)
-     {Taxation, Budget Deficits and Public Debt};
+     {Taxation, Behaviour, Deficits and Public Debt};
   \node[anchor=north west,font=\sffamily,align=left,text width=150mm]
-     at ([xshift=25mm,yshift=-145mm]current page.north west)
-     {{\color{wgiblue}\bfseries\LARGE Biplob Kumar Nandi}\\[1mm]
-      {\color{wgigrey}Department of Economics\\East West University}\\[14mm]
-      {\color{wgigrey}\small\scshape Prepared and typeset by}\\[1mm]
-      {\bfseries\large Atikur Rahman}};
+     at ([xshift=25mm,yshift=-140mm]current page.north west)
+     {{\color{wgiblue}\bfseries\LARGE Biplob Kumar Nandi}\\[3mm]
+      {\color{wgiblue}\bfseries\LARGE Gazi Quamrul Hasan}\\[14mm]
+      {\color{wgigrey}\small\scshape Prepared by}\\[1mm]
+      {\bfseries\large Atikur Rahman \,\textperiodcentered\, Anisur Rahman}};
   \node[anchor=south west,font=\sffamily,align=left]
      at ([xshift=25mm,yshift=22mm]current page.south west)
      {{\color{wgiblue}\bfseries\Large White Globe Initiative}\\[1mm]
@@ -38,14 +37,15 @@
 \vspace*{\fill}
 {\small\sffamily\color{wgigrey}
 \noindent\textbf{\color{wgiblue}Public Finance: Theory and Policy}\\
-Taxation, Budget Deficits and Public Debt\\[3mm]
-\noindent Biplob Kumar Nandi\\
-Prepared and typeset by Atikur Rahman\\[3mm]
+Taxation, Behaviour, Deficits and Public Debt\\[3mm]
+\noindent Biplob Kumar Nandi and Gazi Quamrul Hasan\\
+Prepared by Atikur Rahman and Anisur Rahman\\
+Typeset by Atikur Rahman\\[3mm]
 \noindent First edition, 2026.\\[3mm]
 \noindent Published as part of the learning resources of \textbf{White Globe Initiative (WGI)}, an initiative
 devoted to spreading affordable education across borders.\\
 \url{https://whiteglobeinitiative.org}\\[3mm]
-\noindent All numerical examples in this book that refer to the hypothetical ``ABC economy'' or to named
+\noindent All numerical examples in this book that refer to hypothetical economies, firms or named
 individuals are constructed for teaching purposes. Tax rates, slabs and allowances used in examples are
 illustrative and should not be read as the law of any country.\par}
 
@@ -55,33 +55,45 @@ illustrative and should not be read as the law of any country.\par}
 \markboth{Preface}{Preface}
 
 Every government taxes, spends and borrows. How it does so shapes who bears the cost of public services,
-how efficiently markets work, how much people save and invest, and whether the public finances remain
-sustainable. \emph{Public finance} is the branch of economics that studies these questions.
+how efficiently markets work, how much people work and save, how much firms invest, and whether the public
+finances remain sustainable. \emph{Public finance} is the branch of economics that studies these questions.
 
-This book offers a compact, analytical introduction to the subject for undergraduate students of economics.
-It is written with a particular eye on developing economies, and many of its examples and policy
-discussions draw on the experience of Bangladesh. The emphasis throughout is on building a small number of
-simple models carefully, working through their algebra step by step, and then asking what they imply for
-policy.
+This book offers an analytical introduction to the subject for undergraduate students of economics. It is
+written with a particular eye on developing economies, and many of its examples and policy discussions draw on
+the experience of Bangladesh. The emphasis throughout is on building a small number of simple models
+carefully---with diagrams, algebra and numbers---and then asking what they imply for policy.
+
+\section*{Origins of the book}
+The book grew out of the undergraduate public finance courses taught by \textbf{Biplob Kumar Nandi} and
+\textbf{Gazi Quamrul Hasan}. Their class lectures were recorded in handwritten notes by \textbf{Atikur Rahman}
+and \textbf{Anisur Rahman}. The material has been reorganised, extended and edited into a single, self-contained
+textbook, and typeset by Atikur Rahman.
 
 \section*{Organisation of the book}
 
-\paragraph{Part I: Foundations.} Chapter~\ref{ch:intro} sets out the role of government in a market economy:
-the objectives of public finance, the reasons for intervention, and the indicators used to judge fiscal
-performance.
+\paragraph{Part I: Foundations.} Chapter~\ref{ch:intro} sets out the role of government in a market economy.
+Chapter~\ref{ch:tools} assembles the microeconomic toolkit used throughout the book: budget constraints,
+preferences, consumer choice, income and substitution effects, elasticities and welfare measures. Readers
+who have recently completed a course in intermediate microeconomics may treat it as a review.
 
-\paragraph{Part II: The theory of taxation.} Chapter~\ref{ch:incidence} asks who really bears the burden of a
-tax. Chapter~\ref{ch:efficiency} measures the efficiency cost of taxation and derives the Ramsey rule for
-optimal commodity taxes. Chapters~\ref{ch:pit} and~\ref{ch:cit} turn to direct taxes on personal and corporate
-income, including the computation of tax liabilities and the effect of corporate taxation on investment.
-Chapter~\ref{ch:evasion} analyses the taxpayer's decision to evade. Chapter~\ref{ch:saving} studies how a tax on
-interest income affects saving. Chapter~\ref{ch:indirect} covers indirect taxes---customs duty, import VAT,
-supplementary duty and the value added tax---and Chapter~\ref{ch:reform} shows how to evaluate a tax system
-as a whole.
+\paragraph{Part II: Taxation, incidence and efficiency.} Chapter~\ref{ch:incidence} asks who really bears the
+burden of a tax. Chapter~\ref{ch:efficiency} measures the efficiency cost of taxation and shows how taxes can
+also correct externalities. Chapter~\ref{ch:optimal} derives the rules for optimal commodity and income taxes.
 
-\paragraph{Part III: Budget deficits and public debt.} Chapter~\ref{ch:deficit} explains how deficits are
-financed and what each source of finance costs. Chapter~\ref{ch:debt} develops the debt-dynamics equation, solves
-it, and derives the conditions under which public debt is sustainable.
+\paragraph{Part III: Taxes and behaviour.} Chapters~\ref{ch:labour}, \ref{ch:saving} and \ref{ch:cit} study how
+taxes affect the three central economic decisions: how much to work, how much to save and how much to invest.
+
+\paragraph{Part IV: The tax system.} Chapter~\ref{ch:pit} covers the personal income tax, and
+Chapter~\ref{ch:indirect} indirect taxes---customs duty, supplementary duty and the value added tax.
+Chapter~\ref{ch:evasion} analyses tax evasion and compliance, and Chapter~\ref{ch:reform} shows how to evaluate
+a tax system and what fundamental tax reform involves.
+
+\paragraph{Part V: Budget deficits and public debt.} Chapter~\ref{ch:deficit} explains how deficits are
+financed, and Chapter~\ref{ch:debt} develops the theory of debt dynamics and fiscal sustainability.
+
+\paragraph{Appendix.} The mathematical appendix summarises the tools used in the text: derivatives and
+elasticities, constrained optimisation with the Lagrange method, present values and first-order difference
+equations.
 
 \section*{Features}
 Each chapter opens with learning objectives and closes with a summary and review questions. Inside the
@@ -100,11 +112,13 @@ What the mathematics means in economic terms.
 Numerical applications solved step by step.
 \end{tcolorbox}
 \begin{policybox}
-Applications to tax and budget policy, with reference to Bangladesh.
+Applications to tax and budget policy, with reference to Bangladesh and other developing economies.
 \end{policybox}
 
-The mathematical prerequisites are modest: elementary calculus (partial derivatives and the Lagrange method)
-and first-order difference equations, which are explained where they are used.
+\section*{Prerequisites}
+The reader is assumed to know the principles of economics and elementary calculus. Everything else---the
+Lagrange method, elasticities, present values and difference equations---is developed in
+Chapter~\ref{ch:tools} and in the appendix.
 
 \tableofcontents
 \listoffigures

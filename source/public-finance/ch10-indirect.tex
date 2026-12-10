@@ -97,6 +97,27 @@ Although less of B is imported, B yields more than ten times the revenue of A, b
 supplementary duty.
 \end{example}
 
+\subsection{Valuing imports: FOB and CIF}
+
+Import duties need a value on which to be charged.
+\begin{itemize}
+  \item \textbf{FOB} (\emph{free on board}) is the value of the goods loaded on the ship at the port of export.
+  \item \textbf{CIF} (\emph{cost, insurance and freight}) adds the cost of transport and insurance to the port of
+        import.
+\end{itemize}
+Customs duty is normally assessed on the CIF value, converted into local currency.
+
+
+\begin{example}[Tax on tax at the border]
+An imported item has a CIF value of 120 taka. Customs duty is 5\% and supplementary duty 10\%, each charged on the
+value including the taxes before it:
+\[
+  CD = 120\times5\% = 6 \;\Rightarrow\; 126, \qquad SD = 126\times10\% = 12.6 \;\Rightarrow\; 138.6 .
+\]
+The supplementary duty is charged partly on the customs duty itself: tax is stacked on tax. This is the
+\emph{cascading effect} on the tax base, discussed further below.
+\end{example}
+
 \subsection{The role of supplementary duty}
 
 Commodity A is exempt from supplementary import duty, while B faces a rate of 200\%. By design, necessity
@@ -183,6 +204,30 @@ and it grows with the number of stages in the chain. Under VAT the initial input
 buys nothing), and each subsequent stage is credited for the tax already paid.
 \end{example}
 
+\begin{example}[A generalised sales tax without credit]
+A \textbf{generalised sales tax} (GST) of 10\% is charged on the full price at every stage, with no credit for tax paid
+on purchases. A product leaves the mill at 1{,}000 taka; the wholesaler adds a margin of 100 taka and the retailer a
+margin of 180 taka.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Stage & Cost of purchase & Margin added & Price before tax & With 10\% tax\\
+\midrule
+Mill & -- & 1{,}000 & 1{,}000 & 1{,}100\\
+Wholesaler & 1{,}100 & 100 & 1{,}200 & 1{,}320\\
+Retailer & 1{,}320 & 180 & 1{,}500 & 1{,}650\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Total tax collected is $100+120+150=370$ taka, and the consumer pays 1{,}650. Under a 10\% VAT, by contrast, tax would
+fall only on the value added at each stage, $1{,}000+100+180=1{,}280$, giving VAT of 128 taka and a final price of
+1{,}408. The extra 242 taka under the GST is tax charged on earlier taxes. The VAT system, with its input credit, was
+introduced precisely to remove this cascading.
+\end{example}
+
+
 \subsection{A truncated VAT base: the tariff value system}
 
 VAT revenue is $b\times t$. If the base is narrow, revenue is lower than expected. In Bangladesh the effective
@@ -207,6 +252,8 @@ revenue is correspondingly lower.
         before it: CD on imports; import VAT on imports plus CD; SD on imports plus CD plus import VAT.
   \item Customs revenue has fallen in Bangladesh because of export dependence on imported inputs, export-led
         growth and WTO commitments.
+  \item Import duties are assessed on the CIF value; when each duty is charged on a base that includes earlier duties,
+        tax cascades.
   \item VAT is levied on value addition; with input credits the total equals the rate times the final price.
         A sales tax without credits cascades.
   \item Tariff values truncate the VAT base and reduce revenue.

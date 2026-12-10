@@ -345,6 +345,11 @@ a:hover > .cover, .cover.lift:hover { transform: translateY(-10px) rotate(-1deg)
 .widget > .sharebar, .widget > .readout, .widget > .verdict { order: 4; }
 .widget > p, .widget > .fig-note { order: 5; }
 .wgi-tool .widget { display: block; }
+/* static figures rendered from the book's own drawings */
+.fig-static { background: #fff; border-radius: 10px; padding: 14px; text-align: center; }
+.fig-static img { max-width: 100%; height: auto; display: inline-block; }
+[data-theme="dark"] .fig-static { box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+
 .plot-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 .plot-box { position: relative; flex: 1 1 300px; max-width: 600px; width: 100%; margin: 0 auto; }
 .plot-box.small { max-width: 360px; }

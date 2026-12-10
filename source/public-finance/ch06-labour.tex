@@ -1,0 +1,256 @@
+% =====================================================================
+\chapter{Taxes and Labour Supply}\label{ch:labour}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item model the choice between consumption and leisure with a budget constraint and indifference curves;
+  \item derive the budget line from a time endowment and a wage rate;
+  \item show how an income tax changes the budget line;
+  \item decompose the effect of the tax on hours of work into substitution and income effects;
+  \item explain why the labour supply curve may slope upward or bend backward;
+  \item discuss the limitations of the basic model.
+\end{itemize}
+\end{objectives}
+
+Does a higher income tax make people work less? Intuition suggests yes: if each hour of work yields less take-home
+pay, work is less rewarding. But a higher tax also makes people poorer, and poorer people may work \emph{more} to
+maintain their living standards. Which effect wins is an empirical question, and the answer is central to the
+design of income taxes. This chapter develops the standard model.
+
+% ---------------------------------------------------------------------
+\section{The consumption--leisure choice}
+% ---------------------------------------------------------------------
+
+An individual divides her time between \textbf{work} and \textbf{leisure}. Work earns income, which buys
+consumption; leisure is enjoyed directly. The two ``goods'' are
+\begin{itemize}
+  \item \textbf{consumption} $C$, a composite of all goods bought with income, treated as the numeraire, so its price
+        is $P_C=1$;
+  \item \textbf{leisure} $L$, measured in hours.
+\end{itemize}
+
+What is the price of leisure? Every hour spent in leisure is an hour not worked, so it costs the wage that hour
+would have earned. The \textbf{price of leisure is the wage rate} $w$.
+
+\subsection{The budget constraint}
+
+Let the individual have $\overline{T}$ hours available for work or leisure. If she works $\overline{T}-L$ hours and has no other
+income,
+\[
+  C = w(\overline{T} - L) \qquad\Longleftrightarrow\qquad C + wL = w\overline{T} .
+\]
+This has exactly the form of an ordinary budget line, $P_1x_1+P_2x_2=m$, with consumption priced at one, leisure
+priced at $w$, and ``full income'' $m=w\overline{T}$---the income she would have if she worked every available hour.
+Because consumption is the numeraire, the vertical intercept is full income itself, and the slope is
+\[
+  \frac{\dd C}{\dd L} = -w .
+\]
+
+\begin{example}[Constructing the budget line]
+Suppose the individual has $\overline{T}=56$ hours a week available and earns $w=200$ taka an hour.
+\begin{itemize}
+  \item If she takes no leisure ($L=0$) she works 56 hours and can consume $C=56\times200=11{,}200$ taka.
+  \item If she takes all 56 hours as leisure, she consumes nothing.
+\end{itemize}
+The line through the points $(L,C)=(0,\ 11{,}200)$ and $(56,\ 0)$ can be found from the two-point formula
+\[
+  \frac{C-C_1}{C_1-C_2} = \frac{L-L_1}{L_1-L_2}
+  \;\Longrightarrow\;
+  \frac{C-11{,}200}{11{,}200-0} = \frac{L-0}{0-56}
+  \;\Longrightarrow\; C - 11{,}200 = -200L,
+\]
+so
+\[
+  C + 200L = 11{,}200, \qquad \frac{\dd C}{\dd L} = -200 .
+\]
+Each extra hour of leisure costs 200 taka of consumption: the wage.
+\end{example}
+
+\subsection{The optimal choice}
+
+The individual chooses the point on the budget line that reaches the highest indifference curve between
+consumption and leisure. At the optimum, the marginal rate of substitution between leisure and consumption equals the
+wage:
+\[
+  MRS_{L,C} = \frac{MU_L}{MU_C} = w .
+\]
+In Figure~\ref{fig:lab-budget} the optimum $E_1$ is at 30 hours of leisure, so she works $56-30=26$ hours and consumes
+$26\times200=5{,}200$ taka.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=9.5cm,height=7cm,xlabel={$L$},ylabel={Consumption $C$},xmin=0,xmax=68,ymin=0,ymax=13000,
+  xtick={30,56},ytick={5200,7840,11200},yticklabels={5{,}200,7{,}840,11{,}200},tick label style={font=\small},scaled y ticks=false]
+  \addplot[curveA,domain=0:56] {11200-200*x};
+  \addplot[curveA,dashed,domain=0:56] {7840-140*x};
+  \addplot[thick,wgigrey,domain=14:62,samples=100] {5200*(30/x)^(200*30/5200)};
+  \fill (axis cs:30,5200) circle (1.7pt) node[above right,font=\small] {$E_1$};
+  \draw[guide] (axis cs:30,0) -- (axis cs:30,5200) -- (axis cs:0,5200);
+  \draw[decorate,decoration={brace,amplitude=5pt,mirror},thick] (axis cs:30,-1300) -- (axis cs:56,-1300) node[midway,below=5pt,font=\scriptsize] {26 hours of work};
+  \node[font=\small,anchor=west,wgiblue] at (axis cs:22,10500) {before tax, slope $-200$};
+  \draw[-{Stealth},thin,wgiblue] (axis cs:22,10300) -- (axis cs:9,9400);
+  \node[font=\small,anchor=west,wgiblue,align=left] at (axis cs:2,1600) {after a 30\% tax,\\ slope $-140$};
+  \draw[-{Stealth},thin,wgiblue] (axis cs:12,2700) -- (axis cs:17,5440);
+  \node[font=\small,anchor=west] at (axis cs:62.3,2250) {$IC_1$};
+\end{axis}
+\end{tikzpicture}
+\caption{The consumption--leisure budget line before and after a 30\% income tax.}
+\label{fig:lab-budget}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{The effect of an income tax}
+% ---------------------------------------------------------------------
+
+\begin{example}[A 30\% income tax]
+Suppose the government imposes a 30\% tax on earnings. The after-tax wage is
+\[
+  w(1-\tau) = 200\times(1-0.30) = 140 \text{ taka per hour},
+\]
+and the budget line becomes
+\[
+  C + 140L = 140\times56 = 7{,}840 .
+\]
+The line pivots around the point $L=56$ (where no work is done and the tax has no effect); its vertical intercept
+falls from 11{,}200 to 7{,}840, and it becomes flatter.
+\end{example}
+
+A tax on earnings lowers the price of leisure, from $w$ to $w(1-\tau)$, and makes the worker poorer. These are the
+two familiar effects of a price change.
+
+\begin{itemize}
+  \item \textbf{Substitution effect.} Leisure is now cheaper relative to consumption: an hour of leisure costs only
+        140 taka of forgone consumption instead of 200. The worker substitutes towards leisure and \emph{works less}.
+  \item \textbf{Income effect.} The worker is poorer. If leisure is a normal good, she consumes less of it and
+        \emph{works more}.
+\end{itemize}
+
+The total effect on hours worked depends on which is larger.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=11cm,height=6.5cm,xlabel={Leisure $L$},ylabel={$C$},xmin=0,xmax=62,ymin=0,ymax=12500,
+  title={\small Upper panel: $|SE|>|IE|$, hours fall},scaled y ticks=false]
+  % Cobb-Douglas with leisure share a - not, use CES via explicit points
+  \addplot[curveA,domain=0:56] {11200-200*x};
+  \addplot[curveA,domain=0:56] {7840-140*x};
+  \addplot[curveA,dashed,thin,domain=0:56] {9520-140*x};
+  \fill (axis cs:30,5200) circle (1.5pt) node[above right,font=\small] {$E_{BT}$};
+  \fill (axis cs:36,4480) circle (1.5pt) node[below left,font=\small] {$E_S$};
+  \fill (axis cs:33,3220) circle (1.5pt) node[below left,font=\small] {$E_{AT}$};
+  \draw[guide] (axis cs:30,0) -- (axis cs:30,5200);
+  \draw[guide] (axis cs:36,0) -- (axis cs:36,4480);
+  \draw[guide] (axis cs:33,0) -- (axis cs:33,3220);
+  \node[below,font=\scriptsize] at (axis cs:28,0) {$L_1$};
+  \node[below,font=\scriptsize] at (axis cs:33,0) {$L_2$};
+  \node[below,font=\scriptsize] at (axis cs:37.5,0) {$L_S$};
+\end{axis}
+\end{tikzpicture}\\[3mm]
+\begin{tikzpicture}
+\begin{axis}[econ,width=11cm,height=6.5cm,xlabel={Leisure $L$},ylabel={$C$},xmin=0,xmax=62,ymin=0,ymax=12500,
+  title={\small Lower panel: $|IE|>|SE|$, hours rise},scaled y ticks=false]
+  \addplot[curveA,domain=0:56] {11200-200*x};
+  \addplot[curveA,domain=0:56] {7840-140*x};
+  \addplot[curveA,dashed,thin,domain=0:56] {9100-140*x};
+  \fill (axis cs:30,5200) circle (1.5pt) node[above left,font=\small] {$E_{BT}$};
+  \fill (axis cs:33,4480) circle (1.5pt) node[right,font=\small] {$E_S$};
+  \fill (axis cs:26,4200) circle (1.5pt) node[below left,font=\small] {$E_{AT}$};
+  \draw[guide] (axis cs:30,0) -- (axis cs:30,5200);
+  \draw[guide] (axis cs:33,0) -- (axis cs:33,4480);
+  \draw[guide] (axis cs:26,0) -- (axis cs:26,4200);
+  \node[below,font=\scriptsize] at (axis cs:24.5,0) {$L_2$};
+  \node[below,font=\scriptsize] at (axis cs:30,0) {$L_1$};
+  \node[below,font=\scriptsize] at (axis cs:34.5,0) {$L_S$};
+\end{axis}
+\end{tikzpicture}
+\caption{Decomposing the effect of a 30\% tax. $E_{BT}$: before tax; $E_S$: the hypothetical point with the new
+(lower) price of leisure and the original utility (dashed line); $E_{AT}$: after tax. The move $L_1\to L_S$ is the
+substitution effect and $L_S\to L_2$ the income effect.}
+\label{fig:lab-decomp}
+\end{figure}
+
+\paragraph{Upper panel: the substitution effect dominates.} Leisure rises from $L_1$ to $L_2$ overall: the worker supplies
+\emph{fewer} hours after the tax. A lower net wage leads to less work, so the labour supply curve slopes
+\textbf{upward}.
+
+\paragraph{Lower panel: the income effect dominates.} Leisure falls from $L_1$ to $L_2$: the worker supplies \emph{more}
+hours after the tax. A lower net wage leads to more work, so over this range the labour supply curve slopes
+\textbf{downward}---it is \emph{backward-bending}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=7.5cm,height=6cm,xlabel={Hours of work},ylabel={Wage $w$},xmin=0,xmax=10,ymin=0,ymax=10]
+  \addplot[curveA,domain=0:1,samples=80] ({2+5*x - 4.2*x^2},{1+8.5*x});
+  \node[font=\small,anchor=west] at (axis cs:3.4,4.6) {upward-sloping};
+  \node[font=\small,anchor=west] at (axis cs:3.6,8.2) {backward-bending};
+  \node[font=\small,anchor=south] at (axis cs:2.8,9.5) {$L_S$};
+\end{axis}
+\end{tikzpicture}
+\caption{A labour supply curve that slopes upward at low wages (substitution effect dominates) and bends backward at
+high wages (income effect dominates).}
+\label{fig:lab-supply}
+\end{figure}
+
+\begin{keyresult}[Taxes and hours of work]
+\begin{itemize}
+  \item $|SE|>|IE|$: a tax on earnings \emph{reduces} hours worked; labour supply slopes upward.
+  \item $|IE|>|SE|$: a tax on earnings \emph{increases} hours worked; labour supply bends backward.
+\end{itemize}
+Theory alone cannot sign the effect of taxes on labour supply; it must be estimated.
+\end{keyresult}
+
+\begin{intuition}[Who responds?]
+Empirical studies generally find that the hours of primary earners respond little to taxes, while the participation
+and hours of second earners---often women in households where the husband is the main earner---respond much more.
+For the latter, the substitution effect is strong because they have good alternative uses of time, such as home
+production and child care. The efficiency cost of taxing earnings therefore depends heavily on \emph{whose} earnings
+are taxed.
+\end{intuition}
+
+% ---------------------------------------------------------------------
+\section{Limitations of the basic model}
+% ---------------------------------------------------------------------
+
+The consumption--leisure model is a powerful starting point, but its assumptions are strong.
+\begin{enumerate}
+  \item \textbf{Hours are not freely chosen.} Many jobs offer a fixed working week; workers adjust on other margins,
+        such as whether to work at all, overtime, or a second job.
+  \item \textbf{Effort and quality matter, not only hours.} Taxes can affect how hard people work, the occupation
+        they choose and their investment in skills.
+  \item \textbf{Reported versus actual income.} High tax rates may change reported taxable income through avoidance
+        and evasion even when actual work does not change (Chapter~\ref{ch:evasion}).
+  \item \textbf{Informal work.} In economies with a large informal sector, such as Bangladesh, a tax on formal
+        earnings may shift work into the informal sector rather than reduce total work.
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\begin{summarybox}
+\begin{itemize}
+  \item With consumption as numeraire, the price of leisure is the wage; the budget line is $C+wL=w\overline{T}$ with
+        slope $-w$.
+  \item With 56 hours at 200 taka, full income is 11{,}200; a 30\% tax lowers the net wage to 140 and pivots the line
+        to $C+140L=7{,}840$.
+  \item A tax on earnings has a substitution effect (work less) and an income effect (work more).
+  \item If the substitution effect dominates, labour supply slopes upward; if the income effect dominates, it bends
+        backward.
+  \item Responses differ across groups and along margins other than hours.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item Why is the price of leisure equal to the wage? What is the advantage of treating consumption as the numeraire?
+  \item A worker has 60 hours a week and earns 150 taka an hour. Write her budget line. How does it change with a 20\%
+        tax on earnings?
+  \item Using indifference curves, show the substitution and income effects of a tax on earnings when (a) the
+        substitution effect dominates, (b) the income effect dominates.
+  \item Explain why the labour supply curve may be backward-bending.
+  \item Why might second earners respond more to taxes than primary earners?
+  \item List the main limitations of the consumption--leisure model.
+\end{enumerate}
+\end{exercises}

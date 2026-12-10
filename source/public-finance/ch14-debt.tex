@@ -5,11 +5,11 @@
 \begin{objectives}
 After studying this chapter you should be able to:
 \begin{itemize}
-  \item derive the debt-dynamics equation for the debt-to-GDP ratio;
+  \item derive the \mbox{debt-dynamics} equation for the debt-to-GDP ratio;
   \item solve the equation as a first-order difference equation (complementary, particular, general and
         definite solutions);
   \item state the condition for stable debt dynamics and interpret it;
-  \item construct and solve the debt-dynamics equation for a numerical economy.
+  \item construct and solve the \mbox{debt-dynamics} equation for a numerical economy.
 \end{itemize}
 \end{objectives}
 
@@ -35,7 +35,7 @@ Fiscal deficit $\longrightarrow$ Government borrowing $\longrightarrow$ Public d
 and the debt dynamics may turn out to be \emph{stable} or \emph{unstable}.
 
 % ---------------------------------------------------------------------
-\section{The debt-dynamics equation}
+\section{The \mbox{debt-dynamics} equation}
 % ---------------------------------------------------------------------
 
 Assume that government debt has a maturity of one year: bonds bought this year are repaid, with interest, at
@@ -65,19 +65,19 @@ Let nominal GDP grow at rate $n$: $Y^N_t = Y^N_{t-1}(1+n)$, so that
 \]
 Writing $b_t\equiv B_t/Y^N_t$ for the debt ratio and $d_t\equiv D_t/Y^N_t$ for the primary deficit ratio:
 
-\begin{keyresult}[The debt-dynamics equation]
+\begin{keyresult}[The \mbox{debt-dynamics} equation]
 \begin{equation}\label{eq:debt-dyn}
   b_t = d_t + \left(\frac{1+i}{1+n}\right) b_{t-1} .
 \end{equation}
 The debt-to-GDP ratio evolves over time depending on nominal GDP growth $n$, the interest rate $i$ and the
-primary deficit $d_t$. The coefficient $\frac{1+i}{1+n}$ is the slope of the debt-dynamics equation.
+primary deficit $d_t$. The coefficient $(1+i)/(1+n)$ is the slope of the \mbox{debt-dynamics} equation.
 \end{keyresult}
 
 % ---------------------------------------------------------------------
-\section{Solving the debt-dynamics equation}
+\section{Solving the \mbox{debt-dynamics} equation}
 % ---------------------------------------------------------------------
 
-Take the primary deficit ratio as a positive constant, $d_t = d>0$, and note that $\frac{1+i}{1+n}$ is also a
+Take the primary deficit ratio as a positive constant, $d_t = d>0$, and note that $(1+i)/(1+n)$ is also a
 constant. Since $b_t$ depends on its own previous value, \eqref{eq:debt-dyn} is a \textbf{first-order
 difference equation}. Shifting it forward one period and writing
 \[
@@ -113,13 +113,13 @@ where $A$ is an arbitrary constant.
 
 \subsection{The particular (steady-state) solution}
 
-In the steady state the debt ratio is constant: $b_{t+1} = b_t = \bar b$. Then
+In the steady state the debt ratio is constant: $b_{t+1} = b_t = \overline{b}$. Then
 \[
-  \bar b = a\bar b + d \;\Longrightarrow\; \bar b(1-a) = d \;\Longrightarrow\; \bar b = \frac{d}{1-a}, \qquad a\neq1 .
+  \overline{b} = a\overline{b} + d \;\Longrightarrow\; \overline{b}(1-a) = d \;\Longrightarrow\; \overline{b} = \frac{d}{1-a}, \qquad a\neq1 .
 \]
-Substituting $a=\frac{1+i}{1+n}$,
+Substituting $a=(1+i)/(1+n)$,
 \begin{equation}\label{eq:debt-ss}
-  \bar b = \frac{d}{1-\frac{1+i}{1+n}} = \frac{d}{\frac{n-i}{1+n}} = \frac{d\,(1+n)}{n-i} .
+  \overline{b} = \frac{d}{1-\frac{1+i}{1+n}} = \frac{d}{\frac{n-i}{1+n}} = \frac{d\,(1+n)}{n-i} .
 \end{equation}
 
 \subsection{The general and definite solutions}
@@ -136,7 +136,7 @@ To find $A$, use the initial debt ratio at $t=0$:
 \begin{keyresult}[The complete solution]
 \begin{equation}\label{eq:debt-sol}
   b_t = \left[b_0 - \frac{d}{1-a}\right]a^t + \frac{d}{1-a},
-  \qquad a = \frac{1+i}{1+n}, \qquad \bar b = \frac{d}{1-a} = \frac{d(1+n)}{n-i}.
+  \qquad a = \frac{1+i}{1+n}, \qquad \overline{b} = \frac{d}{1-a} = \frac{d(1+n)}{n-i}.
 \end{equation}
 \end{keyresult}
 
@@ -144,14 +144,14 @@ To find $A$, use the initial debt ratio at $t=0$:
 \section{Stability and fiscal sustainability}
 % ---------------------------------------------------------------------
 
-Fiscal sustainability depends on the debt-dynamics equation, and in particular on the value of
+Fiscal sustainability depends on the \mbox{debt-dynamics} equation, and in particular on the value of
 $a^t = \left(\frac{1+i}{1+n}\right)^t$, which determines whether the debt dynamics are stable.
 
 \begin{keyresult}[Stability condition]
 \begin{itemize}
   \item If $|a|<1$, i.e.\ $i<n$ (the cost of borrowing is below the growth rate of the economy), then
         $a^t\to0$ as $t\to\infty$. The deviation of debt from its steady state dies out and $b_t$ converges to
-        $\bar b$: \textbf{stable debt dynamics} (a convergent solution).
+        $\overline{b}$: \textbf{stable debt dynamics} (a convergent solution).
   \item If $|a|>1$, i.e.\ $i>n$, then $a^t\to\infty$. With a persistent primary deficit the debt ratio grows
         without limit: \textbf{unstable debt dynamics} (a divergent solution). Debt rises so fast that it cannot
         be repaid.
@@ -164,7 +164,7 @@ than the interest rate on its debt, a constant primary deficit leads the debt ra
 When the interest rate exceeds growth, the debt ratio snowballs unless the government runs primary surpluses.
 \end{intuition}
 
-\begin{example}[Constructing and solving the debt-dynamics equation]
+\begin{example}[Constructing and solving the \mbox{debt-dynamics} equation]
 An economy has the following fiscal indicators:
 
 \begin{center}
@@ -180,7 +180,7 @@ Initial debt-to-GDP ratio ($b_0$) & 40\%\\
 \end{tabular}
 \end{center}
 
-Construct the debt-dynamics equation. Will the debt dynamics satisfy the stability condition?
+Construct the \mbox{debt-dynamics} equation. Will the debt dynamics satisfy the stability condition?
 
 \paragraph{Step 1: primary deficit.} The overall balance is $10-15=-5\%$ of GDP, of which interest is 2\%. The
 primary balance is $(T-G)+\text{interest} = (10-15)+2=-3\%$, so the primary deficit is $d=0.03$.
@@ -195,7 +195,7 @@ $Ak^t(k-0.9732)=0$, so $k=0.9732$ and $b_c = A(0.9732)^t$.
 
 \paragraph{Step 4: steady state.}
 \[
-  \bar b = \frac{d(1+n)}{n-i} = \frac{0.03\times1.12}{0.12-0.09} = 1.12 ,
+  \overline{b} = \frac{d(1+n)}{n-i} = \frac{0.03\times1.12}{0.12-0.09} = 1.12 ,
 \]
 i.e.\ a debt ratio of 112\% of GDP.
 
@@ -204,7 +204,7 @@ i.e.\ a debt ratio of 112\% of GDP.
   b_t = 1.12 - 0.72\,(0.9732)^t .
 \]
 
-\paragraph{Interpretation.} Since $a=\frac{1+i}{1+n}\approx0.973<1$ (that is, $n>i$), the debt dynamics are
+\paragraph{Interpretation.} Since $a=(1+i)/(1+n)\approx0.973<1$ (that is, $n>i$), the debt dynamics are
 stable. Starting from 40\%, the debt ratio rises---but at a diminishing rate---and converges to its steady-state
 value of 112\% of GDP as $t\to\infty$:
 
@@ -231,7 +231,7 @@ requires lenders to remain willing to finance the deficit at 9\%.
   \addplot[very thick,wgigold] {-1.09+1.49*1.027523^x};
   \addplot[densely dashed,gray,domain=0:60] {1.12};
   \legend{Stable: $i=9\%$, $n=12\%$,Unstable: $i=12\%$, $n=9\%$}
-  \node[font=\scriptsize,anchor=south east] at (axis cs:60,1.12) {$\bar b=1.12$};
+  \node[font=\scriptsize,anchor=south east] at (axis cs:60,1.12) {$\overline{b}=1.12$};
 \end{axis}
 \end{tikzpicture}
 \caption{Debt dynamics with a primary deficit of 3\% of GDP and initial debt of 40\% of GDP. When $n>i$ the debt
@@ -241,22 +241,22 @@ ratio converges; when $i>n$ it explodes.}
 
 For comparison, Figure~\ref{fig:debt-paths} also shows the same economy with the interest rate and growth rate
 reversed ($i=12\%$, $n=9\%$). Now $a=1.12/1.09\approx1.028>1$; the formula would give a negative ``steady state''
-($\bar b=-1.09$), which the economy can never reach, and the debt ratio grows without limit.
+($\overline{b}=-1.09$), which the economy can never reach, and the debt ratio grows without limit.
 
 % ---------------------------------------------------------------------
 \begin{summarybox}
 \begin{itemize}
   \item With one-year debt, $B_t = (1+i)B_{t-1}+D_t$; as a share of GDP, $b_t = d_t + \frac{1+i}{1+n}b_{t-1}$.
   \item The equation is a first-order difference equation with solution
-        $b_t = \big[b_0 - \frac{d}{1-a}\big]a^t + \frac{d}{1-a}$, where $a=\frac{1+i}{1+n}$.
-  \item The steady-state debt ratio is $\bar b = \frac{d(1+n)}{n-i}$.
+        $b_t = \big[b_0 - \frac{d}{1-a}\big]a^t + \frac{d}{1-a}$, where $a=(1+i)/(1+n)$.
+  \item The steady-state debt ratio is $\overline{b} = \frac{d(1+n)}{n-i}$.
   \item Debt dynamics are stable if $i<n$ and unstable if $i>n$.
 \end{itemize}
 \end{summarybox}
 
 \begin{exercises}
 \begin{enumerate}
-  \item Derive the debt-dynamics equation for the debt-to-GDP ratio from $B_t = B_{t-1}(1+i)+D_t$.
+  \item Derive the \mbox{debt-dynamics} equation for the debt-to-GDP ratio from $B_t = B_{t-1}(1+i)+D_t$.
   \item Solve $b_{t+1} - ab_t = d$, deriving the complementary, particular, general and definite solutions.
   \item For each equation below, find the steady state (if any) and state whether the debt dynamics are stable:
         \begin{enumerate}[label=(\alph*)]

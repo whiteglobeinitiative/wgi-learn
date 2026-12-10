@@ -1,7 +1,9 @@
+\input{glyphtounicode}\pdfgentounicode=1
+\RequirePackage{cmap}
 \documentclass[11pt,twoside,openright]{book}
 \input{preamble}
 \hypersetup{pdftitle={Public Finance: Theory and Policy},
-            pdfauthor={Biplob Kumar Nandi; typeset by Atikur Rahman}}
+            pdfauthor={Biplob Kumar Nandi and Gazi Quamrul Hasan; prepared by Atikur Rahman and Anisur Rahman}}
 
 \begin{document}
 \frontmatter
@@ -10,18 +12,26 @@
 \mainmatter
 \part{Foundations}
 \input{ch01-intro}
-\part{The Theory of Taxation}
-\input{ch02-incidence}
-\input{ch03-efficiency}
-\input{ch04-pit}
-\input{ch05-cit}
-\input{ch06-evasion}
+\input{ch02-tools}
+\part{Taxation: Incidence and Efficiency}
+\input{ch03-incidence}
+\input{ch04-efficiency}
+\input{ch05-optimal}
+\part{Taxes and Economic Behaviour}
+\input{ch06-labour}
 \input{ch07-saving}
-\input{ch08-indirect}
-\input{ch09-reform}
+\input{ch08-cit}
+\part{The Tax System}
+\input{ch09-pit}
+\input{ch10-indirect}
+\input{ch11-evasion}
+\input{ch12-reform}
 \part{Budget Deficits and Public Debt}
-\input{ch10-deficit}
-\input{ch11-debt}
+\input{ch13-deficit}
+\input{ch14-debt}
+
+\appendix
+\input{appA-math}
 
 \backmatter
 \input{back}

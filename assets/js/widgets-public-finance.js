@@ -4,7 +4,7 @@
   "use strict";
   var P = window.WGIPlot, f2 = function (v) { return P.fmt(v, 2); }, f1 = function (v) { return P.fmt(v, 1); }, f0 = function (v) { return P.fmt(v, 0); };
   var pct = function (v, d) { return P.fmt(v * 100, d === undefined ? 1 : d) + "%"; };
-  var taka = function (v) { return "Tk " + Math.round(v).toLocaleString("en-IN"); };
+  var taka = function (v) { return "Tk " + Math.round(v).toLocaleString("en-US"); };
   var W = window.WGI_WIDGETS = window.WGI_WIDGETS || {};
   function div(parent, cls, html) { var d = document.createElement("div"); if (cls) d.className = cls; if (html) d.innerHTML = html; parent.appendChild(d); return d; }
   function badge(el) { div(el, "fig-badge", "Interactive"); }
@@ -171,7 +171,7 @@
       var net = Math.max(0, st.tax - rebate) - v.source, burden = Math.max(0, st.tax - rebate);
       var t = '<table class="calc-table"><thead><tr><th>Slab of taxable income</th><th>Rate</th><th>Income in slab</th><th>Tax</th></tr></thead><tbody>';
       st.rows.forEach(function (r) {
-        t += "<tr><td>" + (r.hi === null ? "Above Tk " + r.lo.toLocaleString("en-IN") : "Tk " + r.lo.toLocaleString("en-IN") + " – " + r.hi.toLocaleString("en-IN")) + "</td><td>" + (r.rate * 100) + "%</td><td>" + taka(r.amt) + "</td><td>" + taka(r.tax) + "</td></tr>";
+        t += "<tr><td>" + (r.hi === null ? "Above Tk " + r.lo.toLocaleString("en-US") : "Tk " + r.lo.toLocaleString("en-US") + " – " + r.hi.toLocaleString("en-US")) + "</td><td>" + (r.rate * 100) + "%</td><td>" + taka(r.amt) + "</td><td>" + taka(r.tax) + "</td></tr>";
       });
       t += '<tr class="total"><td>Gross tax liability</td><td></td><td>' + taka(taxable) + "</td><td>" + taka(st.tax) + "</td></tr></tbody></table>";
       res.innerHTML = t;
@@ -309,7 +309,7 @@
     var ctl = P.controls(el, [{ id: "cost", label: "\\text{Cost (Tk)}", min: 50000, max: 500000, step: 10000, value: 100000, fmt: taka },
       { id: "r", label: "\\text{Interest rate } r\\ (\\%)", min: 0, max: 25, step: 0.5, value: 10, dec: 1 },
       { id: "L", label: "\\text{Tax life (years)}", min: 1, max: 20, step: 1, value: 10, dec: 0 }], draw);
-    P.presets(el, [{ label: "10-year life (Example 5.1)", values: { L: 10, r: 10, cost: 100000 } }, { label: "5-year life", values: { L: 5, r: 10, cost: 100000 } }], ctl.set);
+    P.presets(el, [{ label: "10-year life (Worked example 8.1)", values: { L: 10, r: 10, cost: 100000 } }, { label: "5-year life", values: { L: 5, r: 10, cost: 100000 } }], ctl.set);
     draw(ctl.values);
   };
 
@@ -483,7 +483,7 @@
       { id: "n", label: "\\text{Nominal GDP growth } n\\ (\\%)", min: 0, max: 20, step: 0.25, value: 12 },
       { id: "d", label: "\\text{Primary deficit } d\\ (\\%\\ \\text{GDP})", min: -3, max: 8, step: 0.25, value: 3 },
       { id: "b0", label: "\\text{Initial debt } b_0\\ (\\%\\ \\text{GDP})", min: 0, max: 150, step: 1, value: 40, dec: 0 }], draw);
-    P.presets(el, [{ label: "Worked example 11.1 (stable)", values: { i: 9, n: 12, d: 3, b0: 40 } }, { label: "Reverse: i = 12%, n = 9% (unstable)", values: { i: 12, n: 9, d: 3, b0: 40 } },
+    P.presets(el, [{ label: "Worked example 14.1 (stable)", values: { i: 9, n: 12, d: 3, b0: 40 } }, { label: "Reverse: i = 12%, n = 9% (unstable)", values: { i: 12, n: 9, d: 3, b0: 40 } },
       { label: "Primary surplus with i > n", values: { i: 12, n: 9, d: -2, b0: 60 } }], ctl.set);
     draw(ctl.values);
   };

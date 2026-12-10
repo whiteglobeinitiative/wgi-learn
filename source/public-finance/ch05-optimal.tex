@@ -1,0 +1,331 @@
+% =====================================================================
+\chapter{Optimal Taxation}\label{ch:optimal}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item set up and solve the Ramsey problem of optimal commodity taxation;
+  \item interpret the Lagrange multiplier as the marginal cost of public funds;
+  \item derive the inverse elasticity rule and discuss its conflict with equity;
+  \item apply optimal commodity tax reasoning to food taxes and subsidies;
+  \item derive the optimal income tax under a utilitarian social welfare function;
+  \item explain the Laffer curve.
+\end{itemize}
+\end{objectives}
+
+Chapter~\ref{ch:efficiency} showed that distorting taxes have efficiency costs, and that lump-sum taxes, which
+would avoid them, are rarely feasible. Governments must therefore raise revenue from a set of distorting taxes. The
+theory of \textbf{optimal taxation} asks how to design those taxes so that the required revenue is raised at the
+lowest cost to society. The classic framework is due to Frank Ramsey (1927).
+
+% ---------------------------------------------------------------------
+\section{Optimal commodity taxation: the Ramsey rule}
+% ---------------------------------------------------------------------
+
+Recall that a direct tax is paid by the taxpayer directly to the government (for example, income tax or corporate
+tax), while an indirect tax is collected by an agent who deposits it in the government account (for example, VAT or
+supplementary duty). We begin with indirect taxes on commodities.
+
+\subsection{The problem}
+
+\begin{definition}[Optimal tax rates]
+The \textbf{optimal tax rates} are the rates at which the total inefficiency due to taxation is minimised,
+subject to the government collecting a given amount of revenue.
+\end{definition}
+
+Suppose the government taxes $n$ commodities, $i=1,2,\dots,n$, at rates $t_1,\dots,t_n$, and must raise total
+revenue $R$. The problem is
+\[
+  \min_{t_1,\dots,t_n}\;\sum_{i=1}^{n} DWL_i
+  \qquad\text{subject to}\qquad R_1 + R_2 + \cdots + R_n = R .
+\]
+
+\paragraph{Solution.} The Lagrangian is
+\begin{equation}\label{eq:eff-lag}
+  \mathcal{L} = \big(DWL_1 + DWL_2 + \cdots + DWL_n\big) + \lambda\big(R - R_1 - R_2 - \cdots - R_n\big).
+\end{equation}
+The first-order condition for $t_1$ is
+\[
+  \frac{\partial\mathcal{L}}{\partial t_1} = \frac{\partial DWL_1}{\partial t_1} - \lambda\frac{\partial R_1}{\partial t_1} = 0
+  \;\Longrightarrow\; MDWL_1 - \lambda MR_1 = 0
+  \;\Longrightarrow\; \lambda = \frac{MDWL_1}{MR_1},
+\]
+where $MDWL_1$ is the marginal deadweight loss and $MR_1$ the marginal revenue from taxing good 1. The same
+condition holds for every commodity.
+
+\begin{keyresult}[The Ramsey rule]
+\begin{equation}\label{eq:eff-ramsey}
+  \frac{MDWL_1}{MR_1} = \frac{MDWL_2}{MR_2} = \cdots = \frac{MDWL_n}{MR_n} = \lambda .
+\end{equation}
+At the optimum, the marginal deadweight loss per taka of marginal revenue must be the same for all taxed
+commodities. $\lambda$ measures the efficiency cost of raising one more unit of revenue.
+\end{keyresult}
+
+\begin{intuition}
+If the ratio were higher for good 1 than for good 2, the government could lower $t_1$ slightly and raise $t_2$
+to collect the same revenue with a smaller total deadweight loss. Only when the ratios are equal is no such
+gain possible.
+\end{intuition}
+
+
+\begin{intuition}[What $\lambda$ measures]
+Differentiating the Lagrangian with respect to the revenue requirement $R$ shows that $\lambda=\partial(\sum DWL)/\partial R$:
+the increase in total deadweight loss when the government must raise one more taka. It is the \emph{marginal
+efficiency cost of public funds}. If $\lambda=0.2$, the last taka of revenue costs society 1.20 taka in total.
+\end{intuition}
+
+\begin{example}[Re-balancing two taxes]
+Suppose at current rates the marginal deadweight loss per taka of revenue is 0.30 on good 1 and 0.10 on good 2.
+Lowering $t_1$ enough to lose one taka of revenue saves 0.30 of deadweight loss; raising $t_2$ to recover that taka
+costs only 0.10. Total revenue is unchanged and total deadweight loss falls by 0.20. The government should keep
+shifting the burden from good 1 to good 2 until the two ratios are equal.
+\end{example}
+
+\subsection{The inverse elasticity rule}
+
+Normalise $P=1$ and assume perfectly elastic supply ($\varepsilon_S\to\infty$), so that consumers bear the
+tax. The deadweight loss \eqref{eq:eff-dwl} is
+\[
+  DWL = -\frac12\,\frac{\varepsilon_D\,\varepsilon_S}{\varepsilon_S-\varepsilon_D}\,t^2Q ,
+\]
+and as $\varepsilon_S\to\infty$ it becomes
+\[
+  DWL = -\frac12\,\varepsilon_D\,t^2 Q .
+\]
+The marginal deadweight loss is
+\[
+  MDWL = \frac{\partial DWL}{\partial t} = -\frac12\times2t\times\varepsilon_D Q = -\varepsilon_D\,t\,Q .
+\]
+Revenue is $R = Q\times t$, where $Q$ is the tax base and $t$ the rate; ignoring the second-order change in
+the base, marginal revenue is $MR = \partial R/\partial t = Q$. Using the first-order condition,
+\[
+  \frac{MDWL}{MR} = \lambda
+  \;\Longrightarrow\; \frac{-\varepsilon_D\,t\,Q}{Q} = \lambda
+  \;\Longrightarrow\;
+\]
+\begin{keyresult}[Inverse elasticity rule]
+\begin{equation}\label{eq:eff-ier}
+  t_i^* = -\frac{\lambda}{\varepsilon_{D,i}} = \frac{\lambda}{|\varepsilon_{D,i}|} .
+\end{equation}
+Optimal commodity tax rates are inversely proportional to the elasticity of demand.
+\end{keyresult}
+
+\paragraph{Implications.}
+\begin{itemize}
+  \item \textbf{Case 1: perfectly inelastic demand ($\varepsilon_D=0$).} $t^* = \lambda/0\to\infty$: since the
+        tax causes no distortion, efficiency alone would justify taxing the good very heavily.
+  \item \textbf{Case 2: inelastic demand ($0<|\varepsilon_D|<1$).} Maintaining the Ramsey condition, the
+        government must impose higher taxes on goods with inelastic demand.
+\end{itemize}
+
+\begin{policybox}[Efficiency versus equity]
+The Ramsey rule does not satisfy the requirement of \emph{tax equity}. Goods with inelastic demand are
+typically necessities---food, fuel, basic medicines---on which low-income households spend a large share of
+their budgets. Imposing higher taxes on them makes the burden on lower-income groups heavier than on
+higher-income groups. From a public finance perspective this is a serious weakness, because fiscal policy
+must give priority to equity (redistribution) and not to efficiency alone. In practice, governments temper the
+Ramsey rule: necessities are often exempted or taxed at low rates, while luxuries face high rates.
+\end{policybox}
+
+% ---------------------------------------------------------------------
+
+\subsection{An application: food taxes and subsidies in Pakistan}
+
+\begin{example}[Re-designing food taxes and subsidies]
+Angus Deaton applied this reasoning to food prices in Pakistan. Estimated price elasticities showed that the demand
+for \emph{wheat}, the staple of poor households, was relatively inelastic, while the demands for \emph{rice} and
+\emph{edible oil} were more elastic. The government subsidised wheat and rice and taxed edible oil.
+
+Efficiency and equity pointed in the same direction for rice. Rice was consumed disproportionately by better-off
+households and its demand was elastic, so its subsidy was both costly (large behavioural response) and poorly
+targeted. Deaton's analysis suggested:
+\begin{itemize}
+  \item \textbf{remove the rice subsidy};
+  \item use the savings to \textbf{increase the wheat subsidy}, which reaches the poor and causes little
+        distortion because wheat demand is inelastic; and
+  \item \textbf{reduce the tax on edible oil}, whose elastic demand made the tax relatively distorting.
+\end{itemize}
+\end{example}
+
+The lesson is that optimal tax design needs data: elasticities and the distribution of consumption across income
+groups determine which goods should bear taxes and which should receive subsidies.
+
+% ---------------------------------------------------------------------
+\section{Optimal income taxation}
+% ---------------------------------------------------------------------
+
+How should personal income tax (PIT) rates be set across income groups? The same approach can be applied to the
+income tax: choose the tax rates on different income groups to maximise social welfare, subject to raising the
+required revenue.
+
+\begin{assumption}[Utilitarian model of income taxation]
+\begin{enumerate}
+  \item There are $n$ people (or income groups) in society.
+  \item Each has a utility function $u_1,u_2,\dots,u_n$, and preferences are identical.
+  \item Total income is fixed: taxes do not change how much people earn.
+  \item Utility is a function of income, $u=f(y)$, with $MU = \frac{\partial u}{\partial y}>0$ and
+        $\frac{\partial MU}{\partial y}<0$: utility increases at a decreasing rate.
+\end{enumerate}
+\end{assumption}
+
+The government's objective is a \textbf{utilitarian social welfare function} (SWF), the sum of individual utilities. It solves
+\[
+  \max\; V = \sum_{i=1}^{n} u_i = u_1 + u_2 + \cdots + u_n
+  \qquad\text{subject to}\qquad R_1 + R_2 + \cdots + R_n = R .
+\]
+
+\paragraph{Solution.} Write the Lagrangian with the revenue constraint as $\sum R_i - R = 0$:
+\begin{equation}\label{eq:pit-lag}
+  \mathcal{L} = \big[u_1 + u_2 + \cdots + u_n\big] + \lambda\big[R_1 + R_2 + \cdots + R_n - R\big].
+\end{equation}
+Only group 1's utility and revenue depend on $t_1$, the tax rate on the first income group, so
+\[
+  \frac{\partial\mathcal{L}}{\partial t_1} = \frac{\partial u_1}{\partial t_1} + \lambda\frac{\partial R_1}{\partial t_1} = 0 .
+\]
+Raising $t_1$ lowers group 1's utility, so $\partial u_1/\partial t_1 = -MU_1$, where $MU_1>0$ is the marginal utility
+lost by group 1 when its tax rises; and $\partial R_1/\partial t_1 = MR_1>0$ is the marginal revenue collected from
+group 1. Hence
+\[
+  -MU_1 + \lambda MR_1 = 0
+  \;\Longrightarrow\; \lambda = \frac{MU_1}{MR_1} > 0 ,
+\]
+where $\lambda$ is the utility cost of raising one more taka of revenue. The same holds for every group.
+
+\begin{keyresult}[Optimal income tax rule]
+\begin{equation}\label{eq:pit-ramsey}
+  \frac{MU_1}{MR_1} = \frac{MU_2}{MR_2} = \cdots = \frac{MU_n}{MR_n} = \lambda .
+\end{equation}
+The PIT rates are optimal when the ratio of marginal utility (sacrificed) to marginal revenue (collected) is
+the same across all income groups.
+\end{keyresult}
+
+\subsection{Does the optimal income tax satisfy equity?}
+
+Because marginal utility of income diminishes, an extra taka taken from a poor household costs more utility
+than an extra taka taken from a rich household. Figure~\ref{fig:pit-ramsey} plots the ratio $MU/MR$ for a poor
+and a rich group against the tax rate. The ratio is higher for the poor at every rate. To equalise the
+ratios at the common level $\lambda$, the poor must face a lower rate (10\% in the figure) than the rich
+(15\%).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=8.5cm,height=6.2cm,xlabel={PIT rate},ylabel={$MU/MR$},domain=0:25,xmin=0,xmax=26,ymin=0,ymax=10]
+  \addplot[curveA] {2+0.02*x^2};
+  \addplot[curveB,domain=0:24] {0.5+0.015556*x^2};
+  \draw[guide] (axis cs:0,4) -- (axis cs:22,4);
+  \draw[guide] (axis cs:10,0) -- (axis cs:10,4);
+  \draw[guide] (axis cs:15,0) -- (axis cs:15,4);
+  \fill (axis cs:10,4) circle (1.5pt);
+  \fill (axis cs:15,4) circle (1.5pt);
+  \node[left,font=\small] at (axis cs:0,4) {$\lambda$};
+  \node[below,font=\small] at (axis cs:10,0) {10\%};
+  \node[below,font=\small] at (axis cs:15,0) {15\%};
+  \node[wgiblue,font=\small,anchor=west] at (axis cs:20,10) {Poor};
+  \node[wgigold!80!black,font=\small,anchor=west] at (axis cs:24,9.4) {Rich};
+\end{axis}
+\end{tikzpicture}
+\caption{The optimal income tax: equalising $MU/MR$ across groups requires a lower rate for the poor than for the rich
+(illustrative).}
+\label{fig:pit-ramsey}
+\end{figure}
+
+\begin{intuition}
+Unlike the Ramsey rule for commodity taxes, the optimal income tax model is consistent with equity: when the
+first-order condition $MU_i/MR_i=\lambda$ holds, the income tax structure should be \emph{progressive}. If it
+were not---if poor and rich faced the same rate---the poor group's $MU/MR$ would be above that of the rich, and
+welfare could be raised by shifting the burden towards the rich.
+\end{intuition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=8.5cm,height=6.2cm,xlabel={PIT rate},ylabel={$MU/MR$},domain=0:25,xmin=0,xmax=26,ymin=0,ymax=10]
+  \addplot[curveA] {2+0.02*x^2};
+  \addplot[curveB,domain=0:24] {0.5+0.015556*x^2};
+  \draw[guide] (axis cs:10,0) -- (axis cs:10,4);
+  \fill (axis cs:10,4) circle (1.5pt) node[left,font=\scriptsize] {$(MU/MR)_P$};
+  \fill (axis cs:10,2.056) circle (1.5pt) node[right,font=\scriptsize] {$(MU/MR)_R$};
+  \node[below,font=\small] at (axis cs:10,0) {10\%};
+  \node[wgiblue,font=\small,anchor=west] at (axis cs:20,10) {Poor};
+  \node[wgigold!80!black,font=\small,anchor=west] at (axis cs:24,9.4) {Rich};
+\end{axis}
+\end{tikzpicture}
+\caption{A flat 10\% rate on both groups leaves $(MU/MR)_P > (MU/MR)_R$, violating the optimality condition \eqref{eq:pit-ramsey}.}
+\label{fig:pit-flat}
+\end{figure}
+
+% ---------------------------------------------------------------------
+
+\subsection{The role of behavioural responses}
+The utilitarian model, taken literally, implies equalisation of after-tax incomes: as long as the rich have lower
+marginal utility than the poor, welfare rises by taxing the rich more. This extreme conclusion depends on the
+assumption that total income is fixed. In reality, higher marginal tax rates reduce the incentive to work, save and
+report income (Chapters~\ref{ch:labour}, \ref{ch:saving} and \ref{ch:evasion}). The optimal income tax balances the
+equity gain from redistribution against these efficiency costs, which is why actual schedules are progressive but
+stop well short of full equalisation.
+
+% ---------------------------------------------------------------------
+\section{The Laffer curve}
+% ---------------------------------------------------------------------
+
+Behavioural responses also limit how much revenue a tax can raise. Revenue is the rate times the base, $R=t\times
+b(t)$, and the base shrinks as the rate rises.
+\begin{itemize}
+  \item At $t=0$, revenue is zero.
+  \item At $t=100\%$, nobody has an incentive to earn or report taxable income, and revenue is again zero.
+  \item In between, revenue first rises and then falls. The rate $t^*$ at which revenue is maximised is the peak
+        of the \textbf{Laffer curve}.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=8.5cm,height=6cm,xlabel={Tax rate $t$},ylabel={Revenue $R$},xmin=0,xmax=1.1,ymin=0,ymax=0.28,domain=0:1]
+  \addplot[curveA] {x*(1-x)^1.2};
+  \draw[guide] (axis cs:0.4545,0) -- (axis cs:0.4545,0.2196);
+  \fill (axis cs:0.4545,0.2196) circle (1.6pt);
+  \node[below,font=\small] at (axis cs:0.4545,0) {$t^*$};
+  \node[below,font=\small] at (axis cs:1,0) {100\%};
+  \node[font=\scriptsize,align=center] at (axis cs:0.24,0.045) {normal\\range};
+  \node[font=\scriptsize,align=center] at (axis cs:0.7,0.045) {prohibitive\\range};
+\end{axis}
+\end{tikzpicture}
+\caption{The Laffer curve: revenue first rises and then falls as the tax rate increases.}
+\label{fig:opt-laffer}
+\end{figure}
+
+On the rising part of the curve, a rate cut loses revenue; on the falling (``prohibitive'') part, a rate cut would
+\emph{raise} revenue. Evidence suggests that most tax systems operate on the rising part, so tax cuts rarely pay for
+themselves---but the curve is a reminder that the revenue gain from a higher rate is always smaller than the
+mechanical gain at an unchanged base.
+
+% ---------------------------------------------------------------------
+\begin{summarybox}
+\begin{itemize}
+  \item Optimal commodity taxes minimise total deadweight loss subject to a revenue requirement; at the optimum
+        $MDWL_i/MR_i=\lambda$ for every good, where $\lambda$ is the marginal efficiency cost of public funds.
+  \item With perfectly elastic supply this gives the inverse elasticity rule $t_i^*=\lambda/|\varepsilon_{D,i}|$, which
+        conflicts with equity because inelastic goods are usually necessities.
+  \item In Pakistan, removing the rice subsidy, raising the wheat subsidy and cutting the oil tax would have improved
+        both efficiency and equity.
+  \item A utilitarian government equalises $MU_i/MR_i$ across income groups; with diminishing marginal utility the
+        income tax should be progressive, but behavioural responses limit redistribution.
+  \item The Laffer curve shows that revenue first rises and then falls with the tax rate.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item State and interpret the Ramsey rule for optimal commodity taxation. What does $\lambda$ measure?
+  \item Derive the inverse elasticity rule. Why does it conflict with tax equity?
+  \item In Pakistan, why might removing the rice subsidy and increasing the wheat subsidy improve both efficiency
+        and equity?
+  \item Set up the utilitarian model of optimal income taxation and derive the first-order condition. Why does it
+        imply a progressive tax?
+  \item Which assumption of the utilitarian model leads to the conclusion that incomes should be fully equalised?
+        Why does relaxing it change the answer?
+  \item Draw a Laffer curve and explain why a tax cut can raise revenue only on its downward-sloping part.
+\end{enumerate}
+\end{exercises}

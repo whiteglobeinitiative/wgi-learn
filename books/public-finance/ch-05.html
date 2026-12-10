@@ -12,7 +12,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="../../assets/css/wgi.css">
 <script>try{var t=localStorage.getItem('wgi-theme');if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
-<title>Corporate Income Taxation and Investment — Public Finance | WGI Learn</title>
+<title>Optimal Taxation — Public Finance | WGI Learn</title>
 </head>
 <body class="reader" data-book="public-finance" data-page="ch-05">
 <header class="topbar">
@@ -39,107 +39,161 @@
 <li><a href="preface.html" data-page="preface">Preface</a></li>
 <li class="side-part">Part I &middot; Foundations</li>
 <li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span> Public Finance and the Role of Government</a></li>
-<li class="side-part">Part II &middot; The Theory of Taxation</li>
-<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span> The Theory of Tax Incidence</a></li>
-<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span> The Inefficiency of Taxation and Optimal Commodity Taxes</a></li>
-<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span> Personal Income Taxation</a></li>
-<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span> Corporate Income Taxation and Investment</a></li>
-<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span> The Economics of Tax Evasion</a></li>
-<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span> Taxation and Saving Behaviour</a></li>
-<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span> Indirect Taxation: Import Duties and the Value Added Tax</a></li>
-<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span> Evaluating a Tax System: Tax Reform in Bangladesh</a></li>
-<li class="side-part">Part III &middot; Budget Deficits and Public Debt</li>
-<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span> Budget Deficits and Their Financing</a></li>
-<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span> Public Debt Dynamics and Fiscal Sustainability</a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span> Microeconomic Tools for Public Finance</a></li>
+<li class="side-part">Part II &middot; Taxation: Incidence and Efficiency</li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span> Tax Incidence</a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span> Taxation and Economic Efficiency</a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span> Optimal Taxation</a></li>
+<li class="side-part">Part III &middot; Taxes and Economic Behaviour</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span> Taxes and Labour Supply</a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span> Taxes and Saving</a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span> Corporate Income Taxation and Investment</a></li>
+<li class="side-part">Part IV &middot; The Tax System</li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span> Personal Income Taxation</a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span> Indirect Taxation: Import Duties and the Value Added Tax</a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span> Tax Evasion and Compliance</a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span> Evaluating the Tax System and Tax Reform</a></li>
+<li class="side-part">Part V &middot; Budget Deficits and Public Debt</li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span> Budget Deficits and Their Financing</a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span> Public Debt Dynamics and Fiscal Sustainability</a></li>
+<li class="side-part">Appendix</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span> Mathematical Appendix</a></li>
 <li class="side-part">&nbsp;</li>
 <li><a href="further-reading.html" data-page="further-reading">Further Reading</a></li>
 </ul></nav>
     <a class="side-pdf" href="Public-Finance-Theory-and-Policy.pdf" download>&#8681; Download PDF</a>
   </aside>
   <main class="content" id="content">
-    <header class="chapter-head"><div class="chapter-kicker">Chapter 5</div><h1>Corporate Income Taxation and Investment</h1></header>
+    <header class="chapter-head"><div class="chapter-kicker">Chapter 5</div><h1>Optimal Taxation</h1></header>
     <article class="chapter">
 
 <div class="box box-objectives"><div class="box-title">Learning objectives</div><div class="box-body">
 <p>After studying this chapter you should be able to:</p>
 <ul>
-<li><p>write down the corporate income tax liability and identify its components;</p></li>
-<li><p>compute the present discounted value of depreciation allowances and explain why the depreciation schedule matters for tax liability;</p></li>
-<li><p>derive the condition for the optimal level of investment;</p></li>
-<li><p>show how the corporate income tax and investment incentives affect the optimal capital stock.</p></li>
+<li><p>set up and solve the Ramsey problem of optimal commodity taxation;</p></li>
+<li><p>interpret the Lagrange multiplier as the marginal cost of public funds;</p></li>
+<li><p>derive the inverse elasticity rule and discuss its conflict with equity;</p></li>
+<li><p>apply optimal commodity tax reasoning to food taxes and subsidies;</p></li>
+<li><p>derive the optimal income tax under a utilitarian social welfare function;</p></li>
+<li><p>explain the Laffer curve.</p></li>
 </ul>
 </div></div>
-<h2 data-number="5.1" id="the-corporate-income-tax"><span class="header-section-number">5.1</span> The corporate income tax</h2>
-<p>The corporate income tax (CIT) is levied on the profits of companies.</p>
-<div class="box box-key"><div class="box-title">CIT liability</div><div class="box-body">
-<p><span class="eq-anchor" id="eq-eq-cit-T"></span> <span class="math display">\[T = \big[(R - E)\times t\big] - \text{Investment tax credit},
-\tag{5.1}\]</span> where</p>
-<ul>
-<li><p><span class="math inline">\(T\)</span> is the CIT liability;</p></li>
-<li><p><span class="math inline">\(R\)</span> is sales revenue;</p></li>
-<li><p><span class="math inline">\(E\)</span> is expenditure, which includes <em>operational</em> expenditure and <em>capital</em> expenditure (through depreciation allowances);</p></li>
-<li><p><span class="math inline">\(R-E=\pi\)</span> is CIT taxable income (profit);</p></li>
-<li><p><span class="math inline">\(t\)</span> is the CIT rate, which follows a structure set by the government;</p></li>
-<li><p>the <em>investment tax credit</em> is a direct reduction in tax liability granted for new investment.</p></li>
-</ul>
+<p><a href="ch-04.html">Chapter 4</a> showed that distorting taxes have efficiency costs, and that lump-sum taxes, which would avoid them, are rarely feasible. Governments must therefore raise revenue from a set of distorting taxes. The theory of <strong>optimal taxation</strong> asks how to design those taxes so that the required revenue is raised at the lowest cost to society. The classic framework is due to Frank Ramsey (1927).</p>
+<h2 data-number="5.1" id="optimal-commodity-taxation-the-ramsey-rule"><span class="header-section-number">5.1</span> Optimal commodity taxation: the Ramsey rule</h2>
+<p>Recall that a direct tax is paid by the taxpayer directly to the government (for example, income tax or corporate tax), while an indirect tax is collected by an agent who deposits it in the government account (for example, VAT or supplementary duty). We begin with indirect taxes on commodities.</p>
+<h3 data-number="5.1.1" id="the-problem"><span class="header-section-number">5.1.1</span> The problem</h3>
+<div class="box box-definition"><div class="box-title">Definition 5.1: Optimal tax rates</div><div class="box-body">
+<p>The <strong>optimal tax rates</strong> are the rates at which the total inefficiency due to taxation is minimised, subject to the government collecting a given amount of revenue.</p>
 </div></div>
-<h3 data-number="5.1.1" id="depreciation-allowances"><span class="header-section-number">5.1.1</span> Depreciation allowances</h3>
-<p>When a company buys a machine, the cost is not deducted all at once. Instead the firm deducts a <em>depreciation allowance</em> each year over the asset’s tax life. Because a taka of deduction today is worth more than a taka of deduction in the future, the timing of these allowances matters.</p>
-<div class="box box-example"><div class="box-title">Worked example 5.1: Present value of depreciation allowances</div><div class="box-body">
-<p>A company purchases a machine for 1<span>,</span>00<span>,</span>000 taka. The interest rate is <span class="math inline">\(r=10\%\)</span>. Compare two depreciation schedules, each starting with an allowance in year 1 (undiscounted).</p>
-<p><strong>Tax life of 10 years.</strong> The firm deducts 10<span>,</span>000 taka a year for 10 years: <span class="math display">\[PDV = 10{,}000 + \frac{10{,}000}{1+r} + \frac{10{,}000}{(1+r)^2} + \cdots + \frac{10{,}000}{(1+r)^{9}}
-  \approx 67{,}590 \text{ taka}.\]</span></p>
-<p><strong>Tax life of 5 years.</strong> The firm deducts 20<span>,</span>000 taka a year for 5 years: <span class="math display">\[PDV = 20{,}000 + \frac{20{,}000}{1+r} + \frac{20{,}000}{(1+r)^2} + \frac{20{,}000}{(1+r)^3} + \frac{20{,}000}{(1+r)^4}
-  \approx 83{,}397 \text{ taka}.\]</span></p>
+<p>Suppose the government taxes <span class="math inline">\(n\)</span> commodities, <span class="math inline">\(i=1,2,\dots,n\)</span>, at rates <span class="math inline">\(t_1,\dots,t_n\)</span>, and must raise total revenue <span class="math inline">\(R\)</span>. The problem is <span class="math display">\[\min_{t_1,\dots,t_n}\;\sum_{i=1}^{n} DWL_i
+  \qquad\text{subject to}\qquad R_1 + R_2 + \cdots + R_n = R .\]</span></p>
+<p><strong>Solution.</strong> The Lagrangian is</p>
+<p><span class="eq-anchor" id="eq-eq-eff-lag"></span> <span class="math display">\[\mathcal{L} = \big(DWL_1 + DWL_2 + \cdots + DWL_n\big) + \lambda\big(R - R_1 - R_2 - \cdots - R_n\big).
+\tag{5.1}\]</span> The first-order condition for <span class="math inline">\(t_1\)</span> is <span class="math display">\[\frac{\partial\mathcal{L}}{\partial t_1} = \frac{\partial DWL_1}{\partial t_1} - \lambda\frac{\partial R_1}{\partial t_1} = 0
+  \;\Longrightarrow\; MDWL_1 - \lambda MR_1 = 0
+  \;\Longrightarrow\; \lambda = \frac{MDWL_1}{MR_1},\]</span> where <span class="math inline">\(MDWL_1\)</span> is the marginal deadweight loss and <span class="math inline">\(MR_1\)</span> the marginal revenue from taxing good 1. The same condition holds for every commodity.</p>
+<div class="box box-key"><div class="box-title">The Ramsey rule</div><div class="box-body">
+<p><span class="eq-anchor" id="eq-eq-eff-ramsey"></span> <span class="math display">\[\frac{MDWL_1}{MR_1} = \frac{MDWL_2}{MR_2} = \cdots = \frac{MDWL_n}{MR_n} = \lambda .
+\tag{5.2}\]</span> At the optimum, the marginal deadweight loss per taka of marginal revenue must be the same for all taxed commodities. <span class="math inline">\(\lambda\)</span> measures the efficiency cost of raising one more unit of revenue.</p>
 </div></div>
 <div class="box box-intuition"><div class="box-title">Economic intuition</div><div class="box-body">
-<p>The nominal total deducted is 1<span>,</span>00<span>,</span>000 taka in both cases, but the shorter schedule gives allowances earlier, so their present value is larger. When the depreciation life is longer, the PDV of allowances falls, the effective CIT base rises, and the present value of tax liability rises: <span class="math display">\[\text{tax life}\uparrow \;\Longrightarrow\; PDV\downarrow \;\Longrightarrow\; \text{CIT base}\uparrow
-  \;\Longrightarrow\; \text{tax liability}\uparrow .\]</span> Accelerated depreciation is therefore a powerful investment incentive.</p>
+<p>If the ratio were higher for good 1 than for good 2, the government could lower <span class="math inline">\(t_1\)</span> slightly and raise <span class="math inline">\(t_2\)</span> to collect the same revenue with a smaller total deadweight loss. Only when the ratios are equal is no such gain possible.</p>
 </div></div>
-<figure class="wgi-figure wgi-tool"><div class="tool-badge">Interactive tool</div><div class="widget" data-widget="pdv-calc"></div><figcaption>Present value of depreciation allowances: vary the interest rate and the tax life.</figcaption></figure>
-<h2 data-number="5.2" id="the-theory-of-optimal-investment"><span class="header-section-number">5.2</span> The theory of optimal investment</h2>
-<p>Investment is at its optimal level when the marginal benefit of an extra unit of capital equals its marginal cost:</p>
-<p><span class="eq-anchor" id="eq-eq-cit-opt"></span> <span class="math display">\[MB_{inv} = MC_{inv}.
-\tag{5.2}\]</span></p>
-<p><strong>Marginal cost.</strong> The marginal cost of holding one more unit of capital for a year is <span class="math display">\[MC_{inv} = \rho + \delta ,\]</span> where <span class="math inline">\(\rho\)</span> is the interest rate (the cost of borrowing, or the return forgone on alternative uses of funds) and <span class="math inline">\(\delta\)</span> is the depreciation rate. This cost does not depend on the amount invested, so it is a horizontal line.</p>
-<p><strong>Marginal benefit.</strong> The marginal benefit comes from the production function and the firm’s profit-maximising condition. With <span class="math inline">\(y=f(L,K)\)</span> the firm maximises <span class="math display">\[\pi = p\,y - rK - wL .\]</span> In a perfectly competitive market the price is fixed, <span class="math inline">\(\partial p/\partial K=0\)</span>, so <span class="math display">\[\frac{\partial\pi}{\partial K} = p\frac{\partial y}{\partial K} + y\frac{\partial p}{\partial K} - r
-  = p\,MPP_K - r = 0
-  \quad\Longrightarrow\quad
-  MPV_K = p\,MPP_K = r .\]</span> The marginal benefit of capital is the value of its marginal product. Because output increases at a decreasing rate as capital rises, the <span class="math inline">\(MB\)</span> curve slopes downward.</p>
-<figure class="wgi-figure" id="fig-fig-cit-opt"><div class="widget" data-widget="cit-opt"></div><figcaption><span class="fig-num">Figure 5.1.</span> The optimal capital stock <span class="math inline">\(K^*\)</span>, where <span class="math inline">\(MB_{inv}=MC_{inv}=\rho+\delta\)</span>. Change the interest and depreciation rates.</figcaption></figure>
-<p><span class="math inline">\(K^*\)</span> is the optimal level of capital: profit is maximised at this level of investment.</p>
-<h2 data-number="5.3" id="the-effect-of-the-corporate-income-tax-on-investment"><span class="header-section-number">5.3</span> The effect of the corporate income tax on investment</h2>
-<p>Before the tax, <span class="math inline">\(E_1\)</span> is the market equilibrium and <span class="math inline">\(K^*\)</span> the optimal capital stock. Now let the government impose a CIT at rate <span class="math inline">\(t\)</span> on profit. The firm keeps only the fraction <span class="math inline">\((1-t)\)</span> of the return on each unit of capital, so the marginal benefit falls to</p>
-<p><span class="eq-anchor" id="eq-eq-cit-mbt"></span> <span class="math display">\[MB^t = MB\,(1-t).
-\tag{5.3}\]</span></p>
-<figure class="wgi-figure" id="fig-fig-cit-tax"><div class="widget" data-widget="cit-tax"></div><figcaption><span class="fig-num">Figure 5.2.</span> A corporate income tax lowers the marginal benefit of investment to <span class="math inline">\(MB(1-t)\)</span> and reduces the capital stock.</figcaption></figure>
-<div class="box box-key"><div class="box-title">Key result</div><div class="box-body">
-<p>After the tax, the optimal capital stock falls from <span class="math inline">\(K^*\)</span> to <span class="math inline">\(K^*_t\)</span> (<span class="math inline">\(K^*_t&lt;K^*\)</span>), because the CIT creates a disincentive for firms to invest by lowering the after-tax return.</p>
+<div class="box box-intuition"><div class="box-title">What <span class="math inline">\(\lambda\)</span> measures</div><div class="box-body">
+<p>Differentiating the Lagrangian with respect to the revenue requirement <span class="math inline">\(R\)</span> shows that <span class="math inline">\(\lambda=\partial(\sum DWL)/\partial R\)</span>: the increase in total deadweight loss when the government must raise one more taka. It is the <em>marginal efficiency cost of public funds</em>. If <span class="math inline">\(\lambda=0.2\)</span>, the last taka of revenue costs society 1.20 taka in total.</p>
 </div></div>
-<h3 data-number="5.3.1" id="investment-incentives"><span class="header-section-number">5.3.1</span> Investment incentives</h3>
-<p>Governments often counteract this effect with investment tax credits and accelerated depreciation. Such incentives reduce the effective marginal cost of investment from <span class="math inline">\(MC\)</span> to <span class="math inline">\(MC&#39;\)</span>, which raises the optimal capital stock (<a href="ch-05.html#fig-fig-cit-incentive">Figure 5.3</a>).</p>
-<figure class="wgi-figure" id="fig-fig-cit-incentive"><div class="widget" data-widget="cit-incentive"></div><figcaption><span class="fig-num">Figure 5.3.</span> Investment incentives lower the effective marginal cost of capital and raise investment (CIT rate fixed at 25%).</figcaption></figure>
+<div class="box box-example"><div class="box-title">Worked example 5.1: Re-balancing two taxes</div><div class="box-body">
+<p>Suppose at current rates the marginal deadweight loss per taka of revenue is 0.30 on good 1 and 0.10 on good 2. Lowering <span class="math inline">\(t_1\)</span> enough to lose one taka of revenue saves 0.30 of deadweight loss; raising <span class="math inline">\(t_2\)</span> to recover that taka costs only 0.10. Total revenue is unchanged and total deadweight loss falls by 0.20. The government should keep shifting the burden from good 1 to good 2 until the two ratios are equal.</p>
+</div></div>
+<h3 data-number="5.1.2" id="the-inverse-elasticity-rule"><span class="header-section-number">5.1.2</span> The inverse elasticity rule</h3>
+<p>Normalise <span class="math inline">\(P=1\)</span> and assume perfectly elastic supply (<span class="math inline">\(\varepsilon_S\to\infty\)</span>), so that consumers bear the tax. The deadweight loss <a href="ch-04.html#eq-eq-eff-dwl">(4.2)</a> is <span class="math display">\[DWL = -\frac12\,\frac{\varepsilon_D\,\varepsilon_S}{\varepsilon_S-\varepsilon_D}\,t^2Q ,\]</span> and as <span class="math inline">\(\varepsilon_S\to\infty\)</span> it becomes <span class="math display">\[DWL = -\frac12\,\varepsilon_D\,t^2 Q .\]</span> The marginal deadweight loss is <span class="math display">\[MDWL = \frac{\partial DWL}{\partial t} = -\frac12\times2t\times\varepsilon_D Q = -\varepsilon_D\,t\,Q .\]</span> Revenue is <span class="math inline">\(R = Q\times t\)</span>, where <span class="math inline">\(Q\)</span> is the tax base and <span class="math inline">\(t\)</span> the rate; ignoring the second-order change in the base, marginal revenue is <span class="math inline">\(MR = \partial R/\partial t = Q\)</span>. Using the first-order condition, <span class="math display">\[\frac{MDWL}{MR} = \lambda
+  \;\Longrightarrow\; \frac{-\varepsilon_D\,t\,Q}{Q} = \lambda
+  \;\Longrightarrow\;\]</span></p>
+<div class="box box-key"><div class="box-title">Inverse elasticity rule</div><div class="box-body">
+<p><span class="eq-anchor" id="eq-eq-eff-ier"></span> <span class="math display">\[t_i^* = -\frac{\lambda}{\varepsilon_{D,i}} = \frac{\lambda}{|\varepsilon_{D,i}|} .
+\tag{5.3}\]</span> Optimal commodity tax rates are inversely proportional to the elasticity of demand.</p>
+</div></div>
+<p><strong>Implications.</strong></p>
+<ul>
+<li><p><strong>Case 1: perfectly inelastic demand (<span class="math inline">\(\varepsilon_D=0\)</span>).</strong> <span class="math inline">\(t^* = \lambda/0\to\infty\)</span>: since the tax causes no distortion, efficiency alone would justify taxing the good very heavily.</p></li>
+<li><p><strong>Case 2: inelastic demand (<span class="math inline">\(0&lt;|\varepsilon_D|&lt;1\)</span>).</strong> Maintaining the Ramsey condition, the government must impose higher taxes on goods with inelastic demand.</p></li>
+</ul>
+<div class="box box-policy"><div class="box-title">Efficiency versus equity</div><div class="box-body">
+<p>The Ramsey rule does not satisfy the requirement of <em>tax equity</em>. Goods with inelastic demand are typically necessities—food, fuel, basic medicines—on which low-income households spend a large share of their budgets. Imposing higher taxes on them makes the burden on lower-income groups heavier than on higher-income groups. From a public finance perspective this is a serious weakness, because fiscal policy must give priority to equity (redistribution) and not to efficiency alone. In practice, governments temper the Ramsey rule: necessities are often exempted or taxed at low rates, while luxuries face high rates.</p>
+</div></div>
+<h3 data-number="5.1.3" id="an-application-food-taxes-and-subsidies-in-pakistan"><span class="header-section-number">5.1.3</span> An application: food taxes and subsidies in Pakistan</h3>
+<div class="box box-example"><div class="box-title">Worked example 5.2: Re-designing food taxes and subsidies</div><div class="box-body">
+<p>Angus Deaton applied this reasoning to food prices in Pakistan. Estimated price elasticities showed that the demand for <em>wheat</em>, the staple of poor households, was relatively inelastic, while the demands for <em>rice</em> and <em>edible oil</em> were more elastic. The government subsidised wheat and rice and taxed edible oil.</p>
+<p>Efficiency and equity pointed in the same direction for rice. Rice was consumed disproportionately by better-off households and its demand was elastic, so its subsidy was both costly (large behavioural response) and poorly targeted. Deaton’s analysis suggested:</p>
+<ul>
+<li><p><strong>remove the rice subsidy</strong>;</p></li>
+<li><p>use the savings to <strong>increase the wheat subsidy</strong>, which reaches the poor and causes little distortion because wheat demand is inelastic; and</p></li>
+<li><p><strong>reduce the tax on edible oil</strong>, whose elastic demand made the tax relatively distorting.</p></li>
+</ul>
+</div></div>
+<p>The lesson is that optimal tax design needs data: elasticities and the distribution of consumption across income groups determine which goods should bear taxes and which should receive subsidies.</p>
+<h2 data-number="5.2" id="optimal-income-taxation"><span class="header-section-number">5.2</span> Optimal income taxation</h2>
+<p>How should personal income tax (PIT) rates be set across income groups? The same approach can be applied to the income tax: choose the tax rates on different income groups to maximise social welfare, subject to raising the required revenue.</p>
+<div class="box box-assumption"><div class="box-title">Assumption 5.1: Utilitarian model of income taxation</div><div class="box-body">
+<ol>
+<li><p>There are <span class="math inline">\(n\)</span> people (or income groups) in society.</p></li>
+<li><p>Each has a utility function <span class="math inline">\(u_1,u_2,\dots,u_n\)</span>, and preferences are identical.</p></li>
+<li><p>Total income is fixed: taxes do not change how much people earn.</p></li>
+<li><p>Utility is a function of income, <span class="math inline">\(u=f(y)\)</span>, with <span class="math inline">\(MU = \frac{\partial u}{\partial y}&gt;0\)</span> and <span class="math inline">\(\frac{\partial MU}{\partial y}&lt;0\)</span>: utility increases at a decreasing rate.</p></li>
+</ol>
+</div></div>
+<p>The government’s objective is a <strong>utilitarian social welfare function</strong> (SWF), the sum of individual utilities. It solves <span class="math display">\[\max\; V = \sum_{i=1}^{n} u_i = u_1 + u_2 + \cdots + u_n
+  \qquad\text{subject to}\qquad R_1 + R_2 + \cdots + R_n = R .\]</span></p>
+<p><strong>Solution.</strong> Write the Lagrangian with the revenue constraint as <span class="math inline">\(\sum R_i - R = 0\)</span>:</p>
+<p><span class="eq-anchor" id="eq-eq-pit-lag"></span> <span class="math display">\[\mathcal{L} = \big[u_1 + u_2 + \cdots + u_n\big] + \lambda\big[R_1 + R_2 + \cdots + R_n - R\big].
+\tag{5.4}\]</span> Only group 1’s utility and revenue depend on <span class="math inline">\(t_1\)</span>, the tax rate on the first income group, so <span class="math display">\[\frac{\partial\mathcal{L}}{\partial t_1} = \frac{\partial u_1}{\partial t_1} + \lambda\frac{\partial R_1}{\partial t_1} = 0 .\]</span> Raising <span class="math inline">\(t_1\)</span> lowers group 1’s utility, so <span class="math inline">\(\partial u_1/\partial t_1 = -MU_1\)</span>, where <span class="math inline">\(MU_1&gt;0\)</span> is the marginal utility lost by group 1 when its tax rises; and <span class="math inline">\(\partial R_1/\partial t_1 = MR_1&gt;0\)</span> is the marginal revenue collected from group 1. Hence <span class="math display">\[-MU_1 + \lambda MR_1 = 0
+  \;\Longrightarrow\; \lambda = \frac{MU_1}{MR_1} &gt; 0 ,\]</span> where <span class="math inline">\(\lambda\)</span> is the utility cost of raising one more taka of revenue. The same holds for every group.</p>
+<div class="box box-key"><div class="box-title">Optimal income tax rule</div><div class="box-body">
+<p><span class="eq-anchor" id="eq-eq-pit-ramsey"></span> <span class="math display">\[\frac{MU_1}{MR_1} = \frac{MU_2}{MR_2} = \cdots = \frac{MU_n}{MR_n} = \lambda .
+\tag{5.5}\]</span> The PIT rates are optimal when the ratio of marginal utility (sacrificed) to marginal revenue (collected) is the same across all income groups.</p>
+</div></div>
+<h3 data-number="5.2.1" id="does-the-optimal-income-tax-satisfy-equity"><span class="header-section-number">5.2.1</span> Does the optimal income tax satisfy equity?</h3>
+<p>Because marginal utility of income diminishes, an extra taka taken from a poor household costs more utility than an extra taka taken from a rich household. <a href="ch-05.html#fig-fig-pit-ramsey">Figure 5.1</a> plots the ratio <span class="math inline">\(MU/MR\)</span> for a poor and a rich group against the tax rate. The ratio is higher for the poor at every rate. To equalise the ratios at the common level <span class="math inline">\(\lambda\)</span>, the poor must face a lower rate (10% in the figure) than the rich (15%).</p>
+<figure class="wgi-figure" id="fig-fig-pit-ramsey"><div class="widget" data-widget="pit-ramsey"></div><figcaption><span class="fig-num">Figure 5.1.</span> The optimal income tax: choose the common value of <span class="math inline">\(\lambda\)</span>; equalising <span class="math inline">\(MU/MR\)</span> across groups always requires a lower rate for the poor than for the rich (illustrative curves).</figcaption></figure>
+<div class="box box-intuition"><div class="box-title">Economic intuition</div><div class="box-body">
+<p>Unlike the Ramsey rule for commodity taxes, the optimal income tax model is consistent with equity: when the first-order condition <span class="math inline">\(MU_i/MR_i=\lambda\)</span> holds, the income tax structure should be <em>progressive</em>. If it were not—if poor and rich faced the same rate—the poor group’s <span class="math inline">\(MU/MR\)</span> would be above that of the rich, and welfare could be raised by shifting the burden towards the rich.</p>
+</div></div>
+<figure class="wgi-figure" id="fig-fig-pit-flat"><div class="widget" data-widget="pit-flat"></div><figcaption><span class="fig-num">Figure 5.2.</span> A flat rate on both groups leaves <span class="math inline">\((MU/MR)_P &gt; (MU/MR)_R\)</span>, violating the optimality condition.</figcaption></figure>
+<h3 data-number="5.2.2" id="the-role-of-behavioural-responses"><span class="header-section-number">5.2.2</span> The role of behavioural responses</h3>
+<p>The utilitarian model, taken literally, implies equalisation of after-tax incomes: as long as the rich have lower marginal utility than the poor, welfare rises by taxing the rich more. This extreme conclusion depends on the assumption that total income is fixed. In reality, higher marginal tax rates reduce the incentive to work, save and report income (<a href="ch-06.html">Chapters 6</a>, <a href="ch-07.html">7</a> and <a href="ch-11.html">11</a>). The optimal income tax balances the equity gain from redistribution against these efficiency costs, which is why actual schedules are progressive but stop well short of full equalisation.</p>
+<h2 data-number="5.3" id="the-laffer-curve"><span class="header-section-number">5.3</span> The Laffer curve</h2>
+<p>Behavioural responses also limit how much revenue a tax can raise. Revenue is the rate times the base, <span class="math inline">\(R=t\times
+b(t)\)</span>, and the base shrinks as the rate rises.</p>
+<ul>
+<li><p>At <span class="math inline">\(t=0\)</span>, revenue is zero.</p></li>
+<li><p>At <span class="math inline">\(t=100\%\)</span>, nobody has an incentive to earn or report taxable income, and revenue is again zero.</p></li>
+<li><p>In between, revenue first rises and then falls. The rate <span class="math inline">\(t^*\)</span> at which revenue is maximised is the peak of the <strong>Laffer curve</strong>.</p></li>
+</ul>
+<figure class="wgi-figure" id="fig-fig-opt-laffer"><div class="fig-static"><img src="fig/opt-laffer.svg" alt="The Laffer curve: revenue first rises and then falls as the tax rate increases." loading="lazy" style="width:408px"></div><figcaption><span class="fig-num">Figure 5.3.</span> The Laffer curve: revenue first rises and then falls as the tax rate increases.</figcaption></figure>
+<p>On the rising part of the curve, a rate cut loses revenue; on the falling (“prohibitive”) part, a rate cut would <em>raise</em> revenue. Evidence suggests that most tax systems operate on the rising part, so tax cuts rarely pay for themselves—but the curve is a reminder that the revenue gain from a higher rate is always smaller than the mechanical gain at an unchanged base.</p>
 <div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
 <ul>
-<li><p>CIT liability is <span class="math inline">\(T=(R-E)\,t\)</span> minus any investment tax credit, where <span class="math inline">\(E\)</span> includes operating costs and depreciation allowances.</p></li>
-<li><p>Faster depreciation raises the PDV of allowances and lowers the present value of tax; a longer tax life raises it.</p></li>
-<li><p>Optimal investment equates the value of the marginal product of capital to its user cost <span class="math inline">\(\rho+\delta\)</span>.</p></li>
-<li><p>A CIT reduces the marginal benefit to <span class="math inline">\(MB(1-t)\)</span> and lowers the optimal capital stock; investment incentives lower the effective marginal cost and raise it.</p></li>
+<li><p>Optimal commodity taxes minimise total deadweight loss subject to a revenue requirement; at the optimum <span class="math inline">\(MDWL_i/MR_i=\lambda\)</span> for every good, where <span class="math inline">\(\lambda\)</span> is the marginal efficiency cost of public funds.</p></li>
+<li><p>With perfectly elastic supply this gives the inverse elasticity rule <span class="math inline">\(t_i^*=\lambda/|\varepsilon_{D,i}|\)</span>, which conflicts with equity because inelastic goods are usually necessities.</p></li>
+<li><p>In Pakistan, removing the rice subsidy, raising the wheat subsidy and cutting the oil tax would have improved both efficiency and equity.</p></li>
+<li><p>A utilitarian government equalises <span class="math inline">\(MU_i/MR_i\)</span> across income groups; with diminishing marginal utility the income tax should be progressive, but behavioural responses limit redistribution.</p></li>
+<li><p>The Laffer curve shows that revenue first rises and then falls with the tax rate.</p></li>
 </ul>
 </div></div>
 <div class="box box-exercises"><div class="box-title">Review questions</div><div class="box-body">
 <ol>
-<li><p>Write down the CIT liability and explain each component.</p></li>
-<li><p>A firm buys a machine for 2<span>,</span>00<span>,</span>000 taka. With <span class="math inline">\(r=8\%\)</span>, compute the PDV of depreciation allowances under a 4-year and an 8-year straight-line schedule. Which is better for the firm, and why?</p></li>
-<li><p>Derive the condition for the optimal capital stock. Why is the marginal benefit curve downward sloping?</p></li>
-<li><p>Use a diagram to show the effect of a CIT on investment.</p></li>
-<li><p>How can investment tax credits offset the effect of the CIT?</p></li>
+<li><p>State and interpret the Ramsey rule for optimal commodity taxation. What does <span class="math inline">\(\lambda\)</span> measure?</p></li>
+<li><p>Derive the inverse elasticity rule. Why does it conflict with tax equity?</p></li>
+<li><p>In Pakistan, why might removing the rice subsidy and increasing the wheat subsidy improve both efficiency and equity?</p></li>
+<li><p>Set up the utilitarian model of optimal income taxation and derive the first-order condition. Why does it imply a progressive tax?</p></li>
+<li><p>Which assumption of the utilitarian model leads to the conclusion that incomes should be fully equalised? Why does relaxing it change the answer?</p></li>
+<li><p>Draw a Laffer curve and explain why a tax cut can raise revenue only on its downward-sloping part.</p></li>
 </ol>
 </div></div>
 
     </article>
     <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
-    <nav class="prevnext"><a class="pn prev" href="ch-04.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Personal Income Taxation</span></a><a class="pn next" href="ch-06.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">The Economics of Tax Evasion</span></a></nav>
+    <nav class="prevnext"><a class="pn prev" href="ch-04.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Taxation and Economic Efficiency</span></a><a class="pn next" href="ch-06.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Taxes and Labour Supply</span></a></nav>
   </main>
   <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
 </div>
