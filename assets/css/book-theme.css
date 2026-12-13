@@ -1,0 +1,148 @@
+/* =====================================================================
+   WGI Learn — book pages in the WGI Learn design
+   (navy #212D61, teal #22A4A4, warm paper #FBF8F2, Archivo + EB Garamond)
+   Loaded after wgi.css on every book page.
+   ===================================================================== */
+:root {
+  --navy: #212D61; --navy-2: #151D42; --teal: #22A4A4; --teal-dk: #1A7F7F; --teal-soft: #E3F4F4;
+  --paper: #FBF8F2; --sand: #F4EADA; --sand-line: #EADFCB; --ink: #1E1B16; --ink-2: #3A3F55; --muted: #5A5E72;
+  --blue: var(--navy); --gold: var(--teal-dk);
+  --font-read: "EB Garamond", Georgia, "Times New Roman", serif;
+}
+body.reader, body.landing { background: var(--paper); color: var(--ink); }
+
+/* ---------- header (same as the rest of the site) ---------- */
+.site-head { position: sticky; top: 0; z-index: 60; }
+.site-head a:hover { text-decoration: none; }
+
+/* ---------- breadcrumb strip ---------- */
+.crumbs { background: var(--sand); border-bottom: 1px solid var(--sand-line); position: sticky; top: 64px; z-index: 55; }
+.crumbs-in { max-width: 1320px; margin: 0 auto; padding: 6px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; min-height: 48px; box-sizing: border-box; }
+.crumb-path { flex: 1 1 auto; font-size: 15px; color: #4A4337; }
+.crumb-path a { color: #4A4337; }
+.crumb-path span { color: var(--ink); font-weight: 600; }
+.crumb-progress { display: flex; align-items: center; gap: 12px; min-width: 230px; }
+.cp-bar { flex: 1; height: 8px; background: var(--sand-line); border-radius: 4px; overflow: hidden; }
+.cp-bar span { display: block; height: 8px; width: 0; background: var(--navy); border-radius: 4px; transition: width .15s; }
+.cp-txt { font-size: 13px; color: #4A4337; white-space: nowrap; }
+.crumbs .tools { display: flex; gap: 6px; }
+.crumbs .tbtn { height: 36px; min-width: 40px; border-radius: 999px; border: 1px solid #DCCFB8; background: #FFFFFF; color: var(--navy); font-weight: 700; }
+.crumbs .tbtn:hover { border-color: var(--navy); }
+.crumbs .menu-btn { display: none; }
+
+/* ---------- reader layout ---------- */
+.reader-grid { max-width: 1320px; margin: 0 auto; grid-template-columns: 260px minmax(0, 1fr) 220px; }
+.sidebar { background: transparent; border-right: 0; top: 112px; height: calc(100vh - 112px); padding: 34px 14px 40px 24px; }
+.side-search input { border-radius: 999px; border: 1.5px solid #DCCFB8; background-color: #FFFFFF; }
+.side-home { font-family: Archivo, sans-serif; font-weight: 800; color: var(--navy); font-size: 17px; }
+.side-part { color: #42536A; font-size: 11.5px; letter-spacing: .08em; }
+.toc-side li a { padding: 9px 12px; border-radius: 8px; color: #42536A; font-size: 14px; }
+.toc-side li a:hover { background: #FFFFFF; }
+.toc-side li a.current { background: var(--teal-soft); color: var(--navy-2); font-weight: 600; }
+.toc-side a.current .side-num { color: var(--teal-dk); }
+.toc-side li a.done::after { color: #1C6B45; }
+.side-pdf { color: var(--navy); }
+.onthispage { top: 112px; }
+.otp-title { color: #42536A; letter-spacing: .08em; }
+.otp-list a { color: #42536A; }
+.otp-list a.active { color: var(--navy); border-left-color: var(--teal); }
+
+/* ---------- chapter text ---------- */
+.content { padding-top: 34px; }
+.chapter-head { max-width: 720px; border-bottom: 0; padding-bottom: 6px; margin-bottom: 18px; }
+.chapter-kicker { font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--teal-dk); }
+.chapter-head h1 { font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 42px); line-height: 1.12; color: var(--ink); letter-spacing: -.01em; }
+.chapter { max-width: 720px; font-family: var(--font-read); font-size: calc(21px * var(--reader-scale)); line-height: 1.65; color: var(--ink); }
+.chapter h2, .chapter h3, .chapter h4 { font-family: Archivo, sans-serif; font-weight: 700; color: var(--navy); letter-spacing: -.005em; }
+.chapter h2 { font-size: 1.32em; }
+.chapter h3 { font-size: 1.1em; color: var(--ink); }
+.chapter h4 { color: var(--ink-2); }
+.header-section-number { color: var(--teal-dk); }
+.chapter a { color: var(--teal-dk); text-decoration: underline; text-decoration-color: #9FD6D6; text-underline-offset: 3px; }
+.chapter strong { font-weight: 700; }
+.katex { font-size: 1.0em; }
+.math.display { display: block; background: #F5F8FC; border-radius: 12px; padding: 6px 18px; margin: 1em 0; }
+.chapter table { font-family: Inter, sans-serif; background: #FFFFFF; border-radius: 12px; }
+.table-caption, .fig-num { color: var(--navy); }
+
+/* ---------- boxes: light cards ---------- */
+.box { font-family: var(--font-read); background: #FFFFFF; border: 1px solid #CDE8E8; border-radius: 14px; box-shadow: 0 8px 24px rgba(10,37,64,0.06); }
+.box-title { background: none !important; color: var(--teal-dk) !important; font-family: Inter, sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 14px 20px 0; border: 0 !important; }
+.box-body { padding: 8px 20px 6px; }
+.box-objectives { background: var(--teal-soft); border-color: #BFE3E3; }
+.box-definition { border-color: #BFE3E3; }
+.box-key { background: #F5F8FC; border: 1px solid #D5DCEB; border-left: 5px solid var(--navy); }
+.box-key .box-title { color: var(--navy) !important; }
+.box-intuition { background: var(--teal-soft); border: 0; border-left: 4px solid var(--teal); border-radius: 0 14px 14px 0; box-shadow: none; }
+.box-example { background: #FFFDF7; border: 1px solid var(--sand-line); }
+.box-example .box-title { color: #7A4B00 !important; }
+.box-assumption { background: #F1F8F4; border: 1px dashed #8CC6A6; }
+.box-assumption .box-title { color: #1C6B45 !important; }
+.box-question { border: 1px dashed #9FD6D6; }
+.box-summary { background: #F5F8FC; border-color: #D5DCEB; }
+.box-summary .box-title { color: var(--navy) !important; }
+.box-exercises { border: 1.5px dashed #B9C1DA; }
+.box-exercises .box-title { color: var(--navy) !important; }
+.box-policy { background: #FFF8F1; border: 1px solid #F0D9C2; }
+.box-policy .box-title { color: #A2470A !important; }
+
+/* ---------- figures ---------- */
+.wgi-figure { background: #FFFFFF; border: 1px solid var(--sand-line); border-radius: 18px; padding: 22px; box-shadow: 0 8px 24px rgba(30,27,22,0.06); font-family: Inter, sans-serif; }
+.fig-badge, .tool-badge { background: #FDF0D5 !important; color: #7A4B00 !important; border: 0 !important; border-radius: 999px !important; font-weight: 800 !important; letter-spacing: .06em; }
+.wgi-figure figcaption { font-size: 15px; color: #4A4337; text-align: left; }
+.widget input[type=range] { accent-color: var(--navy); }
+.widget button, .widget .preset { border-radius: 999px !important; }
+
+/* ---------- bottom of chapter ---------- */
+.btn-complete { background: var(--navy); color: #FFFFFF; border: 0; border-radius: 999px; height: 50px; padding: 0 24px; font-weight: 700; font-size: 15px; cursor: pointer; }
+.btn-complete.done { background: #1C6B45; }
+.prevnext .pn { border-radius: 18px; border: 1px solid var(--sand-line); background: #FFFFFF; }
+.prevnext .pn:hover { border-color: var(--navy); box-shadow: none; }
+.pn-dir { color: var(--teal-dk); }
+.pn-title { font-family: Archivo, sans-serif; color: var(--navy); }
+
+/* ---------- landing page ---------- */
+.landing-main { max-width: 1100px; padding-top: 40px; }
+.book-hero { grid-template-columns: 300px 1fr; gap: 52px; }
+.cover-img { width: 100%; height: auto; display: block; border-radius: 3px 8px 8px 3px; box-shadow: inset 6px 0 0 rgba(0,0,0,.2), 18px 20px 40px rgba(20,25,50,.28); }
+.kicker { color: var(--teal-dk); }
+.hero-text h1 { font-family: Archivo, sans-serif; font-weight: 800; color: var(--navy); font-size: 48px; letter-spacing: -.015em; }
+.hero-text h1 span { font-family: "EB Garamond", Georgia, serif; font-style: italic; color: var(--teal-dk); font-size: 30px; }
+.tagline { color: var(--ink-2); }
+.desc { font-family: var(--font-read); font-size: 20px; line-height: 1.6; }
+.landing .btn { border-radius: 999px; height: 52px; padding: 0 24px; font-weight: 700; border: 2px solid var(--navy); color: var(--navy); background: transparent; }
+.landing .btn-primary { background: var(--navy); color: #FFFFFF; }
+.progress-bar span { background: var(--teal); }
+.landing-search input { border-radius: 999px; border: 1.5px solid #DCCFB8; background-color: #FFFFFF; height: 52px; }
+.landing-toc h2 { font-family: Archivo, sans-serif; font-weight: 800; color: var(--navy); }
+.toc-part { color: var(--teal-dk); }
+.toc-ch a { background: #FFFFFF; border: 1px solid #ECE6DA; border-radius: 14px; margin: 6px 0; }
+.toc-ch a:hover { border-color: var(--navy); box-shadow: none; }
+.toc-num { color: var(--teal-dk); font-family: Archivo, sans-serif; }
+.toc-title { font-family: Archivo, sans-serif; font-weight: 700; color: var(--navy); }
+.toc-int { color: #7A4B00; background: #FDF0D5; }
+
+/* ---------- footer (same as the home page) ---------- */
+.site-foot { background: var(--navy); color: #CBD1E6; margin-top: 40px; }
+.sf-in { max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+.sf-brand { display: flex; align-items: center; gap: 10px; background: #FFFFFF; padding: 8px 14px; border-radius: 12px; }
+.sf-brand img { height: 28px; width: auto; }
+.sf-brand b { font-family: "Archivo Black", sans-serif; font-weight: 400; color: var(--teal); font-size: 20px; }
+.site-foot nav { display: flex; flex-wrap: wrap; gap: 6px 24px; flex: 1; }
+.site-foot nav a { color: #CBD1E6; }
+.site-foot nav a:last-child { color: #FFFFFF; font-weight: 600; }
+.sf-copy { font-size: 13px; color: #9AA3C7; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 1100px) { .reader-grid { grid-template-columns: 250px minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  .crumbs { top: 0; position: relative; }
+  .crumbs .menu-btn { display: inline-block; }
+  .crumb-progress { display: none; }
+  .reader-grid { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { top: 0; height: 100vh; background: var(--paper); }
+  .book-hero { grid-template-columns: 1fr; }
+  .cover-img { max-width: 240px; }
+  .chapter { font-size: calc(19px * var(--reader-scale)); }
+}
+.read-progress { display: none !important; }

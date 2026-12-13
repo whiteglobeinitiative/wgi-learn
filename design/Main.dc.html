@@ -48,7 +48,7 @@ a{color:#212D61}a:hover{color:#151D42}
 </div>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
-<div aria-hidden="true" style="position: relative; width: 400px; max-width: 100%; height: 340px"><div style="position: absolute; width: 190px; height: 266px; box-sizing: border-box; padding: 20px 18px 16px 26px; border-radius: 2px 8px 8px 2px; background: #2F4A3E; box-shadow: inset 8px 0 0 rgba(0,0,0,0.22), 14px 16px 26px rgba(20,25,50,0.28); transform: translate(0px, 40px) rotate(-9deg); z-index: 1; display: flex; flex-direction: column; gap: 8px; color: #E9DDB8"><span style="height: 1.5px; background: #E9DDB8; opacity: 0.8"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-weight: 700; font-size: 23px; line-height: 1.1">STATA</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 14px; opacity: 0.9">Programming &amp; Skills</span><span style="margin-top: auto; height: 1.5px; background: #E9DDB8; opacity: 0.8"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em">WHITE GLOBE INITIATIVE</span></div><div style="position: absolute; width: 190px; height: 266px; box-sizing: border-box; padding: 20px 18px 16px 26px; border-radius: 2px 8px 8px 2px; background: #6E2F34; box-shadow: inset 8px 0 0 rgba(0,0,0,0.22), 14px 16px 26px rgba(20,25,50,0.28); transform: translate(190px, 34px) rotate(8deg); z-index: 2; display: flex; flex-direction: column; gap: 8px; color: #E5D09A"><span style="height: 1.5px; background: #E5D09A; opacity: 0.8"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-weight: 700; font-size: 23px; line-height: 1.1">Intermediate Macroeconomics II</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 14px; opacity: 0.9">Macroeconomics</span><span style="margin-top: auto; height: 1.5px; background: #E5D09A; opacity: 0.8"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em">WHITE GLOBE INITIATIVE</span></div><div style="position: absolute; width: 190px; height: 266px; box-sizing: border-box; padding: 20px 18px 16px 26px; border-radius: 2px 8px 8px 2px; background: #212D61; box-shadow: inset 8px 0 0 rgba(0,0,0,0.22), 14px 16px 26px rgba(20,25,50,0.28); transform: translate(96px, 10px); z-index: 3; display: flex; flex-direction: column; gap: 8px; color: #E5D09A"><span style="height: 1.5px; background: #E5D09A; opacity: 0.8"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-weight: 700; font-size: 23px; line-height: 1.1">Public Finance</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 14px; opacity: 0.9">Public Economics</span><span style="margin-top: auto; height: 1.5px; background: #E5D09A; opacity: 0.8"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em">WHITE GLOBE INITIATIVE</span></div></div>
+<div aria-hidden="true" style="position: relative; width: 400px; max-width: 100%; height: 380px"><img src="/_blob/adcee5d7f3ef7de6ed6fc713f1e797a4" alt="" style="position: absolute; left: 150px; top: 30px; width: 230px; height: auto; border-radius: 2px 8px 8px 2px; transform: rotate(7deg); box-shadow: 14px 16px 26px rgba(20,25,50,0.28)"><img src="/_blob/291335536ad8c1791a288b4c77ea8391" alt="" style="position: absolute; left: 20px; top: 10px; width: 250px; height: auto; border-radius: 2px 8px 8px 2px; transform: rotate(-4deg); box-shadow: inset 6px 0 0 rgba(0,0,0,.2), 18px 20px 34px rgba(20,25,50,0.32)"></div></div>
 </div>
 </div>
 </section>
@@ -85,7 +85,8 @@ a{color:#212D61}a:hover{color:#151D42}
 <div style="background: #2A1A0F; background-image: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0) 30%); border-radius: 16px 16px 0 0; padding: 36px 28px 0; display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; align-items: flex-end">
 <sc-for list="{{ newBooks }}" as="b" hint-placeholder-count="4">
 <a href="{{ b.href }}" class="wgi-new" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; width: 180px">
-<span class="wgi-cloth" style="position: relative; width: 170px; height: 236px; box-sizing: border-box; border-radius: 2px 8px 8px 2px; background-color: {{ b.color }}; box-shadow: inset 7px 0 0 rgba(0,0,0,0.22), 12px 12px 20px rgba(0,0,0,0.5); padding: 18px 16px 14px 24px; display: flex; flex-direction: column; gap: 8px; color: #F2E6C4">
+<sc-if value="{{ b.img }}" hint-placeholder-val="{{ true }}"><span style="position: relative; display: block"><img src="{{ b.img }}" alt="Cover of {{ b.title }}" style="display: block; width: 170px; height: 236px; object-fit: cover; border-radius: 2px 6px 6px 2px; box-shadow: inset 7px 0 0 rgba(0,0,0,0.22), 12px 12px 20px rgba(0,0,0,0.5)"><span style="position: absolute; top: 12px; right: -8px; background: #1A7F7F; color: #FFFFFF; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 4px 0 0 4px">{{ b.tag }}</span></span>
+</sc-if><sc-if value="{{ b.noImg }}" hint-placeholder-val="{{ false }}"><span class="wgi-cloth" style="position: relative; width: 170px; height: 236px; box-sizing: border-box; border-radius: 2px 8px 8px 2px; background-color: {{ b.color }}; box-shadow: inset 7px 0 0 rgba(0,0,0,0.22), 12px 12px 20px rgba(0,0,0,0.5); padding: 18px 16px 14px 24px; display: flex; flex-direction: column; gap: 8px; color: #F2E6C4">
 <span style="position: absolute; top: 12px; right: -8px; background: #1A7F7F; color: #FFFFFF; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 4px 0 0 4px">{{ b.tag }}</span>
 <span style="height: 1.5px; background: #E5D09A; opacity: 0.8; margin-top: 18px"></span>
 <span style="font-family: 'EB Garamond', serif; font-weight: 700; font-size: 21px; line-height: 1.1">{{ b.title }}</span>
@@ -93,6 +94,7 @@ a{color:#212D61}a:hover{color:#151D42}
 <span style="margin-top: auto; height: 1.5px; background: #E5D09A; opacity: 0.8"></span>
 <span style="font-family: 'EB Garamond', serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em">WHITE GLOBE INITIATIVE</span>
 </span>
+</sc-if>
 <span style="font-size: 14px; font-weight: 700; color: #F2E6C4; text-align: center">{{ b.title }}</span>
 </a>
 </sc-for>
@@ -190,9 +192,9 @@ class Component extends DCLogic {
     const SITE = typeof window !== 'undefined' && !!window.WGI_SITE;
     return {
       newBooks: [
-        { title: 'Public Finance', shelf: 'Public Economics', color: '#212D61', tag: 'NEW · INTERACTIVE', href: 'Course.dc.html' },
-        { title: 'Intermediate Macroeconomics II', shelf: 'Macroeconomics', color: '#6E2F34', tag: 'PDF · MORE CHAPTERS SOON', href: SITE ? 'books/eco477-macro/ECO477-Intermediate-Macroeconomics-II.pdf' : 'Bookshelf.dc.html' },
-        { title: 'STATA', shelf: 'Programming & Skills', color: '#2F4A3E', tag: 'COMING SOON', href: 'Bookshelf.dc.html' }
+        { title: 'Public Finance', shelf: 'Public Economics', color: '#212D61', tag: 'NEW · INTERACTIVE', href: 'Course.dc.html', img: '/_blob/291335536ad8c1791a288b4c77ea8391' },
+        { title: 'Intermediate Macroeconomics II', shelf: 'Macroeconomics', color: '#6E2F34', tag: 'PDF EDITION', img: '/_blob/adcee5d7f3ef7de6ed6fc713f1e797a4', href: SITE ? 'books/eco477-macro/ECO477-Intermediate-Macroeconomics-II.pdf' : 'Bookshelf.dc.html' },
+        { title: 'STATA', shelf: 'Programming & Skills', color: '#2F4A3E', tag: 'COMING SOON', href: 'Bookshelf.dc.html', noImg: true }
       ],
       k12: STAGES.map(function (s, i) {
         return { n: i + 1, name: s[0], desc: s[1], now: i === current, later: i !== current, line: i < STAGES.length - 1 ? (i < current ? '#22A4A4' : '#E2E5EF') : 'transparent' };

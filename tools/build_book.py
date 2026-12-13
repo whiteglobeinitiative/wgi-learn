@@ -331,7 +331,7 @@ class Book:
             return '<a class="pn %s" href="%s"><span class="pn-dir">%s</span><span class="pn-title">%s</span></a>' % (cls, p[0], arrow, p[1])
         header = ""
         if chapter_label:
-            header = '<header class="chapter-head"><div class="chapter-kicker">%s</div><h1>%s</h1></header>' % (chapter_label, title)
+            header = '<header class="chapter-head"><div class="chapter-kicker">%s &middot; %s</div><h1>%s</h1></header>' % (html.escape(c["title"]), chapter_label, title)
         else:
             header = '<header class="chapter-head"><h1>%s</h1></header>' % title
         widgets = '<script src="../../assets/js/%s"></script>' % c["widgets"] if c.get("widgets") else ""
@@ -339,7 +339,7 @@ class Book:
             title=html.escape(re.sub("<.*?>", "", title)), book=html.escape(c["title"]), slug=self.slug,
             page_id=page_id, sidebar="\n".join(side), header=header, body=body,
             prev=navlink(prev, "prev", "&larr; Previous"), next=navlink(nxt, "next", "Next &rarr;"),
-            pdf=c["pdf"], widgets=widgets)
+            pdf=c["pdf"], widgets=widgets, crumb=html.escape(chapter_label or re.sub("<.*?>", "", title)))
 
     # ------------------------------------------------------------------
     def build(self):
@@ -413,7 +413,7 @@ class Book:
             prepared=html.escape(c["prepared_by"]), edition=html.escape(c["edition"]),
             description=html.escape(c["description"]), pdf=c["pdf"], slug=self.slug,
             nch=len([c for c in self.chapters if not c.get("appendix")]), toc="\n".join(toc), cover_color=c["cover_color"],
-            first=self.chapters[0]["page"])
+            first=self.chapters[0]["page"], shelf=html.escape(c["shelf"]))
         (self.out / "index.html").write_text(landing, encoding="utf-8")
 
         js = "window.WGI_SEARCH = window.WGI_SEARCH || {};\nwindow.WGI_SEARCH[%s] = %s;\n" % (
@@ -438,27 +438,27 @@ HEAD = """<meta charset="utf-8">
 <meta name="theme-color" content="#0B5CAD">
 <link rel="icon" href="../../assets/img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="../../assets/css/wgi.css">
-<script>try{{var t=localStorage.getItem('wgi-theme');if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}}catch(e){{}}</script>"""
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}}catch(e){{}}</script>"""
 
-TOPBAR = """<header class="topbar">
-  <a class="brand" href="../../index.html" aria-label="WGI Learn home"><img src="../../assets/img/wgi-logo.png" alt="WGI" height="30"><b>Learn</b></a>
-  <nav class="topnav">
-    <a href="../../bookshelf.html">Bookshelf</a>
-    <a href="../../lab.html">Virtual Lab</a>
-    <a href="../../my-learning.html">My learning</a>
-    <a class="wgi-ext" href="https://whiteglobeinitiative.org">White Globe Initiative &#8599;</a>
-  </nav>
-  <div class="tools">
-    <button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button>
-    <button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button>
-    <button class="tbtn" data-act="theme" title="Dark / light mode" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-    <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
-  </div>
+TOPBAR = """<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
 </header>"""
 
 TEMPLATE_READER = ("""<!DOCTYPE html>
@@ -469,6 +469,12 @@ TEMPLATE_READER = ("""<!DOCTYPE html>
 </head>
 <body class="reader" data-book="{slug}" data-page="{page_id}">
 """ + TOPBAR + """
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">{book}</a> &rsaquo; <span>{crumb}</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
 <div class="reader-grid">
   <aside class="sidebar">
     <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="{slug}"><div class="search-results"></div></div>
@@ -485,12 +491,13 @@ TEMPLATE_READER = ("""<!DOCTYPE html>
   </main>
   <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
 </div>
-<footer class="foot"><div>&copy; 2026 White Globe Initiative</div><div><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org</a></div></footer>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
 <script src="../../assets/js/catalog.js"></script>
 <script src="../../assets/js/search-{slug}.js"></script>
 <script src="../../assets/js/plot.js"></script>
 {widgets}
 <script src="../../assets/js/wgi.js"></script>
+<script>(function(){{var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){{if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}}window.addEventListener("scroll",u,{{passive:true}});u();}})();</script>
 </body>
 </html>
 """)
@@ -504,17 +511,12 @@ TEMPLATE_LANDING = ("""<!DOCTYPE html>
 </head>
 <body class="landing" data-book="{slug}">
 """ + TOPBAR + """
+<div class="crumbs"><div class="crumbs-in"><nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="../../bookshelf.html">{shelf}</a> &rsaquo; <span>{title}</span></nav></div></div>
 <main class="landing-main">
   <section class="book-hero">
-    <div class="cover cover-lg" style="--cover:{cover_color}">
-      <div class="cover-band"></div>
-      <div class="cover-title">{title}</div>
-      <div class="cover-sub">{subtitle}</div>
-      <div class="cover-author">{author}</div>
-      <div class="cover-pub">WHITE GLOBE INITIATIVE</div>
-    </div>
+    <img class="cover-img" src="cover.jpg" alt="Cover of {title}: {subtitle}" width="692" height="900">
     <div class="hero-text">
-      <div class="kicker">Public Economics &middot; {edition}</div>
+      <div class="kicker">{shelf} &middot; {edition}</div>
       <h1>{title}<span>{subtitle}</span></h1>
       <p class="tagline">{tagline}</p>
       <p class="byline"><b>{author}</b><br><span>Prepared by {prepared}</span></p>
@@ -538,7 +540,7 @@ TEMPLATE_LANDING = ("""<!DOCTYPE html>
     </ol>
   </section>
 </main>
-<footer class="foot"><div>&copy; 2026 White Globe Initiative</div><div><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org</a></div></footer>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
 <script src="../../assets/js/catalog.js"></script>
 <script src="../../assets/js/search-{slug}.js"></script>
 <script src="../../assets/js/wgi.js"></script>

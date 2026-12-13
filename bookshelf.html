@@ -45,7 +45,7 @@ a{color:#212D61}a:hover{color:#151D42}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01s !important;transition-duration:.01s !important}}
 </style>
 
-<style>body{margin:0;background:#FBF8F2}#app>noscript{display:block;padding:40px;font-family:sans-serif}</style>
+<style>body{margin:0;background:#FBF8F2;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1E1B16}#app>noscript{display:block;padding:40px;font-family:sans-serif}</style>
 </head>
 <body>
 <div id="app"><noscript>WGI Learn needs JavaScript turned on.</noscript></div>
@@ -246,13 +246,13 @@ a{color:#212D61}a:hover{color:#151D42}
 <div class="wgi-back" style="position: relative; min-height: 330px; padding: 44px 30px 0; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; justify-content: center">
 <sc-for list="{{ shelfBooks }}" as="c" hint-placeholder-count="4">
 <sc-if value="{{ c.ready }}" hint-placeholder-val="{{ true }}">
-<button type="button" class="wgi-cover wgi-cloth" onClick="{{ c.pick }}" aria-label="{{ c.aria }}" style="position: relative; border: 0; padding: 18px 16px 14px 24px; width: 176px; height: 246px; box-sizing: border-box; border-radius: 2px 8px 8px 2px; background-color: {{ c.color }}; box-shadow: inset 7px 0 0 rgba(0,0,0,0.22), inset 8px 0 0 rgba(255,255,255,0.08), 12px 12px 20px rgba(0,0,0,0.55); display: flex; flex-direction: column; gap: 8px; text-align: left; cursor: pointer; font: inherit; color: {{ c.foil }}">
+<sc-if value="{{ c.img }}" hint-placeholder-val="{{ true }}"><button type="button" class="wgi-cover" onClick="{{ c.pick }}" aria-label="{{ c.aria }}" style="border: 0; padding: 0; background: none; cursor: pointer"><img src="{{ c.img }}" alt="Cover of {{ c.title }}" style="display: block; width: 190px; height: 247px; object-fit: cover; border-radius: 2px 6px 6px 2px; box-shadow: inset 6px 0 0 rgba(0,0,0,0.2), 12px 12px 20px rgba(0,0,0,0.55)"></button></sc-if><sc-if value="{{ c.cloth }}" hint-placeholder-val="{{ false }}"><button type="button" class="wgi-cover wgi-cloth" onClick="{{ c.pick }}" aria-label="{{ c.aria }}" style="position: relative; border: 0; padding: 18px 16px 14px 24px; width: 176px; height: 246px; box-sizing: border-box; border-radius: 2px 8px 8px 2px; background-color: {{ c.color }}; box-shadow: inset 7px 0 0 rgba(0,0,0,0.22), inset 8px 0 0 rgba(255,255,255,0.08), 12px 12px 20px rgba(0,0,0,0.55); display: flex; flex-direction: column; gap: 8px; text-align: left; cursor: pointer; font: inherit; color: {{ c.foil }}">
 <span style="height: 1.5px; background: {{ c.foil }}; opacity: 0.8"></span>
 <span style="font-family: 'EB Garamond', serif; font-weight: 700; font-size: 21px; line-height: 1.1; text-shadow: 0 1px 0 rgba(0,0,0,0.35)">{{ c.title }}</span>
 <span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 13px; opacity: 0.9">{{ c.level }}</span>
 <span style="margin-top: auto; height: 1.5px; background: {{ c.foil }}; opacity: 0.8"></span>
 <span style="font-family: 'EB Garamond', serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em">WHITE GLOBE INITIATIVE</span>
-</button>
+</button></sc-if>
 </sc-if>
 <sc-if value="{{ c.other }}" hint-placeholder-val="{{ false }}">
 <div style="position: relative; width: 176px; height: 246px; box-sizing: border-box; border-radius: 2px 6px 6px 2px; background-color: {{ c.paper }}; box-shadow: inset 5px 0 0 rgba(0,0,0,0.1), 10px 10px 18px rgba(0,0,0,0.5); padding: 30px 14px 12px 18px; display: flex; flex-direction: column; gap: 6px; color: {{ c.ink }}">
@@ -473,6 +473,7 @@ class Component extends DCLogic {
       { name: 'Programming & Skills', books: [['STATA', 'Programming & Skills', true], X('R for Data Science 2e', 'Wickham, Çetinkaya-Rundel & Grolemund', 'O’Reilly', 'https://r4ds.hadley.nz/', false), X('Python for Data Analysis 3e', 'Wes McKinney', 'O’Reilly', 'https://wesmckinney.com/book/', false)] }
     ];
     const SITE = typeof window !== 'undefined' && !!window.WGI_SITE;
+    const COVER = { 'Public Finance': 'books/public-finance/cover.jpg', 'Intermediate Macroeconomics II': 'books/eco477-macro/cover.jpg' };
     const OWN_HREF = { 'Public Finance': 'books/public-finance/index.html', 'Intermediate Macroeconomics II': 'books/eco477-macro/ECO477-Intermediate-Macroeconomics-II.pdf' };
     const goOwn = function (title) { if (SITE && OWN_HREF[title]) { window.location.href = OWN_HREF[title]; return true; } return false; };
     const sel = shelves[sel0] && shelves[sel0].books.length ? sel0 : 2;
@@ -506,7 +507,7 @@ class Component extends DCLogic {
     const INK = ['#7A3B22', '#2B5D6B', '#5B3A63', '#2F4A3E', '#4A3A2A'];
     const shelfBooks = shelf.books.map(function (bk, bi) {
       const cc = ci(sel, bi), ext = bk[3];
-      return { title: bk[0], level: bk[1], color: CLOTH[cc], foil: FOIL[cc], ready: !ext && !bk[2], soon: !!bk[2], other: !!ext, aria: 'Take ' + bk[0] + ' to the desk',
+      return { img: COVER[bk[0]] || '', cloth: !COVER[bk[0]], title: bk[0], level: bk[1], color: CLOTH[cc], foil: FOIL[cc], ready: !ext && !bk[2], soon: !!bk[2], other: !!ext, aria: 'Take ' + bk[0] + ' to the desk',
         by: ext ? ext.by : '', from: ext ? ext.from : '', url: ext ? ext.url : '', paper: PAPER[(sel + bi) % PAPER.length], ink: INK[(sel + bi) % INK.length],
         getLabel: ext ? (ext.pdf ? 'Download PDF' : 'Read free online') : '', getAria: ext ? (ext.pdf ? 'Download the PDF of ' : 'Read online: ') + bk[0] + ' (opens the publisher’s site)' : '',
         pick: function () { if (goOwn(bk[0])) return; self.setState({ phase: 'desk', book: bi, open: false, spread: 0, drag: null, zoom: 1 }); } };

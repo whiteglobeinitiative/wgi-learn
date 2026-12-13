@@ -46,6 +46,8 @@ def parts(name):
 def fix(s):
     for k, v in LINKS.items():
         s = s.replace(k, v)
+    s = s.replace("/_blob/291335536ad8c1791a288b4c77ea8391", "books/public-finance/cover.jpg")
+    s = s.replace("/_blob/adcee5d7f3ef7de6ed6fc713f1e797a4", "books/eco477-macro/cover.jpg")
     return s.replace(BLOB, "assets/img/wgi-logo.png")
 
 
@@ -69,7 +71,7 @@ def build(out, main, title, desc):
 <meta name="description" content="%s">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 %s
-<style>body{margin:0;background:#FBF8F2}#app>noscript{display:block;padding:40px;font-family:sans-serif}</style>
+<style>body{margin:0;background:#FBF8F2;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1E1B16}#app>noscript{display:block;padding:40px;font-family:sans-serif}</style>
 </head>
 <body>
 <div id="app"><noscript>WGI Learn needs JavaScript turned on.</noscript></div>
