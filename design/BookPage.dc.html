@@ -14,6 +14,7 @@ body{margin:0}
 </style>
 </helmet>
 <div style="position: relative; width: 100%; height: 100%; box-sizing: border-box; container-type: inline-size; overflow: hidden; font-family: 'EB Garamond', Georgia, serif; color: #2A241B; background-color: #FFFDF6; background-image: {{ gutter }}; border-radius: {{ radius }}">
+<sc-if value="{{ isImg }}" hint-placeholder-val="{{ false }}"><img src="{{ src }}" alt="{{ alt }}" loading="lazy" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #FFFFFF; pointer-events: none"><span aria-hidden="true" style="position: absolute; inset: 0; background-image: {{ gutter }}; pointer-events: none"></span></sc-if>
 <div style="position: absolute; inset: 0; padding: 9% 10% 11%; box-sizing: border-box; display: flex; flex-direction: column">
 
 <sc-if value="{{ isTitle }}" hint-placeholder-val="{{ true }}">
@@ -72,13 +73,13 @@ class Component extends DCLogic {
     const side = this.props.side || 'right';
     const k = p.kind;
     return {
-      isTitle: k === 'title', isToc: k === 'toc', isOpener: k === 'opener', isText: k === 'text',
+      isImg: k === 'img', src: p.src || '', alt: p.alt || '', isTitle: k === 'title', isToc: k === 'toc', isOpener: k === 'opener', isText: k === 'text',
       title: p.title || '', shelf: p.shelf || '', author: p.author || '', num: p.num || '', intro: p.intro || '',
       heading: p.heading || '', paras: p.paras || [], eq: p.eq || '', hasEq: !!p.eq,
       toc: p.toc || [],
-      hasLink: !!p.link,
+      hasLink: !!p.link && k !== 'img',
       bookmark: !!p.bookmark,
-      pageNo: p.pageNo || '',
+      pageNo: k === 'img' ? '' : (p.pageNo || ''),
       gutter: side === 'left'
         ? 'linear-gradient(to left, rgba(60,40,20,0.20), rgba(60,40,20,0.04) 7%, rgba(60,40,20,0) 14%)'
         : 'linear-gradient(to right, rgba(60,40,20,0.20), rgba(60,40,20,0.04) 7%, rgba(60,40,20,0) 14%)',

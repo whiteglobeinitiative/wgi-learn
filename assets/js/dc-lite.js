@@ -193,7 +193,7 @@
       DEFS[name] = C;
       var t = document.getElementById('dc-' + name);
       var x = t.content.querySelector('x-dc') || t.content;
-      var root = document.createDocumentFragment();
+      var root = t.content.ownerDocument.createDocumentFragment();
       Array.prototype.slice.call(x.childNodes).forEach(function (c) {
         if (c.nodeType === 1 && c.localName === 'helmet') return;
         root.appendChild(c.cloneNode(true));
