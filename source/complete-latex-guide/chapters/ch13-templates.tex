@@ -1,0 +1,123 @@
+\chapter{Journal Templates and Moving from Word}\label{ch:templates}
+
+You rarely start a journal article, a grant proposal or a thesis from a blank page. Publishers and universities provide \textbf{templates}: a document class plus an example file that already follows their rules. This chapter shows where to find templates, how to adapt one safely, and how to move an existing Word draft into \LaTeX.
+
+\section{Where templates live}
+
+\begin{itemize}
+  \item \textbf{The journal's ``Guide for Authors''} page. Search ``\emph{journal name} LaTeX template''. Elsevier (\texttt{elsarticle}), Springer Nature (\texttt{sn-jnl}), Taylor \& Francis (\texttt{interact}), Wiley, IEEE (\texttt{IEEEtran}), ACM (\texttt{acmart}), the American Physical Society (\texttt{revtex}) and many economics journals publish them.
+  \item \textbf{Overleaf's template gallery} (\url{https://www.overleaf.com/latex/templates}): thousands of journal, thesis, CV, poster and slide templates; one click opens a copy.
+  \item \textbf{LetX's template library}: over a thousand compile-tested templates, all on the free plan (\cref{ch:setup}).
+  \item \textbf{Your university}: graduate schools often have an official thesis class.
+  \item \textbf{CTAN} (\url{https://ctan.org}) for classes such as \texttt{elsarticle} or \texttt{revtex}.
+\end{itemize}
+
+\begin{note}
+Many economics journals (for example those of the American Economic Association) do not require a class for the first submission: a clean \texttt{article} with \pkg{natbib}, double spacing and tables at the end is enough. Read the guide before investing time in a template.
+\end{note}
+
+\section{Anatomy of a template}
+
+A typical template download contains:
+
+\begin{lstlisting}[style=plaincode]
+elsarticle-template/
+  elsarticle.cls          <- the document class: DO NOT EDIT
+  elsarticle-harv.bst     <- bibliography style (author-year)
+  elsarticle-num.bst      <- bibliography style (numbered)
+  elsarticle-template.tex <- the example document: YOU EDIT THIS
+  mybibfile.bib           <- example references
+\end{lstlisting}
+
+\begin{codefile}{elsarticle-template.tex  (abridged)}
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+\usepackage{amsmath,amssymb}
+\journal{Journal of Development Economics}
+
+\begin{document}
+\begin{frontmatter}
+\title{Remittances and Consumption Smoothing}
+\author[wgi]{Atikur Rahman\corref{cor1}}
+\ead{author@example.org}
+\cortext[cor1]{Corresponding author.}
+\affiliation[wgi]{organization={White Globe Initiative}, city={Dhaka}, country={Bangladesh}}
+
+\begin{abstract}
+...
+\end{abstract}
+\begin{keyword}
+remittances \sep consumption \sep Bangladesh
+\JEL F24 \sep O15
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+...
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+\end{document}
+\end{codefile}
+
+\section{Adapting a template safely}
+
+\begin{enumerate}
+  \item \textbf{Compile the template unchanged first.} If it does not compile as downloaded, the problem is not yours (check the engine: some templates need \XeLaTeX).
+  \item \textbf{Never edit the \file{.cls} or \file{.bst} files.} The journal will use its own copies, so your changes would disappear.
+  \item \textbf{Replace content, not structure.} Keep the template's commands for title, authors, affiliations, abstract and keywords; replace only the text inside them.
+  \item \textbf{Add packages cautiously.} Load only what you need, and check the guide; some journals forbid packages that change margins or fonts (\pkg{geometry}, \pkg{times}).
+  \item \textbf{Recompile after every change}, so that when something breaks you know exactly what caused it.
+\end{enumerate}
+
+\begin{pitfall}
+Do not copy a 40-line preamble from your previous paper into a template. Old \pkg{geometry} settings, fonts and spacing commands fight with the class and lead to rejected submissions or strange errors. Move over only your own \cmd{newcommand} definitions.
+\end{pitfall}
+
+\section{Moving a Word draft to \LaTeX}
+
+\subsection{Option 1: Pandoc (automatic)}
+\textbf{Pandoc} (\url{https://pandoc.org}) is a free command-line converter:
+
+\begin{lstlisting}[style=plaincode]
+pandoc draft.docx -o draft.tex --standalone --extract-media=figures
+\end{lstlisting}
+
+It converts headings, emphasis, lists, footnotes, simple tables, images and Word equations reasonably well. You then copy the \emph{body} of \file{draft.tex} into your template and clean it up: replace Pandoc's table code with \pkg{booktabs} tables, add labels, and turn the plain-text reference list into \cmd{citet}/\cmd{citep} commands with a \file{.bib} file.
+
+\subsection{Option 2: by hand, section by section}
+For a paper, the most reliable route is often:
+\begin{enumerate}
+  \item Paste plain text, one section at a time, into the template.
+  \item Escape special characters (\texttt{\%}, \texttt{\&}, \texttt{\$}, \texttt{\_}, \texttt{\#}).
+  \item Retype equations in \LaTeX\ (or let an AI convert them; see \cref{ch:ai}).
+  \item Regenerate tables from your statistics software (\cref{ch:tables}); re-export figures as PDF.
+  \item Build the \file{.bib} file from DOIs and replace the in-text citations.
+\end{enumerate}
+
+\subsection{Option 3: AI-assisted conversion}
+Paste one section of the Word text into an AI assistant and ask for \LaTeX\ body text ``using \cmd{section}, \cmd{emph}, \env{equation} and \cmd{citep}, with special characters escaped''. This is fast for prose and equations. \Cref{ch:ai} explains the prompts and the checks you must do afterwards.
+
+\begin{keyidea}
+Whatever route you choose, the work that matters is the same: correct structure (headings, labels), correct maths, tables from source data, and real references in a \file{.bib} file. Automatic conversion saves typing, not checking.
+\end{keyidea}
+
+\section{Before you submit}
+
+\begin{itemize}
+  \item The file compiles without errors on a clean run (delete auxiliary files first).
+  \item No \texttt{??} or \texttt{(?)} anywhere; the log has no undefined references or citations.
+  \item Fonts are embedded (they are by default with pdf\LaTeX\ and \XeLaTeX).
+  \item The journal's requirements on line numbers, double spacing, anonymisation and figure placement are met.
+  \item Upload the \emph{source} files if asked: \file{.tex}, \file{.bib} (or the generated \file{.bbl}), figures, and any non-standard \file{.cls}/\file{.sty} files. Some systems (and arXiv) want the \file{.bbl} rather than the \file{.bib}.
+\end{itemize}
+
+\begin{summarybox}
+\begin{itemize}
+  \item Find templates on the journal's site, Overleaf, LetX, your university, or CTAN.
+  \item Compile unchanged first; never edit \file{.cls}/\file{.bst}; replace content, not structure.
+  \item Convert Word drafts with Pandoc, by hand, or with AI, then clean up and check.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}
+Download the official \LaTeX\ template of a journal in your field. Compile it unchanged. Then move the title, abstract, one section with an equation, one table and three citations from your own work into it. List every warning in the log and fix them.
+\end{tryit}

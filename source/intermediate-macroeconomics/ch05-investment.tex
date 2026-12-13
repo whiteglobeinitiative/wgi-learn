@@ -1,0 +1,418 @@
+% =====================================================================
+\chapter{Investment}\label{ch:inv}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item explain why investment matters for both growth and fluctuations;
+  \item set up the firm's dynamic investment problem and derive the user cost of capital;
+  \item explain why a model without adjustment costs predicts implausible investment behaviour;
+  \item derive the $q$ theory of investment with convex adjustment costs;
+  \item interpret marginal $q$ as the shadow value of installed capital and relate it to average $q$;
+  \item analyse the dynamics of capital and $q$ with a phase diagram and a saddle path;
+  \item trace the effects of permanent changes in profitability and the interest rate.
+\end{itemize}
+\end{objectives}
+
+% ---------------------------------------------------------------------
+\section{Why study investment?}
+% ---------------------------------------------------------------------
+
+Investment is the purchase of new capital goods: machines, buildings, vehicles and equipment. There are two
+main reasons for studying it.
+
+First, investment determines how much of the economy's output is used to build capital for the future rather
+than consumed today. In the national income identity $Y_t=C_t+I_t+G_t$, the division between $C_t$ and $I_t$
+determines the path of the capital stock and so, as we saw in the Solow model, the long-run level of income.
+In a closed economy investment must be financed by saving: household saving comes from consumption decisions,
+investment from firms' decisions, and the real interest rate adjusts to reconcile them.
+
+Second, investment is by far the most volatile component of aggregate demand. It falls sharply in recessions
+and rises sharply in booms. Fluctuations in investment are therefore central to the study of business cycles,
+and to the effects of monetary policy, which works in large part by changing the cost of financing new
+capital.
+
+In Chapter~\ref{ch:cons} the household decided how much to save. This chapter turns to the other side of the
+capital market and asks how a firm decides how much to invest.
+
+% ---------------------------------------------------------------------
+\section{Investment without adjustment costs}
+% ---------------------------------------------------------------------
+
+\subsection{The model}
+Consider a competitive firm that lives forever. Its operating profit in period $t$ depends on its capital
+stock, $\pi(K_t)$, with $\pi'(K)>0$ and $\pi''(K)<0$: more capital raises profits, but at a decreasing rate,
+because of diminishing returns or because the firm faces a downward-sloping demand for its product. The firm
+buys new capital goods at price $P_t$ per unit, capital depreciates at rate $\delta$, and future cash flows are
+discounted at the real interest rate $r$, so that the discount factor is $\beta=1/(1+r)$. The capital stock
+evolves according to
+\begin{equation}\label{eq:inv-kacc}
+  K_{t+1} = (1-\delta)K_t + I_t .
+\end{equation}
+
+The firm chooses its investment and capital stock to maximise its value, the present discounted value of its
+cash flows:
+\begin{equation}\label{eq:inv-V0}
+  V_0 = \max_{\{I_t,K_{t+1}\}_{t=0}^{\infty}} \sum_{t=0}^{\infty}\beta^t\big[\pi(K_t) - P_tI_t\big]
+  \quad\text{subject to \eqref{eq:inv-kacc}.}
+\end{equation}
+
+\subsection{The optimality condition}
+Substituting $I_t=K_{t+1}-(1-\delta)K_t$ into the objective turns the problem into an unconstrained choice of
+the capital stock in each period:
+\[
+  V_0 = \max_{\{K_{t+1}\}}\sum_{t=0}^{\infty}\beta^t\Big[\pi(K_t) - P_t\big(K_{t+1}-(1-\delta)K_t\big)\Big].
+\]
+The capital stock $K_{t+1}$ appears in two terms of the sum: in period $t$, when it is bought, and in period
+$t+1$, when it earns profits and the undepreciated part can be resold:
+\[
+  \dots + \beta^t\big[\pi(K_t) - P_tK_{t+1} + \dots\big]
+  + \beta^{t+1}\big[\pi(K_{t+1}) - P_{t+1}K_{t+2} + P_{t+1}(1-\delta)K_{t+1}\big] + \dots
+\]
+Setting the derivative with respect to $K_{t+1}$ to zero and dividing by $\beta^t$:
+\begin{equation}\label{eq:inv-foc0}
+  P_t = \beta\big[\pi'(K_{t+1}) + (1-\delta)P_{t+1}\big].
+\end{equation}
+The price of a unit of capital today equals the discounted value of what it brings next period: the marginal
+profit it generates plus the value of the part that remains after depreciation. Using $\beta=1/(1+r)$ and
+rearranging,
+\[
+  \pi'(K_{t+1}) = (1+r)P_t - (1-\delta)P_{t+1}.
+\]
+If the price of capital goods is constant, $P_t=P_{t+1}=P$, this simplifies to
+\begin{keyresult}[The user cost of capital]\index{user cost of capital}
+\begin{equation}\label{eq:inv-usercost}
+  \pi'(K_{t+1}) = (r+\delta)P .
+\end{equation}
+\end{keyresult}
+
+The right-hand side is the \textbf{user cost of capital}: the cost of using a unit of capital for one period.
+It is the interest forgone on the funds tied up in the machine, $rP$, plus the loss through depreciation,
+$\delta P$. The firm acquires capital until its marginal profitability equals the user cost. This is the
+classical condition for the optimal capital stock.
+
+\subsection{The investment demand function}
+Since $\pi''<0$, the marginal profit function can be inverted. The desired capital stock is
+\[
+  K^*_{t+1} = (\pi')^{-1}\big((r+\delta)P\big),
+\]
+and investment is whatever is needed to move from the current capital stock to the desired one:
+\begin{equation}\label{eq:inv-demand0}
+  I_t = K^*_{t+1} - (1-\delta)K_t .
+\end{equation}
+Desired capital, and so investment, falls when the interest rate, the depreciation rate or the price of
+capital goods rises. In particular, a fall in the interest rate lowers the user cost, raises the desired
+capital stock and raises investment: investment demand is a decreasing function of the real interest rate.
+
+\begin{example}[The desired capital stock]
+A firm's marginal profit is $\pi'(K)=40-0.25K$, capital goods cost $P=100$, $r=5\%$ and $\delta=10\%$. The user
+cost is $(0.05+0.10)\times100=15$, so the desired capital stock satisfies $40-0.25K^*=15$, giving $K^*=100$. If
+the firm currently has $K_t=80$, it invests $I_t=100-0.9\times80=28$. If the interest rate falls to 3 per
+cent, the user cost falls to 13, $K^*$ rises to 108 and investment to 36.
+\end{example}
+
+\subsection{The problem with this model}
+The model has an unattractive implication. A small change in the interest rate changes the desired capital
+stock by a discrete amount, and since the firm can adjust its capital immediately, investment jumps by that
+amount in a single period. A permanent fall in the interest rate would produce an enormous burst of investment
+followed by a return to normal; with many firms, aggregate investment would be wildly volatile. In practice,
+firms adjust their capital gradually: new capital must be ordered, installed and integrated into production,
+and doing this quickly is costly. The next section introduces such \textbf{adjustment costs}\index{adjustment
+costs}.
+
+% ---------------------------------------------------------------------
+\section{The \texorpdfstring{$q$}{q} theory of investment}
+% ---------------------------------------------------------------------
+
+\subsection{Adjustment costs}
+Installing new capital disrupts production. We capture this with an adjustment cost $C(I_t,K_t)$ that the firm
+pays in addition to the purchase price of capital. A standard functional form is
+\begin{equation}\label{eq:inv-adj}
+  C(I_t,K_t) = \frac{\phi}{2}\,\frac{I_t^2}{K_t}, \qquad \phi>0 .
+\end{equation}
+The cost is zero when the firm does not invest and rises more than proportionally with the rate of investment:
+it is \emph{convex} in $I_t$, so investing a large amount at once is much more expensive than spreading the
+same amount over several periods. Dividing by $K_t$ means that a given amount of investment is less disruptive
+for a larger firm. The parameter $\phi$ measures the size of adjustment costs.
+
+\subsection{The firm's problem}
+We normalise the price of capital goods to one. The firm chooses sequences $\{I_t\}$ and $\{K_{t+1}\}$ to
+maximise
+\begin{equation}\label{eq:inv-V}
+  V_0 = \max\sum_{t=0}^{\infty}\beta^t\big[\pi(K_t) - I_t - C(I_t,K_t)\big]
+  \quad\text{subject to}\quad K_{t+1}=(1-\delta)K_t+I_t .
+\end{equation}
+Attaching a multiplier $\lambda_t$ to each period's constraint and placing it inside the discounted sum, the
+Lagrangian is
+\[
+  \mathcal{L} = \sum_{t=0}^{\infty}\beta^t\Big[\pi(K_t) - I_t - C(I_t,K_t) - \lambda_t\big(K_{t+1}-(1-\delta)K_t-I_t\big)\Big].
+\]
+Because $\lambda_t$ is placed inside the discounted sum, it measures value in period-$t$ units: it is the
+\emph{current-value} \textbf{shadow price} of installed capital\index{shadow price}, the increase in the
+firm's value from one more unit of capital at the start of period $t+1$, measured in period-$t$ goods.
+
+\paragraph{First-order condition for investment.} Differentiating with respect to $I_t$ and dividing by
+$\beta^t$:
+\begin{equation}\label{eq:inv-focI}
+  1 + \frac{\partial C(I_t,K_t)}{\partial I_t} = \lambda_t .
+\end{equation}
+The marginal cost of a unit of investment, its price plus the marginal adjustment cost, equals the value of
+the extra unit of installed capital it produces.
+
+\paragraph{First-order condition for capital.} $K_{t+1}$ appears in the period-$t$ constraint and in the
+period-$(t+1)$ terms. Differentiating with respect to $K_{t+1}$ and dividing by $\beta^t$:
+\begin{equation}\label{eq:inv-focK}
+  \lambda_t = \beta\left[\pi'(K_{t+1}) - \frac{\partial C(I_{t+1},K_{t+1})}{\partial K_{t+1}} + (1-\delta)\lambda_{t+1}\right].
+\end{equation}
+This is the Euler equation for capital. A unit of capital installed for period $t+1$ is worth the discounted
+sum of the marginal profit it earns, the reduction in adjustment costs it brings (a larger capital stock makes
+investing cheaper), and the value of the undepreciated part carried into the following period.
+
+\subsection{Marginal \texorpdfstring{$q$}{q} and the investment function}
+\begin{definition}[Marginal $q$]\index{Tobin's q@Tobin's $q$}
+\textbf{Tobin's marginal $q$} is the market value of an additional unit of installed capital divided by its
+replacement cost. With the price of new capital normalised to one, marginal $q$ equals the shadow price:
+$q_t=\lambda_t$.
+\end{definition}
+
+With the adjustment cost \eqref{eq:inv-adj}, $\partial C/\partial I_t=\phi I_t/K_t$, and \eqref{eq:inv-focI}
+becomes $1+\phi I_t/K_t=q_t$. Solving for the investment rate:
+\begin{keyresult}[The $q$ theory of investment]
+\begin{equation}\label{eq:inv-q}
+  \frac{I_t}{K_t} = \frac{1}{\phi}\,(q_t-1).
+\end{equation}
+\end{keyresult}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,xmin=0,xmax=3.2,ymin=-0.5,ymax=1.1,xlabel={$q_t$},ylabel={$I_t/K_t$},
+  axis x line=middle,every axis x label/.style={at={(current axis.right of origin)},anchor=north east,yshift=-3pt}]
+  \addplot[curveA,domain=0.3:3] {(x-1)/2} node[pos=0.97,below right,font=\small] {small $\phi$};
+  \addplot[curveB,domain=0.3:3] {(x-1)/5} node[pos=0.97,below right,font=\small] {large $\phi$};
+  \fill[wginavy] (axis cs:1,0) circle (1.5pt) node[below right,font=\small] {$q=1$};
+\end{axis}
+\end{tikzpicture}
+\caption{The investment function. The investment rate rises with $q$; the slope $1/\phi$ is smaller when
+adjustment costs are larger.}
+\label{fig:inv-q}
+\end{figure}
+
+The firm invests whenever the value of installed capital exceeds its replacement cost. If $q_t>1$, an extra
+unit of capital is worth more inside the firm than it costs to buy, and the firm invests; the higher is $q_t$,
+the more it invests. If $q_t<1$, installed capital is worth less than its replacement cost, and the firm lets
+its capital run down. Gross investment is positive when $q_t>1$; because capital also depreciates, the capital
+stock itself grows only when $I_t/K_t>\delta$, that is, when $q_t>1+\phi\delta$.
+
+The parameter $\phi$ governs how strongly investment responds to $q$ (Figure~\ref{fig:inv-q}). The slope of the
+investment function is $1/\phi$: when adjustment costs are large, the line is flatter, and a given value of $q$
+produces less investment. As $\phi\to0$ the line becomes vertical, and we are back in the model without
+adjustment costs in which investment jumps.
+
+\begin{example}[Investment and $q$]
+Let $\phi=5$ and $\delta=0.08$. If marginal $q$ is 1.6, the firm invests $I/K=(1.6-1)/5=0.12$, or 12 per cent of
+its capital stock. Since depreciation is 8 per cent, its capital grows by about 4 per cent. Capital is constant
+when $q=1+\phi\delta=1.4$.
+\end{example}
+
+\subsection{What determines \texorpdfstring{$q$}{q}?}
+Using $\beta=1/(1+r)$ and the adjustment cost function, $\partial C/\partial K = -\tfrac{\phi}{2}(I/K)^2
+=-(q-1)^2/(2\phi)$, so the Euler equation \eqref{eq:inv-focK} becomes
+\begin{equation}\label{eq:inv-qeuler}
+  (1+r)\,q_t = \pi'(K_{t+1}) + \frac{(q_{t+1}-1)^2}{2\phi} + (1-\delta)\,q_{t+1}.
+\end{equation}
+Solving this equation forward shows that $q_t$ is the present discounted value of the future marginal
+contributions of a unit of capital to the firm's profits (net of depreciation), including its effect in
+lowering future adjustment costs. Marginal $q$ is therefore forward-looking: it summarises everything about the
+future that is relevant for the investment decision. Expectations of higher demand or lower interest rates
+raise $q$ and investment today.
+
+\paragraph{Average $q$.} Marginal $q$ is not directly observable, but \textbf{average $q$}\index{Tobin's
+q@Tobin's $q$!average}, the market value of the firm divided by the replacement cost of its capital stock, can
+be measured from stock-market data. Hayashi (1982) showed that the two are equal when the firm is a price taker
+with constant returns to scale in production and adjustment costs; the adjustment cost \eqref{eq:inv-adj} has
+this property. Under these conditions the stock market's valuation of a firm is a sufficient statistic for its
+investment.
+
+% ---------------------------------------------------------------------
+\section{The dynamics of capital and \texorpdfstring{$q$}{q}}
+% ---------------------------------------------------------------------
+
+We now treat the firm as representative of its industry and study how capital and $q$ evolve together.
+Because the firm is a price taker, its marginal profit $\pi'(K)$ depends on the industry's total capital: more
+capital in the industry lowers the price of the product and so the return on each machine. The model is a pair
+of difference equations in $K$ and $q$.
+
+\paragraph{Capital.} Substituting the investment function into the accumulation equation,
+\begin{equation}\label{eq:inv-dK}
+  \Delta K_{t+1} \equiv K_{t+1}-K_t = \left[\frac{1}{\phi}(q_t-1) - \delta\right]K_t .
+\end{equation}
+Capital rises when $q_t>1+\phi\delta$ and falls when $q_t<1+\phi\delta$. The locus $\Delta K=0$ is therefore
+the horizontal line $q=1+\phi\delta$.
+
+\paragraph{The value of capital.} Equation \eqref{eq:inv-qeuler} gives the evolution of $q$. Setting
+$q_{t+1}=q_t=q$ and $K_{t+1}=K$, the locus $\Delta q=0$ is
+\begin{equation}\label{eq:inv-dq0}
+  (r+\delta)\,q - \frac{(q-1)^2}{2\phi} = \pi'(K).
+\end{equation}
+Near the steady state the left-hand side increases with $q$, while $\pi'(K)$ decreases with $K$; the
+$\Delta q=0$ locus therefore slopes downward. To the right of the locus, capital is plentiful, its marginal
+profit is low, and holding capital is attractive only if its value is expected to rise: $q$ increases. To the
+left of the locus, $q$ falls.
+
+\subsection{The steady state}
+In the steady state $\Delta K=0$ and $\Delta q=0$. From \eqref{eq:inv-dK}, $q^*=1+\phi\delta$: investment just
+replaces depreciation, so $I^*/K^*=\delta$. Substituting into \eqref{eq:inv-dq0},
+\begin{equation}\label{eq:inv-Kstar}
+  \pi'(K^*) = (r+\delta)(1+\phi\delta) - \frac{\phi\delta^2}{2}.
+\end{equation}
+Without adjustment costs ($\phi=0$) this collapses to the user-cost condition $\pi'(K^*)=r+\delta$.
+
+\subsection{The phase diagram and the saddle path}
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,xmin=50,xmax=152,ymin=0.95,ymax=1.95,xlabel={$K$},ylabel={$q$}]
+  \addplot[curveB,domain=55:150] {1.5} node[pos=0.98,above,font=\small] {$\Delta K=0$};
+  \addplot[curveA,variable=\q,domain=1.0:1.6,samples=80] ({(0.4-0.15*\q+(\q-1)^2/10)/0.002},{\q});
+  \node[font=\small,wginavy] at (axis cs:133,1.08) {$\Delta q=0$};
+  \addplot[very thick,wgislate,dashed,domain=62:142] {1.5-0.008*(x-100)} node[pos=0.02,above right,font=\small] {saddle path};
+  \fill[wginavy] (axis cs:100,1.5) circle (1.8pt) node[above right,font=\small] {$E$};
+  % arrows: quadrants
+  \draw[-{Stealth[length=1.8mm]},thick,wgiteal] (axis cs:72,1.72) -- (axis cs:80,1.72);
+  \draw[-{Stealth[length=1.8mm]},thick,wgiteal] (axis cs:72,1.72) -- (axis cs:72,1.64);
+  \draw[-{Stealth[length=1.8mm]},thick,wgiteal] (axis cs:135,1.72) -- (axis cs:143,1.72);
+  \draw[-{Stealth[length=1.8mm]},thick,wgiteal] (axis cs:135,1.72) -- (axis cs:135,1.80);
+  \draw[-{Stealth[length=1.8mm]},thick,wgiteal] (axis cs:72,1.18) -- (axis cs:64,1.18);
+  \draw[-{Stealth[length=1.8mm]},thick,wgiteal] (axis cs:72,1.18) -- (axis cs:72,1.10);
+  \draw[-{Stealth[length=1.8mm]},thick,wgiteal] (axis cs:140,1.28) -- (axis cs:132,1.28);
+  \draw[-{Stealth[length=1.8mm]},thick,wgiteal] (axis cs:140,1.28) -- (axis cs:140,1.36);
+  \node[font=\small,left] at (axis cs:50,1.5) {$1+\phi\delta$};
+\end{axis}
+\end{tikzpicture}
+\caption{The phase diagram of the $q$ model. Above the $\Delta K=0$ line capital rises; to the right of the
+$\Delta q=0$ locus $q$ rises. Only the saddle path (dashed) leads to the steady state $E$. (Drawn for
+$\pi'(K)=0.4-0.002K$, $r=0.05$, $\delta=0.1$ and $\phi=5$.)}
+\label{fig:inv-phase}
+\end{figure}
+
+Figure~\ref{fig:inv-phase} combines the two loci. The arrows show the direction of motion in each of the four
+regions. In the upper-left region, $q$ is high, so capital rises, and capital is scarce, so $q$ falls; paths
+move down and to the right, towards the steady state. In the lower-right region they move up and to the left.
+In the other two regions paths move away from the steady state.
+
+The steady state is a \textbf{saddle point}\index{saddle path}. For any initial capital stock there is exactly
+one value of $q$ from which the economy converges to $E$; the set of such points forms the \emph{saddle path}.
+Starting above the saddle path, $q$ and capital would eventually rise without bound; starting below it, $q$ and
+capital would collapse towards zero. Neither can be an equilibrium: the first would require the value of
+capital to rise forever without any basis in profits, and the second would leave profitable opportunities
+unexploited. The capital stock is fixed at any moment, because it was built in the past, but $q$ is a market
+valuation that can jump. It therefore jumps to the saddle path, and the economy then moves along it to the
+steady state.
+
+\begin{keyresult}[Saddle-path stability]
+Capital is a predetermined variable and $q$ is a forward-looking (jump) variable. For each $K$, $q$ takes the
+unique value on the saddle path. If $K<K^*$, then $q>q^*$, capital grows and $q$ falls gradually towards
+$q^*=1+\phi\delta$.
+\end{keyresult}
+
+For the numbers in Figure~\ref{fig:inv-phase}, linearising the system around the steady state gives two roots,
+0.84 and 1.25; one inside and one outside the unit circle, as saddle-path stability requires (see
+Appendix~\ref{app:math}). Along the saddle path the gap between $K$ and $K^*$ shrinks by 16 per cent a year,
+and $q-q^*\approx-0.008\,(K-K^*)$.
+
+% ---------------------------------------------------------------------
+\section{The effects of shocks}
+% ---------------------------------------------------------------------
+
+\subsection{A permanent rise in demand}
+Suppose demand for the industry's output rises permanently, so that the marginal profitability of capital is
+higher at every capital stock. The $\Delta q=0$ locus shifts to the right; the $\Delta K=0$ line is unchanged.
+The new steady state has more capital and the same $q^*=1+\phi\delta$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,xmin=50,xmax=160,ymin=1.2,ymax=1.85,xlabel={$K$},ylabel={$q$}]
+  \addplot[curveB,domain=55:157] {1.5} node[pos=0.99,above,font=\small] {$\Delta K=0$};
+  \addplot[curveA,variable=\q,domain=1.3:1.62,samples=60] ({(0.4-0.15*\q+(\q-1)^2/10)/0.002},{\q});
+  \addplot[curveA,dashed,variable=\q,domain=1.3:1.62,samples=60] ({(0.44-0.15*\q+(\q-1)^2/10)/0.002},{\q});
+  \addplot[very thick,wgislate,dashed,domain=85:150] {1.5-0.0073*(x-120)};
+  \fill[wginavy] (axis cs:100,1.5) circle (1.8pt) node[below left,font=\small] {$E$};
+  \fill[wginavy] (axis cs:120,1.5) circle (1.8pt) node[below left,font=\small] {$E'$};
+  \fill[wgiteal] (axis cs:100,1.646) circle (1.8pt) node[above right,font=\small] {$A$};
+  \draw[-{Stealth[length=2mm]},very thick,wgiteal] (axis cs:100,1.505) -- (axis cs:100,1.636);
+  \draw[-{Stealth[length=2mm]},very thick,wgiteal] (axis cs:101.5,1.633) -- (axis cs:117,1.525);
+  \node[font=\small,wginavy] at (axis cs:85,1.25) {$\Delta q=0$};
+  \node[font=\small,wginavy] at (axis cs:140,1.25) {$\Delta q'=0$};
+\end{axis}
+\end{tikzpicture}
+\caption{A permanent rise in demand. The $\Delta q=0$ locus shifts right. $q$ jumps from $E$ to $A$ on the new
+saddle path; capital then rises and $q$ falls gradually to the new steady state $E'$.}
+\label{fig:inv-shock}
+\end{figure}
+
+At the moment of the shock the capital stock cannot change, but the value of installed capital rises
+immediately because future profits will be higher: $q$ jumps up to the new saddle path, from $E$ to $A$ in
+Figure~\ref{fig:inv-shock}. With $q$ above $1+\phi\delta$, firms invest more than depreciation and capital
+grows. As capital accumulates, its marginal profitability falls and $q$ declines along the saddle path to the
+new steady state $E'$. Investment is highest immediately after the shock and then tapers off: adjustment costs
+make firms spread their response over time.
+
+\subsection{A change in the interest rate}
+A permanent fall in the real interest rate raises the present value of future profits. From \eqref{eq:inv-dq0},
+the $\Delta q=0$ locus again shifts right, and the dynamics are the same as in Figure~\ref{fig:inv-shock}:
+$q$ jumps up, investment rises and capital gradually increases to a higher steady state. This is the channel
+through which monetary policy affects investment in the models of Part~IV.
+
+\subsection{Anticipated and temporary changes}
+Because $q$ is forward-looking, news matters. An increase in demand that is \emph{announced} today but takes
+effect only in the future raises $q$ immediately, and investment begins before the change occurs. A
+\emph{temporary} rise in demand raises $q$ by less than a permanent one, because it adds less to the present
+value of future profits, and so has a smaller effect on investment.
+
+\begin{policybox}[Policy focus: investment incentives]
+Governments often try to stimulate private investment through tax incentives, such as accelerated depreciation
+allowances or investment tax credits, which lower the effective price of capital goods. In the $q$ model, such
+a subsidy raises the value of installed capital relative to the cost of new capital and so raises investment.
+Because of adjustment costs, a \emph{temporary} incentive can have a large effect: firms bring forward
+investment they would have made anyway to take advantage of the lower price before it expires. Policy makers
+in developing economies such as Bangladesh, where raising private investment is a central policy objective,
+need to weigh the size of the response against the cost to the budget and the risk that investment is merely
+shifted in time.
+\end{policybox}
+
+\begin{summarybox}
+\begin{itemize}
+  \item Investment determines capital accumulation and is the most volatile part of aggregate demand.
+  \item Without adjustment costs, the firm sets the marginal profit of capital equal to the user cost,
+        $\pi'(K)=(r+\delta)P$; investment would jump implausibly when conditions change.
+  \item With convex adjustment costs $\tfrac{\phi}{2}I^2/K$, investment satisfies $I/K=(q-1)/\phi$, where
+        marginal $q$ is the shadow value of installed capital relative to its replacement cost.
+  \item $q$ is the present value of the future marginal returns to capital; under Hayashi's conditions it
+        equals average $q$, observable from stock-market values.
+  \item The steady state has $q^*=1+\phi\delta$ and is a saddle point; $q$ jumps to the saddle path and capital
+        adjusts gradually.
+  \item Higher demand or lower interest rates raise $q$ at once and investment gradually raises the capital
+        stock.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item Explain the components of the user cost of capital. How does each affect the desired capital stock?
+  \item Derive \eqref{eq:inv-foc0} from the firm's problem without adjustment costs.
+  \item A firm has $\pi'(K)=60-0.5K$, $P=200$, $r=4\%$ and $\delta=6\%$. Find the desired capital stock. If
+        $K_t=70$, how much does the firm invest?
+  \item Why does the model without adjustment costs predict implausible investment behaviour?
+  \item Derive the investment function $I/K=(q-1)/\phi$ from the firm's first-order conditions. Interpret
+        $\phi$.
+  \item Explain the difference between marginal $q$ and average $q$. Under what conditions are they equal?
+  \item Draw the phase diagram of the $q$ model. Explain why the economy must be on the saddle path.
+  \item Using the phase diagram, analyse the effect of a permanent rise in the real interest rate on $q$,
+        investment and the capital stock.
+  \item How does the effect on investment of an anticipated tax incentive differ from that of an unexpected
+        one?
+\end{enumerate}
+\end{exercises}

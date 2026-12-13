@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Adding Across Variables: egen with rowtotal — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-09">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 9</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 9</div><h1>Adding Across Variables: <code>egen</code> with <code>rowtotal</code></h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p>When you add several variables together and some are missing, <code>+</code> gives a missing total. <code>egen … rowtotal()</code> adds them and treats missing as zero. Both projects use it to build every total. About 25 minutes.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><code>egen</code> — “extended generate”. It makes a new variable using a named function instead of a formula.</p></li>
+<li><p><code>rowtotal()</code> — an <code>egen</code> function that adds several variables across each row, treating missing values as zero.</p></li>
+<li><p><code>///</code> — tells Stata that a command continues on the next line.</p></li>
+</ul>
+</div></div>
+<p>The practice data already has a good example: car 3, the AMC Spirit, has no repair record (<code>rep78</code> is missing). The code below adds two variables in two different ways so you can see what happens to that car.</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">egen</span> <span class="tk-kw">double</span> size = <span class="tk-kw">rowtotal</span>(length trunk)
+<span class="tk-kw">list</span> make length trunk size <span class="tk-kw">in</span> 1/4
+<span class="tk-kw">generate</span> size2 = length + rep78
+<span class="tk-kw">egen</span> <span class="tk-kw">double</span> size3 = <span class="tk-kw">rowtotal</span>(length rep78)
+<span class="tk-kw">list</span> make length rep78 size2 size3 <span class="tk-kw">in</span> 1/4</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-r10_egen"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/r10_egen.png" alt="Row 3 shows the difference. With +, a missing rep78 makes the whole sum missing. With rowtotal, the missing value counts as zero." loading="lazy"></div><figcaption><span class="fig-num">Figure 9.1.</span> Row 3 shows the difference. With <code>+</code>, a missing <code>rep78</code> makes the whole sum missing. With <code>rowtotal</code>, the missing value counts as zero.</figcaption></figure>
+<p>(Adding a car’s length to its repair record makes no sense, of course. We only want to see how the two methods treat a missing value.)</p>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>egen</code></strong><code> double size = </code><strong><code>rowtotal</code></strong><code>(length trunk)</code></td>
+<td style="text-align: left;">Adds <code>length</code> and <code>trunk</code> for each row. Note <code>egen</code>, not <code>gen</code>. <code>egen</code> expects a function name, here <code>rowtotal</code>, instead of a formula.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>generate</code></strong><code> size2 = length + rep78</code></td>
+<td style="text-align: left;">Ordinary addition. For car 3, <code>rep78</code> is missing, so <code>size2</code> is missing too. Stata warns you: <code>(5 missing values generated)</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>egen</code></strong><code> double size3 = </code><strong><code>rowtotal</code></strong><code>(length rep78)</code></td>
+<td style="text-align: left;">The same sum with <code>rowtotal</code>. For car 3 the answer is 168 (just the length), because the missing value is treated as zero.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here is how the income project uses it (<a href="ch-24.html">Chapter 24</a>):</p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">egen</span> <span class="tk-kw">double</span> wage_salary_income_annual = <span class="tk-kw">rowtotal</span>(wage_cash_annual <span class="tk-com">///</span>
+     wage_inkind_annual salary_cash_annual salary_inkind_annual)</code></pre></div>
+<p>That line adds four ways of being paid into one total. In the real program the gaps have already been filled with zero a few lines earlier, so <code>rowtotal</code> is a second layer of safety: even if a missing value slipped through, the total would still be right.</p>
+<div class="box box-intuition"><div class="box-title">In plain words</div><div class="box-body">
+<p><code>+</code> adds along a row using a formula, and one missing value spoils the answer. <code>egen … rowtotal()</code> adds along a row and counts a missing value as nothing.</p>
+</div></div>
+<h2 data-number="9.1" id="long-commands"><span class="header-section-number">9.1</span> Long commands: <code>///</code></h2>
+<p>Look again at the income example above. The command is too long for one line, so it ends with <code>///</code> and carries on below. Stata reads the two lines as one command. Long lists of variables are much easier to read this way.</p>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p>Put a space before <code>///</code>. Anything written after <code>///</code> on the same line is treated as a comment, so you can even leave a short note there. The command then carries on at the start of the next line.</p>
+</div></div>
+<h2 data-number="9.2" id="other-egen-functions-you-may-meet"><span class="header-section-number">9.2</span> Other <code>egen</code> functions you may meet</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Command</strong></th>
+<th style="text-align: left;"><strong>What it makes</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>egen x = rowtotal(a b c)</code></td>
+<td style="text-align: left;">sum across the row, missing counted as zero</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>egen x = rowmiss(a b c)</code></td>
+<td style="text-align: left;">how many of a, b, c are missing in this row</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>egen x = total(a), by(id)</code></td>
+<td style="text-align: left;">the total of a within each group, written on every row of the group</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>egen x = max(a), by(id)</code></td>
+<td style="text-align: left;">the largest a within each group, written on every row of the group</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-exercises"><div class="box-title">Your turn</div><div class="box-body">
+<ol>
+<li><p>Make <code>dimensions</code> as the <code>rowtotal</code> of <code>length</code>, <code>turn</code> and <code>trunk</code>. Check row 1 by hand with <code>display</code>.</p></li>
+<li><p>Use <code>egen m = rowmiss(price rep78)</code> and tabulate <code>m</code>. How many rows have one missing value?</p></li>
+<li><p>In one sentence, why do <code>gen t = price + rep78</code> and <code>egen t = rowtotal(price rep78)</code> give different answers for some cars?</p></li>
+</ol>
+</div></div>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p>You can add several variables with missing values treated as zero.</p></li>
+<li><p>You know that <code>egen</code> takes a function, not a formula.</p></li>
+<li><p>You can break a long command over two lines with <code>///</code>.</p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-08.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a><a class="pn next" href="ch-10.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

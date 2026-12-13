@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Creating Your CV and Resume in LaTeX — From \begin to \end | WGI Learn</title>
+</head>
+<body class="reader" data-book="complete-latex-guide" data-page="ch-16">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">From \begin to \end</a> &rsaquo; <span>Chapter 16</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="complete-latex-guide"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">From \begin to \end</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Getting Started</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Why LaTeX?</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Setting Up Your Workspace</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">The Engines: pdfLaTeX, XeLaTeX and LuaLaTeX</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Anatomy of a LaTeX Document</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">Formatting Text</span></a></li>
+<li class="side-part">Part II &middot; Core Skills</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Mathematics</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Tables</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Figures and Graphics</span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Citations, Bibliographies and Cross-References</span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Long Documents: Theses and Books</span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Page Layout, Colour, Boxes and Your Own Commands</span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Presentations with Beamer</span></a></li>
+<li class="side-part">Part III &middot; Working Like a Professional</li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Journal Templates and Moving from Word</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Getting LaTeX Code from AI, and Making It Work</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Troubleshooting: Reading Errors Like a Professional</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Creating Your CV and Resume in LaTeX</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Quick Reference</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Mathematical Symbols</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">Further Reading and Resources</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="From-begin-to-end-The-Complete-LaTeX-Guide.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">From \begin to \end &middot; Chapter 16</div><h1>Creating Your CV and Resume in LaTeX</h1></header>
+    <article class="chapter">
+
+<p>We finish with something every reader needs: a CV. A LaTeX CV is clean, consistent and easy to update, and in academia and research it quietly signals that you know the tools of the trade. In this chapter you will build a complete one-page resume from scratch, understand every line of it, and then learn how to adapt it into a longer academic CV, use ready-made templates, and keep it friendly to the software that employers use to read applications.</p>
+<h2 data-number="16.1" id="cv-or-resume"><span class="header-section-number">16.1</span> CV or resume?</h2>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><strong>Resume</strong></th>
+<th style="text-align: left;"><strong>Academic CV</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Length</td>
+<td style="text-align: left;">One page (two at most)</td>
+<td style="text-align: left;">As long as needed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Used for</td>
+<td style="text-align: left;">Jobs in industry, NGOs, development organisations, many research assistant posts</td>
+<td style="text-align: left;">Graduate admissions, PhD and pre-doctoral programmes, lecturer and faculty positions, grants</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Content</td>
+<td style="text-align: left;">Selected, results-focused experience</td>
+<td style="text-align: left;">Complete record: education, publications, working papers, presentations, teaching, grants, awards, referees</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Order</td>
+<td style="text-align: left;">Most relevant first</td>
+<td style="text-align: left;">Education first; then research</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>The good news: in LaTeX both are the same document with different sections, so you build the machinery once.</p>
+<h2 data-number="16.2" id="planning-the-layout"><span class="header-section-number">16.2</span> Planning the layout</h2>
+<p>A good resume has a strong <strong>header</strong> (name and contact details), clear <strong>section headings</strong> with a rule, and <strong>entries</strong> with the title and dates on one line and the organisation and place on the next, followed by a few bullet points. The trick is to make each entry a <em>command</em>, so every entry looks identical and you only type content.</p>
+<h2 data-number="16.3" id="the-complete-resume"><span class="header-section-number">16.3</span> The complete resume</h2>
+<p>Here is the full source. It compiles with pdfLaTeX on Overleaf, LetX or any local installation; type it in yourself, or copy it from the WGI <em>LaTeX-Training</em> repository. The result is shown in <a href="ch-16.html#fig-fig-resume">figure 16.1</a>.</p>
+<div class="box box-generic"><div class="box-title">resume.tex</div><div class="box-body">
+<div class="sourceCode" id="cb1" style="wgicode" data-frame="none" data-xleftmargin="0pt" data-backgroundcolor="" data-basicstyle="\ttfamily"><pre class="sourceCode latex"><code class="sourceCode latex"></code></pre></div>
+</div></div>
+<figure class="wgi-figure is-image" id="fig-fig-resume"><div class="fig-static"><img src="fig/resume.png" alt="The compiled resume.tex. The person and details are fictional." loading="lazy"></div><figcaption><span class="fig-num">Figure 16.1.</span> The compiled <code>resume.tex</code>. The person and details are fictional.</figcaption></figure>
+<h2 data-number="16.4" id="understanding-the-code"><span class="header-section-number">16.4</span> Understanding the code</h2>
+<h3 data-number="16.4.1" id="the-preamble"><span class="header-section-number">16.4.1</span> The preamble</h3>
+<ul>
+<li><p><strong>geometry</strong> with small margins gives a resume enough room to fit one page without shrinking the font.</p></li>
+<li><p><strong>lmodern</strong> with <code>T1</code> encoding gives a clean font whose text can be copied correctly.</p></li>
+<li><p>The two lines <code>\input{glyphtounicode}</code> and <code>\pdfgentounicode=1</code> make every character in the PDF map to a real Unicode letter. This matters because many employers use an <strong>Applicant Tracking System (ATS)</strong> that extracts the text from your PDF; without these lines, ligatures like “fi” may come out as garbage.</p></li>
+<li><p><strong>titlesec</strong> restyles <code>\section</code> into a coloured heading with a rule underneath, and with no number.</p></li>
+<li><p><strong>enumitem</strong> makes the bullet lists compact.</p></li>
+<li><p><code>\pagestyle{empty}</code> removes the page number.</p></li>
+</ul>
+<h3 data-number="16.4.2" id="the-entry-command"><span class="header-section-number">16.4.2</span> The entry command</h3>
+<p>The heart of the resume is a command with four arguments:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\newcommand</span><span class="tk-brace">{</span><span class="tk-cmd">\entry</span><span class="tk-brace">}</span><span class="tk-brace">[</span>4<span class="tk-brace">]</span><span class="tk-brace">{</span><span class="tk-com">%</span>
+  <span class="tk-cmd">\textbf</span><span class="tk-brace">{</span>#1<span class="tk-brace">}</span> <span class="tk-cmd">\hfill</span> #2<span class="tk-cmd">\\</span>
+  <span class="tk-cmd">\textit</span><span class="tk-brace">{</span>#3<span class="tk-brace">}</span> <span class="tk-cmd">\hfill</span> <span class="tk-cmd">\textit</span><span class="tk-brace">{</span>#4<span class="tk-brace">}</span><span class="tk-cmd">\par</span><span class="tk-cmd">\vspace</span><span class="tk-brace">{</span>1pt<span class="tk-brace">}</span><span class="tk-brace">}</span></code></pre></div>
+<p><code>\hfill</code> pushes what follows to the right margin, so dates line up perfectly down the page. Every job, degree or position is then one line of input:</p>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\entry</span><span class="tk-brace">{</span>Research Assistant<span class="tk-brace">}</span><span class="tk-brace">{</span>Jan 2025 -- Present<span class="tk-brace">}</span><span class="tk-brace">{</span>White Globe Initiative<span class="tk-brace">}</span><span class="tk-brace">{</span>Dhaka<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/1addec67a1a8.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Centry%7BResearch%20Assistant%7D%7BJan%202025%20--%20Present%7D%7BWhite%20Globe%20Initiative%7D%7BDhaka%7D">Try it in the Virtual Lab &rarr;</a>
+<div class="box box-key"><div class="box-title">Key idea</div><div class="box-body">
+<p>Because every entry uses the same command, you can change the look of <em>all</em> entries (say, put dates in italics) by editing one line. This is <a href="ch-11.html">chapter 11</a>’s lesson applied to the document that matters most to your career.</p>
+</div></div>
+<h3 data-number="16.4.3" id="the-header"><span class="header-section-number">16.4.3</span> The header</h3>
+<p>The name uses <code>\Huge</code> and the accent colour; the contact line uses <code>\href</code> so that the e-mail address and profile links are clickable. <code>\;</code><code>$\cdot$</code><code>\;</code> places a centred dot with a little space on each side.</p>
+<h2 data-number="16.5" id="turning-it-into-an-academic-cv"><span class="header-section-number">16.5</span> Turning it into an academic CV</h2>
+<p>For graduate admissions, pre-doctoral fellowships or lecturer positions, keep the same preamble and commands and change the sections. A typical order:</p>
+<ol>
+<li><p>Contact details (add your website or Google Scholar profile).</p></li>
+<li><p>Research interests (one line).</p></li>
+<li><p>Education (with thesis titles and supervisors).</p></li>
+<li><p>Publications, then working papers and work in progress.</p></li>
+<li><p>Research experience.</p></li>
+<li><p>Teaching experience.</p></li>
+<li><p>Conference and seminar presentations.</p></li>
+<li><p>Grants, scholarships, honours and awards.</p></li>
+<li><p>Skills (software, languages, test scores).</p></li>
+<li><p>Referees, with full titles, affiliations and e-mail addresses.</p></li>
+</ol>
+<p>For a long publication list, you can even generate it from your <code>.bib</code> file with <strong>biblatex</strong>:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\usepackage</span><span class="tk-brace">[</span>style=authoryear,sorting=ydnt,maxbibnames=99<span class="tk-brace">]</span><span class="tk-brace">{</span>biblatex<span class="tk-brace">}</span>  <span class="tk-com">% newest first</span>
+<span class="tk-cmd">\addbibresource</span><span class="tk-brace">{</span>mypapers.bib<span class="tk-brace">}</span>
+...
+<span class="tk-cmd">\section</span><span class="tk-brace">{</span>Publications<span class="tk-brace">}</span>
+<span class="tk-cmd">\nocite</span><span class="tk-brace">{</span>*<span class="tk-brace">}</span>
+<span class="tk-cmd">\printbibliography</span><span class="tk-brace">[</span>heading=none<span class="tk-brace">]</span></code></pre></div>
+<h2 data-number="16.6" id="ready-made-cv-templates"><span class="header-section-number">16.6</span> Ready-made CV templates</h2>
+<p>If you prefer to start from a polished design, Overleaf’s and LetX’s template galleries both have a CV category. Popular choices:</p>
+<ul>
+<li><p><strong>moderncv</strong>: a classic document class with several styles (<code>classic</code>, <code>banking</code>, <code>casual</code>); good for academic CVs.</p></li>
+<li><p><strong>“Jake’s Resume”</strong> and similar single-column templates: very popular for industry jobs because they are simple and ATS-friendly.</p></li>
+<li><p><strong>AltaCV</strong> and <strong>Awesome-CV</strong>: modern two-column designs with icons. They usually require XeLaTeX or LuaLaTeX, because they use system fonts (<a href="ch-03.html">chapter 3</a>).</p></li>
+</ul>
+<div class="box box-careful"><div class="box-title">Common pitfall</div><div class="box-body">
+<p>Two-column designs with icons, sidebars and skill “bars” look impressive but are often read badly by ATS software, and skill bars communicate nothing measurable. For job applications, a single column with clear headings is safer. Keep the fancy design for a personal website.</p>
+</div></div>
+<h2 data-number="16.7" id="using-ai-to-build-or-convert-your-cv"><span class="header-section-number">16.7</span> Using AI to build or convert your CV</h2>
+<p>You can ask an AI assistant (<a href="ch-14.html">chapter 14</a>) to turn your existing Word CV into LaTeX using the commands from this chapter:</p>
+<div class="box box-ai"><div class="box-title">CV conversion</div><div class="box-body">
+<p>Below is the preamble and command definitions of my LaTeX resume, followed by the text of my old CV. Convert the CV content into the body of the LaTeX document using only my \entry and \oneline commands and itemize lists. Do not invent, rephrase or embellish any information. Keep it to one page. Escape special characters.<br />
+<code>[paste preamble]</code><code>[paste old CV text]</code></p>
+</div></div>
+<p>Then check every date, grade and title against your records. An AI that “improves” your CV by adding a skill you do not have creates a problem you will meet in the interview.</p>
+<h2 data-number="16.8" id="resume-checklist"><span class="header-section-number">16.8</span> Resume checklist</h2>
+<ul>
+<li><p>Fits on one page (resume) and has no orphaned single line on a second page.</p></li>
+<li><p>Name, phone and e-mail are correct and the links work.</p></li>
+<li><p>Dates are consistent in format (“Jan 2025 – Present”) and right-aligned.</p></li>
+<li><p>Every bullet starts with an action verb and, where possible, contains a number (“14,400 households”, “60 students”).</p></li>
+<li><p>Tailored to the post: the most relevant experience comes first.</p></li>
+<li><p>The PDF text copies cleanly: select all text in your PDF viewer and paste into a plain text editor. If it is garbled, an ATS will read it the same way.</p></li>
+<li><p>File name is professional: <code>Tahmid_Hasan_CV.pdf</code>, not <code>resume_final_v7.pdf</code>.</p></li>
+</ul>
+<div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
+<ul>
+<li><p>A resume is short and targeted; an academic CV is a complete record; both use the same LaTeX machinery.</p></li>
+<li><p>Define an <code>\entry</code> command with <code>\hfill</code> for perfectly aligned entries.</p></li>
+<li><p>Use <strong>geometry</strong>, <strong>titlesec</strong>, <strong>enumitem</strong> and <strong>hyperref</strong>; add <code>\pdfgentounicode=1</code> for ATS-readable text.</p></li>
+<li><p>Templates such as moderncv, Jake’s Resume, AltaCV and Awesome-CV are available on Overleaf and LetX.</p></li>
+</ul>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Final Project</div><div class="box-body">
+<p>Build your own CV with the code in this chapter. Replace every detail with your own, add or remove sections, and keep it to one page. Then make a second version, an academic CV, by adding sections for research interests, publications, presentations, teaching and referees. Compile both, check that the text copies cleanly from the PDF, and you have finished this book: from <code>\begin</code> to <code>\end</code>.</p>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-15.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Troubleshooting: Reading Errors Like a Professional</span></a><a class="pn next" href="appendix-a.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Quick Reference</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-complete-latex-guide.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+% =====================================================================
+\chapter{The New Keynesian Model}\label{ch:nk}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item explain how the New Keynesian model differs from the real business cycle model and why the differences
+        give monetary policy real effects;
+  \item solve the household's problem with nominal bonds and derive the nominal Euler equation and the Fisher
+        relation;
+  \item log-linearise the Euler equation to obtain the dynamic IS curve;
+  \item explain the New Keynesian Phillips curve and the role of sticky prices;
+  \item describe the Taylor rule and the Taylor principle;
+  \item solve the three-equation model for the effects of monetary policy and cost-push shocks.
+\end{itemize}
+\end{objectives}
+
+% ---------------------------------------------------------------------
+\section{From real business cycles to New Keynesian economics}
+% ---------------------------------------------------------------------
+
+The real business cycle model rests on three assumptions: rational expectations, perfectly competitive markets,
+and wages and prices that adjust immediately. Under the last assumption a change in the money supply changes
+all prices and wages in the same proportion, leaving real wages, output and employment unaffected. Money is
+neutral, and monetary policy has no role in stabilising the economy.
+
+The \textbf{New Keynesian model}\index{New Keynesian model} keeps the method of the RBC model: optimising
+households and firms, rational expectations and dynamic general equilibrium. It changes two assumptions:
+\begin{itemize}
+  \item \textbf{Monopolistic competition.} Each firm produces a differentiated good and sets its own price, as
+        a mark-up over marginal cost, rather than taking the price as given.
+  \item \textbf{Sticky prices.} Firms cannot change their prices every period. Prices are therefore rigid in
+        the short run and adjust only gradually.
+\end{itemize}
+With sticky prices, a change in the nominal interest rate changes the real interest rate, which changes
+spending, output and employment. Monetary policy then has real effects in the short run, and its conduct
+becomes a central question.
+
+The model has three blocks: households, who consume, work and hold bonds; firms, who hire labour and set prices;
+and a central bank, which sets the nominal interest rate. Each block produces one equation: the dynamic IS
+curve, the New Keynesian Phillips curve and a monetary policy rule.
+
+% ---------------------------------------------------------------------
+\section{Households}
+% ---------------------------------------------------------------------
+
+\subsection{Preferences and the budget constraint}
+A representative household chooses consumption $C_t$, labour supply $N_t$ and holdings of a one-period
+risk-free nominal bond $B_t$, such as a government treasury bill, to maximise
+\begin{equation}\label{eq:nk-U}
+  E_0\sum_{t=0}^{\infty}\beta^t\left[\frac{C_t^{1-\sigma}}{1-\sigma} - \chi\frac{N_t^{1+\eta}}{1+\eta}\right],
+  \qquad \beta\in(0,1),\ \sigma>0,\ \eta\ge0 .
+\end{equation}
+Here $\sigma$ is the coefficient of relative risk aversion, whose inverse $1/\sigma$ is the elasticity of
+intertemporal substitution (Chapter~\ref{ch:cons}); $\chi$ is the weight on the disutility of work; and
+$1/\eta$ is the Frisch elasticity of labour supply, the parameter written $1/\sigma$ in Chapter~\ref{ch:rbc}.
+
+A bond bought in period $t$ for one unit of money pays $1+i_t$ units of money in period $t+1$, where $i_t$ is
+the nominal interest rate. Measured in money, the household's budget constraint is
+\begin{equation}\label{eq:nk-bcnom}
+  P_tC_t + B_t = W_tN_t + (1+i_{t-1})B_{t-1} + \Pi_t - P_tT_t ,
+\end{equation}
+where $P_t$ is the price level, $W_t$ the nominal wage, $\Pi_t$ the profits that monopolistically competitive
+firms owned by the household pay out as dividends, and $T_t$ a real lump-sum tax. Dividing by $P_t$ and writing
+$w_t=W_t/P_t$ for the real wage, $b_t=B_t/P_t$ for real bond holdings and $1+\pi_t=P_t/P_{t-1}$ for gross
+inflation,
+\begin{equation}\label{eq:nk-bcreal}
+  C_t + b_t = w_tN_t + \frac{1+i_{t-1}}{1+\pi_t}\,b_{t-1} + \frac{\Pi_t}{P_t} - T_t .
+\end{equation}
+Inflation erodes the real value of bonds carried over from the previous period.
+
+\subsection{First-order conditions}
+With a multiplier $\lambda_t$ on \eqref{eq:nk-bcreal}, the first-order conditions are:
+\begin{align}
+  \text{consumption:}\quad & \lambda_t = C_t^{-\sigma}, \label{eq:nk-focC}\\
+  \text{labour:}\quad & w_t = \chi N_t^{\eta}C_t^{\sigma}, \label{eq:nk-focN}\\
+  \text{bonds:}\quad & \lambda_t = \beta(1+i_t)\,E_t\!\left[\frac{\lambda_{t+1}}{1+\pi_{t+1}}\right]. \label{eq:nk-focB}
+\end{align}
+The labour condition is the counterpart of \eqref{eq:rbc-ls}: the real wage equals the marginal rate of
+substitution between leisure and consumption. Combining the bond and consumption conditions gives the
+\textbf{nominal Euler equation}\index{Euler equation!nominal}:
+\begin{keyresult}[The consumption Euler equation with nominal bonds]
+\begin{equation}\label{eq:nk-euler}
+  C_t^{-\sigma} = \beta(1+i_t)\,E_t\!\left[\frac{C_{t+1}^{-\sigma}}{1+\pi_{t+1}}\right].
+\end{equation}
+\end{keyresult}
+What matters for the household is the return on bonds in terms of goods, $(1+i_t)/(1+\pi_{t+1})$. This is the
+\textbf{Fisher relation}\index{Fisher equation}: the real interest rate is approximately the nominal rate minus
+expected inflation, $r_t\approx i_t-E_t\pi_{t+1}$.
+
+% ---------------------------------------------------------------------
+\section{Log-linearisation and the dynamic IS curve}
+% ---------------------------------------------------------------------
+
+Equation \eqref{eq:nk-euler} is nonlinear. As with the RBC model, we approximate it around the steady state.
+
+\subsection{The steady state}
+In the steady state consumption is constant, $C_t=C_{t+1}=C^*$, and inflation is zero, $\pi^*=0$. The Euler
+equation becomes $1=\beta(1+i^*)$. Writing $\beta=e^{-\rho}$, where $\rho$ is the household's rate of time
+preference, and $1+i^*\approx e^{i^*}$, this gives
+\[
+  i^* = \rho .
+\]
+In the steady state the nominal interest rate equals the real interest rate, which equals the rate of time
+preference.
+
+\subsection{Log deviations}
+For a positive variable $X_t$ with steady-state value $X^*$, define its \textbf{log deviation}
+\begin{equation}\label{eq:nk-hat}
+  \hat x_t = \ln X_t - \ln X^* = \ln\frac{X_t}{X^*}, \qquad\text{so that}\qquad X_t = X^*e^{\hat x_t}.
+\end{equation}
+For small deviations, $\hat x_t\approx(X_t-X^*)/X^*$: the log deviation is the percentage deviation from the
+steady state. The key approximation is the first-order Taylor expansion $e^{z}\approx1+z$ for small $z$
+(Appendix~\ref{app:math}).
+
+Write $C_t=C^*e^{\hat c_t}$, $1+i_t=e^{i_t}$, $1+\pi_{t+1}=e^{\pi_{t+1}}$ and $\beta=e^{-\rho}$, and substitute into
+\eqref{eq:nk-euler}:
+\[
+  (C^*)^{-\sigma}e^{-\sigma\hat c_t} = e^{-\rho}e^{i_t}E_t\!\left[(C^*)^{-\sigma}e^{-\sigma\hat c_{t+1}-\pi_{t+1}}\right].
+\]
+Dividing by $(C^*)^{-\sigma}$,
+\[
+  e^{-\sigma\hat c_t} = E_t\!\left[e^{\,i_t-\rho-\sigma\hat c_{t+1}-\pi_{t+1}}\right].
+\]
+Applying $e^{z}\approx1+z$ to both sides and cancelling the ones,
+\[
+  -\sigma\hat c_t = i_t - \rho - \sigma E_t\hat c_{t+1} - E_t\pi_{t+1}.
+\]
+Dividing by $-\sigma$:
+\begin{equation}\label{eq:nk-loglin}
+  \hat c_t = E_t\hat c_{t+1} - \frac{1}{\sigma}\big(i_t - E_t\pi_{t+1} - \rho\big).
+\end{equation}
+This is the log-linearised Euler equation. Consumption today is lower when it is expected to be lower tomorrow,
+and when the real interest rate $i_t-E_t\pi_{t+1}$ is above its steady-state value $\rho$, which makes saving more
+attractive. The responsiveness is the elasticity of intertemporal substitution, $1/\sigma$.
+
+\subsection{From consumption to output: the dynamic IS curve}
+In the simplest version of the model all output is consumed, $Y_t=C_t$, so $\hat y_t=\hat c_t$. Define the
+\textbf{output gap}\index{output gap} as the difference between actual output and \emph{natural} output, the
+output the economy would produce if prices were fully flexible:
+\[
+  x_t = \hat y_t - \hat y^n_t .
+\]
+Natural output moves with productivity, as in the RBC model. Rewriting \eqref{eq:nk-loglin} in terms of the
+output gap gives the dynamic IS curve.
+
+\begin{keyresult}[The dynamic IS curve]\index{dynamic IS curve}
+\begin{equation}\label{eq:nk-is}
+  x_t = E_tx_{t+1} - \frac{1}{\sigma}\big(i_t - E_t\pi_{t+1} - r^n_t\big),
+\end{equation}
+where $r^n_t$ is the \emph{natural rate of interest}, the real interest rate that would prevail with flexible
+prices.
+\end{keyresult}
+
+The natural rate equals $\rho$ in the steady state and moves with expected changes in natural output; it is also
+called the neutral or equilibrium real interest rate. The dynamic IS curve is the aggregate demand side of the
+New Keynesian model. The output gap is high when it is expected to be high in the future, and when the real
+interest rate is \emph{below} the natural rate. When the real interest rate set through monetary policy
+exceeds the natural rate, households postpone spending, demand falls short of natural output, and the output
+gap is negative: the economy is in recession. When the real rate is below the natural rate, demand exceeds
+natural output and the economy booms.
+
+If government purchases are a share $s_g$ of output, the goods-market condition $\hat y_t=(1-s_g)\hat c_t+s_g\hat g_t$
+replaces $\hat y_t=\hat c_t$. The IS curve keeps the same form, with the coefficient $(1-s_g)/\sigma$ in place of
+$1/\sigma$, and changes in government purchases appear as shifts in the natural rate.
+
+% ---------------------------------------------------------------------
+\section{Firms and the New Keynesian Phillips curve}
+% ---------------------------------------------------------------------
+
+\subsection{Monopolistic competition and price setting}
+There is a continuum of firms, each producing a differentiated good with labour, $Y_t(j)=A_tN_t(j)$. Because its
+good is differentiated, each firm faces a downward-sloping demand curve and sets its price as a mark-up over
+marginal cost. If prices were flexible, every firm would choose the same constant mark-up and the economy would
+produce natural output.
+
+Prices are sticky in the manner proposed by Calvo (1983). In each period a firm can reset its price only with
+probability $1-\theta$; with probability $\theta$ it must keep last period's price. The parameter $\theta$
+measures price rigidity: the expected duration of a price is $1/(1-\theta)$ periods, so $\theta=0.75$ in
+quarterly data means that prices last a year on average.
+
+A firm that can reset its price knows that it may be stuck with it for some time. It therefore sets its price
+as a mark-up over a weighted average of the marginal costs it expects over the period during which the price
+is likely to remain in force, with weights that decline at the rate $\beta\theta$. The price level is an average
+of the new prices set by the resetting firms and the old prices of the others. Combining these two
+relationships and log-linearising yields an equation for inflation.
+
+\subsection{The New Keynesian Phillips curve}
+\begin{keyresult}[The New Keynesian Phillips curve]\index{New Keynesian Phillips curve}
+\begin{equation}\label{eq:nk-pc}
+  \pi_t = \beta E_t\pi_{t+1} + \kappa\,x_t + u_t, \qquad
+  \kappa = \frac{(1-\theta)(1-\beta\theta)}{\theta}\,(\sigma+\eta).
+\end{equation}
+\end{keyresult}
+
+The NKPC is the aggregate supply side of the model. Each term has a clear interpretation.
+\begin{itemize}
+  \item $\beta E_t\pi_{t+1}$: inflation is \emph{forward-looking}. Firms setting prices today anticipate future
+        inflation, because their price may stay fixed while others rise. The discount factor $\beta$ reflects
+        how firms weigh the future against the present.
+  \item $\kappa x_t$: a positive output gap raises inflation. When demand pushes output above its natural
+        level, firms must hire more labour; the real wage, and hence real marginal cost, rises, and the firms
+        that can reset their prices raise them. The slope $\kappa$ is larger when prices are more flexible
+        (smaller $\theta$) and when marginal cost responds more strongly to output (larger $\sigma+\eta$).
+  \item $u_t$: a \textbf{cost-push shock}\index{cost-push shock}, such as an increase in mark-ups or in energy
+        prices, raises inflation for a given output gap.
+\end{itemize}
+Iterating \eqref{eq:nk-pc} forward, inflation today depends on the whole expected future path of output gaps
+and cost-push shocks. In the $(x_t,\pi_t)$ plane the NKPC slopes upward: higher output is associated with higher
+inflation, as in the traditional Phillips curve, but now the relationship is derived from firms' optimal
+pricing decisions.
+
+% ---------------------------------------------------------------------
+\section{Monetary policy and the Taylor rule}
+% ---------------------------------------------------------------------
+
+The model is closed by a description of monetary policy. Modern central banks set a short-term nominal interest
+rate, such as the policy rate at which they lend to commercial banks, and supply whatever quantity of money is
+demanded at that rate. The money supply is then determined by the economy rather than set by the central bank,
+and the LM curve of traditional textbook models plays no role.
+
+A simple description of how central banks set interest rates is the \textbf{Taylor rule}\index{Taylor rule},
+proposed by John Taylor (1993):
+\begin{equation}\label{eq:nk-taylor}
+  i_t = \rho + \phi_{\pi}\pi_t + \phi_x x_t + v_t ,
+\end{equation}
+where $\phi_{\pi}>0$ and $\phi_x\ge0$ measure the responses of the policy rate to inflation and the output gap,
+and $v_t$ is a monetary policy shock, a deviation from the usual rule. When inflation and the output gap are
+zero, the policy rate equals the natural rate $\rho$. Taylor's original proposal, for annual rates, was
+$\phi_{\pi}=1.5$ and $\phi_x=0.5$.
+
+When inflation rises above target, the rule raises the policy rate. A rise in $i_t$ that is not a response to
+inflation or output, a positive $v_t$, is a \emph{contractionary} monetary policy shock.
+
+\begin{keyresult}[The Taylor principle]\index{Taylor principle}
+For the model to have a unique non-explosive (determinate) equilibrium, the central bank must respond to
+inflation more than one-for-one, $\phi_{\pi}>1$ (more precisely, $\kappa(\phi_{\pi}-1)+(1-\beta)\phi_x>0$). Then a rise in inflation
+raises the \emph{real} interest rate, which lowers demand and brings inflation down.
+\end{keyresult}
+
+If instead $\phi_{\pi}<1$, a rise in expected inflation would lower the real interest rate, stimulate demand and
+raise inflation further. Expectations of inflation could then become self-fulfilling, and the model would have
+many non-explosive equilibria: it would be \emph{indeterminate}. Because both the output gap and inflation are
+forward-looking (jump) variables, determinacy requires both roots of the model's dynamic system to lie outside
+the unit circle, the Blanchard--Kahn condition of Appendix~\ref{app:math}; the Taylor principle delivers exactly
+this. The Taylor principle is the modern statement of the old idea that a central bank must act
+decisively against inflation.
+
+% ---------------------------------------------------------------------
+\section{The three-equation model}
+% ---------------------------------------------------------------------
+
+The dynamic IS curve, the New Keynesian Phillips curve and the Taylor rule form the basic New Keynesian model:
+\begin{align*}
+  x_t &= E_tx_{t+1} - \tfrac{1}{\sigma}\big(i_t - E_t\pi_{t+1} - r^n_t\big) && \text{(aggregate demand)}\\
+  \pi_t &= \beta E_t\pi_{t+1} + \kappa x_t + u_t && \text{(aggregate supply)}\\
+  i_t &= \rho + \phi_{\pi}\pi_t + \phi_x x_t + v_t && \text{(monetary policy)}
+\end{align*}
+Three equations determine the output gap, inflation and the nominal interest rate. The model can be solved by
+the \emph{method of undetermined coefficients}: if a shock follows $v_t=\rho_vv_{t-1}+\varepsilon^v_t$, we guess
+that $x_t$ and $\pi_t$ are proportional to $v_t$, substitute the guess into the equations using
+$E_tv_{t+1}=\rho_vv_t$, and solve for the coefficients.
+
+\subsection{A monetary policy shock}
+For a monetary policy shock (with $r^n_t=\rho$ and $u_t=0$), the solution is
+\begin{equation}\label{eq:nk-monsol}
+  x_t = -(1-\beta\rho_v)\,\Lambda_v\,v_t, \qquad \pi_t = -\kappa\,\Lambda_v\,v_t,
+\end{equation}
+where
+\[
+  \Lambda_v = \frac{1}{(1-\beta\rho_v)\big[\sigma(1-\rho_v)+\phi_x\big]+\kappa(\phi_{\pi}-\rho_v)} .
+\]
+Under the Taylor principle $\Lambda_v>0$, so a contractionary shock lowers both the output gap and inflation.
+
+\begin{example}[The effects of a monetary tightening]
+Use quarterly parameters $\beta=0.99$, $\sigma=1$, $\eta=1$ and $\theta=0.75$, so that
+$\kappa=\frac{0.25\times0.2575}{0.75}\times2=0.172$, with $\phi_{\pi}=1.5$, $\phi_x=0.5/4=0.125$ and $\rho_v=0.5$. Then
+\[
+  \Lambda_v = \frac{1}{0.505\times(0.5+0.125)+0.172\times1.0} = \frac{1}{0.488}=2.05 ,
+\]
+so $x_t=-1.04\,v_t$ and $\pi_t=-0.35\,v_t$. Because the model is quarterly, $\pi_t$, $i_t$ and $v_t$ are
+quarterly rates; we multiply them by 4 to express them at annual rates, shown in brackets in percentage
+points. A shock of $v_t=0.25$ (one percentage point at an annual rate) gives
+\begin{align*}
+  x_t &= -1.04\times0.25 = -0.26 \text{ per cent},\\
+  \pi_t &= -0.35\times0.25 = -0.088\quad(-0.35\text{ a year}),\\
+  i_t-\rho &= 1.5\times(-0.088)+0.125\times(-0.26)+0.25 = 0.086\quad(0.34\text{ a year}),\\
+  i_t-E_t\pi_{t+1}-\rho &= 0.086-0.5\times(-0.088) = 0.13\quad(0.52\text{ a year}).
+\end{align*}
+The nominal interest rate rises by less than the shock, because the policy rule partly offsets it as inflation
+and output fall; the real interest rate rises by more than the nominal rate, because expected inflation falls.
+\end{example}
+
+\begin{figure}[htb]
+\centering
+\pgfplotsset{irfq/.style={econ,width=6.9cm,height=5.0cm,xmin=0,xmax=12,
+  xtick={0,4,8,12},xticklabel style={font=\scriptsize},yticklabel style={font=\scriptsize},
+  every axis x label/.style={at={(current axis.right of origin)},anchor=north east,yshift=-2pt},
+  xlabel={},legend style={font=\scriptsize,draw=none,fill=none,at={(0.98,0.98)},anchor=north east},
+  legend cell align=left}}
+\begin{tikzpicture}
+\begin{axis}[irfq,ymin=-0.42,ymax=0.6,ytick={-0.4,-0.2,0,0.2,0.4},title={Monetary policy shock}]
+  \addplot[guide,forget plot,domain=0:12] {0};
+  \addplot[curveA] table[x=t,y=x]{data/nk_mon.dat}; \addlegendentry{output gap}
+  \addplot[curveB] table[x=t,y=pi]{data/nk_mon.dat}; \addlegendentry{inflation}
+  \addplot[curveC,dashed] table[x=t,y=i]{data/nk_mon.dat}; \addlegendentry{nominal rate}
+  \addplot[thick,wgiloss] table[x=t,y=r]{data/nk_mon.dat}; \addlegendentry{real rate}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[irfq,ymin=-0.7,ymax=1.8,ytick={-0.5,0,0.5,1,1.5},title={Cost-push shock},
+  legend style={at={(0.98,0.98)},anchor=north east}]
+  \addplot[guide,forget plot,domain=0:12] {0};
+  \addplot[curveA] table[x=t,y=x]{data/nk_cost.dat}; \addlegendentry{output gap}
+  \addplot[curveB] table[x=t,y=pi]{data/nk_cost.dat}; \addlegendentry{inflation}
+  \addplot[curveC,dashed] table[x=t,y=i]{data/nk_cost.dat}; \addlegendentry{nominal rate}
+\end{axis}
+\end{tikzpicture}
+\caption{Impulse responses in the three-equation model. Left: a contractionary monetary shock of one
+percentage point (annualised). Right: a cost-push shock that raises inflation by one percentage point
+(annualised) for a given output gap. Output gap in per cent; inflation and interest rates in annualised
+percentage points (quarterly rates multiplied by 4); $\rho_v=\rho_u=0.5$; horizontal axis in quarters.}
+\label{fig:nk-irf}
+\end{figure}
+
+Figure~\ref{fig:nk-irf} (left) shows the responses over time. All variables return to normal as the shock dies
+out at rate $\rho_v$. Because prices are sticky, the higher nominal rate raises the real interest rate; demand
+falls (the IS curve) and, through lower marginal costs, so does inflation (the Phillips curve).
+
+\subsection{A cost-push shock}
+A cost-push shock creates a dilemma for the central bank. It raises inflation, the Taylor rule responds by
+raising the interest rate, and the higher real rate lowers the output gap. In the right panel of
+Figure~\ref{fig:nk-irf} a cost-push shock that raises annualised inflation by one point for a given gap
+($u_t=0.25$) raises actual inflation by 1.28 points and lowers the output gap by 0.51 per cent. The central bank
+cannot stabilise inflation and output at the same time: it faces a trade-off.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,xmin=-1.3,xmax=1.3,ymin=-1.6,ymax=3.2,xlabel={$x$},ylabel={$\pi$},
+  axis y line=middle,every axis x label/.style={at={(current axis.right of origin)},anchor=north east,yshift=-2pt}]
+  \addplot[curveB,domain=-1.15:1.15] {1.36*x} node[pos=0.98,below right,font=\small] {NKPC};
+  \addplot[curveB,dashed,domain=-1.15:0.7] {1.36*x+1.98} node[pos=0.98,right,font=\small] {NKPC$'$};
+  \addplot[curveA,domain=-1.2:0.6] {-2.5*x} node[pos=0.03,right,font=\small] {AD};
+  \fill[wginavy] (axis cs:0,0) circle (1.6pt) node[below right,font=\small] {$E_0$};
+  \fill[wginavy] (axis cs:-0.513,1.283) circle (1.6pt) node[below right,font=\small] {$E_1$};
+  \draw[guide] (axis cs:-0.513,0) -- (axis cs:-0.513,1.283) -- (axis cs:0,1.283);
+\end{axis}
+\end{tikzpicture}
+\caption{A cost-push shock in the three-equation model. The Phillips curve shifts up; with the central bank
+following the Taylor rule, the economy moves from $E_0$ to $E_1$, with higher inflation and a negative output gap.
+The downward-sloping AD curve combines the IS curve and the policy rule.}
+\label{fig:nk-adas}
+\end{figure}
+
+The trade-off can be seen in Figure~\ref{fig:nk-adas}. Combining the IS curve with the Taylor rule gives a
+downward-sloping aggregate demand (AD) relation: higher inflation leads the central bank to raise the real
+interest rate, which lowers the output gap. The NKPC slopes upward. A cost-push shock shifts the NKPC up, and
+the economy moves along AD to a point with higher inflation and lower output. A central bank that responds more
+strongly to inflation (a larger $\phi_{\pi}$) makes AD flatter, so inflation rises less but output falls more.
+
+\subsection{Demand and productivity shocks}
+Shocks to the natural rate of interest, arising from changes in productivity or in demand, are different. If the
+central bank adjusts its policy rate one-for-one with the natural rate, it can keep both the output gap and
+inflation at zero: with $x_t=\pi_t=0$, the IS curve and the Phillips curve are both satisfied. For such shocks
+there is no conflict between stabilising inflation and stabilising output, a property sometimes called the
+\emph{divine coincidence}. The difficulty in practice is that the natural rate cannot be observed directly and
+must be estimated.
+
+\begin{policybox}[Policy focus: interest-rate policy in practice]
+Most central banks now conduct monetary policy by setting a short-term policy interest rate, and many,
+including Bangladesh Bank in recent years, have moved towards making a policy rate the main instrument of
+monetary policy. The New Keynesian model explains why this works: with sticky prices, the policy rate moves the
+real interest rate, which affects consumption and investment and, through the output gap, inflation. It also
+explains why central banks pay close attention to inflation \emph{expectations}: through the forward-looking
+term in the Phillips curve, expected inflation feeds directly into current inflation. A central bank whose
+commitment to price stability is credible can therefore lower inflation at a smaller cost in lost output.
+\end{policybox}
+
+\begin{summarybox}
+\begin{itemize}
+  \item The New Keynesian model adds monopolistic competition and sticky prices to an otherwise RBC-style
+        economy, so that monetary policy has real effects.
+  \item The nominal Euler equation $C_t^{-\sigma}=\beta(1+i_t)E_t[C_{t+1}^{-\sigma}/(1+\pi_{t+1})]$ implies the Fisher
+        relation $r_t\approx i_t-E_t\pi_{t+1}$; in the steady state $i^*=\rho$.
+  \item Log-linearising gives the dynamic IS curve $x_t=E_tx_{t+1}-\sigma^{-1}(i_t-E_t\pi_{t+1}-r^n_t)$.
+  \item Calvo pricing gives the New Keynesian Phillips curve $\pi_t=\beta E_t\pi_{t+1}+\kappa x_t+u_t$.
+  \item Monetary policy follows a Taylor rule $i_t=\rho+\phi_{\pi}\pi_t+\phi_xx_t+v_t$; the Taylor principle
+        $\phi_{\pi}>1$ ensures a unique equilibrium.
+  \item A monetary tightening lowers output and inflation; a cost-push shock raises inflation and lowers output,
+        creating a trade-off; shocks to the natural rate can be fully offset by policy.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item What are the main differences between the RBC model and the New Keynesian model? Why is money neutral in
+        one but not the other?
+  \item Derive the nominal Euler equation \eqref{eq:nk-euler} from the household's problem with bonds.
+  \item Show that in the steady state $i^*=\rho$, and derive the log-linearised Euler equation \eqref{eq:nk-loglin}.
+  \item Derive the dynamic IS curve. Explain why the output gap is negative when the real interest rate exceeds
+        the natural rate.
+  \item Interpret each term of the New Keynesian Phillips curve. How does $\kappa$ depend on the degree of price
+        stickiness?
+  \item Explain the Taylor principle. What would happen if the central bank raised the nominal interest rate by
+        less than the rise in inflation?
+  \item Using \eqref{eq:nk-monsol} with $\beta=0.99$, $\sigma=1$, $\kappa=0.1$, $\phi_{\pi}=2$, $\phi_x=0$ and
+        $\rho_v=0.6$, find the effect of a monetary shock $v_t=0.5$ on the output gap and inflation.
+  \item Why does a cost-push shock create a trade-off for monetary policy while a productivity shock does not?
+\end{enumerate}
+\end{exercises}

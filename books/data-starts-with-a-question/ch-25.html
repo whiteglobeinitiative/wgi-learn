@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Block B: Farming, After Costs — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-25">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 25</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 25</div><h1>Block B: Farming, After Costs</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p>Farming is the longest block because it is asked in seven files: crops, livestock, animal products, fish, forestry, farm machinery rent and farm costs. Each file is short and follows the same pattern. About 90 minutes; you can stop halfway, because the seven pieces are independent.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><strong>net</strong> income — what is left after costs have been subtracted.</p></li>
+<li><p><strong>summary row</strong> — a “Total” row that some questionnaire tables include. If it were stored in the data, it would double every sum.</p></li>
+<li><p><strong>floor at zero</strong> — replace a negative number with zero.</p></li>
+</ul>
+</div></div>
+<h2 data-number="25.1" id="seven-files-one-answer"><span class="header-section-number">25.1</span> Seven files, one answer</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Piece</strong></th>
+<th style="text-align: left;"><strong>File</strong></th>
+<th style="text-align: left;"><strong>What it adds (or subtracts)</strong></th>
+<th style="text-align: right;"><strong>Households with data</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">B1</td>
+<td style="text-align: left;">7B</td>
+<td style="text-align: left;">crops</td>
+<td style="text-align: right;">4,637</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B2</td>
+<td style="text-align: left;">7C1</td>
+<td style="text-align: left;">livestock (animals sold, died, eaten, minus bought or born)</td>
+<td style="text-align: right;">6,713</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B3</td>
+<td style="text-align: left;">7C2</td>
+<td style="text-align: left;">animal products: milk, eggs, meat, dung</td>
+<td style="text-align: right;">5,626</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B4</td>
+<td style="text-align: left;">7C3</td>
+<td style="text-align: left;">fish</td>
+<td style="text-align: right;">1,379</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B5</td>
+<td style="text-align: left;">7C4</td>
+<td style="text-align: left;">forestry: trees and forest products sold or used</td>
+<td style="text-align: right;">4,406</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B6</td>
+<td style="text-align: left;">7E</td>
+<td style="text-align: left;">rent earned from farm machinery</td>
+<td style="text-align: right;">7,833</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B7</td>
+<td style="text-align: left;">7D</td>
+<td style="text-align: left;">farm costs: <strong>subtracted</strong></td>
+<td style="text-align: right;">10,205</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>B = crops + livestock + animal products + fish + forestry + machinery rent − farm costs</strong></p>
+<h2 data-number="25.2" id="b1-crops-and-how-to-avoid-counting-the-harvest-twice"><span class="header-section-number">25.2</span> B1: crops, and how to avoid counting the harvest twice</h2>
+<p><strong>HIES2022_INCOME.DO, LINES 105–117</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">di</span> as text _n <span class="tk-str">"--- B. agriculture ---"</span>
+
+<span class="tk-com">*--- B1 crops. s7bq04a = kg produced, s7bq04b = price per kg -------------------</span>
+<span class="tk-kw">use</span> <span class="tk-str">"$raw/HH_SEC_7B.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">drop</span> <span class="tk-kw">if</span> <span class="tk-kw">missing</span>(PSU) | <span class="tk-kw">missing</span>(HHID)
+mvencode s7bq04a s7bq04b s7bq05 s7bq06 s7bq07 <span class="tk-com">///</span>
+         s7bq08a s7bq08b s7bq08c s7bq08d s7bq08e s7bq08f, mv(0) override
+
+<span class="tk-com">* the form prints 4 = 5 + 6 + 7 + 8. check it before trusting the split.</span>
+<span class="tk-kw">egen</span> <span class="tk-kw">double</span> alluses = <span class="tk-kw">rowtotal</span>(s7bq08a s7bq08b s7bq08c s7bq08d s7bq08e s7bq08f)
+<span class="tk-kw">gen</span> <span class="tk-kw">byte</span> okcrop = <span class="tk-kw">abs</span>(s7bq04a - (s7bq05 + s7bq06 + s7bq07 + alluses)) &lt; 0.5
+<span class="tk-kw">sum</span> okcrop, meanonly
+<span class="tk-kw">di</span> as text <span class="tk-str">"   crop identity 4=5+6+7+8 holds in "</span> %5.2f r(<span class="tk-kw">mean</span>)*100 <span class="tk-str">"% of rows"</span></code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-i04_crop"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i04_crop.png" alt="Lines 105–117. Eleven crop variables are filled, and then the form’s identity is tested: it holds in 100% of rows." loading="lazy"></div><figcaption><span class="fig-num">Figure 25.1.</span> Lines 105–117. Eleven crop variables are filled, and then the form’s identity is tested: it holds in 100% of rows.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>use</code></strong><code> "$raw/HH_SEC_7B.dta", </code><strong><code>clear</code></strong></td>
+<td style="text-align: left;">Opens the crop file. One row is one crop grown by one household.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>mvencode</code></strong><code> s7bq04a … s7bq08f, mv(0) override</code></td>
+<td style="text-align: left;">Fills empty quantities with zero. The notes show 49,915 empty values in each: the file has a row for every listed crop, and most households did not grow most crops.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>egen</code></strong><code> double alluses = </code><strong><code>rowtotal</code></strong><code>(s7bq08a … s7bq08f)</code></td>
+<td style="text-align: left;">Adds the six “other uses” columns (Q8a to Q8f).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> byte okcrop = </code><strong><code>abs</code></strong><code>(s7bq04a - (s7bq05 + s7bq06 + s7bq07 + alluses)) &lt; 0.5</code></td>
+<td style="text-align: left;">Tests the identity printed on the form: produced (Q4) = eaten (Q5) + sold (Q6) + stocked (Q7) + other uses (Q8). <code>abs()</code> removes the sign, so this asks “do the two sides differ by less than half a kilogram?”. A condition on the right of <code>=</code> gives 1 (true) or 0 (false), so <code>okcrop</code> is a flag.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>sum</code></strong><code> okcrop, meanonly</code><strong><code>di</code></strong><code> … r(</code><strong><code>mean</code></strong><code>)*100 "% of rows"</code></td>
+<td style="text-align: left;">The mean of a 0/1 flag is the share of rows where it is 1. Multiplied by 100 it is a percentage: <strong>100.00%</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the identity holding in every single row, the program is free to work with the parts. Because the form’s sum holds everywhere, the program can value the <strong>parts</strong> instead of the total:</p>
+<p><strong>HIES2022_INCOME.DO, LINES 119–129</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">* counted as income : 05 consumed, 06 sold, 07 stock, 08f other</span>
+<span class="tk-com">* not counted       : 08a landlord share and 08b in-kind wages (both are costs)</span>
+<span class="tk-com">*                     08c seed and 08d feed (inputs, come back as later output)</span>
+<span class="tk-com">*                     08e waste (never realised)</span>
+<span class="tk-kw">egen</span> <span class="tk-kw">double</span> kg_income = <span class="tk-kw">rowtotal</span>(s7bq05 s7bq06 s7bq07 s7bq08f)
+
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> crop_income_net   = kg_income * s7bq04b
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> crop_income_gross = s7bq04a   * s7bq04b
+
+<span class="tk-kw">collapse</span> (<span class="tk-kw">sum</span>) crop_income_net crop_income_gross, <span class="tk-kw">by</span>(PSU HHID)
+<span class="tk-kw">save</span> <span class="tk-str">"$work/B1_crop.dta"</span>, <span class="tk-kw">replace</span></code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><em><code>* counted as income … (lines 119–122)</code></em></td>
+<td style="text-align: left;">The decision, written as a comment: eaten, sold, stocked and “other” uses count. The landlord’s share and in-kind wages are payments <strong>to other people</strong>, so they are costs, not income. Seed and animal feed go back into production and will be counted when they become next year’s crop or this year’s milk, so counting them now would count them twice. Waste was never used at all.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>egen</code></strong><code> double kg_income = </code><strong><code>rowtotal</code></strong><code>(s7bq05 s7bq06 s7bq07 s7bq08f)</code></td>
+<td style="text-align: left;">The kilograms that count as income.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double crop_income_net = kg_income * s7bq04b</code></td>
+<td style="text-align: left;">Kilograms are not money. Multiplying by the price per kilogram (Q4b) turns them into taka. This is judgement call D1.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double crop_income_gross = s7bq04a * s7bq04b</code></td>
+<td style="text-align: left;">The other choice: the whole harvest valued. Calculated and kept only so <a href="ch-28.html">Chapter 28</a> can show what the choice was worth.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>collapse</code></strong><code> (</code><strong><code>sum</code></strong><code>) … , </code><strong><code>by</code></strong><code>(PSU HHID)</code><strong><code>save</code></strong><code> "$work/B1_crop.dta", </code><strong><code>replace</code></strong></td>
+<td style="text-align: left;">One row per household, saved.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="25.3" id="b2-to-b6-five-short-files"><span class="header-section-number">25.3</span> B2 to B6: five short files</h2>
+<p>Each opens a file, picks the right column, and collapses to households. The interesting part of each is what it leaves <strong>out</strong>.</p>
+<p><strong>HIES2022_INCOME.DO, LINES 131–145</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*--- B2 livestock. all taka columns are totals, so no multiplying -------------</span>
+<span class="tk-com">* Q02B owned now is wealth, left out. Q03B born/bought out, Q04B died/sold and</span>
+<span class="tk-com">* Q05B consumed in. births cannot be told from purchases in this data, nor</span>
+<span class="tk-com">* deaths from sales — that limitation belongs in the write-up.</span>
+<span class="tk-kw">use</span> <span class="tk-str">"$raw/HH_SEC_7C1.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">drop</span> <span class="tk-kw">if</span> <span class="tk-kw">missing</span>(PSU) | <span class="tk-kw">missing</span>(HHID)
+mvencode S7C1Q03B S7C1Q04B S7C1Q05B, mv(0) override
+<span class="tk-kw">qui</span> <span class="tk-kw">count</span> <span class="tk-kw">if</span> S7C1Q00 == 210
+<span class="tk-kw">di</span> as text <span class="tk-str">"   7C1 summary rows (code 210) : "</span> r(N) <span class="tk-str">"   (expect 0)"</span>
+
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> livestock_income  = S7C1Q04B + S7C1Q05B - S7C1Q03B
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> animal_disposals  = S7C1Q04B + S7C1Q05B
+<span class="tk-kw">collapse</span> (<span class="tk-kw">sum</span>) livestock_income animal_disposals, <span class="tk-kw">by</span>(PSU HHID)
+<span class="tk-kw">gen</span> <span class="tk-kw">byte</span> has_animal_disposal = animal_disposals &gt; 0
+<span class="tk-kw">save</span> <span class="tk-str">"$work/B2_livestock.dta"</span>, <span class="tk-kw">replace</span></code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>use</code></strong><code> "$raw/HH_SEC_7C1.dta", </code><strong><code>clear</code></strong></td>
+<td style="text-align: left;">Livestock and poultry. One row per type of animal per household.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>mvencode</code></strong><code> S7C1Q03B S7C1Q04B S7C1Q05B, mv(0) override</code></td>
+<td style="text-align: left;">The taka columns: Q3 born or bought, Q4 died or sold, Q5 eaten by the household. They are already totals for the year, so nothing is multiplied.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>qui</code></strong><code> </code><strong><code>count</code></strong><code> </code><strong><code>if</code></strong><code> S7C1Q00 == 210</code><strong><code>di</code></strong><code> … "(expect 0)"</code></td>
+<td style="text-align: left;">The form has a “Total value” row, code 210. If that row were in the data, every sum would be doubled. The check prints 0: there is no such row.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double livestock_income = S7C1Q04B + S7C1Q05B - S7C1Q03B</code></td>
+<td style="text-align: left;">Animals that left the household (sold, died, or eaten) minus animals that came in (born or bought). Q2B, the value of animals owned <strong>now</strong>, is left out: that is wealth, not this year’s income.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double animal_disposals = S7C1Q04B + S7C1Q05B</code><strong><code>gen</code></strong><code> byte has_animal_disposal = animal_disposals &gt; 0</code></td>
+<td style="text-align: left;">Used only for judgement call D3 (below).</td>
+</tr>
+</tbody>
+</table></div>
+<p>The next five files follow exactly the same pattern, so here is a summary instead of the full code (you can read lines 147–196 in the do-file):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Piece</strong></th>
+<th style="text-align: left;"><strong>Counted</strong></th>
+<th style="text-align: left;"><strong>Left out, and why</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">B3 animal products (7C2)</td>
+<td style="text-align: left;"><code>S7C2Q06B</code>, the value produced</td>
+<td style="text-align: left;">Q7 (sold) and Q8 (eaten) are the <strong>split</strong> of Q6. Adding all three would count the milk three times.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B4 fish (7C3)</td>
+<td style="text-align: left;"><code>S7C3Q10B</code>, the value caught or produced</td>
+<td style="text-align: left;">Q11 and Q12 are again the split of Q10.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B5 forestry (7C4)</td>
+<td style="text-align: left;"><code>S7C4Q15 + S7C4Q16</code>, sold plus used at home</td>
+<td style="text-align: left;">Q14, the value of trees owned: wealth, not income.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B6 machinery rent (7E)</td>
+<td style="text-align: left;"><code>S7EQ04</code>, rent earned</td>
+<td style="text-align: left;">Buying and selling machines: moving wealth around, not earning.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B7 costs (7D)</td>
+<td style="text-align: left;"><code>S7DQ03B</code>, the amount spent</td>
+<td style="text-align: left;">Collected per household, so it is subtracted once in total, not split between crops.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each of these files also has its own “summary row” check (codes 220, 230, 240 and 330), and every one prints 0.</p>
+<div class="box box-intuition"><div class="box-title">In plain words</div><div class="box-body">
+<p>A pattern you have now seen three times: whenever the form gives a total <strong>and</strong> its parts, use one or the other, never both. Q4 or Q5–Q8. Q6 or Q7+Q8. Q10 or Q11+Q12.</p>
+</div></div>
+<h2 data-number="25.4" id="put-block-b-together-on-the-roster"><span class="header-section-number">25.4</span> Put Block B together on the roster</h2>
+<p><strong>HIES2022_INCOME.DO, LINES 198–221</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*--- put B together on the roster --------------------------------------------</span>
+<span class="tk-kw">use</span> <span class="tk-str">"$raw/HH_SEC_1A.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">drop</span> <span class="tk-kw">if</span> <span class="tk-kw">missing</span>(PSU) | <span class="tk-kw">missing</span>(HHID)
+<span class="tk-kw">keep</span> PSU HHID
+
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$work/B1_crop.dta"</span>,      <span class="tk-kw">nogen</span>
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$work/B2_livestock.dta"</span>, <span class="tk-kw">nogen</span>
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$work/B3_products.dta"</span>,  <span class="tk-kw">nogen</span>
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$work/B4_fish.dta"</span>,      <span class="tk-kw">nogen</span>
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$work/B5_forest.dta"</span>,    <span class="tk-kw">nogen</span>
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$work/B6_rental.dta"</span>,    <span class="tk-kw">nogen</span>
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$work/B7_costs.dta"</span>,     <span class="tk-kw">nogen</span>
+
+<span class="tk-com">* blank after the merge means the household simply has no farm, so it is zero</span>
+mvencode _all, mv(0) override
+
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> crop_income = crop_income_net
+
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> farm_output        = crop_income + livestock_income + animal_product_all <span class="tk-com">///</span>
+                              + fisheries_income + forestry_income + agri_rental_income
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> farm_output_nomeat = farm_output - animal_product_meat * has_animal_disposal
+
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> agri_raw        = farm_output        - agri_input_costs
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> agri_raw_nomeat  = farm_output_nomeat - agri_input_costs</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>use</code></strong><code> "$raw/HH_SEC_1A.dta", </code><strong><code>clearkeep</code></strong><code> PSU HHID</code></td>
+<td style="text-align: left;">Starts from the roster, keeping only the key. The roster is used here just as the list of all 14,395 households (<a href="ch-12.html">Chapter 12</a>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>merge</code></strong><code> 1:1 PSU HHID </code><strong><code>using</code></strong><code> "$work/B1_crop.dta", nogen</code></td>
+<td style="text-align: left;">Attaches the crop income. The merge table (not shown) reports 4,637 matched and 9,758 “master only”: households that grew no crops. That is expected.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>merge</code></strong><code> … B2 … B7</code></td>
+<td style="text-align: left;">The same for the other six pieces.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>mvencode</code></strong><code> _all, mv(0) override</code></td>
+<td style="text-align: left;"><code>_all</code> means every variable. After the merges, an empty value means “this household has no fish pond” (or no crops, or no cattle), so zero is correct for all of them at once.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double farm_output = crop_income + livestock_income + … + agri_rental_income</code></td>
+<td style="text-align: left;">The six sources of farm income added up. Plain <code>+</code> is safe here because <code>mvencode</code> has just removed every missing value.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double farm_output_nomeat = farm_output - animal_product_meat * has_animal_disposal</code></td>
+<td style="text-align: left;">Judgement call D3. A household that slaughters a goat may report it as an animal eaten (7C1) <strong>and</strong> as meat produced (7C2). This alternative removes the meat product when an animal disposal was also reported. It is kept for comparison in <a href="ch-28.html">Chapter 28</a>; the headline keeps both.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double agri_raw = farm_output - agri_input_costs</code></td>
+<td style="text-align: left;">Output minus costs: net farm income, before the D2 decision below.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="25.5" id="judgement-call-d2-farms-that-lose-money"><span class="header-section-number">25.5</span> Judgement call D2: farms that lose money</h2>
+<p><strong>HIES2022_INCOME.DO, LINES 223–239</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">* a real farm loss is kept. but costs with literally no recorded output is a</span>
+<span class="tk-com">* reporting gap, not a loss, so only those households are floored at zero.</span>
+<span class="tk-kw">gen</span> <span class="tk-kw">byte</span> flag_agri_costs_no_output = agri_input_costs &gt; 0 &amp; farm_output &lt;= 0
+
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> agri_income_annual = agri_raw
+<span class="tk-kw">replace</span>    agri_income_annual = 0 <span class="tk-kw">if</span> flag_agri_costs_no_output == 1
+
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> agri_income_alt = agri_raw_nomeat
+<span class="tk-kw">replace</span>    agri_income_alt = 0 <span class="tk-kw">if</span> flag_agri_costs_no_output == 1
+
+<span class="tk-kw">gen</span> <span class="tk-kw">byte</span> flag_neg_agri = agri_income_annual &lt; 0
+
+<span class="tk-kw">label</span> var agri_income_annual <span class="tk-str">"COMPONENT B: net agricultural income (Tk/yr)"</span>
+<span class="tk-kw">qui</span> <span class="tk-kw">count</span> <span class="tk-kw">if</span> flag_agri_costs_no_output == 1
+<span class="tk-kw">di</span> as text <span class="tk-str">"   costs but no output         : "</span> r(N)
+<span class="tk-kw">qui</span> <span class="tk-kw">count</span> <span class="tk-kw">if</span> flag_neg_agri == 1
+<span class="tk-kw">di</span> as text <span class="tk-str">"   negative net agriculture    : "</span> r(N)</code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>costs but no output         : 753
+negative net agriculture    : 1196</code></pre></div>
+<p>Some households spend more on farming than they get out of it. What should their farm income be? There are two different situations:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Situation</strong></th>
+<th style="text-align: right;"><strong>Households</strong></th>
+<th style="text-align: left;"><strong>What the program does</strong></th>
+<th style="text-align: left;"><strong>Why</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Farm income comes out negative (costs, or animals bought, are larger than what was produced)</td>
+<td style="text-align: right;">1,196</td>
+<td style="text-align: left;"><strong>Keep the loss</strong></td>
+<td style="text-align: left;">A bad season, or a year of buying animals, is real. Setting it to zero would invent income that does not exist.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Costs recorded, but <strong>no output at all</strong></td>
+<td style="text-align: right;">753</td>
+<td style="text-align: left;"><strong>Set to zero</strong></td>
+<td style="text-align: left;">A farm with costs and literally zero harvest is much more likely a gap in the answers (for example, the crop is not harvested yet) than a real total loss.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>gen</strong> byte flag_agri_costs_no_output = agri_input_costs &gt; 0 &amp; farm_output &lt;= 0</td>
+<td style="text-align: left;">A flag for the second situation: costs but no output.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double agri_income_annual = agri_raw</code><strong><code>replace</code></strong><code> agri_income_annual = 0 </code><strong><code>if</code></strong><code> flag_agri_costs_no_output == 1</code></td>
+<td style="text-align: left;">Net farm income, set to zero only for those 753 households.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double agri_income_alt = …</code></td>
+<td style="text-align: left;">The same, using the D3 alternative. Kept for <a href="ch-28.html">Chapter 28</a>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> byte flag_neg_agri = agri_income_annual &lt; 0</code></td>
+<td style="text-align: left;">A flag for households whose farm income is still negative (1,196).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>label</code></strong><code> </code><strong><code>var</code></strong><code> …</code><strong><code>qui</code></strong><code> </code><strong><code>count</code></strong><code> …</code><strong><code>di</code></strong><code> …</code></td>
+<td style="text-align: left;">Label the result and print both counts, so the reader of the log can see how many households each decision affects.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p><strong>Flag every judgement call; never hide it.</strong> Each time this project chooses between two sensible answers, it makes a flag variable and prints how many households are affected. Anyone who disagrees can reverse the decision with one line, without rerunning the block. A reader does not have to take the estimate on trust; they can check it, and change it.</p>
+</div></div>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p>The crop identity holds in 100.00% of rows.</p></li>
+<li><p>All five “summary rows” checks print 0.</p></li>
+<li><p>The log shows <code>costs but no output : 753</code> and <code>negative net agriculture : 1196</code>.</p></li>
+<li><p><code>B_agriculture.dta</code> is in your <code>work</code> folder.</p></li>
+<li><p>You can explain the difference between the 753 and the 1,196 households.</p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-24.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Block A: Wages and Salaries</span></a><a class="pn next" href="ch-26.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Block C: The Family Business</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

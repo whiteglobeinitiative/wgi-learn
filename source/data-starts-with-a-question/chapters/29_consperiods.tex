@@ -1,0 +1,145 @@
+\chapter{How Consumption Is Asked: Different Periods, One Year}\label{ch:consperiods}
+
+\begin{goalbox}
+Consumption is asked in five parts, each over a different length of time: 14 days, 2 weeks, 1 month, 12 months. This chapter explains why, shows how every part is turned into a full year, and walks through the top of the consumption do-file. About 40 minutes.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{consumption} — the value of everything the household used up: food and non-food, bought, home-grown or received as a gift.
+\item \textbf{recall period} — the length of time a question asks about (Chapter \ref{ch:bridge}).
+\item \textbf{annualise} — turn an amount for a shorter period into an amount for a full year.
+\item \textbf{durable good} — something that lasts for years: furniture, a TV, a fridge, a motorcycle.
+\item \textbf{imputed rent} — the rent a family would pay if it did not own its home. It is counted as consumption of housing.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{Why so many different periods?}
+
+People remember different kinds of spending over different lengths of time. Nobody can tell you how much salt they bought eleven months ago, but everyone remembers buying a winter coat or paying school fees this year. So the survey matches each kind of item with a period people can remember well:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l l Y Y Y@{}}
+\toprule
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{File} & \leavevmode\tablehead{Items} & \leavevmode\tablehead{Period asked} & \leavevmode\tablehead{How we turn it into a year}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{File} & \leavevmode\tablehead{Items} & \leavevmode\tablehead{Period asked} & \leavevmode\tablehead{How we turn it into a year}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode 9A & \leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}9A1} & \leavevmode daily food: rice, fish, vegetables, meat, eggs, restaurant meals & \leavevmode each day, for 14 days & \leavevmode value ÷ days recorded × 365\\
+\leavevmode 9B & \leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}9B2} & \leavevmode weekly food: spices, tea, drinks, baby food, tobacco, betel & \leavevmode each week, for 2 weeks & \leavevmode value ÷ (weeks × 7) × 365\\
+\leavevmode 9C & \leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}9C} & \leavevmode monthly non-food: water, electricity, gas, fuel, soap, transport fares, phone, medicine, toiletries & \leavevmode the last month & \leavevmode value × 12\\
+\leavevmode 9D1 & \leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}9D1} & \leavevmode clothes, shoes, house rent, repairs, furniture, household equipment, health care & \leavevmode the last 12 months & \leavevmode as it is\\
+\leavevmode 9D2 & \leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}9D2} & \leavevmode vehicles, communication, recreation, books, education, jewellery, insurance, fees, ceremonies & \leavevmode the last 12 months & \leavevmode as it is\\
+\leavevmode 9E & \leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}9E} & \leavevmode durable goods owned & \leavevmode value now, and amount bought in the last 12 months & \leavevmode kept \textbf{out} of the total\\
+\end{xltabular}
+\endgroup
+
+\textbf{consumption = food (9A + 9B) + non-food (9C + 9D1 + 9D2)}
+
+\begin{plainbox}
+You cannot add “Tk 800 in 14 days” to “Tk 2,000 last month” to “Tk 15,000 this year”. They are measured with different rulers. First change every amount to the same ruler, a full year, and only then add them.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{Why divide by the days actually recorded?}
+
+Food in Part 9A is recorded on up to 14 days. Most households have all 14, but a few have fewer, because a visit was missed. If we simply multiplied every household’s 14-day total by 365/14, a household with only 12 recorded days would look poorer than it is. So the program \textbf{counts the days each household actually recorded} and divides by that number. You learned the trick for counting days in Chapter \ref{ch:groups}.
+
+\needspace{7\baselineskip}\section{Why are durables left out?}
+
+Section 9E asks two things about items like a fridge or a motorcycle: what it would sell for today (Q3) and how much was spent buying such items in the last 12 months (Q4). Q3 is wealth, not spending. Q4 is spending, but on something that will be used for many years, so counting its full price as this year’s consumption would make one year look much richer than the others. BBS does not include Q4 in its published consumption figure, and neither does this program. Both amounts are kept in the output, so anyone can add them back.
+
+\needspace{7\baselineskip}\section{Imputed rent}
+
+Part 9D1 has two rent items: \textbf{41111}, rent actually paid by tenants, and \textbf{42111}, the rent that owner-occupiers would pay (imputed rent). Both are consumption of housing, and both stay in the total. Without imputed rent, a family that rents would look as if it consumed more than an identical family that owns its house.
+
+\needspace{7\baselineskip}\section{The top of the consumption program}
+
+Open \code{STATA/\allowbreak{}Consumption/\allowbreak{}HIES2022\_\allowbreak{}CONSUMPTION.do} in the Do-file Editor.
+
+\shot{u08_editor_cons}{1000.0mm}{The consumption program in the Do-file Editor. It is built exactly like the income program.}{}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 1--40}
+\begin{lstlisting}[style=stataN, firstnumber=1]
+*==============================================================================*
+*      HIES 2022  —  HOUSEHOLD YEARLY CONSUMPTION                              *
+*      consumption = food + non-food                                           *
+*      food     = section 9 part A (daily, 14 days) + part B (weekly, 2 weeks) *
+*      non-food = part C (monthly) + part D1 + part D2 (both 12-month)         *
+*      durables (part E) are kept as a separate variable, not in the total     *
+*      everything on a 12-month basis, everything merged onto the 14,395       *
+*      household roster in HH_SEC_1A                                           *
+*==============================================================================*
+
+clear all
+set more off
+set varabbrev off
+
+*--- change the directory ---------------------------------------------------
+* the ONE line to edit: your main folder (the one holding RawData and STATA)
+cd "C:/MyResearch"
+global raw  "RawData/HIES-2022"       // the HIES 2022 files (only read)
+global proj "STATA/Consumption"       // this project's own files
+
+global work "$proj/work"
+global out  "$proj/output"
+capture mkdir "$work"
+capture mkdir "$out"
+
+capture log close _all
+log using "$out/hies2022_consumption_simple.log", replace text
+
+di as text _n "{hline 70}"
+di as result "HIES 2022 household yearly consumption — simple version"
+di as text "Run: `c(current_date)' `c(current_time)'"
+di as text "{hline 70}"
+
+* how the recall periods are turned into a year:
+*   part A  value over the days the household was actually visited  x 365/days
+*   part B  value over the weeks actually recorded                  x 365/(7*weeks)
+*   part C  "monthly expenses"                                      x 12
+*   part D1 "last 12 months"                                        as it is
+*   part D2 "last 12 months"                                        as it is
+* nothing else is scaled anywhere in this file.
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \cm{*====\ (lines\ 1–9)} & \leavevmode The description: what consumption means here, which parts are food and which non-food, and that durables are kept out of the total.\\[2pt]
+\leavevmode \kw{clear}\ all\ …\ \kw{log}\ \kw{using}\ … & \leavevmode The same setup as the income program (Chapters \ref{ch:dofiles} and \ref{ch:incsetup}). Only the folder in \code{global\ proj} is different: \code{STATA/\allowbreak{}Consumption}. The \code{cd} line is the same, and it is again the only line you change.\\[2pt]
+\leavevmode \cm{*\ how\ the\ recall\ periods\ …\ (lines\ 34–40)} & \leavevmode The rule for each part, written down once at the top: × 365/days, × 365/(7 × weeks), × 12, or as it is. The comment ends by promising that nothing else is scaled anywhere in the file. A reader can check that promise.\\
+\end{xltabular}
+\endgroup
+
+The program is divided the same way as the income program:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l r Y Y@{}}
+\toprule
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{Lines} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Chapter}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{Lines} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Chapter}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode A & \leavevmode 43–78 & \leavevmode daily food (9A) & \leavevmode \ref{ch:food}\\
+\leavevmode B & \leavevmode 81–121 & \leavevmode weekly food (9B) & \leavevmode \ref{ch:weekly}\\
+\leavevmode C & \leavevmode 124–153 & \leavevmode monthly non-food (9C) & \leavevmode \ref{ch:nonfood}\\
+\leavevmode D & \leavevmode 156–186 & \leavevmode yearly non-food (9D1, 9D2) & \leavevmode \ref{ch:nonfood}\\
+\leavevmode E & \leavevmode 189–208 & \leavevmode durables (9E), kept separate & \leavevmode \ref{ch:nonfood}\\
+\leavevmode F & \leavevmode 211–300 & \leavevmode put everything together & \leavevmode \ref{ch:consresults}\\
+\leavevmode G & \leavevmode 303–491 & \leavevmode checks, results and export & \leavevmode \ref{ch:consresults}\\
+\end{xltabular}
+\endgroup
+
+\begin{checkbox}
+\begin{itemize}
+\item You can name the five parts of consumption and the period each is asked over.
+\item You can say how each part is turned into a yearly amount.
+\item You can explain why durables are left out and why imputed rent is kept in.
+\end{itemize}
+\end{checkbox}
+

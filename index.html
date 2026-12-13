@@ -65,7 +65,7 @@ a{color:#212D61}a:hover{color:#151D42}
 </div>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
-<div aria-hidden="true" style="position: relative; width: 400px; max-width: 100%; height: 380px"><img src="books/eco477-macro/cover.jpg" alt="" style="position: absolute; left: 150px; top: 30px; width: 230px; height: auto; border-radius: 2px 8px 8px 2px; transform: rotate(7deg); box-shadow: 14px 16px 26px rgba(20,25,50,0.28)"><img src="books/public-finance/cover.jpg" alt="" style="position: absolute; left: 20px; top: 10px; width: 250px; height: auto; border-radius: 2px 8px 8px 2px; transform: rotate(-4deg); box-shadow: inset 6px 0 0 rgba(0,0,0,.2), 18px 20px 34px rgba(20,25,50,0.32)"></div></div>
+<div aria-hidden="true" style="position: relative; width: 420px; max-width: 100%; height: 390px"><img src="books/complete-latex-guide/cover.jpg" alt="" style="position: absolute; left: 210px; top: 44px; width: 200px; height: auto; border-radius: 2px 8px 8px 2px; transform: rotate(10deg); z-index: 1; box-shadow: inset 6px 0 0 rgba(0,0,0,.2), 16px 18px 30px rgba(20,25,50,0.3)"><img src="books/data-starts-with-a-question/cover.jpg" alt="" style="position: absolute; left: 150px; top: 22px; width: 215px; height: auto; border-radius: 2px 8px 8px 2px; transform: rotate(5deg); z-index: 2; box-shadow: inset 6px 0 0 rgba(0,0,0,.2), 16px 18px 30px rgba(20,25,50,0.3)"><img src="books/intermediate-macroeconomics/cover.jpg" alt="" style="position: absolute; left: 70px; top: 12px; width: 225px; height: auto; border-radius: 2px 8px 8px 2px; transform: rotate(-2deg); z-index: 3; box-shadow: inset 6px 0 0 rgba(0,0,0,.2), 16px 18px 30px rgba(20,25,50,0.3)"><img src="books/public-finance/cover.jpg" alt="" style="position: absolute; left: 0px; top: 24px; width: 235px; height: auto; border-radius: 2px 8px 8px 2px; transform: rotate(-7deg); z-index: 4; box-shadow: inset 6px 0 0 rgba(0,0,0,.2), 16px 18px 30px rgba(20,25,50,0.3)"></div></div>
 </div>
 </div>
 </section>
@@ -166,6 +166,19 @@ a{color:#212D61}a:hover{color:#151D42}
 </div>
 </section>
 
+<section aria-labelledby="print-h" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 72px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; background: #FFFFFF; border: 1px solid #ECE6DA; border-radius: 20px; padding: 28px 32px">
+<div style="display: flex; align-items: flex-end">
+<img src="books/public-finance/cover.jpg" alt="" style="width: 74px; height: auto; border-radius: 2px 5px 5px 2px; box-shadow: 6px 8px 14px rgba(20,25,50,0.25); transform: rotate(-5deg)">
+<img src="books/data-starts-with-a-question/cover.jpg" alt="" style="width: 80px; height: auto; margin-left: -18px; border-radius: 2px 5px 5px 2px; box-shadow: 6px 8px 14px rgba(20,25,50,0.25); transform: rotate(4deg)">
+</div>
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px">
+<h2 id="print-h" style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; color: #212D61">Prefer paper?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3A3F55">Every White Globe Initiative book is also printed. Order a copy for yourself, your class or your library, and we will send it to you.</p>
+</div>
+<a href="order.html" style="display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border-radius: 999px; background: #1A7F7F; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px">Order a printed copy</a>
+</div>
+</section>
 <section style="background: #212D61; color: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <div style="flex: none; background: #FFFFFF; border-radius: 20px; padding: 20px 26px">
@@ -196,6 +209,7 @@ a{color:#212D61}a:hover{color:#151D42}
 </div>
 </x-dc></template>
 <script>window.WGI_SITE = true;</script>
+<script src="assets/js/catalog.js"></script>
 <script src="assets/js/dc-lite.js"></script>
 <script>
 DC.def('Main', (function () {
@@ -213,10 +227,12 @@ class Component extends DCLogic {
     const SITE = typeof window !== 'undefined' && !!window.WGI_SITE;
     return {
       newBooks: [
-        { title: 'Public Finance', shelf: 'Public Economics', color: '#212D61', tag: 'NEW · INTERACTIVE', href: 'books/public-finance/index.html', img: 'books/public-finance/cover.jpg' },
-        { title: 'Intermediate Macroeconomics II', shelf: 'Macroeconomics', color: '#6E2F34', tag: 'PDF EDITION', img: 'books/eco477-macro/cover.jpg', href: SITE ? 'books/eco477-macro/ECO477-Intermediate-Macroeconomics-II.pdf' : 'bookshelf.html' },
-        { title: 'STATA', shelf: 'Programming & Skills', color: '#2F4A3E', tag: 'COMING SOON', href: 'bookshelf.html', noImg: true }
+        { title: 'Public Finance', shelf: 'Public Economics', tag: 'INTERACTIVE', img: 'books/public-finance/cover.jpg', href: SITE ? 'books/public-finance/index.html' : 'books/public-finance/index.html' },
+        { title: 'Intermediate Macroeconomics', shelf: 'Macroeconomics', tag: 'NEW', img: 'books/intermediate-macroeconomics/cover.jpg', href: SITE ? 'books/intermediate-macroeconomics/index.html' : 'bookshelf.html' },
+        { title: 'Data Starts with a Question', shelf: 'Programming & Skills', tag: 'NEW · STATA', img: 'books/data-starts-with-a-question/cover.jpg', href: SITE ? 'books/data-starts-with-a-question/index.html' : 'bookshelf.html' },
+        { title: 'From \\begin to \\end', shelf: 'Programming & Skills', tag: 'NEW · LATEX', img: 'books/complete-latex-guide/cover.jpg', href: SITE ? 'books/complete-latex-guide/index.html' : 'bookshelf.html' }
       ],
+
       k12: STAGES.map(function (s, i) {
         return { n: i + 1, name: s[0], desc: s[1], now: i === current, later: i !== current, line: i < STAGES.length - 1 ? (i < current ? '#22A4A4' : '#E2E5EF') : 'transparent' };
       })

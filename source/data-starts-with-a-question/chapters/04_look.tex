@@ -1,0 +1,291 @@
+\chapter{Opening Data and Looking at It}\label{ch:look}
+
+\begin{goalbox}
+Open a dataset, find out what is inside it, and look at some of its rows. A handful of commands and one window. About 30 minutes. From here until Chapter \ref{ch:interpret} (apart from Chapter \ref{ch:clean}) we use a practice dataset of 74 cars that comes with Stata, so you do not need any files of your own.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \code{sysuse} — opens one of the practice datasets that come with Stata.
+\item \code{describe} — lists the variables (columns): their names, types and labels.
+\item \code{list} — prints rows of data in the Results window.
+\item \code{count} — tells you how many rows there are.
+\item \code{sort} and \code{gsort} — put the rows in order.
+\item \code{order} — puts the columns in order.
+\item \code{browse} — opens the data in a spreadsheet-like window that you can look at but not change.
+\item \code{codebook} — a detailed report on one variable: its type, range, number of missing values and the most common values.
+\item \textbf{string} — a variable that holds text instead of numbers.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{Open the data}
+
+\needspace{3\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+sysuse auto, clear
+\end{lstlisting}
+
+Stata replies with one line, \code{(1978\ Automobile\ Data)}, and the Variables window on the right fills with twelve names. That list is the dataset.
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{sysuse} & \leavevmode Opens a practice dataset that comes with Stata. For your own files, the command is \code{use}; you will meet it later in this chapter. Both work in the same way.\\[2pt]
+\leavevmode auto & \leavevmode The name of the practice dataset: 74 cars sold in the United States in 1978.\\[2pt]
+\leavevmode ,\allowbreak{}\ \kw{clear} & \leavevmode Everything after a comma is called an \textbf{option}. \code{clear} means: throw away whatever data is already in memory. Without it, if the data in memory had been changed and not saved, Stata would refuse and say \code{no;\ data\ in\ memory\ would\ be\ lost}. Because Stata holds one dataset at a time, you will add \code{,\allowbreak{}\ clear} to almost every \code{use} you ever type.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{What is inside? \code{describe}}
+
+\needspace{3\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+describe
+\end{lstlisting}
+
+\shot{r03_describe}{94.1mm}{\code{describe} lists every variable in the data, with its storage type, display format, value label and variable label.}{STATA ANSWERS}
+
+For a beginner, no command is more useful than \code{describe}, and few are used less. Read its output in three parts.
+
+\textbf{The top two lines.} \code{obs:\ 74} means 74 rows (74 cars). \code{vars:\ 12} means 12 columns.
+
+\textbf{The columns of the table.}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l Y@{}}
+\toprule
+\leavevmode\tablehead{Column} & \leavevmode\tablehead{What it tells you}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Column} & \leavevmode\tablehead{What it tells you}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode variable name & \leavevmode What you type to use the variable. Short and often cryptic: \code{rep78}, \code{gear\_\allowbreak{}ratio}. In HIES it is worse: \code{s4bq10c}.\\
+\leavevmode storage type & \leavevmode How the values are stored. \code{str18} means text, up to 18 characters. \code{int}, \code{byte}, \code{float} and \code{double} are all numbers. Chapter \ref{ch:gen} explains when the type matters.\\
+\leavevmode display format & \leavevmode How Stata shows the numbers on screen. You can mostly ignore it.\\
+\leavevmode value label & \leavevmode The name of a list of words attached to number codes. \code{foreign} has one called \code{origin}, so Stata prints “Domestic” and “Foreign” instead of 0 and 1.\\
+\leavevmode variable label & \leavevmode A plain description of the variable. You cannot guess what \code{rep78} means; the label tells you it is the repair record in 1978.\\
+\end{xltabular}
+\endgroup
+
+\begin{plainbox}
+\code{describe} answers the question, “What columns do I have, and what do they mean?” Whenever you feel lost in a dataset, and in HIES you will, type \code{describe}.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{One variable in detail: \code{codebook}}
+
+\code{describe} tells you what the variables are called. \code{codebook} tells you what is \textbf{in} them.
+
+\needspace{5\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+sysuse auto, clear
+codebook rep78
+codebook price mpg foreign, compact
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. codebook rep78
+
+-------------------------------------------------------------------------------
+rep78                                                        Repair Record 1978
+-------------------------------------------------------------------------------
+
+                  type:  numeric (int)
+
+                 range:  [1,5]                        units:  1
+         unique values:  5                        missing .:  5/74
+
+            tabulation:  Freq.  Value
+                             2  1
+                             8  2
+                            30  3
+                            18  4
+                            11  5
+                             5  .
+
+. codebook price mpg foreign, compact
+
+Variable   Obs Unique      Mean   Min    Max  Label
+-------------------------------------------------------------------------------
+price       74     74  6165.257  3291  15906  Price
+mpg         74     21   21.2973    12     41  Mileage (mpg)
+foreign     74      2  .2972973     0      1  Car type
+-------------------------------------------------------------------------------
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{codebook}\ rep78 & \leavevmode A full report on one variable: its type, its range (smallest and largest value), how many different values it has, and how many are missing (\code{5/\allowbreak{}74}). Because \code{rep78} has only five values, it also shows how many cars have each one.\\[2pt]
+\leavevmode \kw{codebook}\ price\ mpg\ foreign,\allowbreak{}\ compact & \leavevmode With \code{compact}, one line per variable: the number of non-missing values, the number of different values, the mean, the smallest and largest value, and the label.\\
+\end{xltabular}
+\endgroup
+
+\begin{interpretbox}
+Read the \code{codebook} report like a detective. \code{rep78} runs from 1 to 5 in whole steps (\code{units:\ 1}), so it is a \textbf{rating}, not a measurement. Five of the 74 cars have no rating. \code{foreign} has only two values, 0 and 1, and a mean of 0.297: for a 0/1 variable the mean \textbf{is} the share of ones, so 29.7\% of the cars are foreign. You will use this trick often: the mean of a yes/no flag is a percentage.
+\end{interpretbox}
+
+In a survey, run \code{codebook} on every coded variable before you use it. It shows you at once whether a “yes/no” question really contains only 1 and 2, or whether a 9 (“don’t know”) or a stray 7 is hiding in it.
+
+\needspace{7\baselineskip}\section{Opening your own files: \code{use}}
+
+\code{sysuse} opens only the practice datasets that come with Stata. For every other Stata file (a file ending in \code{.dta}) the command is \code{use}:
+
+\needspace{3\baselineskip}\begin{lstlisting}[style=stata]
+use "Practice/cars.dta", clear
+\end{lstlisting}
+
+Everything about \code{use} works like \code{sysuse}: the file name in quotes, and \code{,\allowbreak{}\ clear} to empty memory first. You will make \code{cars.dta} yourself in Chapter \ref{ch:save}. For files that are not in Stata format, such as a spreadsheet saved as CSV, the command is \code{import\ delimited}; Chapter \ref{ch:clean} shows it.
+
+\needspace{7\baselineskip}\section{Look at some rows: \code{list}}
+
+\needspace{4\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+list make price mpg foreign in 1/6
+count
+\end{lstlisting}
+
+\shot{r04_list}{77.2mm}{\code{list} prints the chosen variables for the first six cars. \code{count} prints the number of rows.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{list} & \leavevmode Print rows of data. With nothing after it, it prints every variable for every row. For 74 cars that is already too much to read, and for 14,395 households it would scroll for ten minutes. So always tell it which variables and which rows.\\[2pt]
+\leavevmode make\ price\ mpg\ foreign & \leavevmode The variables to show, separated by spaces. There are no commas between names in Stata. The comma is used only to start options.\\[2pt]
+\leavevmode \kw{in}\ 1/\allowbreak{}6 & \leavevmode Which rows: the first to the sixth. \code{in} always means “rows counted by position”. \code{in\ 20/\allowbreak{}25} and \code{in\ -\allowbreak{}5/\allowbreak{}l} (the last five rows; the last character is a small letter L) also work.\\[2pt]
+\leavevmode \kw{count} & \leavevmode Prints the number of rows. It looks too simple to be useful, but you will use it all the time to check your work. In the projects you will count before and after every chapter that removes rows.\\
+\end{xltabular}
+\endgroup
+
+Notice that the \code{foreign} column shows the words \textbf{Domestic} and \textbf{Foreign}, but the number stored is 0 or 1. The value label \code{origin} does the translation. When you write a condition you must use the number, not the word: \code{if\ foreign\ ==\ 1}, never \code{if\ foreign\ ==\ \textquotedbl{}Foreign\textquotedbl{}}. Almost every coded answer in HIES has a value label like this.
+
+\needspace{7\baselineskip}\section{Put the rows in order: \code{sort} and \code{gsort}}
+
+\needspace{6\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+sort price
+list make price in 1/3
+gsort -price
+list make price in 1/3
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. sort price
+
+. list make price in 1/3
+
+     +------------------------+
+     | make             price |
+     |------------------------|
+  1. | Merc. Zephyr     3,291 |
+  2. | Chev. Chevette   3,299 |
+  3. | Chev. Monza      3,667 |
+     +------------------------+
+
+. gsort -price
+
+. list make price in 1/3
+
+     +------------------------+
+     | make             price |
+     |------------------------|
+  1. | Cad. Seville    15,906 |
+  2. | Cad. Eldorado   14,500 |
+  3. | Linc. Mark V    13,594 |
+     +------------------------+
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{sort}\ price & \leavevmode Puts the rows in order from the smallest price to the largest. \code{list\ …\ in\ 1/\allowbreak{}3} then shows the three cheapest cars.\\[2pt]
+\leavevmode \kw{gsort}\ -\allowbreak{}price & \leavevmode \code{gsort} can sort in either direction. The minus sign means “largest first”, so now the first rows are the most expensive cars.\\
+\end{xltabular}
+\endgroup
+
+Sorting changes only the order of the rows, never their contents. But remember that \code{in\ 1/\allowbreak{}3} means “the first three rows \textbf{as they are sorted now}”. After a sort, row 1 is a different car.
+
+\needspace{7\baselineskip}\section{Put the columns in order: \code{order}}
+
+\needspace{4\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+order make price mpg
+describe, simple
+\end{lstlisting}
+
+\needspace{7\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. order make price mpg
+
+. describe, simple
+make          rep78         weight        displacement
+price         headroom      length        gear_ratio
+mpg           trunk         turn          foreign
+\end{lstlisting}
+
+\code{order} moves the variables you name to the front, in that order; the rest follow. \code{describe,\allowbreak{}\ simple} just lists the names. Only the view changes. Still, with a few hundred variables, having the ones you care about at the front saves a lot of scrolling.
+
+\needspace{7\baselineskip}\section{Look at the data like a spreadsheet: \code{browse}}
+
+\needspace{4\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+sysuse auto, clear
+browse make price mpg rep78 foreign
+\end{lstlisting}
+
+\shot{u04_browse}{1000.0mm}{The Data Editor in Browse mode. Text is shown in red, labelled codes in blue, and ordinary numbers in black. A dot (.) is a missing value.}{}
+
+The Data Editor opens in \textbf{Browse} mode, so you can look but cannot change anything by accident. Three colours help you read it:
+
+\begin{itemize}
+\item \textbf{red} values are text (strings), like \code{make};
+\item \textbf{blue} values are number codes with a value label, like \code{foreign};
+\item \textbf{black} values are ordinary numbers, like \code{price}.
+\end{itemize}
+
+Look at rows 3 and 7. The \code{rep78} column shows a dot. \textbf{A dot means a missing value}: the information was not recorded. You will learn to handle missing values in Chapter \ref{ch:missing}.
+
+\begin{carefulbox}
+Never type changes into the Data Editor, even though Stata has an Edit mode. A change made by hand cannot be repeated, and nobody can see that you made it. Every change to data must be a command in a do-file.
+\end{carefulbox}
+
+\begin{turnbox}
+\begin{enumerate}
+\item Use \code{describe} to find the variable that measures boot (trunk) space. What unit is it in?
+\item List the make and weight of cars 20 to 25.
+\item Run \code{codebook\ mpg}. What are the lowest and highest values, and how many different values are there?
+\item Type \code{list} on its own. Press the red X button in the toolbar (or Ctrl+Break) to stop it. Now you know why we always narrow \code{list} down.
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item \code{sysuse\ auto,\allowbreak{}\ clear} opens the data and the Variables window fills.
+\item You can read \code{describe} output and say what each variable holds.
+\item You can list chosen variables for chosen rows.
+\item You understand why \code{foreign} shows a word although it stores a number.
+\item You can use \code{codebook} to see the range, the missing values and the codes of a variable.
+\item You know that a dot means a missing value.
+\end{itemize}
+\end{checkbox}
+

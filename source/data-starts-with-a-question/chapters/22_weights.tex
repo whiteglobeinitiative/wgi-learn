@@ -1,0 +1,155 @@
+\chapter{Keys, Weights and Geography}\label{ch:weights}
+
+\begin{goalbox}
+Three things every HIES file carries that you must handle correctly: what identifies a household, what a survey weight is for, and how the country is divided into areas. About 40 minutes.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{PSU} — Primary Sampling Unit. A small area (a village or an urban block) where the interviewers visited a group of households. HIES 2022 has 720 PSUs.
+\item \textbf{key} — the variables that together identify each row uniquely.
+\item \code{isid} — checks that some variables uniquely identify the rows. It is silent if they do and gives an error if they do not.
+\item \textbf{survey weight} — how many real households in the country one surveyed household stands for.
+\item \textbf{stratum} (plural strata) — a part of the country that was sampled separately. HIES 2022 has 16.
+\item \code{svyset} — tells Stata how the sample was drawn, once, so that later results are correct.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{The key is two variables}
+
+\needspace{6\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+use "$raw/HH_SEC_1A.dta", clear
+describe, short
+count
+isid PSU HHID
+isid HHID
+\end{lstlisting}
+
+\shot{h01_roster}{86.6mm}{\code{isid\ PSU\ HHID} passes silently: the two together identify each of the 14,395 households. \code{isid\ HHID} alone fails with error 459.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{isid}\ PSU\ HHID & \leavevmode “Is this pair an ID?” No output means yes: no two rows have the same \code{PSU} and \code{HHID}.\\[2pt]
+\leavevmode \kw{isid}\ HHID & \leavevmode Fails: \code{variable\ HHID\ does\ not\ uniquely\ identify\ the\ observations}. \code{HHID} is the household’s number \textbf{inside} its PSU (1, 2, 3…), so household 6 exists in many PSUs.\\
+\end{xltabular}
+\endgroup
+
+This is why every merge in both projects is \code{merge\ 1:1\ PSU\ HHID\ using\ …}. Merging on \code{HHID} alone would join household 6 in a Rangpur village to household 6 in a Dhaka block.
+
+\begin{carefulbox}
+Run \code{isid} on every file before you merge on it. If the key is wrong, you want to find out now, not after a day spent puzzling over strange totals.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Survey weights}
+
+The survey did not interview every household in Bangladesh. It interviewed 14,395 of them, chosen so that small groups (for example urban households in smaller divisions) are big enough to measure. Some households therefore stand for more real households than others. To get back to the whole country, every household must be counted in proportion to how many households it represents. That number is its \textbf{weight}.
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l Y@{}}
+\toprule
+\leavevmode\tablehead{Weight} & \leavevmode\tablehead{Use it when you measure something about…}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Weight} & \leavevmode\tablehead{Use it when you measure something about…}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{hh\_\allowbreak{}wgt} & \leavevmode a \textbf{household}: household income, household consumption\\
+\leavevmode \code{pop\_\allowbreak{}wgt} & \leavevmode a \textbf{person}: income per person, poverty. It equals \code{hh\_\allowbreak{}wgt} × household size.\\
+\end{xltabular}
+\endgroup
+
+\needspace{6\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+use "$out/hies2022_household_income_simple.dta", clear
+summarize hh_wgt
+summarize hh_income_monthly
+summarize hh_income_monthly [aw = hh_wgt]
+\end{lstlisting}
+
+\shot{h04_weights}{108.3mm}{The average household in the sample stands for 2,722 households. Without weights the mean monthly income is Tk 28,362; with weights it is Tk 30,040. The weights add up to 39,188,618 households.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{summarize}\ hh\_\allowbreak{}wgt & \leavevmode On average, one surveyed household stands for about 2,722 real households. 2,722 × 14,395 is about 39.2 million, the number of households in Bangladesh.\\[2pt]
+\leavevmode \kw{summarize}\ hh\_\allowbreak{}income\_\allowbreak{}monthly & \leavevmode The unweighted mean: Tk 28,362. This is the average \textbf{of the sample}, not of the country.\\[2pt]
+\leavevmode [aw\ =\ hh\_\allowbreak{}wgt] & \leavevmode The part in square brackets tells Stata to use a weight. \code{aw} means analytic weight. Now the mean is Tk 30,040, the average for the \textbf{country}. The \code{Weight} column shows the weights sum to 39,188,618.\\
+\end{xltabular}
+\endgroup
+
+\begin{plainbox}
+The sample is not the country. A weight says how many real households each surveyed household is standing in for. Without weights you describe your sample; with weights you describe Bangladesh.
+\end{plainbox}
+
+Adding \code{[aw\ =\ hh\_\allowbreak{}wgt]} moved the answer by 6\%. Every figure this book reports as a result is weighted.
+
+\needspace{7\baselineskip}\section{Telling Stata how the sample was drawn: \code{svyset}}
+
+A weighted mean is correct, but its \textbf{margin of error} is only correct if Stata also knows about the PSUs and strata. We tell Stata once, with \code{svyset}:
+
+\needspace{3\baselineskip}\begin{lstlisting}[style=stata]
+svyset PSU [pweight=hh_wgt], strata(stratum16) singleunit(centered)
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{svyset} & \leavevmode Declares the survey design. After this, any command that starts with \code{svy:} uses it automatically.\\[2pt]
+\leavevmode PSU & \leavevmode The sampling areas. Households in the same area are often alike, so the survey holds less independent information than 14,395 separate households would. Ignoring this makes you look more certain than you are.\\[2pt]
+\leavevmode [pweight=hh\_\allowbreak{}wgt] & \leavevmode The weight. \code{pweight} (probability weight) is the right kind for survey data.\\[2pt]
+\leavevmode strata(stratum16) & \leavevmode The 16 strata the sample was drawn in.\\[2pt]
+\leavevmode singleunit(centered) & \leavevmode What to do if a stratum has only one PSU in some calculation. \code{centered} is the usual, careful choice.\\
+\end{xltabular}
+\endgroup
+
+After this line, \code{svy:\ mean\ hh\_\allowbreak{}income\_\allowbreak{}monthly} gives the mean together with a correct standard error and 95\% confidence interval. You will see it in Chapter \ref{ch:incresults}.
+
+\needspace{7\baselineskip}\section{Geography}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l Y@{}}
+\toprule
+\leavevmode\tablehead{Variable} & \leavevmode\tablehead{Values}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Variable} & \leavevmode\tablehead{Values}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{urbrural} & \leavevmode 1 = rural, 2 = urban\\
+\leavevmode \code{division\_\allowbreak{}code} & \leavevmode 10 Barishal, 20 Chattogram, 30 Dhaka, 40 Khulna, 45 Mymensingh, 50 Rajshahi, 55 Rangpur, 60 Sylhet\\
+\leavevmode \code{domain16} & \leavevmode 16 reporting areas: each division split into its rural and urban part\\
+\end{xltabular}
+\endgroup
+
+The projects do not simply trust that \code{urbrural} is coded 1 = rural. They check it against \code{domain16}, where odd numbers are rural and even numbers urban (Chapter \ref{ch:incresults}). The check shows \textbf{7,199 rural} and \textbf{7,196 urban} households, with no household in the wrong place.
+
+\begin{turnbox}
+\begin{enumerate}
+\item Run \code{isid\ HHID} on the roster. In one sentence, what does the error prove?
+\item \code{summarize\ pop\_\allowbreak{}wgt}. Why is its mean larger than the mean of \code{hh\_\allowbreak{}wgt}?
+\item Why should you use \code{pop\_\allowbreak{}wgt}, not \code{hh\_\allowbreak{}wgt}, when you report income \textbf{per person}?
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You know why the key is \code{PSU} and \code{HHID} together, and you can check it with \code{isid}.
+\item You can explain what a weight is in one sentence, without using the word “weight”.
+\item You know when to use \code{hh\_\allowbreak{}wgt} and when to use \code{pop\_\allowbreak{}wgt}.
+\item You have seen weighting move the average income by 6\%.
+\end{itemize}
+\end{checkbox}
+

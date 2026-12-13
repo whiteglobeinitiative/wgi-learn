@@ -1,0 +1,149 @@
+\chapter{Setting Up Your Workspace}\label{ch:setup}
+
+Before writing anything you need two things: a \textbf{\TeX\ distribution} (the engines plus thousands of packages) and an \textbf{editor} to write in. You can get both at once by using an online platform, or install them on your own computer. This chapter walks through both routes and introduces the two online editors you are most likely to meet: Overleaf and the newer LetX.
+
+\section{Two routes: online or local}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X X@{}}
+\toprule
+ & \textbf{Online editor} (Overleaf, LetX) & \textbf{Local installation} (TeX Live, MiKTeX) \\
+\midrule
+Installation & None; open a browser & 2--8\,GB download, 30--90 minutes \\
+Works offline & No & Yes \\
+Collaboration & Built in, real time & Through Git, Dropbox or email \\
+Compile speed & Depends on server and plan & Depends on your computer \\
+Cost & Free plans; paid plans add features & Completely free \\
+Best for & Beginners, co-authored papers, quick start & Large projects, theses, offline work \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{keyidea}
+If you are a beginner, start online today. You can always install locally later, and the \file{.tex} files are exactly the same in both worlds.
+\end{keyidea}
+
+\section{Overleaf}
+
+\textbf{Overleaf} (\url{https://www.overleaf.com}) is the best-known online \LaTeX\ editor and, for many years, the default choice of universities and journals. Many journals and universities publish their official templates on it.
+
+\subsection{Getting started on Overleaf}
+\begin{enumerate}
+  \item Create a free account at \url{overleaf.com} (you can sign in with Google or your institutional account).
+  \item Click \menu{New Project} and choose \menu{Blank Project} (or \menu{Example Project} to see a working sample). Give it a name.
+  \item The screen splits into three panes: the \textbf{file tree} on the left, the \textbf{source editor} in the middle and the \textbf{PDF preview} on the right.
+  \item Type in the editor and press \menu{Recompile} (or \keys{Ctrl}+\keys{S} / \keys{Ctrl}+\keys{Enter}) to update the PDF.
+  \item The small \menu{Logs and output files} icon next to the Recompile button shows errors and warnings.
+  \item The \menu{Menu} button (top left) is where you choose the \textbf{compiler} (pdf\LaTeX, \XeLaTeX, Lua\LaTeX), download your source as a ZIP, and change editor settings.
+\end{enumerate}
+
+Overleaf's free plan is enough to learn everything in this book. Its paid plans add things such as more collaborators per project, longer compile times, full version history, and Git or GitHub integration.
+
+\section{LetX: a new competitor}
+
+In 2026 a new online editor appeared that is worth knowing about, especially for readers in Bangladesh: \textbf{LetX} (\url{https://letx.app}). It is built by Shahriar Labs, an independent software and AI lab based in Dhaka, and positions itself directly as a modern alternative to Overleaf.
+
+\subsection{What LetX offers}
+At the time of writing (December 2026), LetX describes the following features:
+
+\begin{itemize}
+  \item \textbf{Browser-based, no installation.} Like Overleaf, it runs a full TeX Live distribution on its servers, with pdf\LaTeX, \XeLaTeX\ and Lua\LaTeX\ selectable per project.
+  \item \textbf{Real-time collaboration.} Several authors can type in the same file at once with live cursors; edits are merged automatically using a technology called CRDT (conflict-free replicated data types), so nobody overwrites anybody else.
+  \item \textbf{Unlimited collaborators on every plan, including the free plan.} This is its main difference from Overleaf, whose free plan restricts collaboration.
+  \item \textbf{A large template library} of over a thousand templates (theses, IEEE, Springer, Elsevier, ACM, arXiv, CVs, grants, Beamer slides and posters), all available on the free plan.
+  \item \textbf{A built-in AI assistant called Lexi} that can read the compile log, fix the failing line, build tables and TikZ figures, and convert screenshots or PDFs into \LaTeX. It also offers a connection (an MCP server) so that external assistants such as Claude and ChatGPT can edit and compile LetX projects on paid plans. We return to AI workflows in \cref{ch:ai}.
+  \item \textbf{Import from Overleaf.} You can upload the ZIP export of an Overleaf project. Paid plans add two-way GitHub sync.
+  \item \textbf{Privacy statement.} LetX states that documents are not used to train AI models, which matters for unpublished research.
+\end{itemize}
+
+The free plan includes a daily compile limit (40 compiles a day at the time of writing) and a short version history; paid Pro and discounted Academic plans remove these limits.
+
+\subsection{Overleaf or LetX?}
+Both run the same \LaTeX. A \file{.tex} file that compiles on one compiles on the other, because both use TeX Live underneath. Choose by workflow:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+ & \textbf{Overleaf} & \textbf{LetX} \\
+\midrule
+Maturity & Long-established; very large user base & New (2026); developing quickly \\
+Free-plan collaborators & Limited & Unlimited \\
+Engines & pdf\LaTeX, \XeLaTeX, Lua\LaTeX & pdf\LaTeX, \XeLaTeX, Lua\LaTeX \\
+Templates & Huge gallery, many official journal templates & 1,000+ compile-tested templates \\
+AI & Writing and error-fixing assistants (varies by plan) & Built-in agent (Lexi); MCP access for external AIs \\
+Institutional licences & Common at universities & Available on request \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{note}
+Prices, limits and features of online services change often. Always check the websites themselves before you decide. What does \emph{not} change is the \LaTeX\ you learn in this book, which works on every platform.
+\end{note}
+
+\begin{pitfall}
+Do not rely on any single online service as the only copy of your thesis. Download a ZIP of your project regularly (both Overleaf and LetX allow this), or sync it with GitHub.
+\end{pitfall}
+
+\subsection{Other online editors}
+You may also come across Papeeria, CoCalc, Crixet, OpenAI's Prism and various AI-first editors. They all use the same \LaTeX\ underneath.
+
+\section{Installing \LaTeX\ on your own computer}
+
+\subsection{Choose a distribution}
+\begin{itemize}
+  \item \textbf{Windows:} \textbf{TeX Live} (\url{https://tug.org/texlive}) or \textbf{MiKTeX} (\url{https://miktex.org}). MiKTeX is smaller and downloads missing packages on demand the first time you use them; TeX Live installs everything at once.
+  \item \textbf{macOS:} \textbf{MacTeX} (\url{https://tug.org/mactex}), which is TeX Live packaged for Mac.
+  \item \textbf{Linux:} TeX Live, either from \url{tug.org} (most up to date) or from your package manager (for example \texttt{sudo apt install texlive-full} on Ubuntu).
+\end{itemize}
+
+\begin{note}
+Choose the \emph{full} installation if you have the disk space (around 7--8\,GB). It saves you from ``\texttt{File `something.sty' not found}'' errors later.
+\end{note}
+
+\subsection{Choose an editor}
+\begin{itemize}
+  \item \textbf{TeXstudio} (free, all platforms): the most beginner-friendly desktop editor, with menus for symbols, a built-in PDF viewer and one-click compile (\keys{F5}).
+  \item \textbf{Visual Studio Code} with the \textbf{LaTeX Workshop} extension (free): excellent if you also write code in Python, R or Stata; compiles on save and shows the PDF side by side.
+  \item \textbf{TeXShop} (macOS), \textbf{TeXworks} (bundled with TeX Live and MiKTeX), \textbf{Texmaker}, or Emacs with AUCTeX for advanced users.
+\end{itemize}
+
+\subsection{Check that it works}
+Open a terminal (Command Prompt on Windows) and type:
+
+\begin{lstlisting}[style=plaincode]
+pdflatex --version
+xelatex  --version
+lualatex --version
+latexmk  --version
+\end{lstlisting}
+
+If each prints a version number, your installation is ready. Then create \file{hello.tex} from \cref{ch:why}, open it in your editor and compile.
+
+\section{Projects, folders and files}
+Whatever editor you use, keep each document in its own folder:
+
+\begin{lstlisting}[style=plaincode]
+my-thesis/
+   main.tex            <- the file you compile
+   references.bib      <- your bibliography database
+   chapters/           <- one .tex file per chapter
+   figures/            <- images: .pdf, .png, .jpg
+   tables/             <- tables exported from Stata, R or Python
+\end{lstlisting}
+
+When you compile \file{main.tex}, the engine creates several helper files next to it: \file{main.aux}, \file{main.log}, \file{main.toc}, \file{main.out}, \file{main.bbl}, and others. These are normal. You can delete them at any time; they are regenerated on the next compile. The only files you write and keep are your \file{.tex}, \file{.bib} and figure files.
+
+\begin{summarybox}
+\begin{itemize}
+  \item You need a \TeX\ distribution and an editor; online platforms give you both.
+  \item Overleaf is the established online editor; LetX is a 2026 competitor from Bangladesh with unlimited free collaborators and a built-in AI agent.
+  \item Locally, install TeX Live / MiKTeX / MacTeX and use TeXstudio or VS Code.
+  \item Keep one folder per project; auxiliary files can be deleted safely.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}
+Create a free account on Overleaf \emph{or} LetX. Start a blank project, replace its contents with the four-line \file{hello.tex} from \cref{ch:why}, and compile. Then find where the \emph{compiler} setting lives on that platform, and where you can download the project as a ZIP. You will need both in the next chapter.
+\end{tryit}

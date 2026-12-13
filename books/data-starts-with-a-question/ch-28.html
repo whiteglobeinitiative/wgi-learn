@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Income: the Total, the Checks and the Results — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-28">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 28</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 28</div><h1>Income: the Total, the Checks and the Results</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p>This is where the four blocks are joined onto the roster and added into one total. Then come the checks that every final dataset must pass, and the results: the national average, rural and urban, the median, where the income comes from, a comparison with the official figures, and what the judgement calls were worth. About 90 minutes. At the end, Project 1 is finished.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><strong>aggregate</strong> — the total built from all the pieces.</p></li>
+<li><p><strong>per capita</strong> — per person: household amount divided by household size.</p></li>
+<li><p><strong>quintile</strong> — one fifth of the population, after sorting by some measure. The first quintile is the poorest 20%.</p></li>
+<li><p><strong>confidence interval</strong> — the range in which the true value most probably lies, given that we only have a sample.</p></li>
+<li><p><strong>sensitivity</strong> — how much a result changes when a choice is made differently.</p></li>
+</ul>
+</div></div>
+<h2 data-number="28.1" id="part-e-the-roster-the-weights-and-the-four-blocks"><span class="header-section-number">28.1</span> Part E: the roster, the weights and the four blocks</h2>
+<p><strong>HIES2022_INCOME.DO, LINES 366–385</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">di</span> as text _n <span class="tk-str">"--- E. total ---"</span>
+
+<span class="tk-kw">use</span> <span class="tk-str">"$raw/HH_SEC_1A.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">drop</span> <span class="tk-kw">if</span> <span class="tk-kw">missing</span>(PSU) | <span class="tk-kw">missing</span>(HHID)
+<span class="tk-kw">keep</span> PSU HHID MEMBER urbrural domain16 ID_01_CODE ID_01_NAME
+<span class="tk-kw">rename</span> ID_01_CODE division_code
+<span class="tk-kw">rename</span> ID_01_NAME division_name
+<span class="tk-kw">di</span> as text <span class="tk-str">"   roster households           : "</span> _N <span class="tk-str">"   (expect 14,395)"</span>
+
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$raw/weight_final_2022.dta"</span>, <span class="tk-com">///</span>
+      <span class="tk-kw">keepusing</span>(hh_wgt pop_wgt stratum16) <span class="tk-kw">nogen</span>
+
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$work/A_wage.dta"</span>,         <span class="tk-kw">nogen</span>
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$work/B_agriculture.dta"</span>,  <span class="tk-kw">nogen</span>
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$work/C_enterprise.dta"</span>,   <span class="tk-kw">nogen</span>
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$work/D_transfers.dta"</span>,    <span class="tk-kw">nogen</span>
+
+<span class="tk-com">* households with no wage job / no enterprise come out blank -&gt; zero</span>
+ds, has(type numeric)
+mvencode <span class="tk-str">`r(varlist)'</span>, mv(0) override</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-i07a_total"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i07a_total.png" alt="The roster, and the merge with the weights file: all 14,395 households match." loading="lazy"></div><figcaption><span class="fig-num">Figure 28.1.</span> The roster, and the merge with the weights file: all 14,395 households match.</figcaption></figure>
+<figure class="wgi-figure is-image" id="fig-fig-i07b_total"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i07b_total.png" alt="The four blocks. Blocks B and D match all 14,395 households. Block A matches 9,130 and Block C 3,785; the rest are “master only”: households with no wage job or no business." loading="lazy"></div><figcaption><span class="fig-num">Figure 28.2.</span> The four blocks. Blocks B and D match all 14,395 households. Block A matches 9,130 and Block C 3,785; the rest are “master only”: households with no wage job or no business.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>use</code></strong><code> "$raw/HH_SEC_1A.dta", </code><strong><code>clear</code></strong></td>
+<td style="text-align: left;">The roster again: one row for each of the 14,395 households.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>keep</code></strong><code> PSU HHID MEMBER urbrural domain16 ID_01_CODE ID_01_NAME</code></td>
+<td style="text-align: left;">This time we keep some roster variables: <code>MEMBER</code> (household size) for per-person figures, and the area variables for the tables.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>rename</code></strong><code> ID_01_CODE division_code</code><strong><code>rename</code></strong><code> ID_01_NAME division_name</code></td>
+<td style="text-align: left;">The raw names mean nothing. Renaming them once, here, makes the rest of the program readable.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>merge</code></strong><code> 1:1 PSU HHID </code><strong><code>using</code></strong><code> "$raw/weight_final_2022.dta", keepusing(hh_wgt pop_wgt stratum16) nogen</code></td>
+<td style="text-align: left;">Attaches the weights and strata (<a href="ch-22.html">Chapter 22</a>). <code>keepusing()</code> brings in only these three variables, not everything in the weights file.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>merge</code></strong><code> 1:1 … A_wage / B_agriculture / C_enterprise / D_transfers</code></td>
+<td style="text-align: left;">The four blocks. Before running this you should already know what to expect: A matches 9,130, C matches 3,785, and B and D match everyone, because they were built on the roster. The tables in <a href="ch-28.html#fig-fig-i07a_total">Figures 28.1</a> and <a href="ch-28.html#fig-fig-i07b_total">28.2</a> confirm it.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>ds</code></strong><code>, has(type numeric)</code></td>
+<td style="text-align: left;"><code>ds</code> lists variables; <code>has(type numeric)</code> limits it to number variables. The list is saved in <code>r(varlist)</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>mvencode</code></strong><code> r(</code><strong><code>varlist</code></strong><code>), mv(0) override</code></td>
+<td style="text-align: left;">Fills every empty number with zero: no wage job means zero wage income. Giving <code>mvencode</code> the list from <code>ds</code> makes it clear that only number variables are meant.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="28.2" id="check-the-rural-and-urban-coding"><span class="header-section-number">28.2</span> Check the rural and urban coding</h2>
+<p><strong>HIES2022_INCOME.DO, LINES 387–393</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">* 1 = rural, 2 = urban. checked against domain16 parity below.</span>
+<span class="tk-kw">label</span> define urbrural_lbl 1 <span class="tk-str">"Rural"</span> 2 <span class="tk-str">"Urban"</span>, <span class="tk-kw">replace</span>
+<span class="tk-kw">label</span> values urbrural urbrural_lbl
+<span class="tk-kw">gen</span> <span class="tk-kw">byte</span> domodd = mod(domain16, 2)
+<span class="tk-kw">di</span> as text <span class="tk-str">"   urbrural vs domain16 parity (rural should be odd):"</span>
+<span class="tk-kw">tab</span> urbrural domodd
+<span class="tk-kw">drop</span> domodd</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-i08_parity"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i08_parity.png" alt="Every odd-numbered domain is rural and every even-numbered domain is urban. No household is in the wrong cell." loading="lazy"></div><figcaption><span class="fig-num">Figure 28.3.</span> Every odd-numbered domain is rural and every even-numbered domain is urban. No household is in the wrong cell.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>label</code></strong><code> </code><strong><code>define</code></strong><code> urbrural_lbl 1 "Rural" 2 "Urban", </code><strong><code>replacelabel</code></strong><code> </code><strong><code>values</code></strong><code> …</code></td>
+<td style="text-align: left;">Words for the codes.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> byte domodd = </code><strong><code>mod</code></strong><code>(domain16, 2)</code></td>
+<td style="text-align: left;"><code>mod(x,2)</code> is the remainder after dividing by 2: 1 for odd domains, 0 for even ones.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>tab</code></strong><code> urbrural domodd</code></td>
+<td style="text-align: left;">If the coding is right, all rural households are odd (1) and all urban ones even (0). The table shows 7,199 rural and 7,196 urban households, and zeros in the other two cells. Had the coding been the other way round, every rural–urban number in the report would have been swapped, and nothing would have warned us.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>drop</code></strong><code> domodd</code></td>
+<td style="text-align: left;">The helper variable has done its job.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="28.3" id="the-total-and-the-numbers-made-from-it"><span class="header-section-number">28.3</span> The total, and the numbers made from it</h2>
+<p><strong>HIES2022_INCOME.DO, LINES 395–418</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">egen</span> <span class="tk-kw">double</span> hh_income_annual = <span class="tk-kw">rowtotal</span>(wage_salary_income_annual <span class="tk-com">///</span>
+     agri_income_annual enterprise_income_annual property_transfer_income_annual)
+
+<span class="tk-com">* same total but with the meat de-duplication, for the sensitivity table</span>
+<span class="tk-kw">egen</span> <span class="tk-kw">double</span> hh_income_annual_altD3 = <span class="tk-kw">rowtotal</span>(wage_salary_income_annual <span class="tk-com">///</span>
+     agri_income_alt enterprise_income_annual property_transfer_income_annual)
+
+<span class="tk-com">* dividing by 12 is only for presentation. the measure is the 12-month total.</span>
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> hh_income_monthly    = hh_income_annual / 12
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> hh_income_pc_annual  = hh_income_annual / MEMBER
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> hh_income_pc_monthly = hh_income_annual / (12 * MEMBER)
+
+<span class="tk-kw">gen</span> <span class="tk-kw">byte</span> flag_zero_income     = hh_income_annual == 0
+<span class="tk-kw">gen</span> <span class="tk-kw">byte</span> flag_negative_income = hh_income_annual &lt;  0
+
+<span class="tk-kw">label</span> var hh_income_annual     <span class="tk-str">"Household total income, last 12 months (Tk)"</span>
+<span class="tk-kw">label</span> var hh_income_monthly    <span class="tk-str">"Household total income per month (Tk)"</span>
+<span class="tk-kw">label</span> var hh_income_pc_annual  <span class="tk-str">"Per capita income, last 12 months (Tk)"</span>
+<span class="tk-kw">label</span> var hh_income_pc_monthly <span class="tk-str">"Per capita income per month (Tk)"</span>
+
+<span class="tk-kw">xtile</span> income_quintile = hh_income_pc_annual [pw=pop_wgt], nq(5)
+<span class="tk-kw">xtile</span> income_decile   = hh_income_pc_annual [pw=pop_wgt], nq(10)
+
+<span class="tk-kw">svyset</span> PSU [pweight=hh_wgt], strata(stratum16) singleunit(centered)</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>egen</code></strong><code> double hh_income_annual = </code><strong><code>rowtotal</code></strong><code>(wage_… agri_… enterprise_… property_transfer_…)</code></td>
+<td style="text-align: left;"><strong>Income = A + B + C + D.</strong> After 400 lines of preparation, the total takes one line. Real data work is often like this: almost all of the effort goes into the preparation.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>egen</code></strong><code> double hh_income_annual_altD3 = …</code></td>
+<td style="text-align: left;">The same total with the D3 alternative, for the sensitivity table.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double hh_income_monthly = hh_income_annual / 12</code></td>
+<td style="text-align: left;">Monthly income, for presentation. The thing measured is the 12-month total; the comment above the line says so.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double hh_income_pc_annual = hh_income_annual / MEMBER</code></td>
+<td style="text-align: left;">Income per person: divide by household size.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> byte flag_zero_income = hh_income_annual == 0</code></td>
+<td style="text-align: left;">117 households report no income at all. Possible (for example, living on savings) but worth knowing.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> byte flag_negative_income = hh_income_annual &lt; 0</code></td>
+<td style="text-align: left;">203 households have negative income: a farm or business loss larger than all their other income. Kept.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>label</code></strong><code> </code><strong><code>var</code></strong><code> …</code></td>
+<td style="text-align: left;">Clear labels for the four main results.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>xtile</code></strong><code> income_quintile = hh_income_pc_annual [pw=pop_wgt], nq(5)</code></td>
+<td style="text-align: left;">Divides households into five equal groups by income per person. Weighted with <code>pop_wgt</code> because each fifth should hold a fifth of the <strong>people</strong> of Bangladesh (<a href="ch-22.html">Chapter 22</a>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>svyset</code></strong><code> PSU [pweight=hh_wgt], strata(stratum16) singleunit(centered)</code></td>
+<td style="text-align: left;">Declares the survey design once, for the <code>svy:</code> commands in Part F.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The file is then put in a sensible column order (<code>order</code>), made smaller without losing anything (<code>compress</code>), and saved as <code>hies2022_household_income_simple.dta</code> in the output folder (lines 420–428).</p>
+<h2 data-number="28.4" id="part-f-the-checks-every-final-dataset-must-pass"><span class="header-section-number">28.4</span> Part F: the checks every final dataset must pass</h2>
+<p><strong>HIES2022_INCOME.DO, LINES 439–462</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*--- F1 key and completeness --------------------------------------------------</span>
+<span class="tk-kw">di</span> as text _n <span class="tk-str">"--- F1 key ---"</span>
+<span class="tk-kw">di</span> as text <span class="tk-str">"   households : "</span> _N <span class="tk-str">"   (expect 14,395)"</span>
+<span class="tk-kw">isid</span> PSU HHID
+<span class="tk-kw">di</span> as text <span class="tk-str">"   isid PSU HHID passed"</span>
+
+<span class="tk-kw">di</span> as text _n <span class="tk-str">"--- F2 nothing missing ---"</span>
+<span class="tk-kw">foreach</span> v of varlist wage_salary_income_annual agri_income_annual <span class="tk-com">///</span>
+        enterprise_income_annual property_transfer_income_annual hh_income_annual {
+    <span class="tk-kw">qui</span> <span class="tk-kw">count</span> <span class="tk-kw">if</span> <span class="tk-kw">missing</span>(<span class="tk-str">`v'</span>)
+    <span class="tk-kw">di</span> as text <span class="tk-str">"   missing `v' : "</span> r(N)
+}
+
+<span class="tk-kw">di</span> as text _n <span class="tk-str">"--- F3 weights ---"</span>
+<span class="tk-kw">qui</span> <span class="tk-kw">count</span> <span class="tk-kw">if</span> <span class="tk-kw">missing</span>(hh_wgt)
+<span class="tk-kw">di</span> as text <span class="tk-str">"   households with no hh_wgt : "</span> r(N)
+
+<span class="tk-kw">di</span> as text _n <span class="tk-str">"--- F4 flags ---"</span>
+<span class="tk-kw">foreach</span> v of varlist flag_zero_income flag_negative_income flag_neg_agri <span class="tk-com">///</span>
+        flag_agri_costs_no_output {
+    <span class="tk-kw">qui</span> <span class="tk-kw">count</span> <span class="tk-kw">if</span> <span class="tk-str">`v'</span> == 1
+    <span class="tk-kw">di</span> as text <span class="tk-str">"   `v' : "</span> r(N)
+}
+<span class="tk-kw">tab</span> flag_remit_source</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-i09_checks"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i09_checks.png" alt="Checks F1 to F3: 14,395 households, the key is unique, nothing is missing, every household has a weight." loading="lazy"></div><figcaption><span class="fig-num">Figure 28.4.</span> Checks F1 to F3: 14,395 households, the key is unique, nothing is missing, every household has a weight.</figcaption></figure>
+<figure class="wgi-figure is-image" id="fig-fig-i09b_flags"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i09b_flags.png" alt="Check F4: how many households each flag marks, and which remittance rule each household used." loading="lazy"></div><figcaption><span class="fig-num">Figure 28.5.</span> Check F4: how many households each flag marks, and which remittance rule each household used.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>di</code></strong><code> as text "   households : " _N "   (expect 14,395)"</code></td>
+<td style="text-align: left;">No household was lost or duplicated anywhere in the program.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>isid</code></strong><code> PSU HHID</code></td>
+<td style="text-align: left;">The key is still unique (<a href="ch-22.html">Chapter 22</a>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>foreach</code></strong><code> v </code><strong><code>of</code></strong><code> </code><strong><code>varlist</code></strong><code> … { </code><strong><code>qui</code></strong><code> </code><strong><code>count</code></strong><code> </code><strong><code>if</code></strong><code> </code><strong><code>missing</code></strong><code>(v) … }</code></td>
+<td style="text-align: left;">A loop (<a href="ch-14.html">Chapter 14</a>) that counts missing values in the four blocks and the total. All five print 0.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>qui</code></strong><code> </code><strong><code>count</code></strong><code> </code><strong><code>if</code></strong><code> </code><strong><code>missing</code></strong><code>(hh_wgt)</code></td>
+<td style="text-align: left;">Every household has a weight.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>foreach</code></strong><code> v </code><strong><code>of</code></strong><code> </code><strong><code>varlist</code></strong><code> flag_… { … }</code><strong><code>tab</code></strong><code> flag_remit_source</code></td>
+<td style="text-align: left;">Prints how many households each judgement call touched: 117 zero incomes, 203 negative incomes, 1,196 farm losses, 753 farms with costs but no output.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These checks are the minimum. Before anyone quotes a number from a dataset, the number of rows must be right, the key must be unique, and nothing must be missing.</p>
+<h2 data-number="28.5" id="the-results"><span class="header-section-number">28.5</span> The results</h2>
+<h3 data-number="28.5.1" id="the-national-average"><span class="header-section-number">28.5.1</span> The national average</h3>
+<p><strong>HIES2022_INCOME.DO, LINES 468–469</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">di</span> as text _n <span class="tk-str">"--- F5b weighted, with standard errors ---"</span>
+<span class="tk-kw">svy</span>: <span class="tk-kw">mean</span> hh_income_annual hh_income_monthly hh_income_pc_annual hh_income_pc_monthly</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-i10_svy"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i10_svy.png" alt="The weighted national means with standard errors and 95% confidence intervals." loading="lazy"></div><figcaption><span class="fig-num">Figure 28.6.</span> The weighted national means with standard errors and 95% confidence intervals.</figcaption></figure>
+<div class="box box-summary"><div class="box-title">How to read this result</div><div class="box-body">
+<p><strong>“The average household in Bangladesh earned Tk 360,478 a year, or Tk 30,040 a month (95% confidence interval: Tk 27,360 to Tk 32,720).”</strong> Per person, that is <strong>Tk 7,442 a month</strong>. The interval is about ±9% of the mean: the survey pins the national average down well, but not to the last thousand taka.</p>
+</div></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>svy</code></strong><code>:</code></td>
+<td style="text-align: left;">Use the survey design declared by <code>svyset</code>: weights, PSUs and strata.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>mean</code></strong><code> hh_income_annual hh_income_monthly …</code></td>
+<td style="text-align: left;">Weighted means of the four income measures, each with a standard error and a confidence interval. <code>Population size = 39,188,618</code> is the sum of the weights: the number of households in Bangladesh.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="28.5.2" id="rural-urban-and-the-median"><span class="header-section-number">28.5.2</span> Rural, urban, and the median</h3>
+<p><strong>HIES2022_INCOME.DO, LINES 471–483</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">di</span> as text _n <span class="tk-str">"--- F5c by urban/rural ---"</span>
+<span class="tk-kw">svy</span>: <span class="tk-kw">mean</span> hh_income_monthly, over(urbrural)
+
+<span class="tk-kw">di</span> as text _n <span class="tk-str">"--- F5d by division ---"</span>
+<span class="tk-kw">svy</span>: <span class="tk-kw">mean</span> hh_income_monthly, over(division_code)
+<span class="tk-kw">di</span> as text <span class="tk-str">"   (10 Barishal, 20 Chattogram, 30 Dhaka, 40 Khulna,"</span>
+<span class="tk-kw">di</span> as text <span class="tk-str">"    45 Mymensingh, 50 Rajshahi, 55 Rangpur, 60 Sylhet)"</span>
+
+<span class="tk-kw">di</span> as text _n <span class="tk-str">"--- F5e weighted medians ---"</span>
+_pctile hh_income_monthly [pw=hh_wgt], p(50)
+<span class="tk-kw">di</span> as text <span class="tk-str">"   median household monthly  : "</span> %9.0f r(r1)
+_pctile hh_income_pc_monthly [pw=pop_wgt], p(50)
+<span class="tk-kw">di</span> as text <span class="tk-str">"   median per capita monthly : "</span> %9.0f r(r1)</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-i11_urban"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i11_urban.png" alt="Urban households earn Tk 43,537 a month, rural households Tk 23,689. The median household earns Tk 17,546." loading="lazy"></div><figcaption><span class="fig-num">Figure 28.7.</span> Urban households earn Tk 43,537 a month, rural households Tk 23,689. The median household earns Tk 17,546.</figcaption></figure>
+<div class="box box-summary"><div class="box-title">How to read this result</div><div class="box-body">
+<p><strong>“Urban households earned Tk 43,537 a month on average, about 1.8 times as much as rural households (Tk 23,689).”</strong> The two confidence intervals do not overlap, so the gap is not an accident of sampling. <strong>“Half of all households earned less than Tk 17,546 a month”</strong>, far below the mean of Tk 30,040. As with car prices in <a href="ch-05.html">Chapter 5</a>, a small number of very high incomes pull the average up. Most households earn much less than the “average household”, so report the median too.</p>
+</div></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>svy</code></strong><code>: </code><strong><code>mean</code></strong><code> hh_income_monthly, </code><strong><code>over</code></strong><code>(urbrural)</code></td>
+<td style="text-align: left;">The weighted mean separately for each value of <code>urbrural</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> _pctile hh_income_monthly [pw=hh_wgt], p(50)</code></td>
+<td style="text-align: left;">The weighted 50th percentile, the median. The answer is stored in <code>r(r1)</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> _pctile hh_income_pc_monthly [pw=pop_wgt], p(50)</code></td>
+<td style="text-align: left;">The median income <strong>per person</strong>, weighted by people: Tk 4,183 a month.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="28.5.3" id="where-the-income-comes-from"><span class="header-section-number">28.5.3</span> Where the income comes from</h3>
+<p><strong>HIES2022_INCOME.DO, LINES 485–506</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*--- F6 composition. built by collapse, then read off with [1] ---------------</span>
+<span class="tk-kw">di</span> as text _n <span class="tk-str">"--- F6 composition (weighted mean, Tk/year) ---"</span>
+<span class="tk-kw">preserve</span>
+    <span class="tk-kw">gen</span> <span class="tk-kw">byte</span> one = 1
+    <span class="tk-kw">collapse</span> (<span class="tk-kw">mean</span>) wage  = wage_salary_income_annual <span class="tk-com">///</span>
+                    agri  = agri_income_annual        <span class="tk-com">///</span>
+                    ent   = enterprise_income_annual  <span class="tk-com">///</span>
+                    prop  = property_income           <span class="tk-com">///</span>
+                    remit = remittance_income         <span class="tk-com">///</span>
+                    othtr = other_transfer_income     <span class="tk-com">///</span>
+                    ssn   = safetynet_income          <span class="tk-com">///</span>
+                    <span class="tk-kw">total</span> = hh_income_annual [pw=hh_wgt], <span class="tk-kw">by</span>(one)
+    <span class="tk-kw">export</span> <span class="tk-kw">delimited</span> <span class="tk-kw">using</span> <span class="tk-str">"$out/summary_composition.csv"</span>, <span class="tk-kw">replace</span>
+
+    <span class="tk-kw">di</span> as text <span class="tk-str">"   "</span> %-22s <span class="tk-str">"source"</span> %14s <span class="tk-str">"Tk/year"</span> %10s <span class="tk-str">"share"</span>
+    <span class="tk-kw">foreach</span> v of varlist wage ent agri remit prop othtr ssn {
+        <span class="tk-kw">di</span> as text <span class="tk-str">"   "</span> %-22s <span class="tk-str">"`v'"</span> %14.0fc <span class="tk-str">`v'</span>[1] %9.1f 100*<span class="tk-str">`v'</span>[1]/<span class="tk-kw">total</span>[1] <span class="tk-str">"%"</span>
+    }
+    <span class="tk-kw">di</span> as text <span class="tk-str">"   {hline 46}"</span>
+    <span class="tk-kw">di</span> as text <span class="tk-str">"   "</span> %-22s <span class="tk-str">"TOTAL"</span> %14.0fc <span class="tk-kw">total</span>[1]
+    <span class="tk-kw">di</span> as result <span class="tk-str">"   mean monthly household income: "</span> %9.0fc <span class="tk-kw">total</span>[1]/12
+<span class="tk-kw">restore</span></code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-i12b_comp"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i12b_comp.png" alt="Average yearly income by source. Wages and salaries are the largest source, followed by household business." loading="lazy"></div><figcaption><span class="fig-num">Figure 28.8.</span> Average yearly income by source. Wages and salaries are the largest source, followed by household business.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>preservegen</code></strong><code> byte one = 1</code></td>
+<td style="text-align: left;">A snapshot, and a variable that is 1 for everyone, so that <code>by(one)</code> makes a single group.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>collapse</code></strong><code> (</code><strong><code>mean</code></strong><code>) wage = … [pw=hh_wgt], </code><strong><code>by</code></strong><code>(one)</code></td>
+<td style="text-align: left;">Weighted means of each source, with short new names. One row remains.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>export</code></strong><code> </code><strong><code>delimited</code></strong><code> </code><strong><code>using</code></strong><code> "$out/summary_composition.csv", </code><strong><code>replace</code></strong></td>
+<td style="text-align: left;">Saves that row as a CSV file that opens in Excel.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>foreach</code></strong><code> v </code><strong><code>of</code></strong><code> </code><strong><code>varlist</code></strong><code> wage ent agri remit prop othtr ssn { … }</code></td>
+<td style="text-align: left;">Prints each source with its share of the total. <code>v[1]</code> means “the value of this variable in row 1”; there is only one row.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>restore</code></strong></td>
+<td style="text-align: left;">Brings back all 14,395 households.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Source</strong></th>
+<th style="text-align: left;"><strong>Tk per year</strong></th>
+<th style="text-align: left;"><strong>Share</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Wages and salaries</td>
+<td style="text-align: left;">158,001</td>
+<td style="text-align: left;">43.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Household business</td>
+<td style="text-align: left;">85,331</td>
+<td style="text-align: left;">23.7%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Farming, after costs</td>
+<td style="text-align: left;">52,323</td>
+<td style="text-align: left;">14.5%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Remittances</td>
+<td style="text-align: left;">36,578</td>
+<td style="text-align: left;">10.1%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Rent from property</td>
+<td style="text-align: left;">15,346</td>
+<td style="text-align: left;">4.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other transfers</td>
+<td style="text-align: left;">8,301</td>
+<td style="text-align: left;">2.3%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Safety net</td>
+<td style="text-align: left;">4,599</td>
+<td style="text-align: left;">1.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: left;"><strong>360,478</strong></td>
+<td style="text-align: left;"><strong>100%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-summary"><div class="box-title">How to read this result</div><div class="box-body">
+<p><strong>“Wages and salaries were the largest source of household income (44%), followed by household business (24%) and farming (15%). Remittances added 10%, and the safety net about 1%.”</strong> Remember what a share of the <strong>average</strong> means: it is the share of all the income in the country, not the share in a typical household. Safety-net payments are 1.3% of all income, but for the households that receive them they matter much more (you will calculate how much in the exercises).</p>
+</div></div>
+<h3 data-number="28.5.4" id="against-the-official-figures"><span class="header-section-number">28.5.4</span> Against the official figures</h3>
+<p><strong>HIES2022_INCOME.DO, LINES 508–527</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*--- F7 against the published BBS numbers ------------------------------------</span>
+<span class="tk-kw">di</span> as text _n <span class="tk-str">"--- F7 vs BBS (HIES 2022 report, key findings p.11) ---"</span>
+<span class="tk-kw">sum</span> hh_income_monthly [aw=hh_wgt], meanonly
+<span class="tk-kw">local</span> nat = r(<span class="tk-kw">mean</span>)
+<span class="tk-kw">sum</span> hh_income_monthly [aw=hh_wgt] <span class="tk-kw">if</span> urbrural == 1, meanonly
+<span class="tk-kw">local</span> rur = r(<span class="tk-kw">mean</span>)
+<span class="tk-kw">sum</span> hh_income_monthly [aw=hh_wgt] <span class="tk-kw">if</span> urbrural == 2, meanonly
+<span class="tk-kw">local</span> urb = r(<span class="tk-kw">mean</span>)
+<span class="tk-kw">sum</span> hh_income_pc_monthly [aw=hh_wgt], meanonly
+<span class="tk-kw">local</span> pc = r(<span class="tk-kw">mean</span>)
+
+<span class="tk-kw">di</span> as text <span class="tk-str">"   "</span> %-22s <span class="tk-str">""</span> %12s <span class="tk-str">"this run"</span> %12s <span class="tk-str">"BBS"</span> %10s <span class="tk-str">"diff %"</span>
+<span class="tk-kw">di</span> as text <span class="tk-str">"   "</span> %-22s <span class="tk-str">"national monthly HH"</span> %12.0fc <span class="tk-str">`nat'</span> %12.0fc 32422 %9.1f 100*(<span class="tk-str">`nat'</span>-32422)/32422
+<span class="tk-kw">di</span> as text <span class="tk-str">"   "</span> %-22s <span class="tk-str">"rural monthly HH"</span>    %12.0fc <span class="tk-str">`rur'</span> %12.0fc 26163 %9.1f 100*(<span class="tk-str">`rur'</span>-26163)/26163
+<span class="tk-kw">di</span> as text <span class="tk-str">"   "</span> %-22s <span class="tk-str">"urban monthly HH"</span>    %12.0fc <span class="tk-str">`urb'</span> %12.0fc 45757 %9.1f 100*(<span class="tk-str">`urb'</span>-45757)/45757
+<span class="tk-kw">di</span> as text <span class="tk-str">"   "</span> %-22s <span class="tk-str">"monthly per capita"</span>  %12.0fc <span class="tk-str">`pc'</span>  %12.0fc  7614 %9.1f 100*(<span class="tk-str">`pc'</span>-7614)/7614
+<span class="tk-kw">di</span> as text <span class="tk-str">""</span>
+<span class="tk-kw">di</span> as text <span class="tk-str">"   the gap is what the questionnaire never asks about: regular"</span>
+<span class="tk-kw">di</span> as text <span class="tk-str">"   pensions have no question, and section 6A never asks an owner"</span>
+<span class="tk-kw">di</span> as text <span class="tk-str">"   what the house would rent for, so no imputed rent."</span></code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-i13_bbs"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i13_bbs.png" alt="This estimate against the figures published by BBS in the HIES 2022 report." loading="lazy"></div><figcaption><span class="fig-num">Figure 28.9.</span> This estimate against the figures published by BBS in the HIES 2022 report.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong></strong></th>
+<th style="text-align: right;"><strong>This estimate</strong></th>
+<th style="text-align: right;"><strong>BBS</strong></th>
+<th style="text-align: right;"><strong>Difference</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">National, per household per month</td>
+<td style="text-align: right;">30,040</td>
+<td style="text-align: right;">32,422</td>
+<td style="text-align: right;">−7.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rural</td>
+<td style="text-align: right;">23,689</td>
+<td style="text-align: right;">26,163</td>
+<td style="text-align: right;">−9.5%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Urban</td>
+<td style="text-align: right;">43,537</td>
+<td style="text-align: right;">45,757</td>
+<td style="text-align: right;">−4.9%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Per person per month</td>
+<td style="text-align: right;">7,442</td>
+<td style="text-align: right;">7,614</td>
+<td style="text-align: right;">−2.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>This estimate is 7.3% below the BBS figure. That is fine, provided you can say where the gap comes from. The biggest reason is <strong>imputed rent</strong>. BBS counts, as income, the rent that a family living in its own house would otherwise have to pay. The income sections of the questionnaire never ask about it, so this program does not include it. (The consumption part of the questionnaire does record imputed rent, in Section 9D1, and in <a href="ch-34.html">Chapter 34</a> you will add it to income yourself and see the gap shrink.) Other reasons are the careful choices you have seen: valuing only part of the harvest, keeping farm losses, and leaving out asset sales.</p>
+<div class="box box-intuition"><div class="box-title">In plain words</div><div class="box-body">
+<p>You are not trying to hit the published number. You are trying to understand your own. If your figure differs from the official one and you can explain why, readers can trust it; a figure that matches by luck tells them very little.</p>
+</div></div>
+<h3 data-number="28.5.5" id="how-much-did-the-judgement-calls-matter"><span class="header-section-number">28.5.5</span> How much did the judgement calls matter?</h3>
+<p><strong>HIES2022_INCOME.DO, LINES 529–545</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*--- F8 the four alternatives -------------------------------------------------</span>
+<span class="tk-kw">di</span> as text _n <span class="tk-str">"--- F8 sensitivity (weighted mean, Tk/month) ---"</span>
+
+<span class="tk-com">* each alternative is just the headline total with one piece swapped</span>
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> alt_d1 = hh_income_annual - crop_income_net + crop_income_gross
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> alt_d4 = hh_income_annual - salary_gross_annual + salary_net_annual
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> alt_d3 = hh_income_annual_altD3
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> alt_d2 = hh_income_annual
+<span class="tk-kw">replace</span>    alt_d2 = hh_income_annual + agri_raw <span class="tk-kw">if</span> flag_agri_costs_no_output == 1
+
+<span class="tk-kw">foreach</span> v of varlist hh_income_annual alt_d1 alt_d2 alt_d3 alt_d4 {
+    <span class="tk-kw">sum</span> <span class="tk-str">`v'</span> [aw=hh_wgt], meanonly
+    <span class="tk-kw">di</span> as text <span class="tk-str">"   "</span> %-40s <span class="tk-str">"`v'"</span> %12.0fc r(<span class="tk-kw">mean</span>)/12
+}
+<span class="tk-kw">di</span> as text <span class="tk-str">"   (headline = hh_income_annual;  d1 gross crop, d2 no floor,"</span>
+<span class="tk-kw">di</span> as text <span class="tk-str">"    d3 meat de-duplicated, d4 net salary)"</span>
+<span class="tk-kw">drop</span> alt_d1 alt_d2 alt_d3 alt_d4</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-i14_sens"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i14_sens.png" alt="The headline next to four alternatives, each with one judgement call made the other way." loading="lazy"></div><figcaption><span class="fig-num">Figure 28.10.</span> The headline next to four alternatives, each with one judgement call made the other way.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Version</strong></th>
+<th style="text-align: right;"><strong>Tk per month</strong></th>
+<th style="text-align: right;"><strong>Change</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Headline</td>
+<td style="text-align: right;">30,040</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D1: whole harvest valued</td>
+<td style="text-align: right;">30,593</td>
+<td style="text-align: right;">+553</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D2: costs-but-no-output farms kept negative</td>
+<td style="text-align: right;">29,858</td>
+<td style="text-align: right;">−182</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D3: meat counted once</td>
+<td style="text-align: right;">29,517</td>
+<td style="text-align: right;">−523</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D4: net salary instead of gross</td>
+<td style="text-align: right;">29,409</td>
+<td style="text-align: right;">−631</td>
+</tr>
+</tbody>
+</table></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double alt_d1 = hh_income_annual - crop_income_net + crop_income_gross</code></td>
+<td style="text-align: left;">Takes the headline, removes the crop income that was used, and puts in the other version. One line per alternative.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>replace</code></strong><code> alt_d2 = hh_income_annual + agri_raw </code><strong><code>if</code></strong><code> flag_agri_costs_no_output == 1</code></td>
+<td style="text-align: left;">For the 753 farms that were set to zero, puts their negative figure back.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>foreach</code></strong><code> v </code><strong><code>of</code></strong><code> </code><strong><code>varlist</code></strong><code> hh_income_annual alt_d1 … { </code><strong><code>sum</code></strong><code> v [aw=hh_wgt], meanonly … }</code></td>
+<td style="text-align: left;">The weighted mean of each version, divided by 12, printed side by side.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>drop</code></strong><code> alt_d1 alt_d2 alt_d3 alt_d4</code></td>
+<td style="text-align: left;">The alternatives are not saved in the final file.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Changing any one choice moves the national average by at most about Tk 630 a month, around 2%. Of everything the project prints, this table may do the most to earn a reader’s trust. It names each place where a sensible person could have chosen differently and shows what that choice was worth, so nobody has to take the analyst’s word for it.</p>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p><strong>Do this in your own work.</strong> Whenever you make a choice that others might make differently, calculate the other version too, and report both. It costs one line per choice. Then, when someone says “I would have done that differently”, you can show them exactly how much it changes.</p>
+</div></div>
+<p>The rest of Part F (lines 547–596) prints the averages by quintile and decile and exports the final dataset and two more summary tables as CSV files, using commands you already know: <code>mean … , over()</code>, <code>export delimited</code>, <code>collapse</code> and <code>list</code>.</p>
+<div class="box box-exercises"><div class="box-title">Your turn</div><div class="box-body">
+<ol>
+<li><p>Use <code>svy: mean hh_income_monthly, over(division_code)</code> to find the richest and the poorest division.</p></li>
+<li><p>The safety net is 1.3% of average income. Calculate the average safety-net income only for households that receive something (<code>if safetynet_income &gt; 0</code>). What does the difference tell you?</p></li>
+<li><p>Write three sentences describing the income results for someone who will never see the code. Include the mean, the median and one reason why the estimate is below the BBS figure.</p></li>
+</ol>
+</div></div>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p>The checks show 14,395 households, a unique key and no missing values.</p></li>
+<li><p>You can state the national mean with its confidence interval, and the median.</p></li>
+<li><p>You can explain the 7.3% gap to the BBS figure.</p></li>
+<li><p>You can explain what the sensitivity table shows.</p></li>
+<li><p><strong>Project 1 is finished.</strong></p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-27.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a><a class="pn next" href="ch-29.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">How Consumption Is Asked: Different Periods, One Year</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

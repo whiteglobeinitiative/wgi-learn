@@ -1,0 +1,49 @@
+% ---------------- Bibliography ----------------
+\nocite{knuth1984,lamport1994,mittelbach2023,gratzer2016,oetiker2023,fear2020,tantau2023}
+\bibliographystyle{plainnat}
+\renewcommand{\bibname}{References}
+\bibliography{references}
+
+% ---------------- Back cover ----------------
+\cleardoublepage
+\thispagestyle{empty}
+\null
+\clearpage
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[wgideep] (current page.south west) rectangle (current page.north east);
+  \shade[top color=wgideep,bottom color=wgideep,middle color=wginavy] ([yshift=-40mm]current page.north west) rectangle ([yshift=-230mm]current page.north east);
+  \node[font=\ttfamily\bfseries,text=wgiteal!18!wgideep,scale=30] at ([xshift=-45mm,yshift=-140mm]current page.north east) {\textbackslash};
+  \node[anchor=north west,font=\ttfamily\large,text=wgiteal,inner sep=0pt] at ([xshift=24mm,yshift=-28mm]current page.north west) {\textbackslash end\{book\}};
+  \node[anchor=north west,text width=150mm,align=left,inner sep=0pt,text=white]
+    at ([xshift=24mm,yshift=-48mm]current page.north west) {%
+    {\sffamily\bfseries\fontsize{22}{27}\selectfont Learn \LaTeX\ once.\\ Use it for every paper, thesis, slide and CV you will ever write.}\\[9mm]
+    {\large\color{white!88}
+    \emph{From \texttt{\textbackslash begin} to \texttt{\textbackslash end}} is a complete, self-study guide to \LaTeX\ for students, researchers and teachers. Every example in the book is real code, compiled as the book was built, so what you see is exactly what you will get.\par\medskip
+    It takes you from your very first document to:}\\[4mm]
+    {\color{white!88}
+    \begin{tabular}{@{}p{70mm}p{70mm}@{}}
+      \textcolor{wgiteal}{$\blacktriangleright$} equations and derivations &
+      \textcolor{wgiteal}{$\blacktriangleright$} journal-style regression tables \\
+      \textcolor{wgiteal}{$\blacktriangleright$} figures, TikZ and pgfplots &
+      \textcolor{wgiteal}{$\blacktriangleright$} citations and bibliographies \\
+      \textcolor{wgiteal}{$\blacktriangleright$} theses, books and Beamer slides &
+      \textcolor{wgiteal}{$\blacktriangleright$} journal templates \\
+      \textcolor{wgiteal}{$\blacktriangleright$} pdf\LaTeX, \XeLaTeX\ or Lua\LaTeX? &
+      \textcolor{wgiteal}{$\blacktriangleright$} Overleaf and the new LetX \\
+      \textcolor{wgiteal}{$\blacktriangleright$} getting and checking code from AI &
+      \textcolor{wgiteal}{$\blacktriangleright$} building your own CV and resume \\
+    \end{tabular}}\\[9mm]
+    {\color{white!75}\itshape White Globe Initiative believes that good learning material should reach everyone, everywhere. This book is part of the \emph{White Globe Initiative books} series.}
+  };
+  \node[anchor=south west,inner sep=0pt] at ([xshift=24mm,yshift=40mm]current page.south west) {\wgimark{0.5}{white}};
+  \node[anchor=south east,fill=white,rounded corners=3pt,inner xsep=6mm,inner ysep=3mm,font=\fontsize{22}{22}\selectfont,text=wginavy]
+     at ([xshift=-24mm,yshift=42mm]current page.south east) {\LaTeX};
+  \fill[wgiteal] ([yshift=26mm]current page.south west) rectangle ([yshift=24.5mm]current page.south east);
+  \fill[wginavy] (current page.south west) rectangle ([yshift=24.5mm]current page.south east);
+  \node[anchor=west,font=\sffamily\small,text=white,inner sep=0pt]
+    at ([xshift=24mm,yshift=12mm]current page.south west)
+    {\textbf{White Globe Initiative} \textcolor{wgiteal}{\,|\,} Education without borders};
+  \node[anchor=east,font=\sffamily\small,text=wgiteal!80!white,inner sep=0pt]
+    at ([xshift=-24mm,yshift=12mm]current page.south east) {whiteglobeinitiative.org};
+\end{tikzpicture}

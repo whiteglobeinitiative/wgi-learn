@@ -1,0 +1,195 @@
+\chapter{Graphs: Seeing Your Data}\label{ch:graphs}
+
+\begin{goalbox}
+A good graph shows in one look what a table takes a paragraph to say. This chapter draws the four graphs you will use most (a bar chart, a histogram, a scatter plot and a box plot), shows how to label them, and how to save them as pictures for a report. About 45 minutes.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \code{graph\ bar} — draws a bar chart of a statistic (such as the mean) for each group.
+\item \code{graph\ export} — saves the graph that is on screen as a picture file.
+\item \textbf{Graph window} — the separate window where Stata shows a graph.
+\item \code{histogram} — shows how the values of one variable are spread out.
+\item \code{twoway\ scatter} — one dot per row, with one variable across and one up.
+\item \code{graph\ box} — the median, the middle half and the extremes, for each group.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{Comparing groups: \code{graph\ bar}}
+
+\needspace{5\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+sysuse auto, clear
+graph bar (mean) price, over(foreign) ytitle("Average price (US dollars)")
+graph export "Practice/g_auto_bar.png", replace width(1600)
+\end{lstlisting}
+
+\shot{u06_graph}{1000.0mm}{The Graph window. The navy colour of the bars is Stata’s standard first colour.}{}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{graph}\ \kw{bar} & \leavevmode Draw a bar chart.\\[2pt]
+\leavevmode (\kw{mean})\ price & \leavevmode What each bar shows: the mean of \code{price}. Like \code{collapse}, you can use \code{(sum)}, \code{(count)} and so on.\\[2pt]
+\leavevmode ,\allowbreak{}\ \kw{over}(foreign) & \leavevmode One bar for each value of \code{foreign}. The bar labels come from the value label.\\[2pt]
+\leavevmode ytitle(\st{\textquotedbl{}…\textquotedbl{}}) & \leavevmode The title of the vertical axis. Always label your axes with the unit.\\[2pt]
+\leavevmode \kw{graph}\ \kw{export}\ \st{\textquotedbl{}Practice/\allowbreak{}g\_\allowbreak{}auto\_\allowbreak{}bar.png\textquotedbl{}} & \leavevmode Saves the graph as a PNG picture in your \code{Practice} folder. You can put it into Word or PowerPoint.\\[2pt]
+\leavevmode \kw{replace}\ width(1600) & \leavevmode Overwrite an old file of the same name, and make the picture 1,600 pixels wide so it stays sharp when printed.\\
+\end{xltabular}
+\endgroup
+
+\shot{g_auto_bar}{292.8mm}{The same graph saved with \code{graph\ export}. This is the picture file you would put into a report.}{}
+
+The graph also answers a question: foreign cars were, on average, a little more expensive than domestic ones (\$6,385 against \$6,072), which matches what \code{tabstat} told you in Chapter \ref{ch:summ}.
+
+You can add more bars by listing more variables. The joint project draws income and consumption side by side for five groups of households:
+
+\needspace{3\baselineskip}\begin{lstlisting}[style=stata]
+graph bar (mean) income_monthly cons_monthly [pw=hh_wgt], over(cons_quintile)
+\end{lstlisting}
+
+The part in square brackets, \code{[pw=hh\_\allowbreak{}wgt]}, is a survey weight. Chapter \ref{ch:weights} explains what that is.
+
+\needspace{7\baselineskip}\section{How values are spread: \code{histogram}}
+
+A mean is one number. A histogram shows \textbf{all} the values at once: how many cars cost between \$3,291 and \$4,868, how many between \$4,868 and \$6,445, and so on (Stata chose these ranges; the output below says how).
+
+\needspace{4\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+histogram price, frequency title("How car prices are spread")
+graph export "Practice/g_hist_price.png", replace width(1600)
+\end{lstlisting}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\linewidth]{figures/g_hist_price}
+\caption{A histogram of price. Most cars cost under \$6,000; a few expensive cars make a long tail to the right.}\label{fig:g_hist_price}
+\end{figure}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{histogram}\ price & \leavevmode One bar for each range (“bin”) of prices. Stata chose 8 bins and printed its choice: \code{(bin=8,\allowbreak{}\ start=3291,\allowbreak{}\ width=1576.875)}.\\[2pt]
+\leavevmode ,\allowbreak{}\ frequency & \leavevmode Makes the height of each bar the number of cars. Without it the height is a “density”, which is harder to read.\\[2pt]
+\leavevmode title(\st{\textquotedbl{}…\textquotedbl{}}) & \leavevmode A title above the graph.\\
+\end{xltabular}
+\endgroup
+
+\begin{interpretbox}
+Look at where the bars pile up. The tallest bar is on the left, and a thin tail stretches to the right: most cars are cheap, and a few are very expensive. This is called a \textbf{right-skewed} distribution, and it is why the mean price (\$6,165) is above the median (\$5,007). Household income has the same shape, only much more so. Whenever you see a long right tail, report the median alongside the mean.
+\end{interpretbox}
+
+\needspace{7\baselineskip}\section{Two measurements together: \code{twoway\ scatter}}
+
+\needspace{4\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+twoway (scatter price weight) (lfit price weight), ytitle("Price (US dollars)") title("Heavier cars cost more")
+graph export "Practice/g_scatter.png", replace width(1600)
+\end{lstlisting}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\linewidth]{figures/g_scatter}
+\caption{Each dot is one car. The straight line is the best-fitting line through the dots.}\label{fig:g_scatter}
+\end{figure}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{twoway} & \leavevmode The family of graphs with an x-axis and a y-axis. Each piece in brackets is drawn on the same axes.\\[2pt]
+\leavevmode (\kw{scatter}\ price\ weight) & \leavevmode One dot per car: \code{price} up, \code{weight} across. The \textbf{first} variable goes up the side.\\[2pt]
+\leavevmode (\kw{lfit}\ price\ weight) & \leavevmode A straight line fitted through the dots (“linear fit”). Chapter \ref{ch:relate} shows how to get its numbers with \code{regress}.\\
+\end{xltabular}
+\endgroup
+
+\begin{interpretbox}
+The dots rise from left to right: heavier cars tend to cost more. But they are spread widely around the line, so weight explains only part of the price. Look for three things in any scatter plot: the \textbf{direction} (up or down), the \textbf{strength} (how tightly the dots follow the line), and any \textbf{outliers} far away from the rest.
+\end{interpretbox}
+
+\needspace{7\baselineskip}\section{Groups side by side: \code{graph\ box}}
+
+\needspace{4\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+graph box price, over(foreign) ytitle("Price (US dollars)") title("Price by car type")
+graph export "Practice/g_box.png", replace width(1600)
+\end{lstlisting}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\linewidth]{figures/g_box}
+\caption{A box plot of price for domestic and foreign cars.}\label{fig:g_box}
+\end{figure}
+
+How to read a box plot:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y@{}}
+\toprule
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{What it shows}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{What it shows}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode the line inside the box & \leavevmode the median\\
+\leavevmode the box & \leavevmode the middle half of the values (from the 25th to the 75th percentile)\\
+\leavevmode the whiskers & \leavevmode the rest of the values, up to a reasonable distance\\
+\leavevmode the dots & \leavevmode outliers: values far from the rest\\
+\end{xltabular}
+\endgroup
+
+\begin{interpretbox}
+The median domestic car is cheaper than the median foreign car (the line in the box is lower). But look at the dots: the four most expensive cars in the data are all domestic. That is why the \textbf{mean} price of domestic cars is almost as high as the mean of foreign cars, even though the typical domestic car is cheaper. In Chapter \ref{ch:summ} it took two tables to see this; here one picture does it.
+\end{interpretbox}
+
+\needspace{7\baselineskip}\section{Which graph for which question?}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y l Y@{}}
+\toprule
+\leavevmode\tablehead{Your question} & \leavevmode\tablehead{The graph} & \leavevmode\tablehead{The command}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Your question} & \leavevmode\tablehead{The graph} & \leavevmode\tablehead{The command}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode How do groups compare on an average? & \leavevmode bar chart & \leavevmode \code{graph\ bar\ (mean)\ y,\allowbreak{}\ over(group)}\\
+\leavevmode How are the values of one variable spread? & \leavevmode histogram & \leavevmode \code{histogram\ y}\\
+\leavevmode Do two measurements move together? & \leavevmode scatter plot & \leavevmode \code{twoway\ (scatter\ y\ x)\ (lfit\ y\ x)}\\
+\leavevmode How do whole distributions differ between groups? & \leavevmode box plot & \leavevmode \code{graph\ box\ y,\allowbreak{}\ over(group)}\\
+\leavevmode How has something changed over time? & \leavevmode line graph & \leavevmode \code{twoway\ line\ y\ time}\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+A graph must stand on its own. Someone should understand it without reading your text. Always label the axes with the \textbf{unit} (taka, dollars, percent), give it a title, and say where the data came from, for example with \code{note(\textquotedbl{}Source:\ HIES\ 2022,\allowbreak{}\ weighted\textquotedbl{})}. The graph in Chapter \ref{ch:saving} does all of these.
+\end{carefulbox}
+
+\begin{turnbox}
+\begin{enumerate}
+\item Draw a bar chart of the mean \code{mpg} over \code{rep78}. Which group has the highest bar?
+\item Add a title with the option \code{title(\textquotedbl{}Fuel\ use\ by\ repair\ record\textquotedbl{})}.
+\item Export it as \code{Practice/\allowbreak{}mpg\_\allowbreak{}by\_\allowbreak{}rep78.png}.
+\item Draw a histogram of \code{mpg}. Is it skewed to the right like price?
+\item Draw a scatter plot of \code{mpg} (up) against \code{weight} (across), with a fitted line. Describe the direction and the strength in one sentence.
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can draw a bar chart of a mean for each group.
+\item You can label the axis and add a title.
+\item You can save a graph as a picture with \code{graph\ export}.
+\item You can draw a histogram, a scatter plot and a box plot, and say what each one shows.
+\item You label every axis with its unit.
+\end{itemize}
+\end{checkbox}
+

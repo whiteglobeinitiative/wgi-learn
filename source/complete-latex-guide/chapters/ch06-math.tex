@@ -1,0 +1,280 @@
+\chapter{Mathematics}\label{ch:math}
+
+Mathematics is where \LaTeX\ is unbeatable, and it is the main reason economists, statisticians and engineers learn it. This chapter takes you from a single variable in a sentence to multi-line derivations, matrices, optimisation problems and theorem environments. Load these packages for everything in this chapter:
+
+\begin{lstlisting}
+\usepackage{amsmath}   % environments: align, cases, matrices...
+\usepackage{amssymb}   % extra symbols: \mathbb{R}, \leq, \therefore...
+\usepackage{amsthm}    % theorem, proof, definition environments
+\end{lstlisting}
+
+\section{Inline and display maths}
+
+There are two modes for mathematics:
+
+\begin{lxcode}
+Inline maths sits inside a sentence: the demand curve is $Q = a - bP$.
+
+Display maths gets its own centred line:
+\[ Q = a - bP \]
+A numbered display uses the equation environment:
+\begin{equation}
+  Q^d = a - bP \label{eq:demand}
+\end{equation}
+Equation~\eqref{eq:demand} slopes downward.
+\end{lxcode}
+
+\begin{pitfall}
+Do not use \texttt{\$\$ \dots\ \$\$} for display maths. It is old plain-\TeX\ syntax and gives wrong spacing in \LaTeX. Use \texttt{\textbackslash[ \dots\ \textbackslash]} or \env{equation}.
+\end{pitfall}
+
+\begin{keyidea}
+Inside maths, letters are \emph{variables} (italic) and spaces you type are ignored: \LaTeX\ decides the spacing. Never put a whole sentence inside \texttt{\$\dots\$}, and never type a variable like \emph{x} as plain text: always write \texttt{\$x\$}.
+\end{keyidea}
+
+\section{Superscripts, subscripts and Greek letters}
+
+\begin{lxcode}
+$x^2$, $x_t$, $x_{t-1}$, $x_t^2$, $e^{-rt}$, $K_{i,t}^{\alpha}$, $\beta^{t}$
+
+Greek: $\alpha, \beta, \gamma, \delta, \epsilon, \varepsilon, \theta, \lambda,
+\mu, \pi, \rho, \sigma, \tau, \phi, \varphi, \omega$\\
+Capitals: $\Gamma, \Delta, \Theta, \Lambda, \Pi, \Sigma, \Phi, \Omega$
+\end{lxcode}
+
+\begin{pitfall}
+Braces group: \texttt{x\^{}10} gives $x^10$, but \texttt{x\^{}\{10\}} gives $x^{10}$. Whenever a sub- or superscript has more than one character, wrap it in braces.
+\end{pitfall}
+
+\section{Fractions, roots, sums and integrals}
+
+\begin{lxcode}
+\[
+  \frac{\partial U}{\partial c} = \frac{1}{c}, \qquad
+  \sqrt{x}, \ \sqrt[3]{x}, \qquad
+  \sum_{t=0}^{\infty} \beta^t u(c_t), \qquad
+  \prod_{i=1}^{n} x_i, \qquad
+  \int_0^{\infty} e^{-rt}\,dt, \qquad
+  \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e
+\]
+\end{lxcode}
+
+Inline, fractions and sums shrink to fit the line: $\frac{1}{2}$ and $\sum_{i=1}^n x_i$. Use \cmd{dfrac} to force a full-size fraction and \cmd{tfrac} for a small one.
+
+\section{Brackets that grow}
+
+Ordinary brackets do not change size. Put \cmd{left} and \cmd{right} in front of them and they grow to fit their content:
+
+\begin{lxcode}
+\[ ( \frac{a}{b} )  \quad\text{versus}\quad  \left( \frac{a}{b} \right)
+   \quad\text{and}\quad \left[ \sum_{i=1}^{n} x_i \right]^2
+   \quad \left\{ x \in \mathbb{R} : x > 0 \right\} \]
+\end{lxcode}
+
+For finer control use fixed sizes: \cmd{big}, \cmd{Big}, \cmd{bigg}, \cmd{Bigg} (e.g.\ \texttt{\textbackslash Bigl(} \dots\ \texttt{\textbackslash Bigr)}). A \cmd{left} must always have a matching \cmd{right}; use \texttt{\textbackslash right.} for an invisible one.
+
+\section{Operators, accents and fonts in maths}
+
+\begin{lxcode}
+$\ln x$, $\log_2 x$, $\exp(x)$, $\sin\theta$, $\max_{x} f(x)$, $\min$, $\lim$
+\\[2pt]
+$\hat{\beta}$, $\bar{x}$, $\tilde{y}$, $\dot{k}$, $\vec{v}$,
+$\widehat{ABC}$, $\overline{xyz}$
+\\[2pt]
+$\mathbb{R}$, $\mathbb{E}[X]$, $\mathcal{L}$, $\mathbf{X}$, $\boldsymbol{\beta}$,
+$\mathrm{d}x$, $\text{s.t.}$
+\end{lxcode}
+
+Define your own operators in the preamble so they are set upright with correct spacing:
+
+\begin{lstlisting}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator*{\argmax}{arg\,max}   % * puts limits underneath
+\end{lstlisting}
+
+\section{Relations, arrows and other symbols}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cl@{\qquad}cl@{\qquad}cl@{}}
+\toprule
+$\leq$ & \verb|\leq| & $\in$ & \verb|\in| & $\rightarrow$ & \verb|\rightarrow| \\
+$\geq$ & \verb|\geq| & $\notin$ & \verb|\notin| & $\Rightarrow$ & \verb|\Rightarrow| \\
+$\neq$ & \verb|\neq| & $\subset$ & \verb|\subset| & $\Leftrightarrow$ & \verb|\Leftrightarrow| \\
+$\approx$ & \verb|\approx| & $\subseteq$ & \verb|\subseteq| & $\mapsto$ & \verb|\mapsto| \\
+$\equiv$ & \verb|\equiv| & $\cup$, $\cap$ & \verb|\cup|, \verb|\cap| & $\infty$ & \verb|\infty| \\
+$\sim$ & \verb|\sim| & $\forall$ & \verb|\forall| & $\partial$ & \verb|\partial| \\
+$\propto$ & \verb|\propto| & $\exists$ & \verb|\exists| & $\nabla$ & \verb|\nabla| \\
+$\times$ & \verb|\times| & $\cdot$ & \verb|\cdot| & $\pm$ & \verb|\pm| \\
+$\ll$, $\gg$ & \verb|\ll|, \verb|\gg| & $\therefore$ & \verb|\therefore| & $\ldots$, $\cdots$ & \verb|\ldots|, \verb|\cdots| \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Cref{app:symbols} lists many more. If you cannot find a symbol, draw it at \textbf{Detexify} (\url{https://detexify.kirelabs.org}) and it will tell you the command, or ask an AI assistant (\cref{ch:ai}).
+
+\section{Text inside maths}
+
+\begin{lxcode}
+\[ y_i = \beta_0 + \beta_1 x_i + u_i, \quad \text{where } u_i \sim N(0,\sigma^2) \]
+\[ \text{GDP}_t = C_t + I_t + G_t + NX_t \]
+\end{lxcode}
+
+\section{Multi-line equations: \texttt{align}}
+
+The \env{align} environment lines up equations at the \texttt{\&} sign, and \texttt{\textbackslash\textbackslash} ends each line. Each line gets its own number; \cmd{nonumber} removes one, and \env{align*} removes them all.
+
+\begin{lxcode}
+\begin{align}
+  \mathcal{L} &= \ln c_1 + \beta \ln c_2
+     + \lambda\left( y_1 + \frac{y_2}{1+r} - c_1 - \frac{c_2}{1+r} \right) \label{eq:lagrangian}\\
+  \frac{\partial \mathcal{L}}{\partial c_1} &= \frac{1}{c_1} - \lambda = 0 \\
+  \frac{\partial \mathcal{L}}{\partial c_2} &= \frac{\beta}{c_2} - \frac{\lambda}{1+r} = 0
+\end{align}
+Combining the two first-order conditions of \eqref{eq:lagrangian} gives the Euler equation.
+\end{lxcode}
+
+A long derivation where only the result matters:
+
+\begin{lxcode}
+\begin{align*}
+  (a+b)^2 &= (a+b)(a+b) \\
+          &= a^2 + ab + ba + b^2 \\
+          &= a^2 + 2ab + b^2
+\end{align*}
+\end{lxcode}
+
+\begin{note}
+The \texttt{\&} goes \emph{before} the relation symbol (\texttt{\&=}), so the equals signs line up and spacing stays correct. Never use the old \env{eqnarray} environment.
+\end{note}
+
+Other useful environments from \pkg{amsmath}: \env{gather} (centred lines, no alignment), \env{multline} (one long equation broken over lines), and \env{split} (one number for several aligned lines inside \env{equation}).
+
+\section{Cases and piecewise functions}
+
+\begin{lxcode}
+\[
+  T(y) =
+  \begin{cases}
+    0                     & \text{if } y \leq 350\,000, \\
+    0.05\,(y - 350\,000)   & \text{if } 350\,000 < y \leq 450\,000, \\
+    5\,000 + 0.10\,(y - 450\,000) & \text{otherwise.}
+  \end{cases}
+\]
+\end{lxcode}
+
+\section{Matrices}
+
+\begin{lxcode}
+\[
+  \mathbf{A} = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}
+  \quad
+  \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}
+  \quad
+  \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc
+\]
+\[
+  \hat{\boldsymbol{\beta}} = (\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'\mathbf{y},
+  \qquad
+  \mathbf{X} = \begin{bmatrix}
+     1 & x_{11} & \cdots & x_{1k} \\
+     1 & x_{21} & \cdots & x_{2k} \\
+     \vdots & \vdots & \ddots & \vdots \\
+     1 & x_{n1} & \cdots & x_{nk}
+  \end{bmatrix}
+\]
+\end{lxcode}
+
+\env{pmatrix} gives (round), \env{bmatrix} [square], \env{Bmatrix} \{curly\}, \env{vmatrix} |determinant| and \env{matrix} no brackets.
+
+\section{Optimisation problems}
+
+Economists write optimisation problems constantly. Here is a clean pattern:
+
+\begin{lxcode}
+\begin{equation}
+  \max_{\{c_t,\,k_{t+1}\}_{t=0}^{\infty}} \; \sum_{t=0}^{\infty} \beta^t \ln c_t
+  \quad \text{s.t.} \quad
+  c_t + k_{t+1} = A k_t^{\alpha} + (1-\delta) k_t, \quad k_0 > 0 \text{ given.}
+\end{equation}
+\end{lxcode}
+
+\section{Numbering and referencing}
+
+Give any numbered equation a \cmd{label}, then refer to it with \cmd{eqref} (which adds the parentheses) or \cmd{ref}:
+
+\begin{lstlisting}
+\begin{equation}
+  Y = A K^{\alpha} L^{1-\alpha} \label{eq:cobb}
+\end{equation}
+The production function \eqref{eq:cobb} has constant returns.
+\end{lstlisting}
+
+Good habits for labels: use prefixes (\texttt{eq:}, \texttt{tab:}, \texttt{fig:}, \texttt{sec:}) and descriptive names. Number equations within sections with \cmd{numberwithin\{equation\}\{section\}} in the preamble.
+
+\section{Theorems, definitions and proofs}
+
+Declare the environments once in the preamble:
+
+\begin{lstlisting}
+\theoremstyle{plain}       \newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}  \newtheorem{definition}{Definition}[section]
+\end{lstlisting}
+
+Then use them in the body (this book defines \env{definition} and \env{proposition}):
+
+\begin{lxcode}
+\begin{definition}[Pareto efficiency]
+An allocation is Pareto efficient if no one can be made better off
+without making someone else worse off.
+\end{definition}
+\begin{proposition}
+If $f(x) = x^2$, then $f$ is convex on $\mathbb{R}$.
+\end{proposition}
+\begin{proof}
+$f''(x) = 2 > 0$ for all $x \in \mathbb{R}$.
+\end{proof}
+\end{lxcode}
+
+\section{Spacing inside maths}
+
+\LaTeX\ spaces maths well by default, but a few manual adjustments are standard:
+
+\begin{lxcode}
+$\int f(x)\,dx$ (thin space before $dx$), \quad
+$a\!b$ (negative), $a\,b$, $a\:b$, $a\;b$, $a\quad b$, $a\qquad b$
+\end{lxcode}
+
+\section{A full example: the Solow model}
+
+\begin{lxcode}
+Output is produced with a Cobb--Douglas technology,
+\begin{equation}
+  Y_t = K_t^{\alpha} (A_t L_t)^{1-\alpha}, \qquad 0 < \alpha < 1 .
+\end{equation}
+Capital per effective worker, $k_t \equiv K_t/(A_t L_t)$, evolves as
+\begin{equation}
+  \dot{k}_t = s k_t^{\alpha} - (n + g + \delta) k_t ,
+\end{equation}
+so in the steady state $\dot{k} = 0$ and
+\begin{equation}
+  k^{*} = \left( \frac{s}{n+g+\delta} \right)^{\frac{1}{1-\alpha}} .
+\end{equation}
+\end{lxcode}
+
+\begin{summarybox}
+\begin{itemize}
+  \item Inline maths: \texttt{\$\dots\$}; display: \texttt{\textbackslash[\dots\textbackslash]}; numbered: \env{equation}.
+  \item \texttt{\^{}} and \texttt{\_} for super/subscripts; braces for more than one character.
+  \item \cmd{frac}, \cmd{sqrt}, \cmd{sum}, \cmd{int}; \cmd{left}\dots\cmd{right} for growing brackets.
+  \item \env{align} for aligned multi-line equations; \env{cases} for piecewise functions; \env{bmatrix}/\env{pmatrix} for matrices.
+  \item Label with \cmd{label\{eq:name\}}, refer with \cmd{eqref\{eq:name\}}.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}
+Typeset the following without looking at the code above: (1)~the OLS estimator in matrix form; (2)~a household's two-period budget constraint and Lagrangian, with the first-order conditions in an \env{align}; (3)~a progressive tax schedule using \env{cases}; (4)~a proposition with a short proof. Label at least two equations and refer to them in the text.
+\end{tryit}

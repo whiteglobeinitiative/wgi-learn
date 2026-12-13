@@ -1,0 +1,234 @@
+\chapter{Changing the Shape of Data: \code{collapse} and \code{reshape}}\label{ch:collapse}
+
+\begin{goalbox}
+\code{collapse} turns detailed data into summary data: one row per group. It turns 12,674 wage and salary jobs into 9,130 households and more than two million food records into about 14,400 households. It is used in every block of both projects. The second half of the chapter shows \code{reshape}, which moves data between a “wide” and a “long” shape without losing anything. About one hour.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \code{collapse} — replaces the data in memory with one row per group, holding a summary (sum, mean, count…).
+\item \code{by()} — the option that names the variable or variables that define the groups.
+\item \code{preserve} and \code{restore} — take a snapshot of the data and go back to it later.
+\item \textbf{wide} data — one row per unit, with repeated measurements side by side in columns (\code{inc1\ inc2\ inc3}).
+\item \textbf{long} data — one row per unit \textbf{and} measurement (household 101 month 1, household 101 month 2, …).
+\item \code{reshape} — turns wide data into long data, and back.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{The problem}
+
+In HIES, Section 4 has one row per \textbf{job}. A household where three people work, and one of them has two jobs, has four rows. But income belongs to the household. Somewhere those four rows must become one row, with the money added up.
+
+\begin{plainbox}
+If you know Excel, \code{collapse} is a pivot table: many rows go in, one summary row per group comes out.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{Doing it}
+
+\needspace{9\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+preserve
+collapse (mean) price (count) n_cars = price, by(foreign)
+list
+restore
+preserve
+collapse (sum) price, by(foreign)
+list
+restore
+\end{lstlisting}
+
+\shot{r12_collapse}{82.5mm}{The first \code{collapse} gives the mean price and the number of cars for each group. The second gives the total price. \code{restore} brings back all 74 cars after each one.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{preserve} & \leavevmode Takes a snapshot of the data. \code{collapse} destroys the detailed data in memory, so without a snapshot the 74 cars would be gone.\\[2pt]
+\leavevmode \kw{collapse}\ (\kw{mean})\ price & \leavevmode The statistic in brackets applies to the variables after it. Replace \code{price} by its \textbf{mean} within each group.\\[2pt]
+\leavevmode (\kw{count})\ n\_\allowbreak{}cars\ =\ price & \leavevmode A second statistic with a new name: make \code{n\_\allowbreak{}cars}, the \textbf{count} of non-missing prices in each group.\\[2pt]
+\leavevmode ,\allowbreak{}\ \kw{by}(foreign) & \leavevmode The groups: one output row for each value of \code{foreign}. Seventy-four rows become two.\\[2pt]
+\leavevmode \kw{list} & \leavevmode Shows the tiny result: domestic cars average \$6,072 (52 cars), foreign cars \$6,385 (22 cars).\\[2pt]
+\leavevmode \kw{restore} & \leavevmode Brings back the snapshot: all 74 cars again.\\[2pt]
+\leavevmode \kw{collapse}\ (\kw{sum})\ price,\allowbreak{}\ \kw{by}(foreign) & \leavevmode This time the \textbf{total} of price in each group. For income and consumption you almost always want \code{(sum)}: a household’s income is its members’ incomes added up, not averaged.\\
+\end{xltabular}
+\endgroup
+
+A quick check that the arithmetic works: 315,766 + 140,463 = 456,229, and 456,229 ÷ 74 = 6,165.26, which is the average price you saw in Chapter \ref{ch:summ}.
+
+Here is income Block A’s real \code{collapse} (Chapter \ref{ch:wages}). It now reads like plain English:
+
+\needspace{6\baselineskip}\begin{lstlisting}[style=stata]
+collapse (sum) wage_cash_annual wage_inkind_annual salary_cash_annual    ///
+               salary_gross_annual salary_net_annual salary_inkind_annual ///
+               wage_salary_income_annual                                  ///
+         (count) n_wage_activities = status, by(PSU HHID)
+\end{lstlisting}
+
+Add up the money for each household, count the jobs while you are at it, and group by the two variables that together identify a household (\code{PSU} and \code{HHID}, explained in Chapter \ref{ch:weights}).
+
+\needspace{7\baselineskip}\section{The statistics you can use}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l Y@{}}
+\toprule
+\leavevmode\tablehead{Statistic} & \leavevmode\tablehead{What it gives}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Statistic} & \leavevmode\tablehead{What it gives}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{(sum)} & \leavevmode the total. The one you want for money.\\
+\leavevmode \code{(mean)} & \leavevmode the average\\
+\leavevmode \code{(count)} & \leavevmode how many non-missing values\\
+\leavevmode \code{(max)}  \code{(min)} & \leavevmode the largest, the smallest\\
+\leavevmode \code{(first)} & \leavevmode the first value in the group\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+\textbf{Two surprises.} First, variables that you do not mention in \code{collapse} are \textbf{dropped}. If you need a variable afterwards, list it. Second, the \code{(sum)} of a group where every value is missing is \textbf{zero}, not missing. That is convenient for income, but remember it.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Wide and long: \code{reshape}}
+
+Surveys store repeated answers in two different shapes. In the Mini Household Survey (Chapter \ref{ch:clean}) the earnings of the last three months sit side by side in three columns. That is \textbf{wide} data. HIES Section 9A stores each day’s food on its own row. That is \textbf{long} data. Some commands need one shape, some the other, and \code{reshape} converts between them. Here is a tiny wide dataset, typed in with \code{input}:
+
+\needspace{9\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+clear
+input hhid inc1 inc2 inc3
+101 12000 12500 13000
+102  8000     .  9000
+103 20000 21000 20500
+end
+list
+reshape long inc, i(hhid) j(month)
+list, sepby(hhid)
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. input hhid inc1 inc2 inc3
+
+          hhid       inc1       inc2       inc3
+  1. 101 12000 12500 13000
+  2. 102  8000     .  9000
+  3. 103 20000 21000 20500
+  4. end
+
+. list
+
+     +------------------------------+
+     | hhid    inc1    inc2    inc3 |
+     |------------------------------|
+  1. |  101   12000   12500   13000 |
+  2. |  102    8000       .    9000 |
+  3. |  103   20000   21000   20500 |
+     +------------------------------+
+
+. reshape long inc, i(hhid) j(month)
+(note: j = 1 2 3)
+
+Data                               wide   ->   long
+-----------------------------------------------------------------------------
+Number of obs.                        3   ->       9
+Number of variables                   4   ->       3
+j variable (3 values)                     ->   month
+xij variables:
+                         inc1 inc2 inc3   ->   inc
+-----------------------------------------------------------------------------
+
+. list, sepby(hhid)
+
+     +----------------------+
+     | hhid   month     inc |
+     |----------------------|
+  1. |  101       1   12000 |
+  2. |  101       2   12500 |
+  3. |  101       3   13000 |
+     |----------------------|
+  4. |  102       1    8000 |
+  5. |  102       2       . |
+  6. |  102       3    9000 |
+     |----------------------|
+  7. |  103       1   20000 |
+  8. |  103       2   21000 |
+  9. |  103       3   20500 |
+     +----------------------+
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{reshape}\ \kw{long} & \leavevmode Make the data long: one row per household \textbf{and} month.\\[2pt]
+\leavevmode inc & \leavevmode The stem of the repeated variables. Stata finds \code{inc1}, \code{inc2} and \code{inc3} and stacks them into one variable, \code{inc}.\\[2pt]
+\leavevmode i(hhid) & \leavevmode The variable that identifies the unit. Each household appears in three rows afterwards.\\[2pt]
+\leavevmode j(month) & \leavevmode The name of a new variable that says which measurement each row is: the number that was at the end of \code{inc1}, \code{inc2}, \code{inc3}.\\[2pt]
+\leavevmode \kw{list},\allowbreak{}\ sepby(hhid) & \leavevmode Lists the data with a line between households, so the structure is easy to see.\\
+\end{xltabular}
+\endgroup
+
+Read the small report that \code{reshape} prints: 3 observations became 9, and 4 variables became 3. That report is your check. Notice also that household 102’s missing month 2 is kept as its own row with a dot: nothing is lost.
+
+To go back, name the same things again:
+
+\needspace{4\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+reshape wide inc, i(hhid) j(month)
+list
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. reshape wide inc, i(hhid) j(month)
+(note: j = 1 2 3)
+
+Data                               long   ->   wide
+-----------------------------------------------------------------------------
+Number of obs.                        9   ->       3
+Number of variables                   3   ->       4
+j variable (3 values)             month   ->   (dropped)
+xij variables:
+                                    inc   ->   inc1 inc2 inc3
+-----------------------------------------------------------------------------
+
+. list
+
+     +------------------------------+
+     | hhid    inc1    inc2    inc3 |
+     |------------------------------|
+  1. |  101   12000   12500   13000 |
+  2. |  102    8000       .    9000 |
+  3. |  103   20000   21000   20500 |
+     +------------------------------+
+\end{lstlisting}
+
+\begin{plainbox}
+Wide is how people like to \textbf{look} at data: everything about one household on one line. Long is how Stata likes to \textbf{work} with repeated data: one measurement per row, so that \code{collapse}, \code{bysort} and graphs treat every month the same way.
+\end{plainbox}
+
+\begin{turnbox}
+\begin{enumerate}
+\item Collapse the cars to the mean \code{mpg} for each value of \code{rep78}. Do cars with better repair records use less fuel?
+\item Add \code{(count)\ n\ =\ mpg} to the same collapse. How many rows do you get? What is the last row, and what does it tell you about how \code{collapse} treats a missing value in the \code{by()} variable?
+\item Run a \code{collapse} without \code{preserve}, then type \code{list\ make\ in\ 1}. Read the error. Now you will never forget \code{preserve}.
+\item Type in the three-household income data again, reshape it to long, and then \code{collapse\ (mean)\ inc,\allowbreak{}\ by(hhid)}. What is the average monthly income of household 102? How many months was that average taken over, and why?
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can collapse data to one row per group.
+\item You wrap \code{collapse} in \code{preserve} and \code{restore} when you need the detailed data back.
+\item You use \code{(sum)} for money and can explain why.
+\item You can reshape wide data to long and back, and read the report \code{reshape} prints.
+\end{itemize}
+\end{checkbox}
+

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Command Card — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="appendix-a">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Appendix A</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Appendix A</div><h1>Command Card</h1></header>
+    <article class="chapter">
+
+<p>Every command used in this book, grouped by what it does, with the chapter where it is explained. Keep these pages next to your keyboard.</p>
+<h3 data-number="A.0.1" id="setting-up-a-do-file"><span class="header-section-number">A.0.1</span> Setting up a do-file</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Command</strong></th>
+<th style="text-align: left;"><strong>What it does</strong></th>
+<th style="text-align: left;"><strong>Ch.</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>clear all</code></td>
+<td style="text-align: left;">empties memory; the first command of every do-file</td>
+<td style="text-align: left;"><a href="ch-03.html">3</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>set more off</code> / <code>set varabbrev off</code></td>
+<td style="text-align: left;">never pause; forbid shortened names</td>
+<td style="text-align: left;"><a href="ch-03.html">3</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cd "C:/MyResearch"</code></td>
+<td style="text-align: left;">stand in your main folder; the only line to change</td>
+<td style="text-align: left;"><a href="ch-03.html">3</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>pwd</code></td>
+<td style="text-align: left;">shows the folder Stata is standing in</td>
+<td style="text-align: left;"><a href="ch-03.html">3</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>capture log close _all</code></td>
+<td style="text-align: left;">closes any open log, quietly</td>
+<td style="text-align: left;"><a href="ch-03.html">3</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>log using "f.log", replace text</code> / <code>log close</code></td>
+<td style="text-align: left;">records everything printed / stops</td>
+<td style="text-align: left;"><a href="ch-03.html">3</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>global name "text"</code> then <code>$name</code></td>
+<td style="text-align: left;">stores text to use later</td>
+<td style="text-align: left;"><a href="ch-14.html">14</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>capture mkdir "$out"</code></td>
+<td style="text-align: left;">makes a folder; no error if it exists</td>
+<td style="text-align: left;"><a href="ch-20.html">20</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>do "file.do"</code> / <code>run "file.do"</code></td>
+<td style="text-align: left;">runs a do-file, shown / silently</td>
+<td style="text-align: left;"><a href="ch-03.html">3</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="A.0.2" id="getting-data-in-and-looking-at-it"><span class="header-section-number">A.0.2</span> Getting data in, and looking at it</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Command</strong></th>
+<th style="text-align: left;"><strong>What it does</strong></th>
+<th style="text-align: left;"><strong>Ch.</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>sysuse auto, clear</code></td>
+<td style="text-align: left;">opens a practice dataset</td>
+<td style="text-align: left;"><a href="ch-04.html">4</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>use "file.dta", clear</code></td>
+<td style="text-align: left;">opens a Stata data file</td>
+<td style="text-align: left;"><a href="ch-04.html">4</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>use a b c using "file.dta", clear</code></td>
+<td style="text-align: left;">opens only some variables</td>
+<td style="text-align: left;"><a href="ch-34.html">34</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>import delimited using "f.csv", clear</code></td>
+<td style="text-align: left;">reads a CSV file</td>
+<td style="text-align: left;"><a href="ch-15.html">15</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>input … end</code></td>
+<td style="text-align: left;">types a small dataset in</td>
+<td style="text-align: left;"><a href="ch-08.html">8</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>describe</code> / <code>, short</code> / <code>, simple</code></td>
+<td style="text-align: left;">lists variables, types and labels</td>
+<td style="text-align: left;"><a href="ch-04.html">4</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>codebook x</code> / <code>, compact</code></td>
+<td style="text-align: left;">range, missing values and codes of a variable</td>
+<td style="text-align: left;"><a href="ch-04.html">4</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>lookfor word</code></td>
+<td style="text-align: left;">finds variables whose name or label contains a word</td>
+<td style="text-align: left;"><a href="ch-21.html">21</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>list a b in 1/10</code></td>
+<td style="text-align: left;">prints rows</td>
+<td style="text-align: left;"><a href="ch-04.html">4</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>browse a b</code></td>
+<td style="text-align: left;">opens the Data Editor to look at data</td>
+<td style="text-align: left;"><a href="ch-04.html">4</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>count</code> / <code>count if …</code></td>
+<td style="text-align: left;">counts rows</td>
+<td style="text-align: left;"><a href="ch-04.html">4</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>sort x</code> / <code>gsort -x</code></td>
+<td style="text-align: left;">orders the rows, smallest or largest first</td>
+<td style="text-align: left;"><a href="ch-04.html">4</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>order a b</code></td>
+<td style="text-align: left;">moves variables to the front</td>
+<td style="text-align: left;"><a href="ch-04.html">4</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>misstable summarize</code></td>
+<td style="text-align: left;">which variables have missing values, and how many</td>
+<td style="text-align: left;"><a href="ch-07.html">7</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="A.0.3" id="describing-data"><span class="header-section-number">A.0.3</span> Describing data</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Command</strong></th>
+<th style="text-align: left;"><strong>What it does</strong></th>
+<th style="text-align: left;"><strong>Ch.</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>summarize x</code> / <code>, detail</code> / <code>, meanonly</code></td>
+<td style="text-align: left;">mean, sd, min, max; percentiles; mean only</td>
+<td style="text-align: left;"><a href="ch-05.html">5</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>tabstat x y, by(g) statistics(n mean p50)</code></td>
+<td style="text-align: left;">chosen statistics, by group</td>
+<td style="text-align: left;"><a href="ch-05.html">5</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>tabulate x</code> / <code>, missing</code></td>
+<td style="text-align: left;">frequency table; with missing values</td>
+<td style="text-align: left;"><a href="ch-05.html">5</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>tabulate x y, column</code> / <code>, row</code></td>
+<td style="text-align: left;">cross-table with percentages</td>
+<td style="text-align: left;"><a href="ch-05.html">5</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>correlate x y z</code></td>
+<td style="text-align: left;">correlations</td>
+<td style="text-align: left;"><a href="ch-17.html">17</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>ttest x, by(g)</code></td>
+<td style="text-align: left;">compares two means</td>
+<td style="text-align: left;"><a href="ch-17.html">17</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>regress y x1 x2</code></td>
+<td style="text-align: left;">linear regression</td>
+<td style="text-align: left;"><a href="ch-17.html">17</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="A.0.4" id="making-and-changing-variables"><span class="header-section-number">A.0.4</span> Making and changing variables</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Command</strong></th>
+<th style="text-align: left;"><strong>What it does</strong></th>
+<th style="text-align: left;"><strong>Ch.</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>generate double x = a * b</code></td>
+<td style="text-align: left;">new variable from a formula</td>
+<td style="text-align: left;"><a href="ch-08.html">8</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>generate byte flag = (condition)</code></td>
+<td style="text-align: left;">0/1 flag</td>
+<td style="text-align: left;"><a href="ch-08.html">8</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>replace x = 1 if …</code></td>
+<td style="text-align: left;">changes some values</td>
+<td style="text-align: left;"><a href="ch-08.html">8</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>recode x (1/2 = 1 "Low") …, generate(y)</code></td>
+<td style="text-align: left;">groups values into a new variable</td>
+<td style="text-align: left;"><a href="ch-08.html">8</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>rename old new</code></td>
+<td style="text-align: left;">renames a variable</td>
+<td style="text-align: left;"><a href="ch-08.html">8</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>keep a b</code> / <code>drop a b</code></td>
+<td style="text-align: left;">keeps or removes variables</td>
+<td style="text-align: left;"><a href="ch-08.html">8</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>keep if …</code> / <code>drop if …</code></td>
+<td style="text-align: left;">keeps or removes rows</td>
+<td style="text-align: left;"><a href="ch-08.html">8</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>egen double t = rowtotal(a b c)</code></td>
+<td style="text-align: left;">adds across variables, missing as zero</td>
+<td style="text-align: left;"><a href="ch-09.html">9</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>egen m = rowmean(a b c)</code> / <code>rowmiss()</code></td>
+<td style="text-align: left;">mean across variables / counts missing ones</td>
+<td style="text-align: left;"><a href="ch-09.html">9</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>bysort g: generate k = _n</code> / <code>= _N</code></td>
+<td style="text-align: left;">numbers rows inside groups / size of group</td>
+<td style="text-align: left;"><a href="ch-10.html">10</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>bysort g: egen m = mean(x)</code></td>
+<td style="text-align: left;">a group statistic on every row</td>
+<td style="text-align: left;"><a href="ch-10.html">10</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>destring x, replace ignore(",")</code></td>
+<td style="text-align: left;">text that looks like numbers to numbers</td>
+<td style="text-align: left;"><a href="ch-15.html">15</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>mvencode a b, mv(0) override</code></td>
+<td style="text-align: left;">fills missing values with zero</td>
+<td style="text-align: left;"><a href="ch-07.html">7</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>mvdecode a b, mv(-99 = .r)</code></td>
+<td style="text-align: left;">turns special codes into missing values</td>
+<td style="text-align: left;"><a href="ch-15.html">15</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>label variable x "…"</code></td>
+<td style="text-align: left;">describes a variable</td>
+<td style="text-align: left;"><a href="ch-14.html">14</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>label define lbl 1 "…" 2 "…"</code> then <code>label values x lbl</code></td>
+<td style="text-align: left;">words for codes</td>
+<td style="text-align: left;"><a href="ch-14.html">14</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>xtile q = x [pw=w], nq(5)</code></td>
+<td style="text-align: left;">weighted quintiles</td>
+<td style="text-align: left;"><a href="ch-28.html">28</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>compress</code></td>
+<td style="text-align: left;">makes the file smaller without losing anything</td>
+<td style="text-align: left;"><a href="ch-15.html">15</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="A.0.5" id="reshaping-and-joining"><span class="header-section-number">A.0.5</span> Reshaping and joining</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Command</strong></th>
+<th style="text-align: left;"><strong>What it does</strong></th>
+<th style="text-align: left;"><strong>Ch.</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>collapse (sum) x, by(PSU HHID)</code></td>
+<td style="text-align: left;">one row per group</td>
+<td style="text-align: left;"><a href="ch-11.html">11</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>preserve</code> / <code>restore</code></td>
+<td style="text-align: left;">snapshot and return</td>
+<td style="text-align: left;"><a href="ch-11.html">11</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>reshape long inc, i(id) j(month)</code> / <code>reshape wide …</code></td>
+<td style="text-align: left;">wide to long / long to wide</td>
+<td style="text-align: left;"><a href="ch-11.html">11</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>merge 1:1 PSU HHID using "f.dta"</code></td>
+<td style="text-align: left;">joins one row to one row</td>
+<td style="text-align: left;"><a href="ch-12.html">12</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>merge m:1 key using "f.dta"</code></td>
+<td style="text-align: left;">joins many rows to one row</td>
+<td style="text-align: left;"><a href="ch-12.html">12</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>, nogen</code> / <code>, keepusing(a b)</code></td>
+<td style="text-align: left;">no <code>_merge</code> variable / bring only some variables</td>
+<td style="text-align: left;"><a href="ch-12.html">12</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>append using "f.dta"</code></td>
+<td style="text-align: left;">stacks the rows of another file below</td>
+<td style="text-align: left;"><a href="ch-12.html">12</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>duplicates report id</code> / <code>duplicates drop</code></td>
+<td style="text-align: left;">finds / removes duplicate rows</td>
+<td style="text-align: left;"><a href="ch-15.html">15</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>isid PSU HHID</code></td>
+<td style="text-align: left;">checks that variables identify rows uniquely</td>
+<td style="text-align: left;"><a href="ch-22.html">22</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>assert condition</code></td>
+<td style="text-align: left;">stops if the condition is false for any row</td>
+<td style="text-align: left;"><a href="ch-15.html">15</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>save "f.dta", replace</code></td>
+<td style="text-align: left;">writes data to disk</td>
+<td style="text-align: left;"><a href="ch-13.html">13</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>export delimited using "f.csv", replace</code></td>
+<td style="text-align: left;">writes a CSV file for Excel</td>
+<td style="text-align: left;"><a href="ch-28.html">28</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="A.0.6" id="conditions-and-functions"><span class="header-section-number">A.0.6</span> Conditions and functions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Write</strong></th>
+<th style="text-align: left;"><strong>Means</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>==</code> <code>!=</code> <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td>
+<td style="text-align: left;">equal, not equal, greater, less… (never <code>=</code> in a condition)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>&amp;</code> <code>!</code></td>
+<td style="text-align: left;">and, or, not</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>missing(x)</code> / <code>!missing(x)</code></td>
+<td style="text-align: left;">x is missing / is not missing</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>inlist(x,1,4)</code> / <code>inrange(x,1,5)</code></td>
+<td style="text-align: left;">x is one of / x is between</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>abs(x)</code> <code>round(x, 0.1)</code> <code>mod(x,2)</code></td>
+<td style="text-align: left;">size, rounding, remainder</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>ln(x)</code> <code>sqrt(x)</code> <code>cond(a,b,c)</code></td>
+<td style="text-align: left;">natural log, square root, if-then-else</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>lower(s)</code> <code>upper(s)</code> <code>strtrim(s)</code></td>
+<td style="text-align: left;">small letters, capitals, no outer spaces</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>word(s,1)</code> <code>substr(s,1,3)</code> <code>strpos(s,"x")</code></td>
+<td style="text-align: left;">first word, part of a text, position of a text</td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="A.0.7" id="survey-results-loops-and-graphs"><span class="header-section-number">A.0.7</span> Survey, results, loops and graphs</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Command</strong></th>
+<th style="text-align: left;"><strong>What it does</strong></th>
+<th style="text-align: left;"><strong>Ch.</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>svyset PSU [pweight=hh_wgt], strata(stratum16) singleunit(centered)</code></td>
+<td style="text-align: left;">declares the survey design</td>
+<td style="text-align: left;"><a href="ch-22.html">22</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>svy: mean x</code> / <code>, over(g)</code></td>
+<td style="text-align: left;">weighted mean with correct uncertainty</td>
+<td style="text-align: left;"><a href="ch-28.html">28</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>summarize x [aw=w]</code></td>
+<td style="text-align: left;">quick weighted mean</td>
+<td style="text-align: left;"><a href="ch-22.html">22</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>_pctile x [pw=w], p(50)</code></td>
+<td style="text-align: left;">weighted median, saved in <code>r(r1)</code></td>
+<td style="text-align: left;"><a href="ch-28.html">28</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>local m = r(mean)</code> then <code>m</code> | saves a stored result | <a href="ch-14.html">14</a></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>display "text " %9.2f x</code></td>
+<td style="text-align: left;">prints text and numbers</td>
+<td style="text-align: left;"><a href="ch-14.html">14</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>foreach v of varlist a b c { … }</code></td>
+<td style="text-align: left;">repeats commands for each variable</td>
+<td style="text-align: left;"><a href="ch-14.html">14</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>capture cmd</code> then <code>_rc</code></td>
+<td style="text-align: left;">runs a command that may fail; the error number</td>
+<td style="text-align: left;"><a href="ch-14.html">14</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>quietly cmd</code></td>
+<td style="text-align: left;">runs without printing</td>
+<td style="text-align: left;"><a href="ch-14.html">14</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>graph bar (mean) x, over(g)</code></td>
+<td style="text-align: left;">bar chart</td>
+<td style="text-align: left;"><a href="ch-16.html">16</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>histogram x</code></td>
+<td style="text-align: left;">distribution of one variable</td>
+<td style="text-align: left;"><a href="ch-16.html">16</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>twoway (scatter y x) (lfit y x)</code></td>
+<td style="text-align: left;">scatter plot with a fitted line</td>
+<td style="text-align: left;"><a href="ch-16.html">16</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>graph box x, over(g)</code></td>
+<td style="text-align: left;">box plot by group</td>
+<td style="text-align: left;"><a href="ch-16.html">16</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>graph export "f.png", replace width(1600)</code></td>
+<td style="text-align: left;">saves a graph as a picture</td>
+<td style="text-align: left;"><a href="ch-16.html">16</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>help cmd</code> / <code>search word</code></td>
+<td style="text-align: left;">help</td>
+<td style="text-align: left;"><a href="ch-14.html">14</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>///</code></td>
+<td style="text-align: left;">the command continues on the next line</td>
+<td style="text-align: left;"><a href="ch-09.html">9</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>*</code> / <code>//</code> / <code>/* */</code></td>
+<td style="text-align: left;">comment</td>
+<td style="text-align: left;"><a href="ch-03.html">3</a></td>
+</tr>
+</tbody>
+</table></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-36.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">When Something Goes Wrong</span></a><a class="pn next" href="appendix-b.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Glossary</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

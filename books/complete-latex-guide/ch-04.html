@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Anatomy of a LaTeX Document — From \begin to \end | WGI Learn</title>
+</head>
+<body class="reader" data-book="complete-latex-guide" data-page="ch-04">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">From \begin to \end</a> &rsaquo; <span>Chapter 4</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="complete-latex-guide"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">From \begin to \end</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Getting Started</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Why LaTeX?</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Setting Up Your Workspace</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">The Engines: pdfLaTeX, XeLaTeX and LuaLaTeX</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Anatomy of a LaTeX Document</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">Formatting Text</span></a></li>
+<li class="side-part">Part II &middot; Core Skills</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Mathematics</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Tables</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Figures and Graphics</span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Citations, Bibliographies and Cross-References</span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Long Documents: Theses and Books</span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Page Layout, Colour, Boxes and Your Own Commands</span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Presentations with Beamer</span></a></li>
+<li class="side-part">Part III &middot; Working Like a Professional</li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Journal Templates and Moving from Word</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Getting LaTeX Code from AI, and Making It Work</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Troubleshooting: Reading Errors Like a Professional</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Creating Your CV and Resume in LaTeX</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Quick Reference</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Mathematical Symbols</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">Further Reading and Resources</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="From-begin-to-end-The-Complete-LaTeX-Guide.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">From \begin to \end &middot; Chapter 4</div><h1>Anatomy of a LaTeX Document</h1></header>
+    <article class="chapter">
+
+<p>Every LaTeX document, from a one-page note to a 400-page thesis, has the same skeleton. Once you can recognise its parts you can read anyone’s <code>.tex</code> file, including templates and code that an AI assistant gives you. This chapter takes the skeleton apart piece by piece.</p>
+<h2 data-number="4.1" id="the-skeleton"><span class="header-section-number">4.1</span> The skeleton</h2>
+<div class="codeblock lang-latex"><div class="code-head"><span>first-paper.tex</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">% ---------- PREAMBLE: settings for the whole document ----------</span>
+<span class="tk-cmd">\documentclass</span><span class="tk-brace">[</span>12pt,a4paper<span class="tk-brace">]</span><span class="tk-brace">{</span>article<span class="tk-brace">}</span>   <span class="tk-com">% 1. the document class</span>
+
+<span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>amsmath<span class="tk-brace">}</span>      <span class="tk-com">% 2. packages add features</span>
+<span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>graphicx<span class="tk-brace">}</span>
+<span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>hyperref<span class="tk-brace">}</span>
+
+<span class="tk-cmd">\title</span><span class="tk-brace">{</span>The Optimal Health-Investment Share<span class="tk-brace">}</span>   <span class="tk-com">% 3. metadata</span>
+<span class="tk-cmd">\author</span><span class="tk-brace">{</span>Atikur Rahman<span class="tk-cmd">\\</span> White Globe Initiative<span class="tk-brace">}</span>
+<span class="tk-cmd">\date</span><span class="tk-brace">{</span><span class="tk-cmd">\today</span><span class="tk-brace">}</span>
+
+<span class="tk-com">% ---------- BODY: the content that is printed ----------</span>
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span>
+<span class="tk-cmd">\maketitle</span>                               <span class="tk-com">% 4. print the title block</span>
+
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>abstract<span class="tk-brace">}</span>
+We study how households divide income between health and other goods.
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>abstract<span class="tk-brace">}</span>
+
+<span class="tk-cmd">\section</span><span class="tk-brace">{</span>Introduction<span class="tk-brace">}</span>                   <span class="tk-com">% 5. structure</span>
+Health spending in Bangladesh has risen steadily...
+
+<span class="tk-cmd">\section</span><span class="tk-brace">{</span>Model<span class="tk-brace">}</span>
+Utility is <span class="tk-math">$</span>U = <span class="tk-cmd">\ln</span> c + <span class="tk-cmd">\gamma</span> <span class="tk-cmd">\ln</span> h<span class="tk-math">$</span>.
+
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span>
+<span class="tk-com">% anything after \end{document} is ignored</span></code></pre></div>
+<p>The file has two regions:</p>
+<div class="center">
+
+</div>
+<ul>
+<li><p>The <strong>preamble</strong> is everything before <code>\begin{document}</code>. Here you choose the document class, load packages, and define settings. Nothing in the preamble is printed.</p></li>
+<li><p>The <strong>body</strong> is everything between <code>\begin{document}</code> and <code>\end{document}</code>. This is your content.</p></li>
+</ul>
+<h2 data-number="4.2" id="commands"><span class="header-section-number">4.2</span> Commands</h2>
+<p>A <strong>command</strong> begins with a backslash and is followed by letters: <code>\today</code>, <code>\maketitle</code>, <code>\section</code>. Commands can take <strong>arguments</strong>:</p>
+<ul>
+<li><p><strong>Mandatory arguments</strong> go in curly braces: <code>\section{Introduction}</code>.</p></li>
+<li><p><strong>Optional arguments</strong> go in square brackets, <em>before</em> the mandatory ones: <code>\documentclass[12pt]{article}</code>, <code>\section[Intro]{A Very Long Introduction Title}</code>.</p></li>
+</ul>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>Today is <span class="tk-cmd">\today</span>. The <span class="tk-cmd">\LaTeX</span><span class="tk-cmd">\ </span>logo is a command, and so is <span class="tk-cmd">\TeX</span>.
+<span class="tk-cmd">\textbf</span><span class="tk-brace">{</span>Bold<span class="tk-brace">}</span> and <span class="tk-cmd">\textit</span><span class="tk-brace">{</span>italic<span class="tk-brace">}</span> take one argument each.</code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/e8f6413a9e5c.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=Today%20is%20%5Ctoday.%20The%20%5CLaTeX%5C%20logo%20is%20a%20command%2C%20and%20so%20is%20%5CTeX.%0A%5Ctextbf%7BBold%7D%20and%20%5Ctextit%7Bitalic%7D%20take%20one%20argument%20each.">Try it in the Virtual Lab &rarr;</a>
+<div class="box box-careful"><div class="box-title">Commands eat the space after them</div><div class="box-body">
+<p>A command made of letters swallows the spaces that follow it. <code>\LaTeX is great</code> prints “LaTeXis great”. Write <code>\LaTeX\ is great</code> (backslash-space) or <code>\LaTeX{} is great</code>.</p>
+</div></div>
+<h2 data-number="4.3" id="environments"><span class="header-section-number">4.3</span> Environments</h2>
+<p>An <strong>environment</strong> applies to a whole block of content. It starts with <code>\begin{name}</code> and ends with <code>\end{name}</code>:</p>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>center<span class="tk-brace">}</span>
+This text is centred.
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>center<span class="tk-brace">}</span>
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>itemize<span class="tk-brace">}</span>
+  <span class="tk-cmd">\item</span> Environments can be nested.
+  <span class="tk-cmd">\item</span> Every <span class="tk-cmd">\verb</span>|<span class="tk-cmd">\begin</span>| needs a matching <span class="tk-cmd">\verb</span>|<span class="tk-cmd">\end</span>|.
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>itemize<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/a90753614f96.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cbegin%7Bcenter%7D%0AThis%20text%20is%20centred.%0A%5Cend%7Bcenter%7D%0A%5Cbegin%7Bitemize%7D%0A%20%20%5Citem%20Environments%20can%20be%20nested.%0A%20%20%5Citem%20Every%20%5Cverb%7C%5Cbegin%7C%20needs%20a%20matching%20%5Cverb%7C%5Cend%7C.%0A%5Cend%7Bitemize%7D">Try it in the Virtual Lab &rarr;</a>
+<p>The whole document body is itself an environment, <code>document</code>. That is where this book takes its name: everything happens from <code>\begin</code> to <code>\end</code>.</p>
+<h2 data-number="4.4" id="document-classes"><span class="header-section-number">4.4</span> Document classes</h2>
+<p>The first line, <code>\documentclass</code>, decides the overall type and look of the document.</p>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Class</strong></th>
+<th style="text-align: left;"><strong>Use it for</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>article</code></td>
+<td style="text-align: left;">Papers, assignments, reports without chapters. The most common class.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>report</code></td>
+<td style="text-align: left;">Longer reports and short theses; adds <code>\chapter</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>book</code></td>
+<td style="text-align: left;">Books: chapters, front/back matter, two-sided layout (this book).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>beamer</code></td>
+<td style="text-align: left;">Presentation slides (<a href="ch-12.html">chapter 12</a>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>letter</code></td>
+<td style="text-align: left;">Formal letters.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>memoir</code>, <code>scrartcl</code>, <code>scrbook</code></td>
+<td style="text-align: left;">Highly customisable alternatives to the standard classes.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Journal classes</td>
+<td style="text-align: left;"><code>elsarticle</code> (Elsevier), <code>svjour3</code> (Springer), <code>IEEEtran</code>, <code>revtex4-2</code>…(<a href="ch-13.html">chapter 13</a>).</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Common class options, given in square brackets:</p>
+<ul>
+<li><p>Font size: <code>10pt</code> (default), <code>11pt</code>, <code>12pt</code>.</p></li>
+<li><p>Paper: <code>a4paper</code>, <code>letterpaper</code>.</p></li>
+<li><p>Layout: <code>twocolumn</code>, <code>twoside</code>, <code>landscape</code>.</p></li>
+<li><p><code>titlepage</code> (title on its own page), <code>draft</code> (marks overfull lines; images shown as boxes).</p></li>
+</ul>
+<h2 data-number="4.5" id="packages"><span class="header-section-number">4.5</span> Packages</h2>
+<p><strong>Packages</strong> extend LaTeX. You load them in the preamble with <code>\usepackage{name}</code>, optionally with options: <code>\usepackage[margin=2.5cm]{geometry}</code>. Several can be loaded at once: <code>\usepackage{amsmath,amssymb,graphicx}</code>.</p>
+<p>There are more than 6,000 packages on CTAN (the Comprehensive TeX Archive Network, <a href="https://ctan.org" class="uri">https://ctan.org</a>). You will use a small, stable set again and again:</p>
+<div class="center">
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="roman"><strong><code>Package</code></strong></span></th>
+<th style="text-align: left;"><strong>What it gives you</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>amsmath, amssymb</code></td>
+<td style="text-align: left;">Advanced mathematics and symbols (<a href="ch-06.html">chapter 6</a>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>graphicx</code></td>
+<td style="text-align: left;">Including images (<a href="ch-08.html">chapter 8</a>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>booktabs</code></td>
+<td style="text-align: left;">Professional table rules (<a href="ch-07.html">chapter 7</a>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>geometry</code></td>
+<td style="text-align: left;">Page size and margins (<a href="ch-11.html">chapter 11</a>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>hyperref</code></td>
+<td style="text-align: left;">Clickable links and PDF bookmarks</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>natbib / biblatex</code></td>
+<td style="text-align: left;">Citations and bibliographies (<a href="ch-09.html">chapter 9</a>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>xcolor</code></td>
+<td style="text-align: left;">Colours</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>setspace</code></td>
+<td style="text-align: left;">Line spacing (double spacing for drafts)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>enumitem</code></td>
+<td style="text-align: left;">Customising lists</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>fontspec</code></td>
+<td style="text-align: left;">Fonts under XeLaTeX/LuaLaTeX (<a href="ch-03.html">chapter 3</a>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>tikz, pgfplots</code></td>
+<td style="text-align: left;">Drawing diagrams and plots</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cleveref</code></td>
+<td style="text-align: left;">Smart references: “Figure 3” written automatically</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="box box-note"><div class="box-title">Note</div><div class="box-body">
+<p>Load <strong>hyperref</strong> near the <em>end</em> of the preamble; it redefines many commands. The only common exception is <strong>cleveref</strong>, which must come <em>after</em> <strong>hyperref</strong>.</p>
+</div></div>
+<h2 data-number="4.6" id="special-characters"><span class="header-section-number">4.6</span> Special characters</h2>
+<p>Ten characters have special meanings in LaTeX. To print them, you must <em>escape</em> them:</p>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><strong>Char</strong></th>
+<th style="text-align: left;"><strong>Meaning in LaTeX</strong></th>
+<th style="text-align: left;"><span class="roman"><strong>To print it</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>\</code></td>
+<td style="text-align: left;">starts a command</td>
+<td style="text-align: left;">\textbackslash</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>{ }</code></td>
+<td style="text-align: left;">group / argument</td>
+<td style="text-align: left;">\{  \}</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>%</code></td>
+<td style="text-align: left;">comment</td>
+<td style="text-align: left;">\%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>$</code></td>
+<td style="text-align: left;">math mode</td>
+<td style="text-align: left;">\$</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>&amp;</code></td>
+<td style="text-align: left;">table column separator</td>
+<td style="text-align: left;">\&amp;</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>#</code></td>
+<td style="text-align: left;">macro parameter</td>
+<td style="text-align: left;">\#</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>_</code></td>
+<td style="text-align: left;">subscript (math)</td>
+<td style="text-align: left;">\_</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>^</code></td>
+<td style="text-align: left;">superscript (math)</td>
+<td style="text-align: left;">\^{}</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>~</code></td>
+<td style="text-align: left;">non-breaking space</td>
+<td style="text-align: left;">\textasciitilde</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>Profit rose by 15<span class="tk-cmd">\%</span> to <span class="tk-cmd">\$</span>2.3 million at R<span class="tk-cmd">\&amp;</span>D firm <span class="tk-cmd">\#</span>1 (file: data<span class="tk-cmd">\_</span>2024.csv).</code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/60303e75f926.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=Profit%20rose%20by%2015%5C%25%20to%20%5C%242.3%20million%20at%20R%5C%26D%20firm%20%5C%231%20%28file%3A%20data%5C_2024.csv%29.">Try it in the Virtual Lab &rarr;</a>
+<div class="box box-careful"><div class="box-title">Common pitfall</div><div class="box-body">
+<p>The single most frequent beginner error is an unescaped <code>%</code>, <code>&amp;</code> or <code>_</code> pasted from somewhere else. “<code>Misplaced alignment tab character &amp;</code>” and “<code>Missing $ inserted</code>” almost always mean exactly this.</p>
+</div></div>
+<h2 data-number="4.7" id="comments"><span class="header-section-number">4.7</span> Comments</h2>
+<p>Everything after a <code>%</code> on a line is ignored. Use comments to explain your code, to switch things off temporarily, or to leave notes for co-authors:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">% TODO: update with 2024 HIES figures</span>
+The poverty rate fell to 18.7<span class="tk-cmd">\%</span>.   <span class="tk-com">% source: BBS (2023)</span>
+<span class="tk-com">% \usepackage{setspace}            % switched off for now</span></code></pre></div>
+<p>To comment out many lines at once: <code>Ctrl</code>+<code>/</code> in Overleaf, LetX and VS Code, or <code>Ctrl</code>+<code>T</code> in TeXstudio.</p>
+<h2 data-number="4.8" id="spaces-line-breaks-and-paragraphs"><span class="header-section-number">4.8</span> Spaces, line breaks and paragraphs</h2>
+<p>LaTeX treats your typing loosely, which surprises beginners:</p>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>Many    spaces    count as      one space.
+A single line break
+also counts as a space.
+
+A blank line starts a new paragraph.<span class="tk-cmd">\\</span>
+Two backslashes force a line break without a new paragraph.</code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/b2559ef06f4a.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=Many%20%20%20%20spaces%20%20%20%20count%20as%20%20%20%20%20%20one%20space.%0AA%20single%20line%20break%0Aalso%20counts%20as%20a%20space.%0A%0AA%20blank%20line%20starts%20a%20new%20paragraph.%5C%5C%0ATwo%20backslashes%20force%20a%20line%20break%20without%20a%20new%20paragraph.">Try it in the Virtual Lab &rarr;</a>
+<div class="box box-key"><div class="box-title">Key idea</div><div class="box-body">
+<p>Paragraphs are separated by a <strong>blank line</strong>, not by <code>\\</code>. Use <code>\\</code> only inside tables, addresses or poetry. Using it to separate paragraphs causes “<code>Underfull \hbox</code>” warnings and uneven spacing.</p>
+</div></div>
+<h2 data-number="4.9" id="title-author-and-date"><span class="header-section-number">4.9</span> Title, author and date</h2>
+<p>In the preamble you declare the metadata; in the body <code>\maketitle</code> prints it:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>title-block.tex</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\title</span><span class="tk-brace">{</span>Remittances and Consumption Smoothing<span class="tk-cmd">\\</span>
+       <span class="tk-cmd">\large</span> Evidence from Rural Bangladesh<span class="tk-brace">}</span>
+<span class="tk-cmd">\author</span><span class="tk-brace">{</span>Atikur Rahman<span class="tk-cmd">\thanks</span><span class="tk-brace">{</span>White Globe Initiative. Email: ...<span class="tk-brace">}</span>
+   <span class="tk-cmd">\and</span> Co-Author Name<span class="tk-cmd">\thanks</span><span class="tk-brace">{</span>University of Dhaka.<span class="tk-brace">}</span><span class="tk-brace">}</span>
+<span class="tk-cmd">\date</span><span class="tk-brace">{</span>December 2026<span class="tk-brace">}</span>    <span class="tk-com">% or \date{} for no date, \date{\today}</span></code></pre></div>
+<p><code>\and</code> separates authors; <code>\thanks</code> creates a footnote with affiliation or acknowledgements.</p>
+<h2 data-number="4.10" id="abstract-and-keywords"><span class="header-section-number">4.10</span> Abstract and keywords</h2>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>abstract<span class="tk-brace">}</span>
+Using HIES 2022 data, we show that remittance-receiving households ...
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>abstract<span class="tk-brace">}</span>
+<span class="tk-cmd">\noindent</span><span class="tk-cmd">\textbf</span><span class="tk-brace">{</span>Keywords:<span class="tk-brace">}</span> remittances; consumption; Bangladesh<span class="tk-cmd">\\</span>
+<span class="tk-cmd">\noindent</span><span class="tk-cmd">\textbf</span><span class="tk-brace">{</span>JEL codes:<span class="tk-brace">}</span> F24, D12, O15</code></pre></div>
+<div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
+<ul>
+<li><p>A document = <strong>preamble</strong> (class, packages, settings) + <strong>body</strong> (between <code>\begin{document}</code> and <code>\end{document}</code>).</p></li>
+<li><p>Commands start with <code>\</code>; mandatory arguments in <code>{}</code>, optional in <code>[]</code>.</p></li>
+<li><p>Environments run from <code>\begin{x}</code> to <code>\end{x}</code> and must be matched.</p></li>
+<li><p>Escape the ten special characters; <code>%</code> starts a comment.</p></li>
+<li><p>A blank line makes a new paragraph.</p></li>
+</ul>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Try it yourself</div><div class="box-body">
+<p>Type <code>first-paper.tex</code> by hand (do not copy-paste). Compile it. Then: (1) change the class option to <code>11pt</code> and the class to <code>report</code>; (2) add yourself and a friend as authors with <code>\and</code> and <code>\thanks</code>; (3) add a sentence containing 25%, $100 and R&amp;D; (4) deliberately delete the backslash before <code>%</code> and read the result. What happened to the rest of the line?</p>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-03.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">The Engines: pdfLaTeX, XeLaTeX and LuaLaTeX</span></a><a class="pn next" href="ch-05.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Formatting Text</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-complete-latex-guide.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+\chapter{Missing Values}\label{ch:missing}
+
+\begin{goalbox}
+Missing values get their own step, because in survey data they are everywhere, and handling them badly is the most common way a wrong number ends up in a report. About 30 minutes.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{missing value} — an empty cell. Stata shows it as a dot (.).
+\item \code{mvencode} — replaces missing values with a number you choose.
+\item \textbf{structural missing} — empty because the question did not apply to this person or household.
+\item \textbf{non-response} — empty because the question applied but was not answered.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{What a dot does to arithmetic}
+
+A missing value spreads. Any sum that includes a missing value is itself missing.
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y@{}}
+\toprule
+\leavevmode\tablehead{You write} & \leavevmode\tablehead{If any input is missing, you get}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{You write} & \leavevmode\tablehead{If any input is missing, you get}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{generate\ total\ =\ a\ +\ b\ +\ c} & \leavevmode a missing total\\
+\leavevmode \code{summarize\ a} & \leavevmode the mean of the non-missing rows only\\
+\leavevmode \code{count\ if\ a\ \textgreater{}\ 5} & \leavevmode the high rows \textbf{and} the missing rows\\
+\end{xltabular}
+\endgroup
+
+The first line is the dangerous one. Suppose you build household income as \code{wage\ +\ farm\ +\ business\ +\ transfers}. A household with wages but no farm was never asked the farm questions, so its farm income is missing. Then its total income is missing too, and the household quietly disappears from your results.
+
+\needspace{7\baselineskip}\section{Two very different kinds of missing}
+
+Before you fix a missing value, ask \textbf{why} it is missing.
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l Y Y Y@{}}
+\toprule
+\leavevmode\tablehead{Kind} & \leavevmode\tablehead{Example} & \leavevmode\tablehead{The true value is} & \leavevmode\tablehead{Fill it with zero?}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Kind} & \leavevmode\tablehead{Example} & \leavevmode\tablehead{The true value is} & \leavevmode\tablehead{Fill it with zero?}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Structural & \leavevmode A household with no cattle was never asked what its cattle sold for. & \leavevmode zero & \leavevmode \textbf{Yes}\\
+\leavevmode Non-response & \leavevmode A salaried worker refused to say his salary. & \leavevmode unknown, and not zero & \leavevmode \textbf{No}\\
+\end{xltabular}
+\endgroup
+
+Stata cannot tell these apart. Only the questionnaire can, by showing you which questions were skipped for whom. That is why Chapters \ref{ch:questionnaire} to \ref{ch:bridge} teach you to read the questionnaire before any real code is written.
+
+\begin{plainbox}
+Empty because there was nothing to report: zero is correct. Empty because nobody answered: zero is a lie.
+\end{plainbox}
+
+In the HIES income and consumption sections, almost all missing values are structural. The questionnaire sends people past questions that do not apply to them, and a household that did not buy an item simply has no row for it. So both projects fill missing values with zero. That is a choice, and a defensible one, and each time it is made the code says so in a comment.
+
+\needspace{7\baselineskip}\section{Where are the gaps? \code{misstable}}
+
+Before you fix anything, find out which variables have missing values and how many.
+
+\needspace{3\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+misstable summarize
+\end{lstlisting}
+
+\needspace{9\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. misstable summarize
+                                                               Obs<.
+                                                +------------------------------
+               |                                | Unique
+      Variable |     Obs=.     Obs>.     Obs<.  | values        Min         Max
+  -------------+--------------------------------+------------------------------
+         rep78 |         5                  69  |      5          1           5
+  -----------------------------------------------------------------------------
+\end{lstlisting}
+
+\code{misstable\ summarize} lists only the variables that have at least one missing value. In the cars data that is just \code{rep78}, with 5. In a survey file with a few hundred variables, that one command replaces an hour of scrolling.
+
+\needspace{7\baselineskip}\section{Different kinds of dot: extended missing values}
+
+Stata has not one missing value but 27: the plain dot \code{.}, and \code{.a}, \code{.b}, … up to \code{.z}. They all count as missing (so \code{missing(x)} is true for all of them), but you can use the letters to remember \textbf{why} a value is missing. A common habit, which Chapter \ref{ch:clean} follows, is:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l Y@{}}
+\toprule
+\leavevmode\tablehead{Code} & \leavevmode\tablehead{Meaning}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Code} & \leavevmode\tablehead{Meaning}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{.} & \leavevmode not asked: the question did not apply (structural)\\
+\leavevmode \code{.d} & \leavevmode the person did not know\\
+\leavevmode \code{.r} & \leavevmode the person refused to answer\\
+\end{xltabular}
+\endgroup
+
+All of them are larger than any real number, and larger than the plain dot: \code{.\ \textless{}\ .a\ \textless{}\ .b\ \textless{}\ …\ \textless{}\ .z}. So the trap from Chapter \ref{ch:if} still applies: protect every \code{\textgreater{}} with \code{!missing()}.
+
+\needspace{7\baselineskip}\section{\code{mvencode}: fill missing values with zero}
+
+\needspace{6\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+summarize rep78
+generate rep_filled = rep78
+mvencode rep_filled, mv(0) override
+tabulate rep_filled
+\end{lstlisting}
+
+\shot{r08_missing}{98.1mm}{\code{summarize} uses only the 69 non-missing values. After copying the variable, \code{mvencode} replaces the five missing values with 0.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{summarize}\ rep78 & \leavevmode Obs is 69, not 74. Five values are missing.\\[2pt]
+\leavevmode \kw{generate}\ rep\_\allowbreak{}filled\ =\ rep78 & \leavevmode Makes a copy of \code{rep78}. We never change raw data directly: if the fill turns out to be wrong, the untouched original is still there. Stata’s message \code{(5\ missing\ values\ generated)} tells you the copy has the same five gaps.\\[2pt]
+\leavevmode \kw{mvencode}\ rep\_\allowbreak{}filled & \leavevmode Replace missing values in this variable. You can list many variables at once; the income project fills eleven crop variables in one line.\\[2pt]
+\leavevmode ,\allowbreak{}\ mv(0) & \leavevmode The value to put in: zero. Always zero in this book.\\[2pt]
+\leavevmode override & \leavevmode \code{mvencode} is careful. If the variable \textbf{already contains} the value you ask for (a real 0), it refuses, prints \code{already\ 0\ in\ …\ observations} and \code{no\ action\ taken}, because afterwards you could no longer tell a real zero from a filled-in one. In HIES many money variables already contain real zeros, so the projects add \code{override} to say: we know, fill the gaps anyway. (Here \code{rep78} has no zeros, so it would also work without \code{override}.)\\[2pt]
+\leavevmode \kw{tabulate}\ rep\_\allowbreak{}filled & \leavevmode Now the five cars have a 0 and the total is 74.\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+\textbf{Zero is a claim, not a cleaning trick.} Every time you write \code{mvencode\ …,\allowbreak{}\ mv(0)} you are saying “these households truly had none of this”. Write a comment above the line saying why you believe it. The projects in this book always do.
+\end{carefulbox}
+
+\begin{turnbox}
+\begin{enumerate}
+\item How many cars have a missing \code{rep78} \textbf{and} are foreign?
+\item Compare \code{summarize\ rep78} with \code{summarize\ rep\_\allowbreak{}filled}. Why did the mean go down? For a repair rating, is 0 a good description of a car with no record?
+\item Make a copy (\code{generate\ rep\_\allowbreak{}copy\ =\ rep78}) and run \code{mvencode\ rep\_\allowbreak{}copy,\allowbreak{}\ mv(0)} \textbf{without} \code{override}. Does it work? Then make a second copy, \code{generate\ rep\_\allowbreak{}copy2\ =\ rep78}, put a real zero into it with \code{replace\ rep\_\allowbreak{}copy2\ =\ 0\ in\ 1}, and run \code{mvencode\ rep\_\allowbreak{}copy2,\allowbreak{}\ mv(0)} without \code{override}. What does Stata say now?
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can explain what a missing value does to \code{a\ +\ b\ +\ c}.
+\item You can tell a structural missing from a non-response in your own words.
+\item You can fill missing values with zero and say why you were allowed to.
+\end{itemize}
+\end{checkbox}
+

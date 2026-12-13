@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Income Meets Consumption — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-34">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 34</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 34</div><h1>Income Meets Consumption</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p>Join the finished income file and the finished consumption file, household by household, and ask a new question: do households spend more or less than they earn? This short program uses nearly everything you have learned: <code>use</code> with a variable list, <code>merge</code>, <code>assert</code>, <code>generate</code>, labels, <code>svy</code>, <code>collapse</code>, <code>list</code> and a graph. About one hour.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><code>assert</code> — checks that a statement is true for every row, and stops the program with an error if it is not.</p></li>
+<li><p><strong>saving</strong> (in this chapter) — income minus consumption. A household with negative saving spends more than it earns.</p></li>
+<li><p><strong>dissaver</strong> — a household whose consumption is larger than its income.</p></li>
+</ul>
+</div></div>
+<h2 data-number="34.1" id="the-program"><span class="header-section-number">34.1</span> The program</h2>
+<p>This is the whole program. It is short enough to see in one screen.</p>
+<figure class="wgi-figure is-image" id="fig-fig-u09_editor_cap"><div class="fig-static"><img src="fig/u09_editor_cap.png" alt="The joint program, HIES2022_SAVING.do, in the Do-file Editor." loading="lazy"></div><figcaption><span class="fig-num">Figure 34.1.</span> The joint program, <code>HIES2022_SAVING.do</code>, in the Do-file Editor.</figcaption></figure>
+<p>It lives in its own folder, <code>STATA/Capstone</code> inside your main folder, and reads the finished files of the two projects, so run both projects first.</p>
+<h2 data-number="34.2" id="open-the-income-file-and-bring-in-consumption"><span class="header-section-number">34.2</span> Open the income file and bring in consumption</h2>
+<p><strong>HIES2022_SAVING.DO, LINES 1–30</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*==============================================================================*</span>
+<span class="tk-com">*      HIES 2022  —  INCOME MEETS CONSUMPTION                                  *</span>
+<span class="tk-com">*      saving = household income - household consumption                       *</span>
+<span class="tk-com">*      needs the finished files from the income and consumption projects       *</span>
+<span class="tk-com">*==============================================================================*</span>
+
+<span class="tk-kw">clear</span> all
+<span class="tk-kw">set</span> more off
+<span class="tk-kw">set</span> varabbrev off
+
+<span class="tk-com">*--- change the directory: the ONE line to edit is the cd line -------------</span>
+<span class="tk-kw">cd</span> <span class="tk-str">"C:/MyResearch"</span>
+<span class="tk-kw">global</span> income <span class="tk-str">"STATA/Income/output"</span>
+<span class="tk-kw">global</span> cons   <span class="tk-str">"STATA/Consumption/output"</span>
+<span class="tk-kw">global</span> out    <span class="tk-str">"STATA/Capstone/output"</span>
+<span class="tk-kw">capture</span> mkdir <span class="tk-str">"$out"</span>
+
+<span class="tk-kw">capture</span> <span class="tk-kw">log</span> close _all
+<span class="tk-kw">log</span> <span class="tk-kw">using</span> <span class="tk-str">"$out/hies2022_saving.log"</span>, <span class="tk-kw">replace</span> text
+
+<span class="tk-com">*--- 1. start from the income file, keeping only what we need ----------------</span>
+<span class="tk-kw">use</span> PSU HHID MEMBER urbrural stratum16 hh_wgt pop_wgt hh_income_annual <span class="tk-com">///</span>
+    <span class="tk-kw">using</span> <span class="tk-str">"$income/hies2022_household_income_simple.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">di</span> as text <span class="tk-str">"   households in the income file : "</span> _N
+
+<span class="tk-com">*--- 2. bring in consumption from the other project --------------------------</span>
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$cons/hies2022_household_consumption_simple.dta"</span>, <span class="tk-com">///</span>
+      <span class="tk-kw">keepusing</span>(hh_consumption_annual food_consumption_annual cons_quintile)
+<span class="tk-kw">assert</span> _merge == 3
+<span class="tk-kw">drop</span> _merge</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-s01_merge"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/s01_merge.png" alt="All 14,395 households are found in both files, so assert _merge == 3 passes silently." loading="lazy"></div><figcaption><span class="fig-num">Figure 34.2.</span> All 14,395 households are found in both files, so <code>assert _merge == 3</code> passes silently.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>cd</code></strong><code> "C:/MyResearch"</code><strong><code>global</code></strong><code> income "STATA/Income/output"</code><strong><code>global</code></strong><code> cons "STATA/Consumption/output"</code><strong><code>global</code></strong><code> out "STATA/Capstone/output"</code></td>
+<td style="text-align: left;">The same <code>cd</code> line as always, the only line to change. This program reads from <strong>two</strong> other projects, so it has a global for each project’s output folder, and one for its own output.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>use</code></strong><code> PSU HHID … hh_income_annual </code><strong><code>using</code></strong><code> "$income/…", </code><strong><code>clear</code></strong></td>
+<td style="text-align: left;">A new way to use <code>use</code>: a list of variables, then <code>using</code> and the file name. Only those variables are opened. The income file has more than 50 variables, and we need eight.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>merge</code></strong><code> 1:1 PSU HHID </code><strong><code>using</code></strong><code> "$cons/…", keepusing(hh_consumption_annual food_consumption_annual cons_quintile)</code></td>
+<td style="text-align: left;">Brings in three variables from the consumption file. Both files were built on the same roster, so we expect every household to match.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>assert</code></strong><code> _merge == 3</code></td>
+<td style="text-align: left;">We expect every household to match, and <code>assert</code> makes Stata hold us to it. If even one household failed to match, the program would stop here with an error. It passes silently. Most checks in this book print a number and trust you to read it; <code>assert</code> is stricter, because it will not let the program carry on with a wrong number.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>drop</code></strong><code> _merge</code></td>
+<td style="text-align: left;">No longer needed.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="34.3" id="saving-for-every-household-and-the-national-picture"><span class="header-section-number">34.3</span> Saving for every household, and the national picture</h2>
+<p><strong>HIES2022_SAVING.DO, LINES 32–48</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*--- 3. saving for every household -------------------------------------------</span>
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> saving_annual  = hh_income_annual - hh_consumption_annual
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> income_monthly = hh_income_annual      / 12
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> cons_monthly   = hh_consumption_annual / 12
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> saving_monthly = saving_annual         / 12
+<span class="tk-kw">gen</span> <span class="tk-kw">byte</span>   dissaver       = saving_annual &lt; 0
+
+<span class="tk-kw">label</span> var income_monthly <span class="tk-str">"Income per month (Tk)"</span>
+<span class="tk-kw">label</span> var cons_monthly   <span class="tk-str">"Consumption per month (Tk)"</span>
+<span class="tk-kw">label</span> var saving_monthly <span class="tk-str">"Saving per month (Tk)"</span>
+<span class="tk-kw">label</span> var dissaver       <span class="tk-str">"Spends more than it earns (1 = yes)"</span>
+<span class="tk-kw">label</span> define q5 1 <span class="tk-str">"Poorest 20%"</span> 2 <span class="tk-str">"Second"</span> 3 <span class="tk-str">"Middle"</span> 4 <span class="tk-str">"Fourth"</span> 5 <span class="tk-str">"Richest 20%"</span>
+<span class="tk-kw">label</span> values cons_quintile q5
+
+<span class="tk-com">*--- 4. the national picture -------------------------------------------------</span>
+<span class="tk-kw">svyset</span> PSU [pweight=hh_wgt], strata(stratum16) singleunit(centered)
+<span class="tk-kw">svy</span>: <span class="tk-kw">mean</span> income_monthly cons_monthly saving_monthly dissaver</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-s02b_svy"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/s02b_svy.png" alt="On average, households report spending Tk 766 a month more than they earn, but the confidence interval includes zero. Two in three households report spending more than they earn." loading="lazy"></div><figcaption><span class="fig-num">Figure 34.3.</span> On average, households report spending Tk 766 a month more than they earn, but the confidence interval includes zero. Two in three households report spending more than they earn.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double saving_annual = hh_income_annual - hh_consumption_annual</code></td>
+<td style="text-align: left;">Income minus consumption.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double income_monthly = hh_income_annual / 12 (and the next two lines)</code></td>
+<td style="text-align: left;">Monthly versions, easier to read.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> byte dissaver = saving_annual &lt; 0</code></td>
+<td style="text-align: left;">1 if the household spends more than it earns.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>label</code></strong><code> </code><strong><code>var</code></strong><code> …</code><strong><code>label</code></strong><code> </code><strong><code>define</code></strong><code> q5 …</code><strong><code>label</code></strong><code> </code><strong><code>values</code></strong><code> cons_quintile q5</code></td>
+<td style="text-align: left;">Readable labels. The quintiles get names: “Poorest 20%” to “Richest 20%”.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>svy</code></strong><code>: </code><strong><code>mean</code></strong><code> income_monthly cons_monthly saving_monthly dissaver</code></td>
+<td style="text-align: left;">Weighted means. The mean of a 0/1 variable is a share: 0.673 means <strong>67.3%</strong> of households report spending more than they earn.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="34.4" id="by-consumption-group"><span class="header-section-number">34.4</span> By consumption group</h2>
+<p><strong>HIES2022_SAVING.DO, LINES 50–59</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*--- 5. by consumption quintile ----------------------------------------------</span>
+<span class="tk-kw">preserve</span>
+    <span class="tk-kw">collapse</span> (<span class="tk-kw">mean</span>) income_monthly cons_monthly saving_monthly dissaver <span class="tk-com">///</span>
+             [pw=hh_wgt], <span class="tk-kw">by</span>(cons_quintile)
+    <span class="tk-kw">replace</span> dissaver = 100 * dissaver
+    <span class="tk-kw">format</span> income_monthly cons_monthly saving_monthly %9.0fc
+    <span class="tk-kw">format</span> dissaver %5.1f
+    <span class="tk-kw">list</span>, clean noobs
+    <span class="tk-kw">export</span> <span class="tk-kw">delimited</span> <span class="tk-kw">using</span> <span class="tk-str">"$out/saving_by_quintile.csv"</span>, <span class="tk-kw">replace</span>
+<span class="tk-kw">restore</span></code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-s03_quint"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/s03_quint.png" alt="Income, consumption and saving by consumption quintile. The two poorest fifths report more income than consumption; the three richest fifths report less." loading="lazy"></div><figcaption><span class="fig-num">Figure 34.4.</span> Income, consumption and saving by consumption quintile. The two poorest fifths report more income than consumption; the three richest fifths report less.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Group</strong></th>
+<th style="text-align: right;"><strong>Income per month</strong></th>
+<th style="text-align: right;"><strong>Consumption per month</strong></th>
+<th style="text-align: right;"><strong>Saving per month</strong></th>
+<th style="text-align: left;"><strong>Share spending more than they earn</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Poorest 20%</td>
+<td style="text-align: right;">15,964</td>
+<td style="text-align: right;">13,885</td>
+<td style="text-align: right;">2,080</td>
+<td style="text-align: left;">57.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Second</td>
+<td style="text-align: right;">20,158</td>
+<td style="text-align: right;">19,863</td>
+<td style="text-align: right;">295</td>
+<td style="text-align: left;">66.6%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Middle</td>
+<td style="text-align: right;">21,732</td>
+<td style="text-align: right;">24,411</td>
+<td style="text-align: right;">−2,679</td>
+<td style="text-align: left;">69.4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fourth</td>
+<td style="text-align: right;">29,772</td>
+<td style="text-align: right;">31,744</td>
+<td style="text-align: right;">−1,972</td>
+<td style="text-align: left;">71.0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Richest 20%</td>
+<td style="text-align: right;">55,987</td>
+<td style="text-align: right;">57,021</td>
+<td style="text-align: right;">−1,035</td>
+<td style="text-align: left;">69.7%</td>
+</tr>
+</tbody>
+</table></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>collapse</code></strong><code> (</code><strong><code>mean</code></strong><code>) … [pw=hh_wgt], </code><strong><code>by</code></strong><code>(cons_quintile)</code></td>
+<td style="text-align: left;">One row per quintile: weighted means (<a href="ch-11.html">Chapter 11</a>). This is inside <code>preserve</code> and <code>restore</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>replace</code></strong><code> dissaver = 100 * dissaver</code></td>
+<td style="text-align: left;">Turns the share into a percentage.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>format</code></strong><code> income_monthly … %9.0fc</code></td>
+<td style="text-align: left;">Tells <code>list</code> to show whole numbers with commas.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>list</code></strong><code>, clean noobs</code></td>
+<td style="text-align: left;">Prints the five rows. <code>clean</code> removes the box lines, <code>noobs</code> removes the row numbers.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>export</code></strong><code> </code><strong><code>delimited</code></strong><code> …</code></td>
+<td style="text-align: left;">Saves the table for Excel.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="34.5" id="the-graph"><span class="header-section-number">34.5</span> The graph</h2>
+<p><strong>HIES2022_SAVING.DO, LINES 61–68</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*--- 6. a picture of the same table ------------------------------------------</span>
+<span class="tk-kw">graph</span> <span class="tk-kw">bar</span> (<span class="tk-kw">mean</span>) income_monthly cons_monthly [pw=hh_wgt],        <span class="tk-com">///</span>
+      over(cons_quintile)                                        <span class="tk-com">///</span>
+      legend(<span class="tk-kw">order</span>(1 <span class="tk-str">"Income"</span> 2 <span class="tk-str">"Consumption"</span>))                  <span class="tk-com">///</span>
+      ytitle(<span class="tk-str">"Taka per month"</span>)                                   <span class="tk-com">///</span>
+      title(<span class="tk-str">"Income and consumption by consumption quintile"</span>)    <span class="tk-com">///</span>
+      note(<span class="tk-str">"Source: HIES 2022, weighted by household weight"</span>)
+<span class="tk-kw">graph</span> <span class="tk-kw">export</span> <span class="tk-str">"$out/saving_by_quintile.png"</span>, <span class="tk-kw">replace</span> width(1600)</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-g_saving_by_quintile"><div class="fig-static"><img src="fig/g_saving_by_quintile.png" alt="The graph saved by graph export: income (navy) and consumption (maroon) for each consumption quintile." loading="lazy"></div><figcaption><span class="fig-num">Figure 34.5.</span> The graph saved by <code>graph export</code>: income (navy) and consumption (maroon) for each consumption quintile.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>graph</code></strong><code> </code><strong><code>bar</code></strong><code> (</code><strong><code>mean</code></strong><code>) income_monthly cons_monthly [pw=hh_wgt]</code></td>
+<td style="text-align: left;">Two bars per group: mean income and mean consumption, weighted.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>over</code></strong><code>(cons_quintile)</code></td>
+<td style="text-align: left;">One pair of bars for each quintile, labelled with the words from <code>label define q5</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> legend(</code><strong><code>order</code></strong><code>(1 "Income" 2 "Consumption"))</code></td>
+<td style="text-align: left;">Short names in the legend instead of the long variable labels.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> ytitle(…) title(…) </code><strong><code>note</code></strong><code>(…)</code></td>
+<td style="text-align: left;">The axis title with its unit, a title, and a source note. Every graph you publish should have all three.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>graph</code></strong><code> </code><strong><code>export</code></strong><code> … width(1600)</code></td>
+<td style="text-align: left;">Saves the picture for your report (<a href="ch-16.html">Chapter 16</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="34.6" id="what-does-it-mean"><span class="header-section-number">34.6</span> What does it mean?</h2>
+<p>It would be wrong to conclude that two-thirds of Bangladeshi households live beyond their means. Three things are going on, and a careful analyst mentions all three:</p>
+<ol>
+<li><p><strong>Income is harder to measure than consumption.</strong> People forget irregular earnings, and some do not wish to report them. Farm and business income swing from year to year. In almost every household survey in the world, measured income is lower than measured consumption for many households. That is one reason poverty is measured with consumption, not income.</p></li>
+<li><p><strong>The two measures are not built the same way.</strong> Consumption includes imputed rent (about Tk 26,000 a year for the average household, together with actual rent); our income measure does not. Adding imputed rent to income would more than close the gap on average (try it below).</p></li>
+<li><p><strong>Ranking by consumption bends the picture.</strong> A household that happened to spend little in the survey fortnight lands in the poorest fifth, even if its income is normal, so the poorest group seems to save. Ranking by income would bend it the other way.</p></li>
+</ol>
+<div class="box box-intuition"><div class="box-title">In plain words</div><div class="box-body">
+<p>To report a result well, you need the number and also what you know about how it was made. Here the honest conclusion is: “Measured consumption is slightly higher than measured income on average, and the difference is within the margin of error. The gap is larger in the middle groups and is partly caused by how each measure is built.”</p>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Your turn</div><div class="box-body">
+<ol>
+<li><p>Imputed rent is in the consumption file as <code>rent_imputed</code> (yearly). Merge it into the saving data with <code>keepusing(rent_imputed)</code>, add it to income, and calculate the new weighted national mean income per month. How close is it now to the BBS figure of Tk 32,422?</p></li>
+<li><p>Rank households by <strong>income</strong> per person instead (<code>income_quintile</code> from the income file) and repeat the table. What happens to the poorest group’s saving?</p></li>
+<li><p>Add a third bar to the graph for saving. What does a negative bar look like?</p></li>
+</ol>
+</div></div>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p>You can join two finished projects with <code>merge</code> and check the match with <code>assert</code>.</p></li>
+<li><p>You can explain what the graph shows.</p></li>
+<li><p>You can give three reasons why measured consumption can be higher than measured income.</p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-33.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Consumption: the Total, the Checks and the Results</span></a><a class="pn next" href="ch-35.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Reporting What You Found</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

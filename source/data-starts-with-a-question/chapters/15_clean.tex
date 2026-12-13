@@ -1,0 +1,924 @@
+\chapter{Cleaning a Messy Survey File}\label{ch:clean}
+
+\begin{goalbox}
+Nobody has ever been handed a clean raw file. In this chapter a small survey arrives in two messy files, typed in by two different teams. You will read its questionnaire, import both files, fix the text and number problems, stack them, remove a duplicate, label everything, deal with “refused” and “don’t know” codes, apply the skip pattern, find two typing errors, and save one clean file. At every step the questionnaire tells you what to do. This is a rehearsal, in miniature, of everything the HIES projects do. About 90 minutes.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{data cleaning} — finding and fixing problems in raw data \textbf{before} you analyse it, and writing down every change.
+\item \code{import\ delimited} — reads a text file where the values are separated by commas (a CSV file).
+\item \textbf{string variable} — a variable that holds text. A number stored as text cannot be added up.
+\item \code{destring} — turns text that looks like numbers into real numbers.
+\item \code{duplicates} — finds and removes rows that appear more than once.
+\item \textbf{special code} — a number such as −99 that the questionnaire uses to mean “refused” or “don’t know”. It is not a real value.
+\item \code{mvdecode} — turns special codes into missing values.
+\item \textbf{skip pattern} — an instruction on the questionnaire that sends the interviewer past questions that do not apply.
+\item \code{assert} — checks that a statement is true for every row, and stops with an error if it is not.
+\item \textbf{outlier} — a value very far from the rest. It may be true, or it may be a typing error.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{The questionnaire comes first}
+
+A small NGO ran a quick survey of 30 households. (It is invented for practice; the households are not real.) Here is the whole questionnaire. Read it carefully before you look at any data: every decision in this chapter comes from it.
+
+\begin{formbox}[Mini Household Survey: the questionnaire]
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\multicolumn{2}{@{}l}{\textbf{Section 1. The household}}\\[1pt]
+Q1 & Household ID \dotfill\ \textbar\_\_\_\textbar\\
+Q2 & Area \hfill 1 Rural \quad 2 Urban\\
+Q3 & How many people usually live and eat together in this household? \dotfill\ \_\_\ persons\\
+Q4 & Sex of the household head \hfill 1 Male \quad 2 Female\\
+Q5 & Age of the household head, in completed years \dotfill\ \_\_\ years\\[4pt]
+\multicolumn{2}{@{}l}{\textbf{Section 2. Earnings}}\\[1pt]
+Q6 & In the last 3 months, did any member of this household work for a wage or salary?\newline
+     \mbox{}\hfill 1 Yes \quad 2 No \textbf{\guillemotright\ go to Q8}\\
+Q7 & How much did the household’s members earn from that work in each of the last three months? (TAKA)\newline
+     a.\ month 1 \_\_\_\_\_\_ \quad b.\ month 2 \_\_\_\_\_\_ \quad c.\ month 3 \_\_\_\_\_\_\newline
+     \textsc{write $-99$ if the respondent refuses}\\[4pt]
+\multicolumn{2}{@{}l}{\textbf{Section 3. Food and assets}}\\[1pt]
+Q8 & In the last 7 days, how much did this household spend on food, including food bought, grown or received? (TAKA) \dotfill\ \_\_\_\_\_\_\newline
+     \textsc{write $-98$ if the respondent does not know}\\
+Q9 & Does the household own a mobile phone? \hfill 1 Yes \quad 2 No\\
+\end{tabularx}
+\end{formbox}
+
+Before touching Stata, ask the six questions of Chapter \ref{ch:questionnaire} about each item. You do not need to wait for that chapter to see the important points:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\leavevmode\tablehead{Question} & \leavevmode\tablehead{What the questionnaire tells us} & \leavevmode\tablehead{What it means for the data}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Question} & \leavevmode\tablehead{What the questionnaire tells us} & \leavevmode\tablehead{What it means for the data}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Q2, Q4, Q6, Q9 & \leavevmode Answers are \textbf{codes} (1, 2) & \leavevmode Attach value labels, so tables show words\\
+\leavevmode Q6 & \leavevmode “2 No \textbf{» go to Q8}” & \leavevmode For households that answered No, Q7 was \textbf{skipped}. Their empty Q7 means \textbf{zero earnings}, not “unknown”\\
+\leavevmode Q7 & \leavevmode Asked \textbf{per month}, for three months; −99 means \textbf{refused} & \leavevmode −99 is not money. It must become a missing value, and a different kind of missing from the skipped ones\\
+\leavevmode Q8 & \leavevmode Asked for \textbf{7 days}; −98 means \textbf{don’t know} & \leavevmode −98 must become missing. To get a monthly figure, divide by 7 and multiply by 30\\
+\leavevmode Q3, Q5 & \leavevmode Counts and ages & \leavevmode Check that the values are possible: an age of 999 is not\\
+\end{xltabular}
+\endgroup
+
+\begin{plainbox}
+A cleaning plan is written from the questionnaire, before you open the data. Then you open the data to see whether it keeps the questionnaire’s promises. Where it does not, you fix it, and you write down why.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{Import the first file}
+
+The data came from two data-entry teams, as two CSV files: \code{minisurvey\_\allowbreak{}team1.csv} and \code{minisurvey\_\allowbreak{}team2.csv}. They are in your \code{Practice} folder (Chapter \ref{ch:dofiles}). A CSV file is plain text with commas between the values; you can open it in Notepad to see.
+
+\needspace{6\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+cd "C:/MyResearch"
+import delimited using "Practice/minisurvey_team1.csv", clear
+describe
+list hhid area hhsize paid_work earn_m1 earn_m2 food7 in 1/8
+save "Practice/team1.dta", replace
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. import delimited using "Practice/minisurvey_team1.csv", clear
+(11 vars, 16 obs)
+
+. describe
+
+Contains data
+  obs:            16                          
+ vars:            11                          
+-------------------------------------------------------------------------------
+              storage   display    value
+variable name   type    format     label      variable label
+-------------------------------------------------------------------------------
+hhid            int     %8.0g                 
+area            byte    %8.0g                 
+hhsize          byte    %8.0g                 
+head_sex        byte    %8.0g                 
+head_age        byte    %8.0g                 
+paid_work       byte    %8.0g                 
+earn_m1         long    %12.0g                
+earn_m2         int     %8.0g                 
+earn_m3         int     %8.0g                 
+food7           int     %8.0g                 
+phone           byte    %8.0g                 
+-------------------------------------------------------------------------------
+Sorted by: 
+     Note: Dataset has changed since last saved.
+
+. list hhid area hhsize paid_work earn_m1 earn_m2 food7 in 1/8
+
+     +-------------------------------------------------------------+
+     | hhid   area   hhsize   paid_w~k   earn_m1   earn_m2   food7 |
+     |-------------------------------------------------------------|
+  1. |  101      1        5          1     10500     11500    3420 |
+  2. |  102      2        7          2         .         .    4350 |
+  3. |  103      1        8          2         .         .    4660 |
+  4. |  104      2        5          1     19500     18000    3380 |
+  5. |  105      1        3          1     13500     13500    2540 |
+     |-------------------------------------------------------------|
+  6. |  106      1        5          1     40500       -99    2970 |
+  7. |  107      2        6          1     22500     22000    3830 |
+  8. |  107      2        6          1     22500     22000    3830 |
+     +-------------------------------------------------------------+
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{import}\ \kw{delimited}\ \kw{using}\ \st{\textquotedbl{}…csv\textquotedbl{}},\allowbreak{}\ \kw{clear} & \leavevmode Reads a text file with commas between the values. The first line of the file gives the variable names. Stata reports \code{(11\ vars,\allowbreak{}\ 16\ obs)}. The survey had 30 households, so we expect roughly half in each file. 16 is already a little suspicious.\\[2pt]
+\leavevmode \kw{describe} & \leavevmode All eleven variables are numbers (\code{byte}, \code{int}, \code{long}), which is good. But there are no labels at all: a raw file never has them.\\[2pt]
+\leavevmode \kw{list}\ …\ \kw{in}\ 1/\allowbreak{}8 & \leavevmode Look at the first rows with your own eyes. Three things jump out: row 6 has \code{-\allowbreak{}99} in \code{earn\_\allowbreak{}m2}; household 107 appears \textbf{twice}; and households 102 and 103, which answered No to Q6, have dots for earnings.\\[2pt]
+\leavevmode \kw{save}\ \st{\textquotedbl{}Practice/\allowbreak{}team1.dta\textquotedbl{}},\allowbreak{}\ \kw{replace} & \leavevmode Save it in Stata format, ready to be joined with the other file.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{Import the second file, and meet its problems}
+
+\needspace{5\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+import delimited using "Practice/minisurvey_team2.csv", clear
+describe area earn_m1 earn_m2 earn_m3
+tabulate area
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. import delimited using "Practice/minisurvey_team2.csv", clear
+(11 vars, 15 obs)
+
+. describe area earn_m1 earn_m2 earn_m3
+
+              storage   display    value
+variable name   type    format     label      variable label
+-------------------------------------------------------------------------------
+area            str6    %9s                   
+earn_m1         str6    %9s                   
+earn_m2         str6    %9s                   
+earn_m3         str6    %9s                   
+
+. tabulate area
+
+       area |      Freq.     Percent        Cum.
+------------+-----------------------------------
+      Rural |          2       13.33       13.33
+      RURAL |          2       13.33       26.67
+      Rural |          2       13.33       40.00
+      URBAN |          1        6.67       46.67
+      Urban |          2       13.33       60.00
+      rural |          4       26.67       86.67
+     urban  |          2       13.33      100.00
+------------+-----------------------------------
+      Total |         15      100.00
+\end{lstlisting}
+
+The second team did two things differently. They typed the area as \textbf{words} instead of codes, and not even consistently: \code{Rural}, \code{rural}, \code{RURAL}, \code{\ Rural} (with a space in front), \code{Urban}, \code{urban\ } (with a space after) and \code{URBAN}. Stata treats every spelling as a different value, so the table has seven rows for two areas. And they typed the earnings with commas, like \code{\textquotedbl{}13,\allowbreak{}500\textquotedbl{}}, so Stata read them as text (\code{str6}). Text cannot be added up.
+
+Fix both, following the questionnaire’s own codes (1 = Rural, 2 = Urban):
+
+\needspace{10\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+replace area = lower(strtrim(area))
+tabulate area
+generate byte area_code = 1 if area == "rural"
+replace area_code = 2 if area == "urban"
+assert !missing(area_code)
+drop area
+rename area_code area
+destring earn_m1 earn_m2 earn_m3, replace ignore(",")
+describe area earn_m1 earn_m2 earn_m3
+save "Practice/team2.dta", replace
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. replace area = lower(strtrim(area))
+(11 real changes made)
+
+. tabulate area
+
+       area |      Freq.     Percent        Cum.
+------------+-----------------------------------
+      rural |         10       66.67       66.67
+      urban |          5       33.33      100.00
+------------+-----------------------------------
+      Total |         15      100.00
+
+. generate byte area_code = 1 if area == "rural"
+(5 missing values generated)
+
+. replace area_code = 2 if area == "urban"
+(5 real changes made)
+
+. assert !missing(area_code)
+
+. drop area
+
+. rename area_code area
+
+. destring earn_m1 earn_m2 earn_m3, replace ignore(",")
+earn_m1: character , removed; replaced as long
+(1 missing value generated)
+earn_m2: character , removed; replaced as long
+(1 missing value generated)
+earn_m3: character , removed; replaced as long
+(1 missing value generated)
+
+. describe area earn_m1 earn_m2 earn_m3
+
+              storage   display    value
+variable name   type    format     label      variable label
+-------------------------------------------------------------------------------
+area            byte    %8.0g                 
+earn_m1         long    %10.0g                
+earn_m2         long    %10.0g                
+earn_m3         long    %10.0g                
+
+. save "Practice/team2.dta", replace
+(note: file Practice/team2.dta not found)
+file Practice/team2.dta saved
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{replace}\ area\ =\ \kw{lower}(\kw{strtrim}(area)) & \leavevmode \code{strtrim()} removes spaces at the start and end; \code{lower()} turns every letter into a small letter. Seven spellings become two. Stata changed 11 of the 15 rows.\\[2pt]
+\leavevmode \kw{generate}\ byte\ area\_\allowbreak{}code\ =\ 1\ \kw{if}\ area\ ==\ \st{\textquotedbl{}rural\textquotedbl{}} & \leavevmode A new \textbf{numeric} variable, using the questionnaire’s code. Rows that are not rural get a missing value for now (Stata reports 5).\\[2pt]
+\leavevmode \kw{replace}\ area\_\allowbreak{}code\ =\ 2\ \kw{if}\ area\ ==\ \st{\textquotedbl{}urban\textquotedbl{}} & \leavevmode Fills in the 5 urban rows.\\[2pt]
+\leavevmode \kw{assert}\ !\kw{missing}(area\_\allowbreak{}code) & \leavevmode Here we check a promise: every row must now have a code. If a spelling had slipped through (say \code{rurla}), \code{assert} would stop the do-file with an error instead of quietly leaving a gap. It printed nothing, which means the promise holds.\\[2pt]
+\leavevmode \kw{drop}\ area\newline \kw{rename}\ area\_\allowbreak{}code\ area & \leavevmode Replace the text variable by the numeric one, with the same name as in the first file. \code{append} matches variables by name, so the names must agree.\\[2pt]
+\leavevmode \kw{destring}\ …\ ,\allowbreak{}\ \kw{replace}\ ignore(\st{\textquotedbl{},\allowbreak{}\textquotedbl{}}) & \leavevmode Turns the text into numbers, ignoring the commas. The note \code{(1\ missing\ value\ generated)} for each variable is the household that did not work (an empty cell), which is correct.\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+Never type a correction for one row by hand, like \code{replace\ area\ =\ \textquotedbl{}rural\textquotedbl{}\ in\ 4}. It fixes today’s file and breaks as soon as the rows change order. Write a rule that works for every row (“make everything small letters, remove the spaces”), and then \textbf{check} that the rule covered everything, as \code{assert} did here.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Stack the two files and remove the duplicate}
+
+\needspace{9\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+use "Practice/team1.dta", clear
+append using "Practice/team2.dta"
+count
+duplicates report hhid
+duplicates list hhid
+duplicates report
+duplicates drop
+isid hhid
+count
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. use "Practice/team1.dta", clear
+
+. append using "Practice/team2.dta"
+(note: variable head_age was byte, now int to accommodate using data's
+       values)
+(note: variable earn_m2 was int, now long to accommodate using data's values)
+(note: variable earn_m3 was int, now long to accommodate using data's values)
+(note: variable food7 was int, now long to accommodate using data's values)
+
+. count
+  31
+
+. duplicates report hhid
+
+Duplicates in terms of hhid
+
+--------------------------------------
+   copies | observations       surplus
+----------+---------------------------
+        1 |           29             0
+        2 |            2             1
+--------------------------------------
+
+. duplicates list hhid
+
+Duplicates in terms of hhid
+
+  +-------------+
+  | obs:   hhid |
+  |-------------|
+  |    7    107 |
+  |    8    107 |
+  +-------------+
+
+. duplicates report
+
+Duplicates in terms of all variables
+
+--------------------------------------
+   copies | observations       surplus
+----------+---------------------------
+        1 |           29             0
+        2 |            2             1
+--------------------------------------
+
+. duplicates drop
+
+Duplicates in terms of all variables
+
+(1 observation deleted)
+
+. isid hhid
+
+. count
+  30
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{append}\ \kw{using}\ \st{\textquotedbl{}Practice/\allowbreak{}team2.dta\textquotedbl{}} & \leavevmode Stacks the 15 rows of team 2 below the 16 rows of team 1. The notes say that some variables were widened (for example from \code{int} to \code{long}) to hold the second file’s values. That is harmless.\\[2pt]
+\leavevmode \kw{count} & \leavevmode 31 rows. But the survey had \textbf{30} households.\\[2pt]
+\leavevmode \kw{duplicates}\ \kw{report}\ hhid & \leavevmode Counts how often each ID appears. 29 IDs appear once; 2 rows share an ID (“copies 2”), so there is 1 surplus row.\\[2pt]
+\leavevmode \kw{duplicates}\ \kw{list}\ hhid & \leavevmode Shows which ID: household 107, in rows 7 and 8.\\[2pt]
+\leavevmode \kw{duplicates}\ \kw{report} & \leavevmode Without a variable list, it compares \textbf{whole rows}. The two rows for 107 are identical in every variable, so this is simply the same form typed twice.\\[2pt]
+\leavevmode \kw{duplicates}\ \kw{drop} & \leavevmode Removes the extra copy of identical rows (1 row deleted).\\[2pt]
+\leavevmode \kw{isid}\ hhid & \leavevmode Now \code{hhid} identifies every row. \code{isid} says nothing, which means yes. 30 households, as the survey promised.\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+Drop a duplicate only when the rows are \textbf{identical in every variable}. If two rows had the same ID but different answers, they could be two different households given the same number by mistake, or a form corrected later. Then you must look at the paper forms, or ask the survey team, before you decide. Never drop one at random.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Give every variable its question}
+
+A clean dataset explains itself. Copy the questionnaire into the labels: the question number and wording for each variable, and the code lists for the coded answers.
+
+\needspace{10\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+label variable hhid      "Q1 Household ID"
+label variable area      "Q2 Area"
+label variable hhsize    "Q3 Number of household members"
+label variable head_sex  "Q4 Sex of household head"
+label variable head_age  "Q5 Age of household head (years)"
+label variable paid_work "Q6 Any member worked for pay, last 3 months"
+label variable earn_m1   "Q7a Earnings, month 1 (Tk)"
+label variable earn_m2   "Q7b Earnings, month 2 (Tk)"
+label variable earn_m3   "Q7c Earnings, month 3 (Tk)"
+label variable food7     "Q8 Food spending, last 7 days (Tk)"
+label variable phone     "Q9 Household owns a mobile phone"
+label define area_lbl  1 "Rural" 2 "Urban"
+label define sex_lbl   1 "Male"  2 "Female"
+label define yesno_lbl 1 "Yes"   2 "No"
+label values area      area_lbl
+label values head_sex  sex_lbl
+label values paid_work yesno_lbl
+label values phone     yesno_lbl
+describe
+tabulate area paid_work
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. describe
+
+Contains data from Practice/team1.dta
+  obs:            30                          
+ vars:            11                          26 Sep 2026 10:02
+-------------------------------------------------------------------------------
+              storage   display    value
+variable name   type    format     label      variable label
+-------------------------------------------------------------------------------
+hhid            int     %8.0g                 Q1 Household ID
+area            byte    %8.0g      area_lbl   Q2 Area
+hhsize          byte    %8.0g                 Q3 Number of household members
+head_sex        byte    %8.0g      sex_lbl    Q4 Sex of household head
+head_age        int     %8.0g                 Q5 Age of household head (years)
+paid_work       byte    %8.0g      yesno_lbl
+                                              Q6 Any member worked for pay,
+                                                last 3 months
+earn_m1         long    %12.0g                Q7a Earnings, month 1 (Tk)
+earn_m2         long    %8.0g                 Q7b Earnings, month 2 (Tk)
+earn_m3         long    %8.0g                 Q7c Earnings, month 3 (Tk)
+food7           long    %8.0g                 Q8 Food spending, last 7 days
+                                                (Tk)
+phone           byte    %8.0g      yesno_lbl
+                                              Q9 Household owns a mobile phone
+-------------------------------------------------------------------------------
+Sorted by: 
+     Note: Dataset has changed since last saved.
+
+. tabulate area paid_work
+
+           | Q6 Any member worked
+           |    for pay, last 3
+           |        months
+   Q2 Area |       Yes         No |     Total
+-----------+----------------------+----------
+     Rural |        15          2 |        17 
+     Urban |        10          3 |        13 
+-----------+----------------------+----------
+     Total |        25          5 |        30 
+\end{lstlisting}
+
+Now every variable says which question it came from, and the tables speak in words. Starting each label with the question number (\code{Q7a}) costs a few seconds, and from then on anyone can go from the data straight back to the questionnaire.
+
+\needspace{7\baselineskip}\section{Special codes: “refused” and “don’t know”}
+
+The questionnaire says −99 means “refused” (Q7) and −98 means “don’t know” (Q8). These are not amounts of money. Left as they are, a −99 would pull the average earnings down. Turn them into missing values, and use the extended missing values of Chapter \ref{ch:missing} to remember \textbf{why} each one is missing.
+
+\needspace{7\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+count if earn_m1 == -99 | earn_m2 == -99 | earn_m3 == -99
+count if food7 == -98
+mvdecode earn_m1 earn_m2 earn_m3, mv(-99 = .r)
+mvdecode food7, mv(-98 = .d)
+list hhid paid_work earn_m1 earn_m2 earn_m3 if hhid == 106
+tabulate earn_m2 if missing(earn_m2), missing
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. count if earn_m1 == -99 | earn_m2 == -99 | earn_m3 == -99
+  1
+
+. count if food7 == -98
+  1
+
+. mvdecode earn_m1 earn_m2 earn_m3, mv(-99 = .r)
+     earn_m2: 1 missing value generated
+     earn_m3: 1 missing value generated
+
+. mvdecode food7, mv(-98 = .d)
+       food7: 1 missing value generated
+
+. list hhid paid_work earn_m1 earn_m2 earn_m3 if hhid == 106
+
+     +-----------------------------------------------+
+     | hhid   paid_w~k   earn_m1   earn_m2   earn_m3 |
+     |-----------------------------------------------|
+  6. |  106        Yes     40500        .r        .r |
+     +-----------------------------------------------+
+
+. tabulate earn_m2 if missing(earn_m2), missing
+
+        Q7b |
+  Earnings, |
+    month 2 |
+       (Tk) |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          . |          5       83.33       83.33
+         .r |          1       16.67      100.00
+------------+-----------------------------------
+      Total |          6      100.00
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{count}\ \kw{if}\ …\ ==\ -\allowbreak{}99 & \leavevmode Before changing anything, count what you are about to change: one household refused at least one month.\\[2pt]
+\leavevmode \kw{mvdecode}\ earn\_\allowbreak{}m1\ earn\_\allowbreak{}m2\ earn\_\allowbreak{}m3,\allowbreak{}\ mv(-\allowbreak{}99\ =\ .r) & \leavevmode Turns every −99 in these variables into \code{.r}, “missing because refused”. Stata reports how many values it changed in each variable.\\[2pt]
+\leavevmode \kw{mvdecode}\ food7,\allowbreak{}\ mv(-\allowbreak{}98\ =\ .d) & \leavevmode Turns −98 into \code{.d}, “missing because the respondent did not know”.\\[2pt]
+\leavevmode \kw{list}\ …\ \kw{if}\ hhid\ ==\ 106 & \leavevmode Household 106 reported month 1 (Tk 40,500) but refused months 2 and 3.\\[2pt]
+\leavevmode \kw{tabulate}\ earn\_\allowbreak{}m2\ \kw{if}\ \kw{missing}(earn\_\allowbreak{}m2),\allowbreak{}\ \kw{missing} & \leavevmode The missing values of \code{earn\_\allowbreak{}m2} are now of two kinds: 5 plain dots and 1 \code{.r}. The next section explains the 5 dots.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{The skip pattern: empty is not the same as unknown}
+
+Look at Q6 again: households that answered \textbf{No} were sent past Q7. So their earnings are empty because there was nothing to report. For them the true value is \textbf{zero}. Household 106 is different: it did work, and refused to say how much. Its missing months are truly unknown.
+
+\needspace{8\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+count if paid_work == 2
+count if paid_work == 2 & missing(earn_m1)
+foreach m in 1 2 3 {
+    replace earn_m`m' = 0 if paid_work == 2
+}
+count if paid_work == 1 & missing(earn_m2)
+list hhid paid_work earn_m1 earn_m2 earn_m3 if inlist(hhid, 102, 106)
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. count if paid_work == 2
+  5
+
+. count if paid_work == 2 & missing(earn_m1)
+  5
+
+. foreach m in 1 2 3 {
+  2.     replace earn_m`m' = 0 if paid_work == 2
+  3. }
+(5 real changes made)
+(5 real changes made)
+(5 real changes made)
+
+. count if paid_work == 1 & missing(earn_m2)
+  1
+
+. list hhid paid_work earn_m1 earn_m2 earn_m3 if inlist(hhid, 102, 106)
+
+     +-----------------------------------------------+
+     | hhid   paid_w~k   earn_m1   earn_m2   earn_m3 |
+     |-----------------------------------------------|
+  2. |  102         No         0         0         0 |
+  6. |  106        Yes     40500        .r        .r |
+     +-----------------------------------------------+
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{count}\ \kw{if}\ paid\_\allowbreak{}work\ ==\ 2\newline \kw{count}\ \kw{if}\ paid\_\allowbreak{}work\ ==\ 2\ \&\ \kw{missing}(earn\_\allowbreak{}m1) & \leavevmode Five households answered No, and all five have empty earnings. The data keeps the questionnaire’s promise.\\[2pt]
+\leavevmode \kw{foreach}\ m\ \kw{in}\ 1\ 2\ 3\ \{\ …\ \} & \leavevmode A loop (Chapter \ref{ch:macros}) that fills zero into the three months, \textbf{only} for households that answered No. Stata changes 5 rows each time.\\[2pt]
+\leavevmode \kw{count}\ \kw{if}\ paid\_\allowbreak{}work\ ==\ 1\ \&\ \kw{missing}(earn\_\allowbreak{}m2) & \leavevmode After the fill, only one household that did work still has a missing month 2: household 106, the refusal. That is what we expected.\\
+\end{xltabular}
+\endgroup
+
+\begin{plainbox}
+The same empty cell can mean “nothing” or “we don’t know”. The questionnaire’s skip instruction is the only thing that tells them apart. Nothing becomes zero; don’t-know stays missing.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{Check that the values are possible}
+
+Codes and skips are done. Now look for values that cannot be true.
+
+\needspace{9\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+summarize hhsize head_age food7
+capture noisily assert inrange(head_age, 15, 100)
+list hhid head_age if !inrange(head_age, 15, 100)
+replace head_age = . if head_age == 999
+summarize food7, detail
+list hhid hhsize food7 if food7 > 20000 & !missing(food7)
+generate double food7_raw = food7
+replace food7 = . if food7 > 20000 & !missing(food7)
+label variable food7_raw "Q8 as entered, before cleaning"
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. summarize hhsize head_age food7
+
+    Variable |        Obs        Mean    Std. Dev.       Min        Max
+-------------+---------------------------------------------------------
+      hhsize |         30    5.166667    1.876963          2          8
+    head_age |         30        75.2    174.8474         25        999
+       food7 |         29    14299.31     58801.5       1550     320000
+
+. capture noisily assert inrange(head_age, 15, 100)
+1 contradiction in 30 observations
+assertion is false
+
+. list hhid head_age if !inrange(head_age, 15, 100)
+
+     +-----------------+
+     | hhid   head_age |
+     |-----------------|
+ 21. |  121        999 |
+     +-----------------+
+
+. replace head_age = . if head_age == 999
+(1 real change made, 1 to missing)
+
+. summarize food7, detail
+
+             Q8 Food spending, last 7 days (Tk)
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%         1550           1550
+ 5%         1610           1610
+10%         2010           2010       Obs                  29
+25%         2820           2300       Sum of Wgt.          29
+
+50%         3440                      Mean           14299.31
+                        Largest       Std. Dev.       58801.5
+75%         4160           4660
+90%         4670           4670       Variance       3.46e+09
+95%         4920           4920       Skewness       5.100588
+99%       320000         320000       Kurtosis       27.02306
+
+. list hhid hhsize food7 if food7 > 20000 & !missing(food7)
+
+     +------------------------+
+     | hhid   hhsize    food7 |
+     |------------------------|
+ 25. |  125        5   320000 |
+     +------------------------+
+
+. generate double food7_raw = food7
+(1 missing value generated)
+
+. replace food7 = . if food7 > 20000 & !missing(food7)
+(1 real change made, 1 to missing)
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{summarize}\ hhsize\ head\_\allowbreak{}age\ food7 & \leavevmode The quickest check of all: look at the minimum and maximum. Household size runs from 2 to 8: fine. But the oldest head is \textbf{999} years old, and one household spent \textbf{Tk 320,000} on food in a week.\\[2pt]
+\leavevmode \kw{capture}\ \kw{noisily}\ \kw{assert}\ \kw{inrange}(head\_\allowbreak{}age,\allowbreak{}\ 15,\allowbreak{}\ 100) & \leavevmode States the rule “every head is between 15 and 100” and checks it. It fails: \code{1\ contradiction\ in\ 30\ observations}. (\code{capture\ noisily} lets the do-file carry on after the failure so we can look. Without it, the do-file would stop here, which in a real cleaning file is exactly what you want.)\\[2pt]
+\leavevmode \kw{replace}\ head\_\allowbreak{}age\ =\ .\ \kw{if}\ head\_\allowbreak{}age\ ==\ 999 & \leavevmode An age of 999 is impossible; it is a typing error or a “not known” code. We cannot guess the real age, so we make it missing.\\[2pt]
+\leavevmode \kw{summarize}\ food7,\allowbreak{}\ detail & \leavevmode The detailed view shows the problem clearly: the 95th percentile is 4,920, and then the largest value jumps to 320,000.\\[2pt]
+\leavevmode \kw{list}\ …\ \kw{if}\ food7\ \textgreater{}\ 20000 & \leavevmode Household 125: five people, Tk 320,000 of food in a week. That is more than 60 times the usual amount. It is almost certainly Tk 3,200 with two zeros too many.\\[2pt]
+\leavevmode \kw{generate}\ double\ food7\_\allowbreak{}raw\ =\ food7 & \leavevmode \textbf{Keep the original.} Before changing a value, save a copy, so that anyone can see what was entered and what you did.\\[2pt]
+\leavevmode \kw{replace}\ food7\ =\ .\ \kw{if}\ food7\ \textgreater{}\ 20000\ \&\ !\kw{missing}(food7) & \leavevmode We set the value to missing rather than to our guess of 3,200. A guess would be a number we made up; missing is honest.\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+\textbf{An outlier is not automatically an error.} A huge value can be true: a household that held a wedding feast that week really did spend a lot on food. Before you change a value, ask whether it is \textbf{possible}, and look at the rest of the row. Then write down what you did and why, keep the original, and report how many values you changed.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Build the variables you will analyse, and save}
+
+Now the raw answers can be turned into measures: average monthly earnings, monthly food spending, and earnings per person.
+
+\needspace{10\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+egen double earn_month = rowmean(earn_m1 earn_m2 earn_m3)
+generate double food_month = food7 / 7 * 30
+generate double earn_pc    = earn_month / hhsize
+label variable earn_month "Average monthly earnings, last 3 months (Tk)"
+label variable food_month "Food spending per month (Tk, from 7 days)"
+label variable earn_pc    "Monthly earnings per household member (Tk)"
+summarize earn_month food_month earn_pc
+tabstat earn_month food_month, by(area) statistics(n mean p50)
+compress
+label data "Mini Household Survey, cleaned"
+save "Practice/minisurvey_clean.dta", replace
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. egen double earn_month = rowmean(earn_m1 earn_m2 earn_m3)
+
+. generate double food_month = food7 / 7 * 30
+(2 missing values generated)
+
+. generate double earn_pc    = earn_month / hhsize
+
+. label variable earn_month "Average monthly earnings, last 3 months (Tk)"
+
+. label variable food_month "Food spending per month (Tk, from 7 days)"
+
+. label variable earn_pc    "Monthly earnings per household member (Tk)"
+
+. summarize earn_month food_month earn_pc
+
+    Variable |        Obs        Mean    Std. Dev.       Min        Max
+-------------+---------------------------------------------------------
+  earn_month |         30    16844.44    12287.27          0      41000
+  food_month |         28    14491.84    3933.939   6642.857   21085.71
+     earn_pc |         30    3905.093    3922.234          0      20250
+
+. tabstat earn_month food_month, by(area) statistics(n mean p50)
+
+Summary statistics: N, mean, p50
+  by categories of: area (Q2 Area)
+
+  area |  earn_m~h  food_m~h
+-------+--------------------
+ Rural |        17        16
+       |  20205.88  14531.25
+       |  15666.67     14700
+-------+--------------------
+ Urban |        13        12
+       |  12448.72  14439.29
+       |     13000  15107.14
+-------+--------------------
+ Total |        30        28
+       |  16844.44  14491.84
+       |  13916.67     14700
+----------------------------
+
+. compress
+  variable head_age was int now byte
+  variable food7 was long now int
+  variable food7_raw was double now long
+  (210 bytes saved)
+
+. label data "Mini Household Survey, cleaned"
+
+. save "Practice/minisurvey_clean.dta", replace
+(note: file Practice/minisurvey_clean.dta not found)
+file Practice/minisurvey_clean.dta saved
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{egen}\ double\ earn\_\allowbreak{}month\ =\ \kw{rowmean}(earn\_\allowbreak{}m1\ earn\_\allowbreak{}m2\ earn\_\allowbreak{}m3) & \leavevmode The average of the three months, using whichever months are not missing. For household 106 it is the one month it reported (Tk 40,500). Is that acceptable? It assumes the refused months were like the reported one. Write that assumption down.\\[2pt]
+\leavevmode \kw{generate}\ double\ food\_\allowbreak{}month\ =\ food7\ /\allowbreak{}\ 7\ *\ 30 & \leavevmode Q8 covered 7 days. Divide by 7 for a day, multiply by 30 for a month. The two households with missing \code{food7} (the don’t-know and the outlier) get a missing \code{food\_\allowbreak{}month}: Stata says \code{2\ missing\ values\ generated}.\\[2pt]
+\leavevmode \kw{generate}\ double\ earn\_\allowbreak{}pc\ =\ earn\_\allowbreak{}month\ /\allowbreak{}\ hhsize & \leavevmode Earnings per person, because a household of eight lives on its money very differently from a household of two.\\[2pt]
+\leavevmode \kw{compress} & \leavevmode Stores each variable in the smallest type that holds it exactly. It never changes a value; it just saves space.\\[2pt]
+\leavevmode \kw{label}\ \kw{data}\ \st{\textquotedbl{}…\textquotedbl{}}\newline \kw{save}\ … & \leavevmode A label for the whole dataset, and the clean file. The two raw CSV files are never changed.\\
+\end{xltabular}
+\endgroup
+
+\begin{interpretbox}
+Read the last table carefully, because a small survey can mislead. In these 30 households, rural households earned \textbf{more} on average (Tk 20,206 a month) than urban ones (Tk 12,449). The medians are much closer (Tk 15,667 against Tk 13,000): a few rural households with high earnings pull the rural mean up. With only 17 rural and 13 urban households, one or two households can move an average a long way. Before saying “rural households earn more”, you would want a much larger sample, and a measure of how sure you can be. Chapter \ref{ch:interpret} shows how to judge that.
+\end{interpretbox}
+
+\needspace{7\baselineskip}\section{The cleaning checklist}
+
+Every cleaning job, small or large, runs through the same list. The HIES projects follow it too.
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y Y@{}}
+\toprule
+\leavevmode\tablehead{Step} & \leavevmode\tablehead{Ask} & \leavevmode\tablehead{Tools}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Step} & \leavevmode\tablehead{Ask} & \leavevmode\tablehead{Tools}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode 1. Read the questionnaire & \leavevmode Codes, units, periods, skips, special codes & \leavevmode the paper, not Stata\\
+\leavevmode 2. Import and look & \leavevmode Right number of rows? Numbers stored as numbers? & \leavevmode \code{import\ delimited}, \code{describe}, \code{list}, \code{codebook}\\
+\leavevmode 3. Fix types and text & \leavevmode Text that should be numbers; inconsistent spellings & \leavevmode \code{destring}, \code{lower()}, \code{strtrim()}, \code{encode}\\
+\leavevmode 4. Combine & \leavevmode Pieces stacked or joined correctly? & \leavevmode \code{append}, \code{merge}, \code{count}\\
+\leavevmode 5. Duplicates and IDs & \leavevmode Does the ID identify each unit? & \leavevmode \code{duplicates}, \code{isid}\\
+\leavevmode 6. Labels & \leavevmode Does every variable say what question it came from? & \leavevmode \code{label\ variable}, \code{label\ define}, \code{label\ values}\\
+\leavevmode 7. Special codes & \leavevmode Don’t know, refused, not applicable & \leavevmode \code{mvdecode}, extended missing values\\
+\leavevmode 8. Skip patterns & \leavevmode Which empty cells mean zero? & \leavevmode \code{replace\ …\ if}, \code{mvencode}\\
+\leavevmode 9. Possible values & \leavevmode Impossible values; outliers & \leavevmode \code{summarize}, \code{assert}, \code{list}\\
+\leavevmode 10. Keep a record & \leavevmode What changed, and why? & \leavevmode comments, \code{\_\allowbreak{}raw} copies, a log file\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+\textbf{Never change the raw files.} Clean in a do-file that reads the raw data and saves a \textbf{new} clean file. If you find a mistake next month, you fix one line of the do-file and run it again. Anyone can rerun your cleaning, check it, or undo a step they disagree with.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{The whole cleaning do-file}
+
+Here are all the steps of this chapter in one do-file. It is in the book’s files as \code{clean\_\allowbreak{}minisurvey.do}; save it in your \code{Practice} folder. Its shape is the shape of every cleaning file you will ever write: setup, import, fix, combine, label, codes, skips, checks, build, save. Notice two small changes from the step-by-step version: the checks that printed a lot are kept (they are the record of what the data looked like), and the age rule is checked with a plain \code{assert} \textbf{after} the fix, so that the do-file stops if a new impossible age ever appears.
+
+\needspace{10\baselineskip}\steplabel{statablue}{CLEAN\_MINISURVEY.DO, LINES 1--112}
+\begin{lstlisting}[style=stataN, firstnumber=1]
+*------------------------------------------------------------------
+*  clean_minisurvey.do  --  clean the Mini Household Survey
+*  reads the two raw CSV files from the two data-entry teams and
+*  saves one clean file: Practice/minisurvey_clean.dta
+*  (the raw files are only read, never changed)
+*------------------------------------------------------------------
+
+clear all
+set more off
+set varabbrev off
+
+cd "C:/MyResearch"          // your main folder: the only line to change
+
+capture log close _all
+log using "Practice/clean_minisurvey.log", replace text
+
+*--- 1. import the first file (team 1) ------------------------------
+import delimited using "Practice/minisurvey_team1.csv", clear
+describe
+list hhid area hhsize paid_work earn_m1 earn_m2 food7 in 1/8
+save "Practice/team1.dta", replace
+
+*--- 2. import the second file (team 2) and fix its text ------------
+import delimited using "Practice/minisurvey_team2.csv", clear
+describe area earn_m1 earn_m2 earn_m3
+tabulate area
+replace area = lower(strtrim(area))
+tabulate area
+generate byte area_code = 1 if area == "rural"
+replace area_code = 2 if area == "urban"
+assert !missing(area_code)
+drop area
+rename area_code area
+destring earn_m1 earn_m2 earn_m3, replace ignore(",")
+describe area earn_m1 earn_m2 earn_m3
+save "Practice/team2.dta", replace
+
+*--- 3. stack the two files and remove the duplicate ----------------
+use "Practice/team1.dta", clear
+append using "Practice/team2.dta"
+count
+duplicates report hhid
+duplicates list hhid
+duplicates report
+duplicates drop
+isid hhid
+count
+
+*--- 4. labels, copied from the questionnaire -----------------------
+label variable hhid      "Q1 Household ID"
+label variable area      "Q2 Area"
+label variable hhsize    "Q3 Number of household members"
+label variable head_sex  "Q4 Sex of household head"
+label variable head_age  "Q5 Age of household head (years)"
+label variable paid_work "Q6 Any member worked for pay, last 3 months"
+label variable earn_m1   "Q7a Earnings, month 1 (Tk)"
+label variable earn_m2   "Q7b Earnings, month 2 (Tk)"
+label variable earn_m3   "Q7c Earnings, month 3 (Tk)"
+label variable food7     "Q8 Food spending, last 7 days (Tk)"
+label variable phone     "Q9 Household owns a mobile phone"
+label define area_lbl  1 "Rural" 2 "Urban"
+label define sex_lbl   1 "Male"  2 "Female"
+label define yesno_lbl 1 "Yes"   2 "No"
+label values area      area_lbl
+label values head_sex  sex_lbl
+label values paid_work yesno_lbl
+label values phone     yesno_lbl
+describe
+tabulate area paid_work
+
+*--- 5. special codes: -99 refused, -98 don't know ------------------
+count if earn_m1 == -99 | earn_m2 == -99 | earn_m3 == -99
+count if food7 == -98
+mvdecode earn_m1 earn_m2 earn_m3, mv(-99 = .r)
+mvdecode food7, mv(-98 = .d)
+list hhid paid_work earn_m1 earn_m2 earn_m3 if hhid == 106
+tabulate earn_m2 if missing(earn_m2), missing
+
+*--- 6. skip pattern: Q6 = No means Q7 was not asked, so earnings are zero ---
+count if paid_work == 2
+count if paid_work == 2 & missing(earn_m1)
+foreach m in 1 2 3 {
+    replace earn_m`m' = 0 if paid_work == 2
+}
+count if paid_work == 1 & missing(earn_m2)
+list hhid paid_work earn_m1 earn_m2 earn_m3 if inlist(hhid, 102, 106)
+
+*--- 7. possible values: ages and outliers --------------------------
+summarize hhsize head_age food7
+list hhid head_age if !inrange(head_age, 15, 100)
+replace head_age = . if head_age == 999      // 999 is impossible: a typing error
+assert inrange(head_age, 15, 100) | missing(head_age)
+summarize food7, detail
+list hhid hhsize food7 if food7 > 20000 & !missing(food7)
+generate double food7_raw = food7
+replace food7 = . if food7 > 20000 & !missing(food7)   // hh 125: 320,000 in a week
+label variable food7_raw "Q8 as entered, before cleaning"
+
+*--- 8. build the analysis variables and save -----------------------
+egen double earn_month = rowmean(earn_m1 earn_m2 earn_m3)
+generate double food_month = food7 / 7 * 30
+generate double earn_pc    = earn_month / hhsize
+label variable earn_month "Average monthly earnings, last 3 months (Tk)"
+label variable food_month "Food spending per month (Tk, from 7 days)"
+label variable earn_pc    "Monthly earnings per household member (Tk)"
+summarize earn_month food_month earn_pc
+tabstat earn_month food_month, by(area) statistics(n mean p50)
+compress
+label data "Mini Household Survey, cleaned"
+save "Practice/minisurvey_clean.dta", replace
+
+log close
+\end{lstlisting}
+
+\begin{turnbox}
+\begin{enumerate}
+\item Open \code{Practice/\allowbreak{}minisurvey\_\allowbreak{}clean.dta} and use \code{codebook\ earn\_\allowbreak{}m2}. How many missing values does it report, and of which kinds?
+\item How many households own a mobile phone? What share is that?
+\item Household 121’s head age is now missing. Would it have been better to replace it with the average age? Give one reason for and one against.
+\item Suppose you had filled the refused months of household 106 with zero instead of \code{.r}. What would happen to its \code{earn\_\allowbreak{}month}, and to the average earnings of all 30 households? (You can check: the average with the refusal treated as zero is lower. By how much?)
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can import a CSV file and check that the number of rows and the variable types are what you expect.
+\item You can turn messy text into clean codes, and text numbers into real numbers.
+\item You can find and remove exact duplicates, and prove the ID is unique with \code{isid}.
+\item You can turn special codes into extended missing values, and know why \code{.r} and \code{.} are different.
+\item You can apply a skip pattern: zero for “not asked”, missing for “not known”.
+\item You check values with \code{summarize} and \code{assert}, and you keep the original of anything you change.
+\end{itemize}
+\end{checkbox}
+

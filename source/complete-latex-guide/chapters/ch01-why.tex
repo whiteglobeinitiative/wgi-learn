@@ -1,0 +1,126 @@
+\chapter{Why \LaTeX?}\label{ch:why}
+
+Open any economics journal, any physics thesis or any mathematics textbook and look closely at an equation. The spacing around the equals sign, the slightly smaller size of the subscripts, the way the summation limits sit above and below the $\sum$: almost certainly, that page was produced by \LaTeX. This chapter explains what \LaTeX\ is, why researchers still choose it decades after it was created, and what changes in your head when you move from a word processor to a markup language.
+
+\section{What \LaTeX\ actually is}
+
+\LaTeX\ (pronounced \emph{LAY-tek} or \emph{LAH-tek}; never ``latex'' like the rubber) is a \textbf{document preparation system}. You write a plain-text file that contains your words together with short instructions about structure (``this is a section title'', ``this is an equation'', ``put a table here''). A program then reads that file and \emph{typesets} it, producing a finished PDF.
+
+It is built in two layers:
+
+\begin{itemize}
+  \item \textbf{\TeX} is the typesetting engine, written by the computer scientist Donald Knuth in 1978 because he was unhappy with how his own books on algorithms looked. \TeX\ knows how to break lines into beautiful paragraphs, how to space mathematics, and how to place every character on the page.
+  \item \textbf{\LaTeX}, created by Leslie Lamport in the early 1980s, is a large collection of ready-made commands on top of \TeX. Where raw \TeX\ asks you to say ``make this text 17.28 points, bold, with 24 points of space above'', \LaTeX\ lets you simply write \cmd{section\{Results\}}.
+\end{itemize}
+
+Today, when people say ``\LaTeX'' they usually mean the whole ecosystem: the engines, the thousands of add-on \emph{packages}, the editors and the online platforms.
+
+\section{WYSIWYG versus WYSIWYM}
+
+Microsoft Word and Google Docs are \textbf{WYSIWYG} editors: \emph{What You See Is What You Get}. You format text by clicking, and the screen shows the final page while you type.
+
+\LaTeX\ is \textbf{WYSIWYM}: \emph{What You See Is What You Mean}. You describe the \emph{meaning} of each piece of text, and the formatting is decided once, centrally, for the whole document.
+
+\begin{codeside}
+\textbf{In Word} you select a line, choose 14\,pt, bold, blue, and add space above it.
+Then you do the same for the next heading. And the next.
+
+\medskip
+\textbf{In \LaTeX} you write
+\texttt{\textbackslash section\{Data\}}
+and the class decides how every section looks.
+\end{codeside}
+
+This difference sounds small. It is not. In a 200-page thesis, if your supervisor asks for all section titles in a different style, in Word you edit 60 headings by hand. In \LaTeX\ you change one line in the preamble.
+
+\begin{keyidea}
+In \LaTeX\ you separate \emph{content} from \emph{presentation}. You write what things are; the document class and packages decide how they look.
+\end{keyidea}
+
+\section{Why researchers choose \LaTeX}
+
+\subsection{Mathematics that looks professional}
+Compare an equation typed with a word processor's equation tool with the same equation typeset by \LaTeX:
+\[
+  V(k_t) = \max_{c_t,\,k_{t+1}} \Bigl\{ u(c_t) + \beta\, \mathbb{E}_t\bigl[V(k_{t+1})\bigr] \Bigr\}
+  \quad\text{s.t.}\quad c_t + k_{t+1} = f(k_t) + (1-\delta)k_t .
+\]
+Every space, every bracket size and every italic letter in that Bellman equation was placed automatically. You will learn to write this in \cref{ch:math}.
+
+\subsection{Automatic numbering and cross-references}
+Equations, tables, figures, sections and citations are numbered for you. Insert a new table at the beginning of Chapter 3, and every later table number, and every sentence that says ``see Table 3.4'', updates itself.
+
+\subsection{Bibliographies that format themselves}
+You keep your references in one database file. \LaTeX\ prints only the ones you cite, in the exact style a journal demands (APA, Chicago, AER, Econometrica, IEEE\dots), and switching styles is a one-line change. \Cref{ch:cite} covers this.
+
+\subsection{Stability for long documents}
+A 300-page Word file with 80 figures often becomes slow or corrupt. A \LaTeX\ project is a folder of small text files; it never ``breaks'' the way a binary file can.
+
+\subsection{Free, permanent and portable}
+\LaTeX\ is free and open-source. A \file{.tex} file written in 1995 still compiles today. Plain text also works perfectly with version control (Git), with AI assistants, and with collaborative online editors.
+
+\subsection{The journals expect it}
+Many journals in economics, mathematics, statistics, physics, computer science and engineering provide \LaTeX\ templates, and some accept only \LaTeX\ submissions.
+
+\section{When \emph{not} to use \LaTeX}
+Honesty matters. \LaTeX\ is not the best tool for everything:
+
+\begin{itemize}
+  \item A two-paragraph office memo or a quick letter is faster in a word processor.
+  \item Documents that need heavy \emph{tracked changes} with non-\LaTeX\ colleagues (for example, a policy report edited by a ministry) are often easier in Word.
+  \item Highly visual designs such as posters with free-floating images or magazine layouts are better made in design software (although \LaTeX\ can make good posters).
+\end{itemize}
+
+\begin{note}
+The goal is not to win an argument about tools. The goal is to have \LaTeX\ in your toolbox so that, when you write a paper full of equations, a thesis, or a CV that must look sharp, you can do it well.
+\end{note}
+
+\section{How a \LaTeX\ document is produced}
+
+The workflow always has the same three steps:
+
+\begin{center}
+\begin{tikzpicture}[node distance=14mm,
+  box/.style={draw=wginavy,fill=wginavylight,rounded corners=3pt,minimum width=30mm,minimum height=12mm,align=center,font=\sffamily\small},
+  arr/.style={-{Stealth[length=3mm]},thick,wgiteal}]
+  \node[box] (a) {You write\\\file{paper.tex}};
+  \node[box,right=of a] (b) {Engine compiles\\(\pdfLaTeX, \XeLaTeX\dots)};
+  \node[box,right=of b,fill=wgiteallight,draw=wgiteal] (c) {You read\\\file{paper.pdf}};
+  \draw[arr] (a) -- (b);
+  \draw[arr] (b) -- (c);
+  \draw[arr,dashed,gray] (c.south) to[bend left=25] node[below,font=\sffamily\footnotesize,text=gray]{edit, recompile, repeat} (a.south);
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item \textbf{Write} the source file in an editor.
+  \item \textbf{Compile} it: a program (the \emph{engine}) reads the source and produces a PDF, along with a log file listing any problems.
+  \item \textbf{Read} the PDF, then go back and edit.
+\end{enumerate}
+
+In online editors such as Overleaf and LetX, step 2 is a button labelled \menu{Recompile} (or happens automatically). On your own computer it is a button in your editor or a command in the terminal. \Cref{ch:engines} explains the engines in detail.
+
+\section{A first taste}
+Here is a complete, real \LaTeX\ document. Do not worry about understanding every line yet; \cref{ch:anatomy} dissects it.
+
+\begin{codefile}{hello.tex}
+\documentclass{article}
+\begin{document}
+Hello, world! My first equation is $E = mc^2$.
+\end{document}
+\end{codefile}
+
+When compiled, this produces a page with one line of text and a beautifully set equation. Everything else in this book builds on these four lines.
+
+\begin{summarybox}
+\begin{itemize}
+  \item \TeX\ is the engine; \LaTeX\ is a friendly macro layer on top of it.
+  \item \LaTeX\ is WYSIWYM: you describe structure, and formatting is applied consistently.
+  \item Its strengths are mathematics, automatic numbering, bibliographies and long documents.
+  \item The workflow is always: write $\rightarrow$ compile $\rightarrow$ read the PDF $\rightarrow$ edit.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}
+Find a recent paper in your field (from a journal website or arXiv). Look at its equations, tables and references. Can you guess whether it was written in \LaTeX? Tip: on arXiv, papers written in \LaTeX\ usually offer their ``TeX Source'' for download. Download one and open the \file{.tex} file in a text editor just to see what it looks like.
+\end{tryit}

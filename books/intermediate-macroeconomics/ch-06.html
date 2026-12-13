@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>The Real Business Cycle Model — Intermediate Macroeconomics | WGI Learn</title>
+</head>
+<body class="reader" data-book="intermediate-macroeconomics" data-page="ch-06">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Intermediate Macroeconomics</a> &rsaquo; <span>Chapter 6</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="intermediate-macroeconomics"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Intermediate Macroeconomics</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Foundations</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Dynamic Macroeconomics: Questions and Tools</span></a></li>
+<li class="side-part">Part II &middot; Long-Run Growth</li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">The Solow Growth Model</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">The Overlapping Generations Model</span></a></li>
+<li class="side-part">Part III &middot; Households and Firms</li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Consumption and Saving</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">Investment</span></a></li>
+<li class="side-part">Part IV &middot; Fluctuations and Policy</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">The Real Business Cycle Model</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">The New Keynesian Model</span></a></li>
+<li class="side-part">Appendix</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Mathematical Appendix</span></a></li>
+<li class="side-part">&nbsp;</li>
+<li><a href="further-reading.html" data-page="further-reading">Further Reading</a></li>
+</ul></nav>
+    <a class="side-pdf" href="Intermediate-Macroeconomics-Growth-Cycles-and-Policy.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Intermediate Macroeconomics &middot; Chapter 6</div><h1>The Real Business Cycle Model</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">Learning objectives</div><div class="box-body">
+<p>After studying this chapter you should be able to:</p>
+<ul>
+<li><p>state the assumptions of the real business cycle (RBC) model and identify its three agents;</p></li>
+<li><p>solve the household’s problem for consumption, labour supply and capital;</p></li>
+<li><p>derive the firm’s demands for labour and capital and describe the productivity process;</p></li>
+<li><p>assemble the baseline RBC model and solve for its steady state;</p></li>
+<li><p>explain how a productivity shock and a government purchases shock propagate through the economy, using impulse responses;</p></li>
+<li><p>evaluate the strengths and weaknesses of the RBC approach.</p></li>
+</ul>
+</div></div>
+<h2 data-number="6.1" id="shocks-and-the-aggregate-economy"><span class="header-section-number">6.1</span> Shocks and the aggregate economy</h2>
+<p>How are economic shocks absorbed by the economy as a whole? The <strong>real business cycle model</strong>, pioneered by Kydland and Prescott (1982), answers this question in a dynamic general equilibrium model built entirely from the optimising decisions of households and firms. Its distinctive claim is that business cycles can be explained by <em>real</em> shocks, above all changes in productivity, in an economy where markets work perfectly. Fluctuations are then not failures of the market but the optimal responses of households and firms to changing opportunities.</p>
+<p>The model draws together the pieces of the previous chapters. Households make consumption–saving decisions governed by an Euler equation (<a href="ch-04.html">Chapter 4</a>) and, in addition, choose how much to work. Firms hire labour and rent capital, which accumulates as in the growth models of Part II. A government purchases goods and finances them with taxes. Output is divided as <span class="math inline">\(Y_t=C_t+I_t+G_t\)</span>.</p>
+<div class="box box-assumption"><div class="box-title">Assumption 6.1: The RBC model</div><div class="box-body">
+<ol>
+<li><p>All markets are perfectly competitive.</p></li>
+<li><p>Wages and prices are fully flexible, so that markets clear in every period.</p></li>
+<li><p>Households and firms have rational expectations.</p></li>
+<li><p>The government finances its purchases with a lump-sum tax and balances its budget, <span class="math inline">\(T_t=G_t\)</span>.</p></li>
+<li><p>Fluctuations are driven by random shocks to productivity and to government purchases.</p></li>
+</ol>
+</div></div>
+<p>Because wages and prices are flexible, money is neutral in this model: an increase in the money supply raises prices and wages in the same proportion and has no effect on output or employment. Monetary factors are therefore left out, and all variables are real.</p>
+<h2 data-number="6.2" id="the-household"><span class="header-section-number">6.2</span> The household</h2>
+<p>A representative household lives forever. In each period it chooses consumption <span class="math inline">\(C_t\)</span>, hours of work <span class="math inline">\(N_t\)</span> and the capital stock it will own next period, <span class="math inline">\(K_{t+1}\)</span>, to maximise expected lifetime utility</p>
+<p><span class="eq-anchor" id="eq-eq-rbc-U"></span> <span class="math display">\[\max_{\{C_t,N_t,K_{t+1}\}} E_0\sum_{t=0}^{\infty}\beta^t\left[\ln C_t - \chi\frac{N_t^{1+\sigma}}{1+\sigma}\right],
+  \qquad \chi&gt;0,\ \sigma&gt;0 .
+\tag{6.1}\]</span> Period utility has two components. Utility rises with consumption, at a diminishing rate. Work brings disutility, which rises more than proportionally with hours. The parameter <span class="math inline">\(\chi\)</span> is the weight on the disutility of work: a higher <span class="math inline">\(\chi\)</span> makes leisure more valuable. The parameter <span class="math inline">\(\sigma\)</span> governs how quickly the marginal disutility of work rises with hours; its inverse, <span class="math inline">\(1/\sigma\)</span>, is the <strong>Frisch elasticity of labour supply</strong>, the responsiveness of hours to a temporary change in the wage. The expectation <span class="math inline">\(E_0\)</span> reflects uncertainty about future productivity and policy.</p>
+<h3 data-number="6.2.1" id="the-budget-constraint"><span class="header-section-number">6.2.1</span> The budget constraint</h3>
+<p>The household owns the capital stock, rents it to firms at the rental rate <span class="math inline">\(r_t\)</span>, supplies labour at the real wage <span class="math inline">\(w_t\)</span> and pays a lump-sum tax <span class="math inline">\(T_t\)</span>. Its budget constraint is</p>
+<p><span class="eq-anchor" id="eq-eq-rbc-bc"></span> <span class="math display">\[C_t + K_{t+1} = w_tN_t + (1+r_t-\delta)K_t - T_t .
+\tag{6.2}\]</span> The left-hand side is spending on consumption and on next period’s capital; the right-hand side is labour income, capital income including the undepreciated capital stock, less taxes.</p>
+<h3 data-number="6.2.2" id="the-first-order-conditions"><span class="header-section-number">6.2.2</span> The first-order conditions</h3>
+<p>The Lagrangian, with a multiplier <span class="math inline">\(\lambda_t\)</span> for each period’s budget constraint, is <span class="math display">\[\mathcal{L} = E_0\sum_{t=0}^{\infty}\beta^t\left\{\ln C_t-\chi\frac{N_t^{1+\sigma}}{1+\sigma}
+  +\lambda_t\big[w_tN_t+(1+r_t-\delta)K_t-T_t-C_t-K_{t+1}\big]\right\}.\]</span></p>
+<p><strong>Consumption.</strong> <span class="math inline">\(\partial\mathcal L/\partial C_t=0\)</span> gives</p>
+<p><span class="eq-anchor" id="eq-eq-rbc-lam"></span> <span class="math display">\[\lambda_t = \frac{1}{C_t}.
+\tag{6.3}\]</span> The multiplier <span class="math inline">\(\lambda_t\)</span> is the marginal utility of an additional unit of resources in period <span class="math inline">\(t\)</span>, which at the optimum equals the marginal utility of consumption.</p>
+<p><strong>Labour supply.</strong> <span class="math inline">\(\partial\mathcal L/\partial N_t=0\)</span> gives <span class="math inline">\(\chi N_t^{\sigma}=\lambda_tw_t\)</span>, and using <a href="ch-06.html#eq-eq-rbc-lam">(6.3)</a>,</p>
+<p><span class="eq-anchor" id="eq-eq-rbc-ls"></span> <span class="math display">\[w_t = \chi\,C_t\,N_t^{\sigma}.
+\tag{6.4}\]</span> This is the <strong>labour supply condition</strong>. The real wage, which is the benefit of an additional hour of work in terms of goods, equals the marginal rate of substitution between leisure and consumption, the cost of that hour. Solving for hours, <span class="math display">\[N_t = \left(\frac{w_t}{\chi C_t}\right)^{1/\sigma}.\]</span> Labour supply rises with the real wage, with elasticity <span class="math inline">\(1/\sigma\)</span>, and falls with consumption. The second effect is a wealth effect: a household that feels richer, and so consumes more, chooses to enjoy more leisure.</p>
+<p><strong>Capital.</strong> <span class="math inline">\(K_{t+1}\)</span> appears in the period-<span class="math inline">\(t\)</span> constraint and in the period-<span class="math inline">\((t+1)\)</span> constraint. Setting <span class="math inline">\(\partial\mathcal L/\partial K_{t+1}=0\)</span> gives <span class="math inline">\(\lambda_t=\beta E_t[\lambda_{t+1}(1+r_{t+1}-\delta)]\)</span>, or, using <a href="ch-06.html#eq-eq-rbc-lam">(6.3)</a>,</p>
+<p><span class="eq-anchor" id="eq-eq-rbc-euler"></span> <span class="math display">\[\frac{1}{C_t} = \beta E_t\left[\frac{1+r_{t+1}-\delta}{C_{t+1}}\right].
+\tag{6.5}\]</span> This is the Euler equation of <a href="ch-04.html">Chapter 4</a>, now with uncertainty. When the expected return on capital rises, the household saves more and consumes less today; when it expects higher consumption in the future, discounting lowers the marginal utility of future consumption and it saves less.</p>
+<h2 data-number="6.3" id="the-firm"><span class="header-section-number">6.3</span> The firm</h2>
+<p>A representative competitive firm produces output with the Cobb–Douglas technology</p>
+<p><span class="eq-anchor" id="eq-eq-rbc-Y"></span> <span class="math display">\[Y_t = A_tK_t^{\alpha}N_t^{1-\alpha}, \qquad 0&lt;\alpha&lt;1 ,
+\tag{6.6}\]</span> where <span class="math inline">\(A_t\)</span> is total factor productivity (TFP). Productivity follows a first-order autoregressive process in logarithms,</p>
+<p><span class="eq-anchor" id="eq-eq-rbc-A"></span> <span class="math display">\[\ln A_t = \rho\ln A_{t-1} + \varepsilon^A_t, \qquad 0\le\rho&lt;1 ,
+\tag{6.7}\]</span> where <span class="math inline">\(\varepsilon^A_t\)</span> is a random shock with mean zero. Today’s productivity depends on last period’s productivity and on the new shock. A positive <span class="math inline">\(\varepsilon^A_t\)</span> is a favourable technology shock; a negative one is unfavourable. The parameter <span class="math inline">\(\rho\)</span> measures persistence: the effect of a shock dies out at rate <span class="math inline">\(1-\rho\)</span>. If <span class="math inline">\(\rho\)</span> is close to one, shocks are long-lasting; if <span class="math inline">\(\rho=0\)</span>, they last a single period.</p>
+<p>The firm rents capital and hires labour in competitive markets, taking <span class="math inline">\(w_t\)</span> and <span class="math inline">\(r_t\)</span> as given, and chooses <span class="math inline">\(K_t\)</span> and <span class="math inline">\(N_t\)</span> to maximise profit, <span class="math inline">\(\pi_t=A_tK_t^{\alpha}N_t^{1-\alpha}-w_tN_t-r_tK_t\)</span>. The first-order conditions are</p>
+<p><span class="eq-anchor" id="eq-eq-rbc-ld"></span> <span class="math display">\[w_t = (1-\alpha)A_tK_t^{\alpha}N_t^{-\alpha} = (1-\alpha)\frac{Y_t}{N_t}, \tag{6.8}\]</span></p>
+<p><span class="eq-anchor" id="eq-eq-rbc-kd"></span> <span class="math display">\[r_t = \alpha A_tK_t^{\alpha-1}N_t^{1-\alpha} = \alpha\frac{Y_t}{K_t}. 
+\tag{6.9}\]</span> Equation <a href="ch-06.html#eq-eq-rbc-ld">(6.8)</a> is the <strong>labour demand</strong> function: it slopes downward in <span class="math inline">\(N_t\)</span>, because of diminishing returns, and shifts out when productivity or capital rises. Equation <a href="ch-06.html#eq-eq-rbc-kd">(6.9)</a> is the demand for capital. With constant returns to scale, <span class="math inline">\(w_tN_t+r_tK_t=Y_t\)</span>: factor payments exhaust output and profits are zero.</p>
+<p>Labour demand comes from the firm’s problem and labour supply from the household’s problem; the labour market brings them together.</p>
+<h2 data-number="6.4" id="the-government"><span class="header-section-number">6.4</span> The government</h2>
+<p>The government buys goods <span class="math inline">\(G_t\)</span> and levies a lump-sum tax <span class="math inline">\(T_t\)</span>. Its budget is balanced in every period,</p>
+<p><span class="eq-anchor" id="eq-eq-rbc-gov"></span> <span class="math display">\[T_t = G_t ,
+\tag{6.10}\]</span> so there is no public debt. Government purchases fluctuate around a constant level <span class="math inline">\(\bar G\)</span>: <span class="math inline">\(G_t=\bar G+\varepsilon^G_t\)</span>, where <span class="math inline">\(\varepsilon^G_t\)</span> is a shock with mean zero. Since the tax is lump sum, it does not affect the household’s choices at the margin, but it does reduce the household’s wealth.</p>
+<h3 data-number="6.4.1" id="the-aggregate-resource-constraint"><span class="header-section-number">6.4.1</span> The aggregate resource constraint</h3>
+<p>Substituting <span class="math inline">\(T_t=G_t\)</span>, <span class="math inline">\(w_tN_t+r_tK_t=Y_t\)</span> and <span class="math inline">\(I_t=K_{t+1}-(1-\delta)K_t\)</span> into the household’s budget constraint <a href="ch-06.html#eq-eq-rbc-bc">(6.2)</a> gives</p>
+<p><span class="eq-anchor" id="eq-eq-rbc-res"></span> <span class="math display">\[Y_t = C_t + I_t + G_t ,
+\tag{6.11}\]</span> the economy’s resource constraint.</p>
+<h2 data-number="6.5" id="the-baseline-model"><span class="header-section-number">6.5</span> The baseline model</h2>
+<p>Collecting the equations, the RBC model consists of <span class="math display">\[\begin{aligned}
+  &amp;\text{production:}             &amp;&amp; Y_t = A_tK_t^{\alpha}N_t^{1-\alpha}\\
+  &amp;\text{labour demand:}          &amp;&amp; w_t = (1-\alpha)\,Y_t/N_t\\
+  &amp;\text{capital demand:}         &amp;&amp; r_t = \alpha\,Y_t/K_t\\
+  &amp;\text{labour supply:}          &amp;&amp; w_t = \chi\,C_tN_t^{\sigma}\\
+  &amp;\text{Euler equation:}         &amp;&amp; 1/C_t = \beta E_t\big[(1+r_{t+1}-\delta)/C_{t+1}\big]\\
+  &amp;\text{capital accumulation:}   &amp;&amp; K_{t+1} = (1-\delta)K_t + I_t\\
+  &amp;\text{government:}             &amp;&amp; T_t = G_t\\
+  &amp;\text{resource constraint:}    &amp;&amp; Y_t = C_t + I_t + G_t\\
+  &amp;\text{productivity:}           &amp;&amp; \ln A_t = \rho\ln A_{t-1} + \varepsilon^A_t
+\end{aligned}\]</span> These nine equations determine the nine endogenous variables <span class="math inline">\(Y_t\)</span>, <span class="math inline">\(C_t\)</span>, <span class="math inline">\(I_t\)</span>, <span class="math inline">\(N_t\)</span>, <span class="math inline">\(K_{t+1}\)</span>, <span class="math inline">\(w_t\)</span>, <span class="math inline">\(r_t\)</span>, <span class="math inline">\(T_t\)</span> and <span class="math inline">\(A_t\)</span>, given the exogenous shocks <span class="math inline">\(\varepsilon^A_t\)</span> and <span class="math inline">\(G_t\)</span>.</p>
+<h2 data-number="6.6" id="the-steady-state"><span class="header-section-number">6.6</span> The steady state</h2>
+<p>In the steady state there are no shocks: we drop time subscripts and expectations and set productivity at <span class="math inline">\(A^*=1\)</span>. Steady-state government purchases are a constant share <span class="math inline">\(g_y\)</span> of output, <span class="math inline">\(G^*=g_yY^*\)</span>. Let <span class="math inline">\(\bar r\equiv1/\beta-1\)</span> denote the real interest rate implied by the household’s discount factor.</p>
+<p><strong>The capital–output ratio.</strong> In the steady state the Euler equation becomes <span class="math inline">\(1=\beta(1+r^*-\delta)\)</span>, so the rental rate is <span class="math inline">\(r^*=\bar r+\delta\)</span>. Combining with capital demand <span class="math inline">\(r^*=\alpha Y^*/K^*\)</span>:</p>
+<p><span class="eq-anchor" id="eq-eq-rbc-KY"></span> <span class="math display">\[\frac{K^*}{Y^*} = \frac{\alpha}{\bar r+\delta}.
+\tag{6.12}\]</span></p>
+<p><strong>The investment–output ratio.</strong> With capital constant, investment replaces depreciation, <span class="math inline">\(I^*=\delta K^*\)</span>, so</p>
+<p><span class="eq-anchor" id="eq-eq-rbc-IY"></span> <span class="math display">\[\frac{I^*}{Y^*} = \frac{\delta\alpha}{\bar r+\delta}.
+\tag{6.13}\]</span></p>
+<p><strong>The consumption–output ratio.</strong> Dividing the resource constraint by <span class="math inline">\(Y^*\)</span>,</p>
+<p><span class="eq-anchor" id="eq-eq-rbc-CY"></span> <span class="math display">\[\frac{C^*}{Y^*} = 1 - \frac{\delta\alpha}{\bar r+\delta} - g_y .
+\tag{6.14}\]</span></p>
+<p><strong>Hours.</strong> Equating labour supply and labour demand, <span class="math inline">\(\chi C^*(N^*)^{\sigma}=(1-\alpha)Y^*/N^*\)</span>, so</p>
+<p><span class="eq-anchor" id="eq-eq-rbc-N"></span> <span class="math display">\[N^* = \left[\frac{1-\alpha}{\chi\,(C^*/Y^*)}\right]^{\frac{1}{1+\sigma}}.
+\tag{6.15}\]</span></p>
+<p><strong>Output.</strong> Dividing the production function by <span class="math inline">\(Y^*\)</span> and rearranging gives <span class="math display">\[Y^* = \left(\frac{K^*}{Y^*}\right)^{\frac{\alpha}{1-\alpha}}N^* .\]</span></p>
+<div class="box box-example"><div class="box-title">Worked example 6.1: Steady-state ratios</div><div class="box-body">
+<p>Let <span class="math inline">\(\alpha=0.33\)</span>, <span class="math inline">\(\bar r=0.04\)</span>, <span class="math inline">\(\delta=0.05\)</span> and <span class="math inline">\(g_y=0.20\)</span>, with periods measured in years. Then <span class="math display">\[\frac{K^*}{Y^*}=\frac{0.33}{0.09}=3.67,\qquad
+  \frac{I^*}{Y^*}=0.05\times3.67=0.183,\qquad
+  \frac{C^*}{Y^*}=1-0.183-0.20=0.617 .\]</span> The capital stock is about three and two-thirds years of output, and about 18 per cent of output is invested. If <span class="math inline">\(\sigma=1\)</span> and <span class="math inline">\(\chi\)</span> is chosen so that households work one third of their time, <span class="math inline">\(N^*=1/3\)</span>, then <span class="math inline">\(\chi=(1-\alpha)/[(C^*/Y^*)(N^*)^2]=0.67/(0.617/9)=9.8\)</span>, and output is <span class="math inline">\(Y^*=3.67^{0.33/0.67}\times\tfrac13=0.63\)</span>.</p>
+</div></div>
+<p>The steady-state ratios depend only on preferences and technology. A higher real interest rate <span class="math inline">\(\bar r\)</span>, for instance from less patient households, lowers the capital–output and investment–output ratios and raises the consumption share.</p>
+<h2 data-number="6.7" id="how-the-economy-responds-to-shocks"><span class="header-section-number">6.7</span> How the economy responds to shocks</h2>
+<p>The RBC model is a system of nonlinear difference equations with expectations. To study its response to shocks, we approximate it around the steady state: each equation is replaced by a linear relationship between percentage deviations of the variables from their steady-state values, a technique called <em>log-linearisation</em> (<a href="appendix-a.html">Appendix A</a>). The resulting linear system is solved numerically for the decision rules of households and firms. The responses of the variables to a single shock, traced period by period, are the model’s <strong>impulse responses</strong>.</p>
+<p>The figures below are computed for the annual parameters of the worked example, with <span class="math inline">\(\sigma=1\)</span> and a persistence of <span class="math inline">\(\rho=0.9\)</span> for both productivity and government purchases.</p>
+<h3 data-number="6.7.1" id="a-productivity-shock"><span class="header-section-number">6.7.1</span> A productivity shock</h3>
+<p>Suppose productivity rises unexpectedly by 1 per cent and then decays gradually back to normal.</p>
+<figure class="wgi-figure" id="fig-fig-rbc-tech"><div class="fig-static"><img src="fig/rbc-tech.svg" alt="Impulse responses to a 1 per cent productivity shock (\(\rho=0.9\)), in percentage deviations from the steady state; horizontal axis in years." loading="lazy" style="width:782px"></div><figcaption><span class="fig-num">Figure 6.1.</span> Impulse responses to a 1 per cent productivity shock (<span class="math inline">\(\rho=0.9\)</span>), in percentage deviations from the steady state; horizontal axis in years.</figcaption></figure>
+<p><a href="ch-06.html#fig-fig-rbc-tech">Figure 6.1</a> shows the responses. The shock works through every market at once.</p>
+<ul>
+<li><p><strong>Labour market.</strong> Higher productivity raises the marginal product of labour and shifts labour demand to the right (<a href="ch-06.html#fig-fig-rbc-labour">Figure 6.2</a>). The real wage rises by about 0.9 per cent. Because the shock is temporary, it pays to work hard now, while work is unusually well rewarded, and enjoy more leisure later: hours rise by 0.3 per cent. This intertemporal substitution of labour is the model’s key mechanism for employment fluctuations.</p></li>
+<li><p><strong>Goods market.</strong> Output rises by 1.2 per cent, more than the productivity shock itself, because hours also rise.</p></li>
+<li><p><strong>Capital market.</strong> Households know that the high income is temporary. Wishing to smooth consumption, they raise consumption by only 0.6 per cent and save much of the extra income. Investment rises by 4.5 per cent, far more than output. The capital stock builds up for several years.</p></li>
+<li><p><strong>Persistence.</strong> Consumption continues to rise for several years, because the larger capital stock keeps income high even as productivity returns to normal. Output, hours and investment fall back gradually.</p></li>
+</ul>
+<figure class="wgi-figure" id="fig-fig-rbc-labour"><div class="fig-static"><img src="fig/rbc-labour.svg" alt="The labour market after a favourable productivity shock. Labour demand shifts right; the real wage and hours both rise." loading="lazy" style="width:782px"></div><figcaption><span class="fig-num">Figure 6.2.</span> The labour market after a favourable productivity shock. Labour demand shifts right; the real wage and hours both rise.</figcaption></figure>
+<h3 data-number="6.7.2" id="a-government-purchases-shock"><span class="header-section-number">6.7.2</span> A government purchases shock</h3>
+<p>Now suppose government purchases rise unexpectedly by 1 per cent and then decline gradually, financed by higher lump-sum taxes.</p>
+<figure class="wgi-figure" id="fig-fig-rbc-gov"><div class="fig-static"><img src="fig/rbc-gov.svg" alt="Impulse responses to a 1 per cent rise in government purchases (\(\rho_G=0.9\)), in percentage deviations from the steady state; horizontal axis in years." loading="lazy" style="width:782px"></div><figcaption><span class="fig-num">Figure 6.3.</span> Impulse responses to a 1 per cent rise in government purchases (<span class="math inline">\(\rho_G=0.9\)</span>), in percentage deviations from the steady state; horizontal axis in years.</figcaption></figure>
+<p>The higher taxes needed to pay for the purchases make the household poorer. It responds by consuming less and, through the wealth effect in the labour supply condition <a href="ch-06.html#eq-eq-rbc-ls">(6.4)</a>, by working more. Labour supply shifts out, so hours rise and the real wage falls slightly. Output rises, but by much less than government purchases: consumption and investment are <em>crowded out</em> (<a href="ch-06.html#fig-fig-rbc-gov">Figure 6.3</a>). Because the rise in government purchases is temporary, households also reduce saving to cushion the fall in consumption, so investment falls and the capital stock declines for some years.</p>
+<div class="box box-key"><div class="box-title">Propagation of shocks in the RBC model</div><div class="box-body">
+<p>A temporary productivity shock raises output, hours, the real wage, consumption and investment, with investment the most volatile and consumption the smoothest. A temporary rise in government purchases raises output and hours through a negative wealth effect, while lowering consumption, investment and the real wage.</p>
+</div></div>
+<h2 data-number="6.8" id="assessing-the-rbc-model"><span class="header-section-number">6.8</span> Assessing the RBC model</h2>
+<p>The RBC model was a landmark. It showed that a dynamic general equilibrium model, built entirely from optimising behaviour and driven by productivity shocks, can reproduce several features of actual business cycles: output, hours, consumption and investment move together; investment is several times more volatile than output; and consumption is smoother than output. Its methods, a fully specified model with explicit micro-foundations, calibrated and simulated, became the standard toolkit of macroeconomics.</p>
+<p>The model has also been sharply criticised.</p>
+<ul>
+<li><p><strong>The nature of the shocks.</strong> Recessions require negative technology shocks, but it is hard to identify episodes in which technology regressed. Measured productivity falls in recessions partly because firms use their workers and machines less intensively.</p></li>
+<li><p><strong>Labour supply.</strong> Large movements in hours require a high Frisch elasticity, larger than most micro evidence suggests. The model has no involuntary unemployment.</p></li>
+<li><p><strong>Money.</strong> In the model monetary policy has no real effects, whereas a large body of evidence suggests that monetary shocks affect output and employment in the short run.</p></li>
+</ul>
+<p>These criticisms motivate the New Keynesian model of the next chapter, which keeps the RBC framework of optimising households and firms but adds monopolistic competition and sticky prices.</p>
+<div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
+<ul>
+<li><p>The RBC model explains fluctuations by real shocks in an economy with competitive markets, flexible prices and rational expectations.</p></li>
+<li><p>The household’s conditions are <span class="math inline">\(\lambda_t=1/C_t\)</span>, labour supply <span class="math inline">\(w_t=\chi C_tN_t^{\sigma}\)</span>, and the Euler equation <span class="math inline">\(1/C_t=\beta E_t[(1+r_{t+1}-\delta)/C_{t+1}]\)</span>.</p></li>
+<li><p>The firm sets <span class="math inline">\(w_t=(1-\alpha)Y_t/N_t\)</span> and <span class="math inline">\(r_t=\alpha Y_t/K_t\)</span>; productivity follows <span class="math inline">\(\ln A_t=\rho\ln A_{t-1}+\varepsilon^A_t\)</span>.</p></li>
+<li><p>In the steady state <span class="math inline">\(K^*/Y^*=\alpha/(\bar r+\delta)\)</span>, <span class="math inline">\(I^*/Y^*=\delta\alpha/(\bar r+\delta)\)</span> and <span class="math inline">\(C^*/Y^*=1-I^*/Y^*-g_y\)</span>.</p></li>
+<li><p>A productivity shock raises output, hours, wages, consumption and (most of all) investment; intertemporal substitution of labour and capital accumulation propagate it.</p></li>
+<li><p>A government purchases shock raises output and hours but crowds out consumption and investment.</p></li>
+</ul>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Review questions</div><div class="box-body">
+<ol>
+<li><p>List the assumptions of the RBC model. Which of them implies that money is neutral?</p></li>
+<li><p>Derive the household’s labour supply condition and Euler equation. Explain the role of <span class="math inline">\(\chi\)</span> and <span class="math inline">\(\sigma\)</span>.</p></li>
+<li><p>Derive the firm’s demand for labour and capital and show that profits are zero.</p></li>
+<li><p>Explain the parameter <span class="math inline">\(\rho\)</span> in the productivity process. What happens when <span class="math inline">\(\rho=0\)</span> and when <span class="math inline">\(\rho\)</span> is close to one?</p></li>
+<li><p>Derive the steady-state capital–output, investment–output and consumption–output ratios. Compute them for <span class="math inline">\(\alpha=0.3\)</span>, <span class="math inline">\(\bar r=0.03\)</span>, <span class="math inline">\(\delta=0.06\)</span> and <span class="math inline">\(g_y=0.15\)</span>.</p></li>
+<li><p>Using the labour market diagram, explain why a temporary productivity shock raises both the real wage and hours.</p></li>
+<li><p>Why does consumption rise by less than output after a temporary productivity shock, while investment rises by more?</p></li>
+<li><p>Explain why a temporary rise in government purchases lowers the real wage in the RBC model.</p></li>
+<li><p>Summarise the main criticisms of the RBC model.</p></li>
+</ol>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-05.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Investment</span></a><a class="pn next" href="ch-07.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">The New Keynesian Model</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-intermediate-macroeconomics.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

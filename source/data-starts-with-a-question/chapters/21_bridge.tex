@@ -1,0 +1,150 @@
+\chapter{From Question to Variable}\label{ch:bridge}
+
+\begin{goalbox}
+You can read a question; now find its answer in the data. This chapter shows how variable names follow the questionnaire, how to search the labels, how to check a code list against the data, and then works through two real examples, one for income and one for consumption. Knowing Stata is one thing; knowing which column answers which question is what makes the HIES projects possible. About one hour.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{bridge table} — a table that links each question to its variable, with who was asked, the period and the unit.
+\item \code{lookfor} — searches variable names and labels for a word.
+\item \textbf{COICOP code} — the international code number for each food or non-food item. HIES uses it to identify items.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{The bridge}
+
+Chapter \ref{ch:questionnaire} taught you to read a question. This chapter builds the \textbf{bridge} from each question to the column that holds its answer, and then walks across it twice: once for an income question and once for a consumption question. The bridge is a simple table with one row per question you need:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l l Y Y l Y@{}}
+\toprule
+\leavevmode\tablehead{Question} & \leavevmode\tablehead{Variable} & \leavevmode\tablehead{What it asks} & \leavevmode\tablehead{Who} & \leavevmode\tablehead{Period} & \leavevmode\tablehead{Unit}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Question} & \leavevmode\tablehead{Variable} & \leavevmode\tablehead{What it asks} & \leavevmode\tablehead{Who} & \leavevmode\tablehead{Period} & \leavevmode\tablehead{Unit}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode 4B Q9 & \leavevmode \code{s4bq09} & \leavevmode paid on a daily basis? & \leavevmode people with a wage job & \leavevmode (status) & \leavevmode code: 1 yes, 2 no\\
+\leavevmode 4B Q15 & \leavevmode \code{s4bq15} & \leavevmode gross remuneration per month & \leavevmode salaried workers only & \leavevmode per month & \leavevmode taka\\
+\end{xltabular}
+\endgroup
+
+Make this table for every project before you write any code. Think of it as the plan, and the do-file as carrying the plan out. Appendix \ref{ch:worksheet} has a blank worksheet.
+
+\needspace{7\baselineskip}\section{Finding the variable for a question}
+
+Most surveys name their variables after the questions. HIES does. \code{s4aq02} is Section \textbf{4}, Part \textbf{A}, Question \textbf{02}. \code{s4bq15} is Section 4, Part B, Question 15. \code{S9A2Q08} is Section 9, Part A, question 08. The capital letters change from file to file, so always check with \code{describe}. When a survey does \textbf{not} name variables after questions, the labels, the survey’s own codebook (its documentation), and \code{lookfor} are your way in.
+
+The fastest way to connect a question to a variable is to \code{describe} the variables you think you need and read their labels:
+
+\needspace{5\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+use "$raw/HH_SEC_4A.dta", clear
+describe s4aq02 s4aq03 s4aq06 s4aq07 s4aq08 s4bq09 s4bq10c s4bq15 s4bq16 s4bq17
+lookfor salary
+\end{lstlisting}
+
+\shot{h02_findvars}{168.5mm}{The variable labels are the questions themselves. But \code{lookfor\ salary} finds nothing, because the questionnaire uses the word “remuneration”, not “salary”.}{STATA ANSWERS}
+
+The labels are copied from the questionnaire, so you can match every variable to its question. \code{s4bq15} is “What is your gross remuneration per month?” and \code{s4bq16} is the net (take-home) amount.
+
+Look at the last command. \code{lookfor\ salary} found \textbf{nothing}. That is a useful lesson: \code{lookfor} searches the labels, and the labels use the questionnaire’s own words. Search with the words the \textbf{questionnaire} uses (\code{lookfor\ remuneration}), not the words you would use.
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{use}\ \st{\textquotedbl{}\$raw/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}4A.dta\textquotedbl{}},\allowbreak{}\ \kw{clear} & \leavevmode Opens the work file, Section 4.\\[2pt]
+\leavevmode \kw{describe}\ s4aq02\ …\ s4bq17 & \leavevmode Shows only the variables we name, with their labels. The value-label column tells you which variables are codes (\code{s4aq06}, \code{s4aq07}, \code{s4aq08}, \code{s4bq09}): for those you need the code list from the questionnaire.\\[2pt]
+\leavevmode \kw{lookfor}\ salary & \leavevmode Searches names and labels for “salary”. No match, because the form says “remuneration”.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{A worked example from the income side: Section 7B, crops}
+
+Section 7B asks, for each crop the household grew:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l l Y l@{}}
+\toprule
+\leavevmode\tablehead{Question} & \leavevmode\tablehead{Variable} & \leavevmode\tablehead{What it asks} & \leavevmode\tablehead{Unit}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Question} & \leavevmode\tablehead{Variable} & \leavevmode\tablehead{What it asks} & \leavevmode\tablehead{Unit}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Q4a & \leavevmode \code{s7bq04a} & \leavevmode how much was produced in the last 12 months & \leavevmode kg\\
+\leavevmode Q4b & \leavevmode \code{s7bq04b} & \leavevmode the unit price & \leavevmode Tk per kg\\
+\leavevmode Q5 & \leavevmode \code{s7bq05} & \leavevmode how much the household ate & \leavevmode kg\\
+\leavevmode Q6 & \leavevmode \code{s7bq06} & \leavevmode how much was sold & \leavevmode kg\\
+\leavevmode Q7 & \leavevmode \code{s7bq07} & \leavevmode how much was stocked & \leavevmode kg\\
+\leavevmode Q8a–f & \leavevmode \code{s7bq08a}–\code{f} & \leavevmode given to the landlord, given as wages, used as seed, fed to animals, wasted, other & \leavevmode kg\\
+\end{xltabular}
+\endgroup
+
+Now the six questions:
+
+\begin{enumerate}
+\item \textbf{Who?} Only households that grew that crop. Others have no row.
+\item \textbf{Period?} The last 12 months. Already yearly, so no multiplying.
+\item \textbf{Unit?} Kilograms, except Q4b which is taka per kilogram. Kilograms are not money: they must be multiplied by the price.
+\item \textbf{Gross or net?} Gross. Farm costs are asked separately in Section 7D and must be subtracted later.
+\item \textbf{Overlap?} Yes, and it is the important one. Q4a is the total; Q5 to Q8 are its parts. \textbf{Adding Q4a to Q5–Q8 would count the harvest twice.}
+\item \textbf{Identity?} The form prints one: \textbf{4 = 5 + 6 + 7 + 8}.
+\end{enumerate}
+
+Point 6 is good news. Because the form claims a sum, we can test it. In Chapter \ref{ch:farm} you will see that it holds in \textbf{100\%} of rows, which allows the program to value the parts (eaten, sold, stocked, other) and leave out the parts that are really costs (landlord’s share, wages in kind, seed, animal feed) or losses (waste).
+
+\needspace{7\baselineskip}\section{A worked example from the consumption side: Section 9A, daily food}
+
+Section 9A is a big table. Each row is a food item: rice, lentils, hilsa, beef, eggs, tea in a restaurant… more than 200 items, each with a COICOP code. For each item and each day, the household reports the quantity, the unit price, the \textbf{total value} (column 08) and the \textbf{main source} (column 09): purchased, OMS, received as wages, own production, from government, or gift.
+
+The interviewer visits seven times and records \textbf{two days} each visit: 14 days in all.
+
+\begin{formbox}[Section 9A, the key columns]
+\textbf{08 — Total value of consumed food items} (in taka).  \textbf{09 — Major source:} 1 Purchased, 2 OMS, 3 Received as wage, 4 Own production, 5 Received from govt., 6 Received/gift.
+\end{formbox}
+
+\needspace{6\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+use "$raw/HH_SEC_9A1.dta", clear
+describe, short
+list PSU HHID DAY S9A2Q02 S9A2Q08 S9A2Q09 in 1/8
+tabulate S9A2Q09
+\end{lstlisting}
+
+\shot{h03_food}{98.1mm}{The daily food file has 2,724,541 rows. One row is one food item eaten by one household on one day. 93\% of the food records are purchases.}{STATA ANSWERS}
+
+Now the six questions for column 08:
+
+\begin{enumerate}
+\item \textbf{Who?} Every household, for every item it ate. Items not eaten have no row.
+\item \textbf{Period?} One day at a time, for up to 14 days. To get a year, we need the average per day multiplied by 365.
+\item \textbf{Unit?} Taka. Good: it is already a value, so we do not need to multiply quantity by price ourselves.
+\item \textbf{Gross or net?} Not relevant for spending.
+\item \textbf{Overlap?} Food eaten from the household’s own harvest appears here as consumption \textbf{and} in Section 7B as income. That is correct, not a double count: it is income when grown and consumption when eaten, just like a salary earned and then spent.
+\item \textbf{Identity?} Value = quantity × unit price, but we use the value column directly.
+\end{enumerate}
+
+\begin{carefulbox}
+The code list printed on the form is not always exactly the code list in the data. The form lists sources 1 to 6, but the data has one row with source \textbf{7} (Figure \ref{fig:h03_food}). Always \code{tabulate} a coded variable before you write conditions on it, and decide what to do with surprises. The consumption project puts code 7 with the gifts and other non-purchased food.
+\end{carefulbox}
+
+\begin{turnbox}
+\begin{enumerate}
+\item Open the questionnaire at Section 8B. Pick three of its fourteen items and answer the six questions for each.
+\item Section 7C2 (animal products) gives a total in Q6 and then splits it into sold (Q7) and eaten (Q8). Which should you use? What happens if you use all three?
+\item Section 9C has three value columns: 4 (bought), 5 (home-made or gift) and 6 (total). Which identity does the form imply? How would you test it?
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can find a question in the questionnaire and the variable that holds its answer.
+\item You can run the six questions over any question without looking at the list.
+\item You search with \code{lookfor} using the questionnaire’s own words.
+\item You \code{tabulate} coded variables before using them.
+\end{itemize}
+\end{checkbox}
+

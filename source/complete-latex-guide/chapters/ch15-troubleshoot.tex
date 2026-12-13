@@ -1,0 +1,139 @@
+\chapter{Troubleshooting: Reading Errors Like a Professional}\label{ch:debug}
+
+Every \LaTeX\ user, from the first day to the fortieth year, sees errors. The difference between a beginner and an expert is not the number of errors but the speed of fixing them. This chapter teaches a systematic method, lists the errors you will meet most often, and explains where to find help.
+
+\section{Errors, warnings and badboxes}
+
+The \textbf{log file} (\file{main.log}, or the \menu{Logs} panel online) contains three kinds of message:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+\textbf{Type} & \textbf{Meaning} & \textbf{Action} \\
+\midrule
+\textcolor{wgired}{\textbf{Error}} (starts with \texttt{!}) & \LaTeX\ could not continue properly. The PDF may be missing or wrong. & Fix immediately, the first one first. \\
+\textcolor{wgigold!80!black}{\textbf{Warning}} & Something is probably not as you intended: undefined references, missing citations, font substitutions. & Read and fix before finishing. \\
+\textbf{Badbox} (Overfull/Underfull \cmd{hbox}) & A line is too long (sticks into the margin) or too loosely spaced. & Fix overfull boxes in the final version; most underfull ones can be ignored. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{How to read an error message}
+
+\begin{lstlisting}[style=plaincode]
+! Undefined control sequence.
+l.42 The elasticity is $\elastcity
+                                   _{p}$ in our sample.
+\end{lstlisting}
+
+\begin{itemize}
+  \item The first line (after \texttt{!}) is \textbf{what} went wrong: \LaTeX\ met a command it does not know.
+  \item \texttt{l.42} is the \textbf{line number} in the source file.
+  \item The line break shows \textbf{exactly where} \LaTeX\ stopped reading: right after \cmd{elastcity}. It is a typo; perhaps you meant a command you defined as \cmd{elasticity}.
+\end{itemize}
+
+\begin{keyidea}
+\textbf{Always fix the first error first.} One mistake (a missing brace, say) can trigger dozens of later errors that disappear as soon as the first is fixed. Do not try to understand error number 17.
+\end{keyidea}
+
+\section{The ten errors you will meet most often}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{44mm} X@{}}
+\toprule
+\textbf{Message} & \textbf{Usual cause and fix} \\
+\midrule
+\texttt{Undefined control sequence} & A typo in a command name, or a command from a package you did not load (e.g.\ \cmd{mathbb} without \pkg{amssymb}, \cmd{toprule} without \pkg{booktabs}). \\
+\texttt{Missing \$ inserted} & A maths-only character (\texttt{\_}, \texttt{\^{}}, \cmd{alpha}) used in normal text, e.g.\ a file name like \texttt{data\_2024}. Escape it (\texttt{\textbackslash\_}) or put the maths in \texttt{\$\dots\$}. Also: a blank line inside a display equation. \\
+\texttt{Missing \} inserted} / \texttt{Extra \}, or forgotten \$} & Unbalanced braces. Count \texttt{\{} and \texttt{\}} on the reported line; most editors highlight matching braces. \\
+\texttt{\textbackslash begin\{x\} on input line N ended by \textbackslash end\{y\}} & Environments not properly nested or an \cmd{end} missing. Check every \cmd{begin} has its \cmd{end}, in reverse order. \\
+\texttt{File `x.sty' not found} & Package name misspelled, or not installed (locally: install it with MiKTeX's package manager or \texttt{tlmgr install x}). If it does not exist on CTAN, it may be AI-invented (\cref{ch:ai}). \\
+\texttt{File `fig.png' not found} & Wrong path, wrong case (\file{Fig.PNG} vs \file{fig.png}), or the image not uploaded to Overleaf/LetX. \\
+\texttt{Misplaced alignment tab character \&} & An \texttt{\&} outside a table or \env{align}, e.g.\ ``R\&D''. Write \texttt{R\textbackslash\&D}. \\
+\texttt{Extra alignment tab has changed to \textbackslash cr} & A table row has more \texttt{\&} than the column specification allows. \\
+\texttt{Option clash for package x} & The same package loaded twice with different options. Load it once, with all options together. \\
+\texttt{Runaway argument? / File ended while scanning use of\dots} & A missing closing brace, often in a \cmd{caption} or \cmd{footnote}, that makes \LaTeX\ read to the end of the file. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Common warnings}
+\begin{itemize}
+  \item \texttt{Reference `x' on page N undefined}: compile again; if it persists, the label does not exist or is misspelled.
+  \item \texttt{Citation `x' undefined}: run BibTeX/Biber; check the key (\cref{ch:cite}).
+  \item \texttt{Label `x' multiply defined}: two \cmd{label}s with the same name.
+  \item \texttt{Font shape \dots\ undefined, using \dots\ instead}: the font has no bold or italic in that combination; usually harmless.
+  \item \texttt{Overfull \textbackslash hbox (12.3pt too wide)}: a line sticks into the margin, often a long URL, a long word \LaTeX\ cannot hyphenate, or a too-wide table. Rephrase, help hyphenation (\texttt{eco\textbackslash-no\textbackslash-met\textbackslash-rics}), use \cmd{url}, or shrink the table.
+\end{itemize}
+
+\section{A method for any error}
+
+\begin{enumerate}
+  \item \textbf{Read the first error} and go to the line number.
+  \item \textbf{Look just before} the point where the line is broken in the message. The cause is usually there, or a few lines above (an unclosed brace or environment).
+  \item \textbf{Undo the last change.} If it compiled five minutes ago, the error is in what you changed since. This is why you compile often.
+  \item \textbf{Divide and conquer.} Comment out half of the suspicious region with \texttt{\%} (or move \cmd{end\{document\}} up) and compile. If the error disappears, it is in the half you removed. Repeat.
+  \item \textbf{Clear auxiliary files.} A corrupted \file{.aux} file from an interrupted run can cause strange errors that persist. Delete the auxiliary files (in Overleaf: \menu{Logs} $\rightarrow$ \menu{Clear cached files}) and compile again.
+  \item \textbf{Make a minimal working example} (below) and search for it, or ask.
+\end{enumerate}
+
+\section{The minimal working example (MWE)}
+
+An \textbf{MWE} is the smallest complete document that still shows your problem. Building one solves the problem about half the time, because in the process you discover the cause. If not, it is exactly what helpers need.
+
+\begin{codefile}{mwe.tex}
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{siunitx}        % only the packages needed to show the problem
+\begin{document}
+\begin{tabular}{l S}
+\toprule
+Variable & Coef. \\        % <- the problem: header text in an S column
+\midrule
+Income & 0.245*** \\
+\bottomrule
+\end{tabular}
+\end{document}
+\end{codefile}
+
+(The fix here: wrap the header in braces, \texttt{\{Coef.\}}, and declare room for the stars with \texttt{S[table-space-text-post=***]}.)
+
+\section{Where to find help}
+
+\begin{itemize}
+  \item \textbf{\TeX\ Stack Exchange} (\url{https://tex.stackexchange.com}): almost every error has been asked and answered. Search the error message in quotation marks, plus the package name. When you ask, include an MWE.
+  \item \textbf{Package documentation}: every package on CTAN has a manual. Run \texttt{texdoc booktabs} in a terminal, or open \url{https://ctan.org/pkg/booktabs}.
+  \item \textbf{Overleaf's learn pages} (\url{https://www.overleaf.com/learn}): clear tutorials on most topics.
+  \item \textbf{AI assistants}: paste the exact error, the surrounding lines and your preamble (\cref{ch:ai}). In LetX, the Lexi agent can read the log and fix the failing line directly.
+  \item \textbf{Books}: \emph{The Not So Short Introduction to \LaTeXe} \citep{oetiker2023} is free; \emph{The \LaTeX\ Companion} \citep{mittelbach2023} is the complete reference.
+\end{itemize}
+
+\section{The final proofreading pass}
+
+Before you send a document to a supervisor, a journal or an employer:
+
+\begin{itemize}
+  \item The log has no errors, no undefined references or citations, and no \texttt{Overfull} boxes of more than a point or two.
+  \item Search the PDF for \texttt{??} and \texttt{(?)}.
+  \item Every figure and table is referenced in the text, and numbered in order of first mention.
+  \item Equations are punctuated as part of the sentence (a comma or full stop after them).
+  \item Headings use consistent capitalisation; the table of contents looks right.
+  \item Hyperlinks work; PDF metadata (title, author) are set with \cmd{hypersetup\{pdftitle=\dots, pdfauthor=\dots\}}.
+  \item Spell-check: Overleaf, LetX, TeXstudio and VS Code (with an extension) all have spell-checkers. Remember that they check the source, so run a final read of the PDF itself.
+\end{itemize}
+
+\begin{summarybox}
+\begin{itemize}
+  \item Errors (\texttt{!}) must be fixed; warnings should be; overfull boxes should be in final versions.
+  \item Read the message, the line number, and where the line breaks. Fix the first error first.
+  \item Undo recent changes, divide and conquer, clear auxiliary files.
+  \item Build an MWE; search \TeX\ Stack Exchange; read package documentation; use AI carefully.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}
+In a working document, create each of these errors one at a time, compile, and read the log: a misspelled command; an unescaped \texttt{\_} in text; a missing \texttt{\}}; an \cmd{end\{itemize\}} replaced with \cmd{end\{enumerate\}}; an extra \texttt{\&} in a table row; a reference to a label that does not exist. For each, write down the message and the fix. This ten-minute exercise will save you hours later.
+\end{tryit}

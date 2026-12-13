@@ -1,0 +1,134 @@
+\chapter{Only Some Rows: the \code{if} Qualifier}\label{ch:if}
+
+\begin{goalbox}
+One small word, \code{if}, can be added to almost any command to make it work only on the rows you choose. Look through the two projects later and you will find it on about every second line. About 30 minutes.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{qualifier} — an extra part of a command that limits which rows it uses. \code{if} and \code{in} are qualifiers.
+\item \code{==} — two equals signs: “is equal to”. Used to \textbf{test}.
+\item \code{=} — one equals sign: “becomes”. Used to \textbf{give a value}.
+\end{itemize}
+\end{wordbox}
+
+\needspace{6\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+count if price > 10000
+summarize price if foreign == 1
+count if rep78 > 4
+count if rep78 > 4 & !missing(rep78)
+count if missing(rep78)
+\end{lstlisting}
+
+\shot{r07_if}{98.1mm}{Five commands, each limited by an \code{if} condition. Look closely at the third and fourth: they ask almost the same question but give different answers.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{count}\ \kw{if}\ price\ \textgreater{}\ 10000 & \leavevmode Counts only the cars whose price is above 10,000. There are 10.\\[2pt]
+\leavevmode \kw{summarize}\ price\ \kw{if}\ foreign\ ==\ 1 & \leavevmode Summarises price only for foreign cars (code 1). There are 22, and their average price is \$6,385. Note the two equals signs, and note that we use the code 1, not the word “Foreign”.\\[2pt]
+\leavevmode \kw{count}\ \kw{if}\ rep78\ \textgreater{}\ 4 & \leavevmode We expect only the cars with a repair record of 5, which is 11 cars. Stata says 16! The next line explains why.\\[2pt]
+\leavevmode \kw{count}\ \kw{if}\ rep78\ \textgreater{}\ 4\ \&\ !\kw{missing}(rep78) & \leavevmode “Greater than 4 \textbf{and} not missing.” Now the answer is 11. The five extra cars in the line above were the five with a missing value.\\[2pt]
+\leavevmode \kw{count}\ \kw{if}\ \kw{missing}(rep78) & \leavevmode The honest way to ask about missing values. There are 5.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{Why did \code{rep78\ \textgreater{}\ 4} give 16?}
+
+Of all the traps in this book, this is the one that catches the most people, so slow down here.
+
+Stata stores a missing value as a number that is \textbf{larger than every real number}. So a missing value is greater than 4. It is greater than a million. Any condition with \code{\textgreater{}} or \code{\textgreater{}=} will quietly include all the missing rows.
+
+\begin{carefulbox}
+\textbf{Always add \code{\&\ !missing(x)} to a “greater than” condition.} Write \code{if\ rep78\ \textgreater{}\ 4\ \&\ !missing(rep78)}. The \code{!} means “not”. In survey data, where many values are missing, forgetting this can add thousands of wrong rows to a result.
+\end{carefulbox}
+
+\begin{plainbox}
+\code{=} means “make it so”. \code{==} means “is it so?”. Everyone mixes them up at first. \code{summarize\ price\ if\ foreign\ =\ 1} gives an error; it must be \code{==}.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{The symbols you need}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\leavevmode\tablehead{Symbol} & \leavevmode\tablehead{Meaning} & \leavevmode\tablehead{Example}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Symbol} & \leavevmode\tablehead{Meaning} & \leavevmode\tablehead{Example}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{==} & \leavevmode is equal to & \leavevmode \code{if\ foreign\ ==\ 1}\\
+\leavevmode \code{!=} & \leavevmode is not equal to & \leavevmode \code{if\ rep78\ !=\ 3}\\
+\leavevmode \code{\textgreater{}}  \code{\textless{}} & \leavevmode greater than, less than & \leavevmode \code{if\ price\ \textgreater{}\ 10000}\\
+\leavevmode \code{\textgreater{}=}  \code{\textless{}=} & \leavevmode greater or equal, less or equal & \leavevmode \code{if\ mpg\ \textgreater{}=\ 25}\\
+\leavevmode \code{\&} & \leavevmode and (both must be true) & \leavevmode \code{if\ price\ \textgreater{}\ 5000\ \&\ foreign\ ==\ 1}\\
+\leavevmode \code{\textbar{}} & \leavevmode or (either can be true) & \leavevmode \code{if\ rep78\ ==\ 4\ \textbar{}\ rep78\ ==\ 5}\\
+\leavevmode \code{!} & \leavevmode not & \leavevmode \code{if\ !missing(rep78)}\\
+\leavevmode \code{missing(x)} & \leavevmode x is missing & \leavevmode \code{if\ missing(rep78)}\\
+\leavevmode \code{inlist(x,\allowbreak{}a,\allowbreak{}b,\allowbreak{}…)} & \leavevmode x is one of these values & \leavevmode \code{if\ inlist(rep78,\allowbreak{}4,\allowbreak{}5)}\\
+\leavevmode \code{inrange(x,\allowbreak{}a,\allowbreak{}b)} & \leavevmode x is between a and b, including both & \leavevmode \code{if\ inrange(mpg,\allowbreak{}20,\allowbreak{}30)}\\
+\end{xltabular}
+\endgroup
+
+\code{inlist} and \code{inrange} are worth learning now. In the consumption project, the line that picks out food received as a gift or from the government is \code{if\ S9A2Q09\ ==\ 3\ \textbar{}\ inrange(S9A2Q09,\allowbreak{}5,\allowbreak{}7)}, which is much easier to read than four separate tests.
+
+\needspace{7\baselineskip}\section{Conditions on text}
+
+When a variable holds text, the value in the condition must be in double quotes, and it must match exactly, including capital letters and spaces.
+
+\needspace{4\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+count if make == "Honda Civic"
+list make price if strpos(make, "Toyota") > 0
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. count if make == "Honda Civic"
+  1
+
+. list make price if strpos(make, "Toyota") > 0
+
+     +------------------------+
+     | make             price |
+     |------------------------|
+ 67. | Toyota Celica    5,899 |
+ 68. | Toyota Corolla   3,748 |
+ 69. | Toyota Corona    5,719 |
+     +------------------------+
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{count}\ \kw{if}\ make\ ==\ \st{\textquotedbl{}Honda\ Civic\textquotedbl{}} & \leavevmode Text in double quotes. \code{\textquotedbl{}honda\ civic\textquotedbl{}} would find nothing, because capital letters matter.\\[2pt]
+\leavevmode strpos(make,\allowbreak{}\ \st{\textquotedbl{}Toyota\textquotedbl{}})\ \textgreater{}\ 0 & \leavevmode \code{strpos()} gives the position where the second text appears inside the first, or 0 if it does not appear at all. So \code{\textgreater{}\ 0} means “the name contains Toyota”. This is how you search inside text.\\
+\end{xltabular}
+\endgroup
+
+\begin{turnbox}
+\begin{enumerate}
+\item How many cars are foreign \textbf{and} cost less than \$5,000?
+\item What is the average \code{mpg} of cars with a repair record of 4 or 5? Write it once with \code{\textbar{}} and once with \code{inlist}, and check that the answers agree.
+\item Explain to yourself in one sentence why \code{count\ if\ rep78\ \textgreater{}\ 4} and \code{count\ if\ rep78\ \textgreater{}\ 4\ \&\ !missing(rep78)} are different.
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can add \code{if} to \code{count}, \code{summarize} and \code{tabulate}.
+\item You never write \code{=} when you mean \code{==}.
+\item You know that missing values count as “very large”, and you protect every \code{\textgreater{}} with \code{!missing()}.
+\end{itemize}
+\end{checkbox}
+

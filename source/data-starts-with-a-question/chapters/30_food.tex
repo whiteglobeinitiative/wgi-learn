@@ -1,0 +1,101 @@
+\chapter{Food Eaten Every Day (Section 9A)}\label{ch:food}
+
+\begin{goalbox}
+Turn 2.7 million rows of daily food records into one yearly food amount for each household, and split it by how the food was obtained: bought, home-grown, or received. About one hour.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{OMS} — Open Market Sale: food sold cheaply by the government.
+\item \textbf{own production} — food the household grew or raised itself.
+\item \textbf{in kind} — food received as wages, from the government, or as a gift.
+\end{itemize}
+\end{wordbox}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 47--61}
+\begin{lstlisting}[style=stataN, firstnumber=47]
+di as text _n "--- A. daily food ---"
+
+use "$raw/HH_SEC_9A1.dta", clear
+drop if missing(PSU) | missing(HHID)
+mvencode S9A2Q08, mv(0) override
+
+* 7 visits x 2 days = 14 days per household. a few households got fewer, so
+* count the days each household actually has instead of assuming 14.
+bysort PSU HHID DAY: gen byte firstday = _n == 1
+
+* major source: 1 purchased, 2 OMS, 3 wage, 4 own production, 5 govt, 6 gift
+gen double fd_purchased = S9A2Q08 if S9A2Q09 == 1 | S9A2Q09 == 2
+gen double fd_ownprod   = S9A2Q08 if S9A2Q09 == 4
+gen double fd_inkind    = S9A2Q08 if S9A2Q09 == 3 | inrange(S9A2Q09,5,7)
+mvencode fd_purchased fd_ownprod fd_inkind, mv(0) override
+\end{lstlisting}
+
+\shot{c01_partA1}{107.1mm}{Lines 47–61. The \code{(…\ missing\ values\ generated)} notes show how many rows were not bought, not home-grown, and not received, respectively.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{use}\ \st{\textquotedbl{}\$raw/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}9A1.dta\textquotedbl{}},\allowbreak{}\ \kw{clear} & \leavevmode The daily food file. One row = one food item eaten by one household on one day (Chapter \ref{ch:bridge}).\\[2pt]
+\leavevmode \kw{drop}\ \kw{if}\ \kw{missing}(PSU)\ \textbar{}\ \kw{missing}(HHID) & \leavevmode The same safety line as in every block.\\[2pt]
+\leavevmode \kw{mvencode}\ S9A2Q08,\allowbreak{}\ mv(0)\ override & \leavevmode Column 08, the value of the food. An empty value is treated as nothing eaten.\\[2pt]
+\leavevmode \kw{bysort}\ PSU\ HHID\ DAY:\ \kw{gen}\ byte\ firstday\ =\ \_\allowbreak{}n\ ==\ 1 & \leavevmode Inside each household and each day, the first row gets a 1 (Chapter \ref{ch:groups}). Adding these up later gives the number of different days the household recorded.\\[2pt]
+\leavevmode \kw{gen}\ double\ fd\_\allowbreak{}purchased\ =\ S9A2Q08\ \kw{if}\ S9A2Q09\ ==\ 1\ \textbar{}\ S9A2Q09\ ==\ 2 & \leavevmode Food that was bought: source 1 (purchased) or 2 (OMS). OMS food is bought too, only at a lower price.\\[2pt]
+\leavevmode \kw{gen}\ double\ fd\_\allowbreak{}ownprod\ =\ S9A2Q08\ \kw{if}\ S9A2Q09\ ==\ 4 & \leavevmode Food the household produced itself (source 4).\\[2pt]
+\leavevmode \kw{gen}\ double\ fd\_\allowbreak{}inkind\ =\ S9A2Q08\ \kw{if}\ S9A2Q09\ ==\ 3\ \textbar{}\ \kw{inrange}(S9A2Q09,\allowbreak{}5,\allowbreak{}7) & \leavevmode Food received: as wages (3), from government (5), as a gift (6), and the one row with the unexpected code 7 (Chapter \ref{ch:bridge}).\\[2pt]
+\leavevmode \kw{mvencode}\ fd\_\allowbreak{}purchased\ fd\_\allowbreak{}ownprod\ fd\_\allowbreak{}inkind,\allowbreak{}\ mv(0)\ override & \leavevmode Each row belongs to exactly one source, so the other two are empty. Those empty values mean “not this source” and become zero.\\
+\end{xltabular}
+\endgroup
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 63--78}
+\begin{lstlisting}[style=stataN, firstnumber=63]
+collapse (sum) fd_value = S9A2Q08 fd_purchased fd_ownprod fd_inkind ///
+         (sum) ndays = firstday, by(PSU HHID)
+
+di as text "   households in part A        : " _N
+sum ndays, meanonly
+di as text "   mean days recorded          : " %4.1f r(mean) "   (expect 14)"
+
+gen double food_daily_annual      = fd_value     / ndays * 365
+gen double food_daily_purchased   = fd_purchased / ndays * 365
+gen double food_daily_ownprod     = fd_ownprod   / ndays * 365
+gen double food_daily_inkind      = fd_inkind    / ndays * 365
+
+keep PSU HHID ndays food_daily_annual food_daily_purchased ///
+     food_daily_ownprod food_daily_inkind
+label var food_daily_annual "Food from daily recall, annualised (Tk/yr)"
+save "$work/A_food_daily.dta", replace
+\end{lstlisting}
+
+\shot{c02_partA2}{108.2mm}{Lines 63–78. 14,388 households recorded daily food, on 13.8 days on average.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{collapse}\ (\kw{sum})\ fd\_\allowbreak{}value\ =\ S9A2Q08\ …\ (\kw{sum})\ ndays\ =\ firstday,\allowbreak{}\ \kw{by}(PSU\ HHID) & \leavevmode One row per household: the total value of food eaten, the three sources, and \code{ndays}, the number of days recorded (the sum of \code{firstday}).\\[2pt]
+\leavevmode \kw{di}\ …\ \_\allowbreak{}N & \leavevmode 14,388 households. The other 7 of the 14,395 recorded no daily food at all; the check in Chapter \ref{ch:consresults} flags them.\\[2pt]
+\leavevmode \kw{sum}\ ndays,\allowbreak{}\ meanonly\newline \kw{di}\ …\ \st{\textquotedbl{}(expect\ 14)\textquotedbl{}} & \leavevmode The average number of days recorded is 13.8, close to the 14 we expected. Some households really do have fewer days, which is why we divide by \code{ndays} instead of by 14.\\[2pt]
+\leavevmode \kw{gen}\ double\ food\_\allowbreak{}daily\_\allowbreak{}annual\ =\ fd\_\allowbreak{}value\ /\allowbreak{}\ ndays\ *\ 365 & \leavevmode \textbf{The annualising rule for Part A:} total value ÷ days recorded = value per day; × 365 = value per year.\\[2pt]
+\leavevmode \kw{gen}\ double\ food\_\allowbreak{}daily\_\allowbreak{}purchased\ =\ …\ (and\ the\ next\ two\ lines) & \leavevmode The same rule for each source, so that bought + home-grown + received still adds up to the total.\\[2pt]
+\leavevmode \kw{keep}\ PSU\ HHID\ ndays\ food\_\allowbreak{}daily\_\allowbreak{}…\newline \kw{label}\ \kw{var}\ …\newline \kw{save}\ \st{\textquotedbl{}\$work/\allowbreak{}A\_\allowbreak{}food\_\allowbreak{}daily.dta\textquotedbl{}},\allowbreak{}\ \kw{replace} & \leavevmode Keep only what is needed, label it, save it.\\
+\end{xltabular}
+\endgroup
+
+\begin{checkbox}
+\begin{itemize}
+\item 14,388 households have daily food records, on 13.8 days on average.
+\item You can explain why the program divides by \code{ndays} and not by 14.
+\item You can explain the three sources of food and which codes go into each.
+\end{itemize}
+\end{checkbox}
+

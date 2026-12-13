@@ -166,7 +166,7 @@
   function setupReader() {
     var slug = document.body.dataset.book, page = document.body.dataset.page;
     var bp = bookProgress(slug);
-    bp.last = page; if (bp.visited.indexOf(page) < 0) bp.visited.push(page);
+    bp.last = page; bp.at = Date.now(); if (bp.visited.indexOf(page) < 0) bp.visited.push(page);
     setBookProgress(slug, bp);
     document.querySelectorAll(".toc-side a[data-page]").forEach(function (a) {
       if (a.getAttribute("data-page") === page) { a.classList.add("current"); setTimeout(function () { a.scrollIntoView({ block: "center" }); }, 50); }

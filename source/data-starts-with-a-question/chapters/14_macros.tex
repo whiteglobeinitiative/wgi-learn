@@ -1,0 +1,141 @@
+\chapter{Helpful Tools: Macros, Stored Results, Labels, Loops and Help}\label{ch:macros}
+
+\begin{goalbox}
+Six small tools for shorter, safer do-files. You could get by without any of them, but each one rules out a mistake that beginners make again and again. After this chapter you know every command the projects use, except graphs. About 45 minutes.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{global macro} — a name that stores a piece of text, used later as \code{\$name}.
+\item \textbf{local macro} — like a global, but it only exists inside the do-file that made it. Used as \code{\textasciigrave{}name\textquotesingle{}}.
+\item \textbf{stored result} — a number a command leaves behind, such as \code{r(mean)} or \code{r(N)}.
+\item \textbf{display format} — instructions for how a number is printed, such as \code{\%9.2f}.
+\item \code{foreach} — a loop that repeats commands for each item in a list.
+\item \code{capture} — runs a command and carries on even if it fails.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{Macros and stored results}
+
+\needspace{10\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+global main "C:/MyResearch"
+display "$main"
+summarize price, meanonly
+display r(mean)
+local avg = r(mean)
+display "Average price: " %9.2f `avg'
+count if price > `avg'
+foreach v of varlist price mpg weight {
+    quietly summarize `v'
+    display "`v'" _col(12) "mean = " %9.1f r(mean)
+}
+\end{lstlisting}
+
+\shot{r15_macros}{77.4mm}{A global macro, a stored result, a local macro, a display format and a loop, all in one short example.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{global}\ main\ \st{\textquotedbl{}C:/\allowbreak{}MyResearch\textquotedbl{}} & \leavevmode Stores the text \code{C:/\allowbreak{}MyResearch} under the name \code{main}. Nothing is checked at this point: a global is just a piece of text with a name.\\[2pt]
+\leavevmode \kw{display}\ \st{\textquotedbl{}\$main\textquotedbl{}} & \leavevmode The \code{\$} sign means “paste the stored text here”. Stata swaps \code{\$main} for the text before it runs the line.\\[2pt]
+\leavevmode \kw{summarize}\ price,\allowbreak{}\ meanonly & \leavevmode Calculates the mean but prints nothing. Use \code{meanonly} when you need the number for the program, not for your eyes.\\[2pt]
+\leavevmode \kw{display}\ r(\kw{mean}) & \leavevmode \code{summarize} leaves its results in memory. \code{r(mean)} is the mean it just calculated. \code{count} leaves \code{r(N)}; many commands leave something.\\[2pt]
+\leavevmode \kw{local}\ avg\ =\ r(\kw{mean}) & \leavevmode Saves the number in a local macro called \code{avg}, so we can use it later. You need to, because the next command that produces results will \textbf{replace} \code{r(mean)}.\\[2pt]
+\leavevmode \kw{display}\ \st{\textquotedbl{}Average\ price:\ \textquotedbl{}}\ \%9.2f\ \textasciigrave{}avg\textquotesingle{} & \leavevmode A local is used with a backtick before it and an apostrophe after it: \code{\textasciigrave{}avg\textquotesingle{}}. The two characters are different keys on the keyboard (the backtick is usually at the top left, below Esc). \code{\%9.2f} means: 9 characters wide, 2 decimal places.\\[2pt]
+\leavevmode \kw{count}\ \kw{if}\ price\ \textgreater{}\ \textasciigrave{}avg\textquotesingle{} & \leavevmode Uses the saved mean in a condition: 22 cars cost more than the average.\\[2pt]
+\leavevmode \kw{foreach}\ v\ \kw{of}\ \kw{varlist}\ price\ mpg\ weight\ \{ & \leavevmode A \textbf{loop}. Everything between the braces is repeated three times, and each time \code{\textasciigrave{}v\textquotesingle{}} holds the next name in the list.\\[2pt]
+\leavevmode \kw{quietly}\ \kw{summarize}\ \textasciigrave{}v\textquotesingle{} & \leavevmode \code{quietly} runs the command without printing anything.\\[2pt]
+\leavevmode \kw{display}\ \st{\textquotedbl{}\textasciigrave{}v\textquotesingle{}\textquotedbl{}}\ \_\allowbreak{}col(12)\ … & \leavevmode Prints the name, jumps to column 12, and prints the mean with one decimal place.\\[2pt]
+\leavevmode \} & \leavevmode Ends the loop. The closing brace must be alone on its line.\\
+\end{xltabular}
+\endgroup
+
+Why globals matter: the income project refers to its folders more than fifty times. Typed out in full each time, a change of folder would mean more than fifty edits and fifty chances to miss one. With globals, each folder is named once, at the top, and every other line uses the short name. These are lines 14 to 19 of the income program:
+
+\needspace{7\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 14--19}
+\begin{lstlisting}[style=stataN, firstnumber=14]
+cd "C:/MyResearch"
+global raw  "RawData/HIES-2022"       // the HIES 2022 files (only read)
+global proj "STATA/Income"            // this project's own files
+
+global work "$proj/work"
+global out  "$proj/output"
+\end{lstlisting}
+
+After the \code{cd} line, \code{\$raw} means \code{RawData/\allowbreak{}HIES-\allowbreak{}2022} inside your main folder, and \code{\textquotedbl{}\$raw/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}1A.dta\textquotedbl{}} becomes \code{\textquotedbl{}RawData/\allowbreak{}HIES-\allowbreak{}2022/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}1A.dta\textquotedbl{}}. Change that one \code{cd} line and all fifty paths follow it.
+
+\begin{carefulbox}
+\textbf{Stored results are replaced by the next command that produces results.} \code{summarize\ price} followed at once by \code{count\ if\ price\ \textgreater{}\ r(mean)} works. But put \code{summarize\ mpg} between them and \code{r(mean)} is now the mean of \code{mpg}, and the count is silently wrong. In a long do-file it is easy to add a line in between later, so always save the number in a local straight away, as in the example.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Labels and \code{capture}}
+
+\needspace{8\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+generate byte cheap = price < 5000
+label variable cheap "Price below 5,000 dollars"
+label define yesno 0 "No" 1 "Yes"
+label values cheap yesno
+tabulate cheap
+capture use "no_such_file.dta", clear
+display "the return code was " _rc
+\end{lstlisting}
+
+\shot{r16_labels}{77.2mm}{A variable label, a value label, and \code{capture} catching an error so the do-file can continue.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{generate}\ byte\ cheap\ =\ price\ \textless{}\ 5000 & \leavevmode A 0/1 flag made directly from a condition (Chapter \ref{ch:gen}).\\[2pt]
+\leavevmode \kw{label}\ \kw{variable}\ cheap\ \st{\textquotedbl{}…\textquotedbl{}} & \leavevmode Gives the variable a readable description. \code{describe} and the Variables window will show it.\\[2pt]
+\leavevmode \kw{label}\ \kw{define}\ yesno\ 0\ \st{\textquotedbl{}No\textquotedbl{}}\ 1\ \st{\textquotedbl{}Yes\textquotedbl{}} & \leavevmode Creates a list of words for codes and calls it \code{yesno}.\\[2pt]
+\leavevmode \kw{label}\ \kw{values}\ cheap\ yesno & \leavevmode Attaches that list to \code{cheap}. Now \code{tabulate} shows No and Yes instead of 0 and 1, just as \code{foreign} shows Domestic and Foreign.\\[2pt]
+\leavevmode \kw{capture}\ \kw{use}\ \st{\textquotedbl{}no\_\allowbreak{}such\_\allowbreak{}file.dta\textquotedbl{}},\allowbreak{}\ \kw{clear} & \leavevmode This file does not exist, so \code{use} fails. Normally that would stop the do-file. \code{capture} swallows the error.\\[2pt]
+\leavevmode \kw{display}\ \st{\textquotedbl{}the\ return\ code\ was\ \textquotedbl{}}\ \_\allowbreak{}rc & \leavevmode \code{\_\allowbreak{}rc} holds the error number of the last command. 0 means success; 601 means “file not found”.\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+Use \code{capture} only for things that are \textbf{allowed} to fail, such as closing a log that is not open or making a folder that already exists. Never put \code{capture} in front of real work like \code{merge}: it would hide the error and let the program carry on and produce nonsense.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Getting help}
+
+\needspace{3\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+help summarize
+\end{lstlisting}
+
+\shot{u05_viewer}{1000.0mm}{The help page for \code{summarize}, opened in Stata’s Viewer. Every command has one. Blue words are links to other help pages.}{}
+
+Every Stata command has a help page like this. The \textbf{Syntax} part shows how to write the command. Words in square brackets are optional. The underlined letters show the shortest allowed abbreviation (\code{su} for \code{summarize}). Below the syntax, the options are listed and explained, and at the bottom of every help page there are examples you can copy. If you do not know the name of a command, type \code{search} followed by a word, for example \code{search\ median}.
+
+\begin{turnbox}
+\begin{enumerate}
+\item Save the mean of \code{mpg} in a local called \code{m}, then count the cars with \code{mpg} above it.
+\item Type \code{count\ if\ foreign\ ==\ 1} and then \code{display\ r(N)}. Now put \code{summarize\ price} between those two commands. What does \code{display\ r(N)} show now, and why?
+\item Write a \code{foreach} loop that tabulates \code{foreign}, \code{rep78} and \code{cheap}.
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can define a global and use it in a file path.
+\item You can save a stored result in a local and use it later.
+\item You can label a variable and its codes.
+\item You know when \code{capture} is safe and when it is dangerous.
+\item You know how to open a help page.
+\end{itemize}
+\end{checkbox}
+

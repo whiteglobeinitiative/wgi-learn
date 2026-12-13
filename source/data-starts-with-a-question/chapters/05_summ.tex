@@ -1,0 +1,221 @@
+\chapter{How Much and How Many: \code{summarize} and \code{tabulate}}\label{ch:summ}
+
+\begin{goalbox}
+The commands that answer almost every first question about data: \code{summarize} and \code{tabstat} for things you measure (like price or income), and \code{tabulate} for things you count (like type of car, or rural and urban). You will also learn to read what they print, and to say it in a sentence. About one hour.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \code{summarize} — shows the number of observations, the mean, the standard deviation, the smallest and the largest value.
+\item \code{tabulate} — a frequency table: how many rows fall into each category.
+\item \textbf{mean} — the ordinary average.
+\item \textbf{median} — the middle value when all values are sorted. Half are below it, half above.
+\item \textbf{percentile} — the value below which a given percentage of the data falls. The 50th percentile is the median.
+\item \textbf{standard deviation} — how far, typically, values sit from their mean. A small one means the values are close together.
+\item \code{tabstat} — a compact table of chosen statistics, for several variables or several groups.
+\item \textbf{cross-tabulation} — a table that counts rows by two variables at once.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{\code{summarize}}
+
+\needspace{4\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+summarize price
+summarize price, detail
+\end{lstlisting}
+
+\shot{r05_summ}{98.1mm}{\code{summarize} gives the basic facts about a variable. With the \code{detail} option it adds percentiles, including the median (the 50\% row).}{STATA ANSWERS}
+
+The first table says: 74 cars, average price \$6,165, cheapest \$3,291, most expensive \$15,906.
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{summarize}\ price & \leavevmode Can be shortened to \code{sum}, but in this book we write it in full. You can give it one variable or many, and it prints one row for each.\\[2pt]
+\leavevmode Obs & \leavevmode The number of rows used in the calculation. Watch this number. If it is smaller than the number of rows in your data, some values are missing (Chapter \ref{ch:missing}).\\[2pt]
+\leavevmode ,\allowbreak{}\ detail & \leavevmode Adds percentiles, the median and more. Use it whenever you want to understand the shape of a variable, not just its average.\\
+\end{xltabular}
+\endgroup
+
+Now compare the mean (\$6,165) with the median, which is the 50\% row (\$5,006.5). The mean is about a quarter higher. This happens when a few very high values pull the average up. Here a few expensive cars do it.
+
+Household income behaves the same way, but much more strongly. In Chapter \ref{ch:incresults} you will find that the average household income is Tk 30,040 a month, but the median is only Tk 17,546. Most households earn much less than the average.
+
+\begin{plainbox}
+The mean tells you where the money is. The median tells you where the people are. When you report income or consumption, always give both.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{\code{tabulate}}
+
+\code{summarize} is for things you measure. \code{tabulate} is for things you count.
+
+\needspace{5\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+tabulate foreign
+tabulate rep78
+tabulate rep78, missing
+\end{lstlisting}
+
+\shot{r06_tab}{77.2mm}{\code{tabulate} counts the rows in each category. The second table silently leaves out the five cars with a missing repair record. The \code{missing} option shows them.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{tabulate}\ foreign & \leavevmode Counts how many cars are in each category of \code{foreign}. Can be shortened to \code{tab}. The row names are words because \code{foreign} has a value label.\\[2pt]
+\leavevmode Freq. & \leavevmode The number of rows in each category.\\[2pt]
+\leavevmode Percent & \leavevmode The share of the total, in percent.\\[2pt]
+\leavevmode Cum. & \leavevmode The running (cumulative) percent. Useful for ordered categories, such as “how many cars have a repair record of 3 or less?”\\[2pt]
+\leavevmode \kw{tabulate}\ rep78 & \leavevmode Look at the total: 69. But there are 74 cars. Five cars have a missing repair record and \code{tabulate} dropped them \textbf{without telling you}. The percentages are percentages of 69, not 74.\\[2pt]
+\leavevmode \kw{tabulate}\ rep78,\allowbreak{}\ \kw{missing} & \leavevmode The \code{missing} option shows the missing values as their own row (the dot). Now the total is 74.\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+\textbf{Stata leaves out missing values quietly.} Almost every command skips missing values without a warning. The only sign is a total that is smaller than you expected. Get into the habit of checking every total against \code{count}.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Many statistics at once: \code{tabstat}}
+
+\code{summarize} always prints the same five numbers. \code{tabstat} prints exactly the statistics you ask for, in a compact table, and can split them by group.
+
+\needspace{4\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+tabstat price mpg weight, statistics(n mean sd p50 min max)
+tabstat price, by(foreign) statistics(n mean p50)
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. tabstat price mpg weight, statistics(n mean sd p50 min max)
+
+   stats |     price       mpg    weight
+---------+------------------------------
+       N |        74        74        74
+    mean |  6165.257   21.2973  3019.459
+      sd |  2949.496  5.785503  777.1936
+     p50 |    5006.5        20      3190
+     min |      3291        12      1760
+     max |     15906        41      4840
+----------------------------------------
+
+. tabstat price, by(foreign) statistics(n mean p50)
+
+Summary for variables: price
+     by categories of: foreign (Car type)
+
+ foreign |         N      mean       p50
+---------+------------------------------
+Domestic |        52  6072.423    4782.5
+ Foreign |        22  6384.682      5759
+---------+------------------------------
+   Total |        74  6165.257    5006.5
+----------------------------------------
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{tabstat}\ price\ mpg\ weight & \leavevmode The variables to describe, one column each.\\[2pt]
+\leavevmode statistics(n\ \kw{mean}\ \kw{sd}\ p50\ \kw{min}\ \kw{max}) & \leavevmode The statistics to show, one row each: the count, the mean, the standard deviation, the median (\code{p50}, the 50th percentile), the minimum and the maximum. Others you can ask for include \code{sum}, \code{p25}, \code{p75} and \code{iqr}.\\[2pt]
+\leavevmode \kw{by}(foreign) & \leavevmode One row for each group, plus a total. This is the quickest way to compare groups.\\
+\end{xltabular}
+\endgroup
+
+\begin{interpretbox}
+Read the second table from left to right and turn it into a sentence. \textbf{“The 22 foreign cars cost \$6,385 on average, a little more than the 52 domestic cars (\$6,072). The typical (median) foreign car cost \$5,759, against \$4,783 for a domestic car.”} Notice that the gap between the medians (about \$977) is bigger than the gap between the means (\$312). A few very expensive domestic cars pull the domestic mean up. When the mean and the median tell different stories, say both.
+\end{interpretbox}
+
+\needspace{7\baselineskip}\section{Two variables at once: cross-tables}
+
+\code{tabulate} with two variables counts rows by both at once.
+
+\needspace{4\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+tabulate rep78 foreign
+tabulate rep78 foreign, column nofreq
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. tabulate rep78 foreign
+
+    Repair |
+    Record |       Car type
+      1978 |  Domestic    Foreign |     Total
+-----------+----------------------+----------
+         1 |         2          0 |         2 
+         2 |         8          0 |         8 
+         3 |        27          3 |        30 
+         4 |         9          9 |        18 
+         5 |         2          9 |        11 
+-----------+----------------------+----------
+     Total |        48         21 |        69 
+
+. tabulate rep78 foreign, column nofreq
+
+    Repair |
+    Record |       Car type
+      1978 |  Domestic    Foreign |     Total
+-----------+----------------------+----------
+         1 |      4.17       0.00 |      2.90 
+         2 |     16.67       0.00 |     11.59 
+         3 |     56.25      14.29 |     43.48 
+         4 |     18.75      42.86 |     26.09 
+         5 |      4.17      42.86 |     15.94 
+-----------+----------------------+----------
+     Total |    100.00     100.00 |    100.00 
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{tabulate}\ rep78\ foreign & \leavevmode Rows are the first variable, columns the second. Each cell is a count: for example, 27 domestic cars have a repair record of 3.\\[2pt]
+\leavevmode ,\allowbreak{}\ column & \leavevmode Adds column percentages: each column now adds up to 100\%. Use it when you want to compare the \textbf{columns} (here, domestic against foreign).\\[2pt]
+\leavevmode nofreq & \leavevmode Hides the counts, so only the percentages are left. Leave it out to see both.\\
+\end{xltabular}
+\endgroup
+
+\begin{interpretbox}
+Raw counts are hard to compare because the groups have different sizes (48 domestic cars with a record, but only 21 foreign ones). Percentages solve that. \textbf{“Foreign cars had much better repair records: 86\% of them (42.86 + 42.86) were rated 4 or 5, against 23\% of domestic cars. More than half of domestic cars (56\%) were rated 3.”} Always ask yourself which way the percentages run. \code{column} answers “what is the mix inside each column?”; \code{row} answers “what is the mix inside each row?”
+\end{interpretbox}
+
+\begin{turnbox}
+\begin{enumerate}
+\item \code{summarize\ mpg}. What is the average fuel use (miles per gallon)? How many cars were used?
+\item \code{summarize\ weight,\allowbreak{}\ detail}. Is the gap between the mean and the median as big as it was for price? What does that tell you?
+\item Use \code{tabstat} to show the number of cars, the mean and the median of \code{mpg} for each value of \code{rep78}. Which group of cars uses the least fuel?
+\item Run \code{tabulate\ rep78\ foreign,\allowbreak{}\ row\ nofreq}. What does the first row now tell you? Write it as a sentence.
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can get the mean and the median of any number variable.
+\item You can explain in your own words why the mean and the median of price are different.
+\item You know that \code{tabulate} hides missing values unless you add \code{,\allowbreak{}\ missing}.
+\item You can build a table of statistics by group with \code{tabstat}.
+\item You can read a cross-table with column percentages and turn it into a sentence.
+\end{itemize}
+\end{checkbox}
+

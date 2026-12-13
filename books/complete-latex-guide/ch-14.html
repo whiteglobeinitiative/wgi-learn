@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Getting LaTeX Code from AI, and Making It Work — From \begin to \end | WGI Learn</title>
+</head>
+<body class="reader" data-book="complete-latex-guide" data-page="ch-14">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">From \begin to \end</a> &rsaquo; <span>Chapter 14</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="complete-latex-guide"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">From \begin to \end</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Getting Started</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Why LaTeX?</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Setting Up Your Workspace</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">The Engines: pdfLaTeX, XeLaTeX and LuaLaTeX</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Anatomy of a LaTeX Document</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">Formatting Text</span></a></li>
+<li class="side-part">Part II &middot; Core Skills</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Mathematics</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Tables</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Figures and Graphics</span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Citations, Bibliographies and Cross-References</span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Long Documents: Theses and Books</span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Page Layout, Colour, Boxes and Your Own Commands</span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Presentations with Beamer</span></a></li>
+<li class="side-part">Part III &middot; Working Like a Professional</li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Journal Templates and Moving from Word</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Getting LaTeX Code from AI, and Making It Work</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Troubleshooting: Reading Errors Like a Professional</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Creating Your CV and Resume in LaTeX</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Quick Reference</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Mathematical Symbols</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">Further Reading and Resources</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="From-begin-to-end-The-Complete-LaTeX-Guide.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">From \begin to \end &middot; Chapter 14</div><h1>Getting LaTeX Code from AI, and Making It Work</h1></header>
+    <article class="chapter">
+
+<p>AI assistants such as ChatGPT, Claude, Gemini, Microsoft Copilot and DeepSeek have changed how people write LaTeX. They can turn a photo of a handwritten equation into code in seconds, convert an Excel table into a <strong>booktabs</strong> table, draft a TikZ diagram, or explain a cryptic error message. Used well, they make you much faster. Used carelessly, they fill your document with code that does not compile, packages that do not exist, and mathematics that is subtly wrong.</p>
+<p>This chapter teaches the full cycle: <strong>how to ask</strong>, <strong>where to put the answer</strong>, <strong>how to edit it</strong>, and <strong>how to check it</strong>. Everything you learned in the previous chapters is what makes this possible: you cannot check code you cannot read.</p>
+<h2 data-number="14.1" id="what-ai-is-good-at-and-what-it-is-not"><span class="header-section-number">14.1</span> What AI is good at, and what it is not</h2>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Usually reliable</strong></th>
+<th style="text-align: left;"><strong>Needs careful checking</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Converting a clear equation (typed, printed or neatly handwritten) into LaTeX</td>
+<td style="text-align: left;">Long derivations: a single dropped minus sign or swapped index changes the meaning</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Turning pasted cells or a screenshot into a <code>tabular</code></td>
+<td style="text-align: left;">Every number in a table, after conversion</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Explaining an error message</td>
+<td style="text-align: left;">Code that depends on your specific preamble and engine</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Drafting TikZ diagrams, CV layouts, Beamer slides</td>
+<td style="text-align: left;">Precise positions in diagrams (coordinates usually need adjusting)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Finding the command for a symbol</td>
+<td style="text-align: left;">Bibliography entries: volumes, pages and DOIs are sometimes invented</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Converting Word or Markdown text to LaTeX</td>
+<td style="text-align: left;">Package names and options: occasionally made up</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="box box-key"><div class="box-title">Key idea</div><div class="box-body">
+<p>Treat AI output as a <em>first draft from a fast but careless assistant</em>. It saves typing; it does not save checking. You remain the author and are responsible for every symbol.</p>
+</div></div>
+<h2 data-number="14.2" id="which-tool"><span class="header-section-number">14.2</span> Which tool?</h2>
+<ul>
+<li><p><strong>General chat assistants</strong> (ChatGPT, Claude, Gemini, Copilot, DeepSeek): paste text or upload an image or PDF, ask for LaTeX, copy the result into your editor. All of them understand LaTeX well and most can read images.</p></li>
+<li><p><strong>AI inside the LaTeX editor:</strong> LetX’s built-in agent <em>Lexi</em> reads your project and its compile log, edits the source and recompiles until it builds; it can also convert screenshots or PDFs into LaTeX (<a href="ch-02.html">chapter 2</a>). Overleaf also offers AI writing and error-fixing assistance. The advantage of editor-integrated AI is that it sees your whole preamble and the real error, so its fixes fit your document.</p></li>
+<li><p><strong>Code editors:</strong> GitHub Copilot and similar assistants in VS Code complete LaTeX as you type.</p></li>
+<li><p><strong>Specialised equation OCR:</strong> tools such as Mathpix Snip are built specifically to convert images of maths into LaTeX.</p></li>
+</ul>
+<p>The prompts below work with any of them.</p>
+<h2 data-number="14.3" id="how-to-ask-anatomy-of-a-good-prompt"><span class="header-section-number">14.3</span> How to ask: anatomy of a good prompt</h2>
+<p>Vague prompts produce vague code. A good LaTeX prompt states five things:</p>
+<ol>
+<li><p><strong>What</strong> you want converted or created (attach the image, paste the text or data).</p></li>
+<li><p><strong>The context</strong>: document class, engine (pdfLaTeX or XeLaTeX), and packages you already use.</p></li>
+<li><p><strong>The format of the answer</strong>: “only the snippet to paste inside my document” or “a complete compilable document”.</p></li>
+<li><p><strong>Style rules</strong>: <strong>booktabs</strong>, no vertical lines, <code>align</code> not <code>eqnarray</code>, numbered or not, labels.</p></li>
+<li><p><strong>A request to list required packages</strong>, so you know what to add to your preamble.</p></li>
+</ol>
+<div class="box box-ai"><div class="box-title">A weak prompt</div><div class="box-body">
+<p>convert this to latex</p>
+</div></div>
+<div class="box box-ai"><div class="box-title">A strong prompt</div><div class="box-body">
+<p>Convert the equations in the attached photo of my handwritten notes into LaTeX. I use the article class with pdfLaTeX and already load amsmath and amssymb. Give me only the code to paste inside the document body, not a full document. Use an align environment with one equation per line, aligned at the equals sign, and add \label{eq:…} with descriptive names. Do not simplify or change anything; copy the maths exactly as written. After the code, list any symbol you could not read clearly, and any extra package I would need.</p>
+</div></div>
+<p>The last sentence matters: asking the AI to <em>flag uncertainty</em> is the single best way to catch reading errors.</p>
+<h2 data-number="14.4" id="ready-to-use-prompts"><span class="header-section-number">14.4</span> Ready-to-use prompts</h2>
+<h3 data-number="14.4.1" id="equations-from-an-image-or-handwritten-notes"><span class="header-section-number">14.4.1</span> Equations from an image or handwritten notes</h3>
+<div class="box box-ai"><div class="box-title">Equation from image</div><div class="box-body">
+<p>Transcribe the mathematics in this image into LaTeX for amsmath. Return only the snippet. Use equation for single equations and align for multi-line derivations. Keep notation exactly as in the image (subscripts, primes, hats). Mark any part you are unsure of with a % TODO comment.</p>
+</div></div>
+<h3 data-number="14.4.2" id="a-table-from-excel-a-csv-or-a-screenshot"><span class="header-section-number">14.4.2</span> A table from Excel, a CSV or a screenshot</h3>
+<div class="box box-ai"><div class="box-title">Table</div><div class="box-body">
+<p>Convert the table below (pasted from Excel) into a LaTeX table using booktabs (\toprule, \midrule, \bottomrule), no vertical lines, numbers right-aligned. Wrap it in a table float with [htbp], \centering, a caption above the table and \label{tab:summary}. Escape any %, &amp; or _ in the text. Do not round or change any number. List the packages I need.<br />
+<code>[paste the cells here]</code></p>
+</div></div>
+<h3 data-number="14.4.3" id="a-regression-table-from-stata-or-r-output"><span class="header-section-number">14.4.3</span> A regression table from Stata or R output</h3>
+<div class="box box-ai"><div class="box-title">Regression table</div><div class="box-body">
+<p>Here is my Stata regression output. Build a journal-style regression table in LaTeX with booktabs: coefficients with standard errors in parentheses below, significance stars (*** p&lt;0.01, ** p&lt;0.05, * p&lt;0.1), rows for fixed effects, observations and R-squared, and a notes row. Use exactly the numbers in the output.</p>
+</div></div>
+<p>(For repeated work, <code>esttab</code> or <code>modelsummary</code> is still better: see <a href="ch-07.html">chapter 7</a>.)</p>
+<h3 data-number="14.4.4" id="a-tikz-diagram"><span class="header-section-number">14.4.4</span> A TikZ diagram</h3>
+<div class="box box-ai"><div class="box-title">TikZ diagram</div><div class="box-body">
+<p>Write TikZ code (a single tikzpicture, no full document) for an economics diagram: price on the vertical axis, quantity on the horizontal axis, a downward-sloping demand curve D, an upward-sloping supply curve S and a supply curve S<span class="math inline">\(&#39;\)</span> shifted to the right. Mark the two equilibria E0 and E1 with dotted lines to both axes labelled P0, P1, Q0, Q1. Use only the arrows.meta library.</p>
+</div></div>
+<h3 data-number="14.4.5" id="converting-text-from-word-google-docs-or-markdown"><span class="header-section-number">14.4.5</span> Converting text from Word, Google Docs or Markdown</h3>
+<div class="box box-ai"><div class="box-title">Text conversion</div><div class="box-body">
+<p>Convert the following text into LaTeX body text for an article. Use \section and \subsection for headings, \emph for italics, itemize/enumerate for lists, inline maths with $…$, and \footnote for notes. Escape special characters. Use …” for quotation marks. Replace in-text citations like (Solow, 1956) with \citep{solow1956}. Do not rewrite or shorten my sentences.</p>
+</div></div>
+<h3 data-number="14.4.6" id="fixing-an-error"><span class="header-section-number">14.4.6</span> Fixing an error</h3>
+<div class="box box-ai"><div class="box-title">Error fixing</div><div class="box-body">
+<p>My document fails to compile with pdfLaTeX. Here is the exact error from the log, and the 15 lines of code around the line it mentions, plus my preamble. Explain in one or two sentences what causes the error, then give the corrected lines only.<br />
+<code>[paste error + code + preamble]</code></p>
+</div></div>
+<h3 data-number="14.4.7" id="a-complete-document-or-template"><span class="header-section-number">14.4.7</span> A complete document or template</h3>
+<div class="box box-ai"><div class="box-title">Full document</div><div class="box-body">
+<p>Create a complete, compilable LaTeX document (pdfLaTeX, article class) for a 10-page research paper in economics: title, author with affiliation footnote, abstract with JEL codes and keywords, sections Introduction, Literature, Data, Empirical Strategy, Results, Conclusion; natbib with author-year citations; one example booktabs table, one figure placeholder, and one numbered equation. Use only widely available packages and comment every package line.</p>
+</div></div>
+<h2 data-number="14.5" id="where-does-the-code-go-using-the-answer"><span class="header-section-number">14.5</span> Where does the code go? Using the answer</h2>
+<p>The most common problem after copying AI output is not the code itself, but pasting it into the wrong place. Learn to recognise the three kinds of answer:</p>
+<div class="center">
+
+</div>
+<ol>
+<li><p><strong>A full document</strong> (it starts with <code>\documentclass</code>). Paste it into a <em>new</em> file or project and compile it on its own first. To merge it into your existing document, take only what lies between <code>\begin{document}</code> and <code>\end{document}</code>, and copy any <code>\usepackage</code> lines you do not already have into your preamble.</p></li>
+<li><p><strong>A body snippet</strong> (a table, an equation, a TikZ picture). Paste it where it should appear in your text.</p></li>
+<li><p><strong>Preamble lines</strong> (<code>\usepackage</code>, <code>\newcommand</code>, <code>\definecolor</code>). Paste them before <code>\begin{document}</code>. Check that you are not loading the same package twice with different options, which causes an “<code>Option clash</code>” error.</p></li>
+</ol>
+<div class="box box-careful"><div class="box-title">Two documents in one file</div><div class="box-body">
+<p>Never paste a full document inside your existing document. A second <code>\documentclass</code> or <code>\begin{document}</code> gives errors such as “<code>Can be used only in preamble</code>” or “<code>Two \documentclass or \documentstyle commands</code>”.</p>
+</div></div>
+<h2 data-number="14.6" id="how-to-edit-ai-generated-code"><span class="header-section-number">14.6</span> How to edit AI-generated code</h2>
+<p>You do not have to accept the code as it comes. You now know enough to edit it confidently:</p>
+<ul>
+<li><p><strong>Read it from <code>\begin</code> to <code>\end</code>.</strong> Identify the environments (<code>table</code>, <code>tabular</code>, <code>align</code>, <code>tikzpicture</code>) and where each starts and ends.</p></li>
+<li><p><strong>Change content, keep structure.</strong> Edit the numbers in a table cell between the <code>&amp;</code> signs; edit a coordinate in a TikZ <code>\draw</code>; edit text in a caption. Do not delete braces or <code>\\</code> unless you know why they are there.</p></li>
+<li><p><strong>Make one change, then compile.</strong> If it breaks, you know exactly which change did it.</p></li>
+<li><p><strong>Iterate in conversation.</strong> Ask for specific changes: “make the second column centred”, “add a row for Rangpur with values 32.4 and 22.1”, “move the S<span class="math inline">\(&#39;\)</span> label to the end of the line”. Paste back your current version so the AI edits <em>your</em> code, not a new invention.</p></li>
+<li><p><strong>Simplify.</strong> AI often adds packages and options you do not need. Delete what you do not understand, recompile, and keep only what is necessary.</p></li>
+</ul>
+<h2 data-number="14.7" id="the-checklist-before-you-trust-ai-code"><span class="header-section-number">14.7</span> The checklist: before you trust AI code</h2>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">It compiles</td>
+<td style="text-align: left;">In your real document, with your real preamble and engine, not just in the chat.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Engine</td>
+<td style="text-align: left;"><code>\usepackage{fontspec}</code>, <code>\setmainfont</code> or <strong>polyglossia</strong> require XeLaTeX/LuaLaTeX (<a href="ch-03.html">chapter 3</a>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Packages exist</td>
+<td style="text-align: left;">Search unfamiliar packages on <a href="ctan.org" class="uri">ctan.org</a>. If CTAN has never heard of it, the AI invented it.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No Markdown leakage</td>
+<td style="text-align: left;">Remove <code>“‘latex</code> fences, <code>**bold**</code>, <code>#</code> headings and stray backticks copied from the chat window.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Invisible characters</td>
+<td style="text-align: left;">Curly quotes, non-breaking spaces, en-dash characters or emoji pasted from the chat can break pdfLaTeX. Retype suspicious lines.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Modern syntax</td>
+<td style="text-align: left;">Replace <code>$$…$$</code> with <code>\[…\]</code>, <code>eqnarray</code> with <code>align</code>, <code>\bf</code>/<code>\it</code> with <code>\textbf</code>/<code>\emph</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Maths is correct</td>
+<td style="text-align: left;">Compare symbol by symbol with the source: signs, indices, exponents, primes, brackets.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Numbers are correct</td>
+<td style="text-align: left;">Compare every table cell with the original data; AI sometimes rounds, drops or swaps values.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">References are real</td>
+<td style="text-align: left;">Look up every AI-written <code>.bib</code> entry by its DOI or on the journal’s website.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Labels are unique</td>
+<td style="text-align: left;">Duplicate <code>\label</code>s (“<code>Label ‘x’ multiply defined</code>”) appear when you paste several AI snippets.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 data-number="14.8" id="a-worked-example"><span class="header-section-number">14.8</span> A worked example</h2>
+<p>Suppose you photograph a page of notes containing a consumer’s problem and ask for LaTeX. A typical answer looks like this:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>what the AI returned</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>```latex
+<span class="tk-math">$</span><span class="tk-math">$</span>
+<span class="tk-cmd">\max</span>_<span class="tk-brace">{</span>x_1,x_2<span class="tk-brace">}</span> U = x_1^<span class="tk-cmd">\alpha</span> x_2^<span class="tk-brace">{</span>1-<span class="tk-cmd">\alpha</span><span class="tk-brace">}</span>
+<span class="tk-cmd">\text</span><span class="tk-brace">{</span> s.t. <span class="tk-brace">}</span> p_1x_1 + p_2x_2 = m
+<span class="tk-math">$</span><span class="tk-math">$</span>
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>eqnarray<span class="tk-brace">}</span>
+<span class="tk-cmd">\mathcal</span><span class="tk-brace">{</span>L<span class="tk-brace">}</span> &amp;=&amp; x_1^<span class="tk-cmd">\alpha</span> x_2^<span class="tk-brace">{</span>1-<span class="tk-cmd">\alpha</span><span class="tk-brace">}</span> + <span class="tk-cmd">\lambda</span>(m - p_1x_1 - p_2x_2) <span class="tk-cmd">\\</span>
+x_1^* &amp;=&amp; <span class="tk-cmd">\frac</span><span class="tk-brace">{</span><span class="tk-cmd">\alpha</span> m<span class="tk-brace">}</span><span class="tk-brace">{</span>p_1<span class="tk-brace">}</span> , <span class="tk-cmd">\quad</span> x_2^* = <span class="tk-cmd">\frac</span><span class="tk-brace">{</span>(1-<span class="tk-cmd">\alpha</span>)m<span class="tk-brace">}</span><span class="tk-brace">{</span>p_2<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>eqnarray<span class="tk-brace">}</span>
+```</code></pre></div>
+<p>Going through the checklist: the Markdown fences must go; <code>$$</code> and <code>eqnarray</code> are outdated; the two demand functions deserve separate numbered lines with labels; and a comparison with the notes shows the Lagrangian is correct. The cleaned version:</p>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>equation<span class="tk-brace">}</span>
+  <span class="tk-cmd">\max</span>_<span class="tk-brace">{</span>x_1,x_2<span class="tk-brace">}</span> <span class="tk-cmd">\;</span> U = x_1^<span class="tk-brace">{</span><span class="tk-cmd">\alpha</span><span class="tk-brace">}</span> x_2^<span class="tk-brace">{</span>1-<span class="tk-cmd">\alpha</span><span class="tk-brace">}</span>
+  <span class="tk-cmd">\quad</span> <span class="tk-cmd">\text</span><span class="tk-brace">{</span>s.t.<span class="tk-brace">}</span> <span class="tk-cmd">\quad</span> p_1 x_1 + p_2 x_2 = m
+  <span class="tk-cmd">\label</span><span class="tk-brace">{</span>eq:cobbdouglas-problem<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>equation<span class="tk-brace">}</span>
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>align<span class="tk-brace">}</span>
+  <span class="tk-cmd">\mathcal</span><span class="tk-brace">{</span>L<span class="tk-brace">}</span> &amp;= x_1^<span class="tk-brace">{</span><span class="tk-cmd">\alpha</span><span class="tk-brace">}</span> x_2^<span class="tk-brace">{</span>1-<span class="tk-cmd">\alpha</span><span class="tk-brace">}</span> + <span class="tk-cmd">\lambda</span><span class="tk-cmd">\,</span>(m - p_1 x_1 - p_2 x_2), <span class="tk-cmd">\\</span>
+  x_1^<span class="tk-brace">{</span>*<span class="tk-brace">}</span> &amp;= <span class="tk-cmd">\frac</span><span class="tk-brace">{</span><span class="tk-cmd">\alpha</span> m<span class="tk-brace">}</span><span class="tk-brace">{</span>p_1<span class="tk-brace">}</span>, <span class="tk-cmd">\label</span><span class="tk-brace">{</span>eq:demand-x1<span class="tk-brace">}</span><span class="tk-cmd">\\</span>
+  x_2^<span class="tk-brace">{</span>*<span class="tk-brace">}</span> &amp;= <span class="tk-cmd">\frac</span><span class="tk-brace">{</span>(1-<span class="tk-cmd">\alpha</span>) m<span class="tk-brace">}</span><span class="tk-brace">{</span>p_2<span class="tk-brace">}</span>. <span class="tk-cmd">\label</span><span class="tk-brace">{</span>eq:demand-x2<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>align<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/c287042998b2.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cbegin%7Bequation%7D%0A%20%20%5Cmax_%7Bx_1%2Cx_2%7D%20%5C%3B%20U%20%3D%20x_1%5E%7B%5Calpha%7D%20x_2%5E%7B1-%5Calpha%7D%0A%20%20%5Cquad%20%5Ctext%7Bs.t.%7D%20%5Cquad%20p_1%20x_1%20%2B%20p_2%20x_2%20%3D%20m%0A%20%20%5Clabel%7Beq%3Acobbdouglas-problem%7D%0A%5Cend%7Bequation%7D%0A%5Cbegin%7Balign%7D%0A%20%20%5Cmathcal%7BL%7D%20%26%3D%20x_1%5E%7B%5Calpha%7D%20x_2%5E%7B1-%5Calpha%7D%20%2B%20%5Clambda%5C%2C%28m%20-%20p_1%20x_1%20-%20p_2%20x_2%29%2C%20%5C%5C%0A%20%20x_1%5E%7B%2A%7D%20%26%3D%20%5Cfrac%7B%5Calpha%20m%7D%7Bp_1%7D%2C%20%5Clabel%7Beq%3Ademand-x1%7D%5C%5C%0A%20%20x_2%5E%7B%2A%7D%20%26%3D%20%5Cfrac%7B%281-%5Calpha%29%20m%7D%7Bp_2%7D.%20%5Clabel%7Beq%3Ademand-x2%7D%0A%5Cend%7Balign%7D">Try it in the Virtual Lab &rarr;</a>
+<p>Notice that the improvement came from <em>your</em> knowledge of <a href="ch-06.html">chapter 6</a>, not from the AI.</p>
+<h2 data-number="14.9" id="privacy-integrity-and-disclosure"><span class="header-section-number">14.9</span> Privacy, integrity and disclosure</h2>
+<ul>
+<li><p><strong>Unpublished work and data.</strong> Think before pasting confidential data, unpublished results or a referee report into a public AI service. Check whether your tool or plan uses your inputs for training. Some editors, such as LetX, state that documents are not used to train models; read each service’s policy yourself.</p></li>
+<li><p><strong>Academic integrity.</strong> Using AI to typeset your own equations and tables is like using a calculator. Using it to write your arguments is a different matter. Follow your university’s rules.</p></li>
+<li><p><strong>Disclosure.</strong> Many publishers (Elsevier, Springer Nature, Taylor &amp; Francis, Wiley and others) now ask authors to state how AI tools were used in preparing a manuscript. AI cannot be listed as an author. Keep a short note of what you used AI for, so your disclosure statement is accurate.</p></li>
+</ul>
+<div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
+<ul>
+<li><p>AI is excellent at converting equations, tables, diagrams and text into LaTeX, and at explaining errors.</p></li>
+<li><p>Good prompts state the task, class, engine, packages, output format and style, and ask the AI to flag uncertainty.</p></li>
+<li><p>Recognise full documents, body snippets and preamble lines, and paste each in the right place.</p></li>
+<li><p>Edit in small steps; compile after every change; iterate by pasting your current code back.</p></li>
+<li><p>Always check: compiles, engine, real packages, no Markdown, correct maths and numbers, real references.</p></li>
+</ul>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Try it yourself</div><div class="box-body">
+<p>(1) Photograph a page of maths from your own notes and get it converted by two different AI assistants using the “strong prompt” above. Compare the two answers symbol by symbol with the page. (2) Paste a small table from Excel and ask for a <strong>booktabs</strong> table; check every number. (3) Introduce a deliberate error into a working document (delete a closing brace), compile, and ask an AI to explain the log message. Was the explanation right?</p>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-13.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Journal Templates and Moving from Word</span></a><a class="pn next" href="ch-15.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Troubleshooting: Reading Errors Like a Professional</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-complete-latex-guide.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

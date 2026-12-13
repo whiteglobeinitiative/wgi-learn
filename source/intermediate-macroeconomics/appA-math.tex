@@ -1,0 +1,149 @@
+% =====================================================================
+\chapter{Mathematical Appendix}\label{app:math}
+% =====================================================================
+
+This appendix collects the mathematical techniques used in the text. Each section is self-contained and can be
+read when the technique is first needed.
+
+% ---------------------------------------------------------------------
+\section{Dynamic optimisation with the Lagrange method}
+% ---------------------------------------------------------------------
+
+Many problems in this book have the form
+\[
+  \max_{\{x_t,k_{t+1}\}}\ \sum_{t=0}^{\infty}\beta^t\,u(x_t,k_t)
+  \quad\text{subject to}\quad k_{t+1}=g(x_t,k_t),\quad t=0,1,2,\dots,
+\]
+where $x_t$ is a choice (control) variable, such as consumption or investment, and $k_t$ is a state variable,
+such as wealth or capital, that is inherited from the past. The Lagrangian attaches a multiplier $\lambda_t$ to
+each period's constraint:
+\[
+  \mathcal{L} = \sum_{t=0}^{\infty}\beta^t\Big\{u(x_t,k_t)+\lambda_t\big[g(x_t,k_t)-k_{t+1}\big]\Big\}.
+\]
+The first-order conditions are found by differentiating with respect to each $x_t$ and each $k_{t+1}$. The
+variable $k_{t+1}$ appears in two places, in the period-$t$ constraint and in period $t+1$ through $u$ and $g$,
+which yields
+\[
+  \frac{\partial u}{\partial x_t}+\lambda_t\frac{\partial g}{\partial x_t}=0,\qquad
+  \lambda_t = \beta\left[\frac{\partial u(x_{t+1},k_{t+1})}{\partial k_{t+1}}
+             +\lambda_{t+1}\frac{\partial g(x_{t+1},k_{t+1})}{\partial k_{t+1}}\right].
+\]
+The second condition is an \emph{Euler equation}: it links the shadow value of the state variable in
+consecutive periods. Because $\lambda_t$ is placed inside the discounted sum, it measures the value of an extra
+unit of $k_{t+1}$ in period-$t$ terms (a current-value shadow price). With uncertainty the same steps apply,
+with expectations $E_t$ in front of next-period terms.
+
+% ---------------------------------------------------------------------
+\section{Taylor approximations and log-linearisation}
+% ---------------------------------------------------------------------
+
+\subsection{Taylor approximation}
+A differentiable function can be approximated near a point $x^*$ by its first-order Taylor expansion,
+\[
+  f(x)\approx f(x^*)+f'(x^*)(x-x^*).
+\]
+For a function of several variables, the partial derivatives replace $f'$. Two special cases are used
+repeatedly:
+\[
+  e^{z}\approx 1+z, \qquad \ln(1+z)\approx z, \qquad\text{for small } z .
+\]
+
+\subsection{Log deviations}
+For a variable $X_t$ with steady-state value $X^*$, the log deviation is $\hat x_t=\ln X_t-\ln X^*$, so
+$X_t=X^*e^{\hat x_t}\approx X^*(1+\hat x_t)$. The log deviation is approximately the percentage deviation from the
+steady state. Log-linearisation replaces each equation of a model by a linear equation in log deviations. Useful
+rules are:
+\begin{itemize}
+  \item \emph{Products and powers.} If $Y_t=A_tK_t^{\alpha}N_t^{1-\alpha}$, taking logs gives an exact linear
+        relation, $\hat y_t=\hat a_t+\alpha\hat k_t+(1-\alpha)\hat n_t$.
+  \item \emph{Sums.} If $Y_t=C_t+I_t+G_t$, write each variable as $X^*(1+\hat x_t)$ and use the steady state
+        $Y^*=C^*+I^*+G^*$:
+        \[
+          \hat y_t = \frac{C^*}{Y^*}\hat c_t + \frac{I^*}{Y^*}\hat i_t + \frac{G^*}{Y^*}\hat g_t .
+        \]
+  \item \emph{Interest rates and inflation} are usually left in levels: $1+i_t=e^{i_t}$ to first order.
+\end{itemize}
+Chapter~\ref{ch:nk} applies these rules to the Euler equation to obtain the dynamic IS curve.
+
+% ---------------------------------------------------------------------
+\section{Differential equations and growth}
+% ---------------------------------------------------------------------
+
+The equation $\dot X/X=g$ says that $\ln X$ grows linearly, $\dd\ln X/\dd t=g$. Integrating, $\ln X(t)=\ln X(0)+gt$,
+or $X(t)=X(0)e^{gt}$.
+
+\paragraph{Local dynamics.} For $\dot k=h(k)$ with steady state $h(k^*)=0$, a first-order approximation gives
+$\dot k\approx h'(k^*)(k-k^*)$. The solution is $k(t)-k^*=e^{h'(k^*)t}(k(0)-k^*)$: the gap shrinks if $h'(k^*)<0$,
+at the rate $-h'(k^*)$. In the Solow model, $h(k)=sf(k)-(n+g+\delta)k$ and, using
+$sf(k^*)=(n+g+\delta)k^*$,
+\[
+  h'(k^*)=sf'(k^*)-(n+g+\delta)=-\big[1-\alpha_K(k^*)\big](n+g+\delta),
+\]
+where $\alpha_K=kf'(k)/f(k)$ is capital's share. This is the speed of convergence used in
+Chapter~\ref{ch:solow}.
+
+% ---------------------------------------------------------------------
+\section{First-order difference equations}
+% ---------------------------------------------------------------------
+
+The linear equation $x_{t+1}=ax_t+b$ with $a\ne1$ has steady state $x^*=b/(1-a)$. Subtracting $x^*=ax^*+b$ gives
+$x_{t+1}-x^*=a(x_t-x^*)$, so
+\[
+  x_t = x^* + a^t(x_0-x^*).
+\]
+\begin{itemize}
+  \item If $|a|<1$, $x_t\to x^*$: the steady state is stable. Convergence is monotonic if $0<a<1$ and
+        oscillating if $-1<a<0$.
+  \item If $|a|>1$, $x_t$ moves ever further from $x^*$ unless it starts there: the steady state is unstable.
+\end{itemize}
+For a nonlinear equation $x_{t+1}=\phi(x_t)$, the same conclusions hold near a steady state with $a$ replaced by
+$\phi'(x^*)$. In the overlapping generations model, $\phi(k)=ak^{\alpha}$ and $\phi'(\bar k)=\alpha<1$.
+
+% ---------------------------------------------------------------------
+\section{Systems of two difference equations and saddle paths}
+% ---------------------------------------------------------------------
+
+Linearising a two-variable model around its steady state gives a system
+\[
+  \begin{pmatrix}\tilde k_{t+1}\\ \tilde q_{t+1}\end{pmatrix}
+  = M\begin{pmatrix}\tilde k_t\\ \tilde q_t\end{pmatrix},
+\]
+where tildes denote deviations from the steady state and $M$ is a $2\times2$ matrix. The behaviour of the system
+depends on the two eigenvalues $\mu_1,\mu_2$ of $M$, the roots of
+\[
+  \mu^2-\operatorname{tr}(M)\,\mu+\det(M)=0 .
+\]
+\begin{itemize}
+  \item If both eigenvalues lie inside the unit circle, every path converges: the steady state is a stable node.
+  \item If both lie outside, every path except the steady state itself diverges.
+  \item If one lies inside and one outside, the steady state is a \emph{saddle point}. Only paths that start
+        on the line spanned by the eigenvector of the stable eigenvalue converge; this line is the saddle path.
+\end{itemize}
+
+When one variable is \emph{predetermined} (such as the capital stock, fixed by past decisions) and the other is
+a \emph{jump} variable (such as $q$ or consumption, which can respond immediately to news), a unique convergent
+path exists when the number of eigenvalues outside the unit circle equals the number of jump variables. This is
+the Blanchard--Kahn condition. In the investment model of Chapter~\ref{ch:inv}, with $\pi'(K)=0.4-0.002K$,
+$r=0.05$, $\delta=0.1$ and $\phi=5$, the linearised system is
+\[
+  M=\begin{pmatrix}1 & 20\\ 0.002 & 1.09\end{pmatrix},
+\]
+with eigenvalues $0.84$ and $1.25$: one stable and one unstable root, matching the one predetermined variable
+($K$) and the one jump variable ($q$). The stable eigenvector gives the saddle path $\tilde q=-0.008\,\tilde k$.
+
+% ---------------------------------------------------------------------
+\section{The method of undetermined coefficients}
+% ---------------------------------------------------------------------
+
+Linear rational-expectations models driven by a first-order autoregressive shock $z_t=\rho z_{t-1}+\varepsilon_t$
+can be solved by guessing that each endogenous variable is proportional to the shock, $y_t=\psi z_t$. Then
+$E_ty_{t+1}=\psi\rho z_t$. Substituting the guesses into the model's equations produces linear equations in the
+unknown coefficients $\psi$, which are solved and the guesses verified.
+
+For example, in the three-equation New Keynesian model with a policy shock $v_t$, guess $x_t=\psi_xv_t$ and
+$\pi_t=\psi_{\pi}v_t$. The Phillips curve gives $\psi_{\pi}(1-\beta\rho_v)=\kappa\psi_x$, and the IS curve combined
+with the Taylor rule gives
+\[
+  \psi_x\big[\sigma(1-\rho_v)+\phi_x\big] = -(\phi_{\pi}-\rho_v)\psi_{\pi}-1 .
+\]
+Solving the two equations yields \eqref{eq:nk-monsol}.

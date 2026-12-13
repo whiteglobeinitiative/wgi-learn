@@ -98,12 +98,17 @@ a{color:#212D61}a:hover{color:#151D42}
 </div>
 </x-dc></template>
 <script>window.WGI_SITE = true;</script>
+<script src="assets/js/catalog.js"></script>
 <script src="assets/js/dc-lite.js"></script>
 <script>
 DC.def('Console', (function () {
 
 class Component extends DCLogic {
   renderVals() {
+    if (!this.state && typeof window !== 'undefined' && window.WGI_SITE) {
+      const hm = /latex=([^&]*)/.exec(window.location.hash || '');
+      if (hm) { let code = ''; try { code = decodeURIComponent(hm[1]); } catch (e) { } if (code) this.state = { lang: 'latex', codes: { latex: code }, texShown: code }; }
+    }
     const self = this;
     const st = this.state || {};
     const lang = st.lang || 'python';
@@ -306,7 +311,7 @@ class Component extends DCLogic {
         return '\n\n' + html + '</table>\n\n';
       });
       t = t.replace(/\\begin\{center\}([\s\S]*?)\\end\{center\}/g, '\n\n<div style="text-align:center">$1</div>\n\n');
-      for (let k = 0; k < 3; k++) t = t.replace(/\\textbf\{([^{}]*)\}/g, '<b>$1</b>').replace(/\\(textit|emph)\{([^{}]*)\}/g, '<i>$2</i>').replace(/\\underline\{([^{}]*)\}/g, '<u>$1</u>').replace(/\\texttt\{([^{}]*)\}/g, '<code>$1</code>');
+      for (let k = 0; k < 3; k++) t = t.replace(/\\textbf\{([^{}]*)\}/g, '<b>$1</b>').replace(/\\(textit|emph)\{([^{}]*)\}/g, '<i>$2</i>').replace(/\\underline\{([^{}]*)\}/g, '<u>$1</u>').replace(/\\texttt\{([^{}]*)\}/g, '<code>$1</code>').replace(/\\textsl\{([^{}]*)\}/g, '<i>$1</i>').replace(/\\textsc\{([^{}]*)\}/g, '<span style="font-variant:small-caps">$1</span>').replace(/\\textsf\{([^{}]*)\}/g, '<span style="font-family:sans-serif">$1</span>').replace(/\\textrm\{([^{}]*)\}/g, '$1');
       t = t.replace(/\\LaTeX\b/g, 'L<sup>A</sup>T<sub>E</sub>X').replace(/\\TeX\b/g, 'T<sub>E</sub>X').replace(/\\(today)\b/g, '').replace(/\\\\/g, '<br>').replace(/\\newline\b/g, '<br>').replace(/~/g, '&nbsp;').replace(/``/g, '“').replace(/''/g, '”').replace(/---/g, '—').replace(/--/g, '–').replace(/\\([%$&#_])/g, '$1');
       const unknown = (t.match(/\\[a-zA-Z]+/g) || []).filter(function (c, k, a) { return a.indexOf(c) === k && !/^\\(item|noindent|centering|par|vspace|hspace|medskip|bigskip|smallskip|newpage|clearpage)$/.test(c); });
       if (unknown.length) warn.push('Not shown in this preview: ' + unknown.slice(0, 5).join(', ') + '.');

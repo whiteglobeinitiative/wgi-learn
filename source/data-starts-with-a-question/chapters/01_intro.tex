@@ -1,0 +1,196 @@
+\chapter{Data Starts with a Question}\label{ch:intro}
+
+\begin{goalbox}
+Before you learn any software, it helps to know what you are going to make with it, and why the work is harder than it first looks. This chapter has no typing. It explains the idea behind the whole book, shows you the finished results of the two projects, and shows you the road ahead. About 15 minutes.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{survey} — a set of questions asked to a sample of people or households, in the same way, so their answers can be compared and added up.
+\item \textbf{questionnaire} — the printed (or electronic) form the interviewer fills in. Every column in a survey dataset comes from a question on this form.
+\item \textbf{microdata} — the raw answers, one row per household, person, job or item, before anyone has added them up.
+\item \textbf{variable} — one column of a dataset: the answers to one question.
+\item \textbf{estimate} — a number calculated from a sample that describes the whole population, such as “the average household earns Tk 30,040 a month”.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{Every number was once a question}
+
+Open any survey dataset and you will see columns with names like \code{s4bq15} or \code{S9A2Q08}, full of numbers. It is tempting to start calculating straight away. Please do not.
+
+Every one of those numbers is an \textbf{answer}. Somebody sat with a household and asked a question, in a certain way, about a certain period, in a certain unit, and wrote down what they heard. The column \code{s4bq15} in HIES 2022 holds the answer to this question:
+
+\begin{formbox}[Section 4, Part B, Question 15]
+What is your gross remuneration per month?  (TAKA)
+\end{formbox}
+
+That one sentence tells you three things, and each one changes what you must do with the number:
+
+\begin{itemize}
+\item It is \textbf{per month}, so to get a yearly income you must multiply it by the number of months worked.
+\item It is \textbf{gross}, before deductions. The next question (Q16) asks the net, take-home amount. Use one, never both.
+\item It was asked only of \textbf{salaried} workers. For a day labourer the column is empty, and that empty cell means “not asked”, not “refused to say”.
+\end{itemize}
+
+You will not find any of this in the dataset. It lives in the questionnaire. Hence the title of this book: \textbf{data starts with a question}. Understand the question and you can use the answer correctly. Skip it, and Stata will happily calculate a wrong number for you without a single warning on the screen.
+
+\needspace{7\baselineskip}\section{The five steps from a questionnaire to a result}
+
+Every piece of survey analysis in this book, small or large, follows the same five steps.
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y Y@{}}
+\toprule
+\leavevmode\tablehead{Step} & \leavevmode\tablehead{What you do} & \leavevmode\tablehead{Where you learn it}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Step} & \leavevmode\tablehead{What you do} & \leavevmode\tablehead{Where you learn it}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode 1. Read the question & \leavevmode Who was asked, about what period, in what unit, and what the codes mean & \leavevmode Chapters 19 and 21\\
+\leavevmode 2. Find the variable & \leavevmode Match each question to the column that holds its answer & \leavevmode Chapters 4, 15 and 21\\
+\leavevmode 3. Prepare the data & \leavevmode Clean it, fill structural gaps, put every amount on the same footing & \leavevmode Chapters 7 to 15\\
+\leavevmode 4. Estimate & \leavevmode Add up, average, compare, with the right weights & \leavevmode Chapters 5, 17, 22 onward\\
+\leavevmode 5. Interpret & \leavevmode Say what the number means, how sure you are, and what it leaves out & \leavevmode Chapters 18 and 35\\
+\end{xltabular}
+\endgroup
+
+Stata does steps 2 to 4. Steps 1 and 5 happen in your head and on paper, and beginners tend to rush them. Try not to. A wrong result very often goes wrong right there, at step 1.
+
+\begin{plainbox}
+Stata is a very fast and very obedient calculator. It will do exactly what you tell it. The questionnaire is what tells \textbf{you} what to tell it.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{Two questions about Bangladeshi households}
+
+To practise the five steps on something real, the second half of the book answers two questions that policy makers ask all the time:
+
+\begin{enumerate}
+\item How much does an average household in Bangladesh \textbf{earn} in a year?
+\item How much does an average household in Bangladesh \textbf{spend} (consume) in a year?
+\end{enumerate}
+
+Both are answered by the Household Income and Expenditure Survey (HIES), which the Bangladesh Bureau of Statistics (BBS) carries out every few years. In 2022 the survey visited 14,395 households across the country.
+
+By the end of the book you will have written two Stata programs that answer these questions from the raw survey files. The income program ends by printing this:
+
+\needspace{10\baselineskip}\begin{lstlisting}[style=output]
+   source                       Tk/year     share
+   wage                         158,001     43.8%
+   ent                           85,331     23.7%
+   agri                          52,323     14.5%
+   remit                         36,578     10.1%
+   prop                          15,346      4.3%
+   othtr                          8,301      2.3%
+   ssn                            4,599      1.3%
+   ----------------------------------------------
+   TOTAL                        360,478
+   mean monthly household income:    30,040
+\end{lstlisting}
+
+\begin{interpretbox}
+The average household earned about \textbf{Tk 360,000 a year}, or about \textbf{Tk 30,000 a month}. Almost half of it (43.8\%) came from wages and salaries, and about a quarter from a family business. Remittances from family members living elsewhere added one taka in every ten.
+\end{interpretbox}
+
+The consumption program ends by printing this:
+
+\needspace{10\baselineskip}\begin{lstlisting}[style=output]
+   component                            Tk/year     share
+   fooddaily                            146,577     39.7%
+   foodweek                              21,282      5.8%
+   nfmonth                               83,212     22.5%
+   nfd1                                  71,359     19.3%
+   nfd2                                  47,242     12.8%
+   ------------------------------------------------------
+   FOOD                                 167,859     45.4%
+   NON-FOOD                             201,813     54.6%
+   TOTAL                                369,672
+   mean monthly household consumption:    30,806
+\end{lstlisting}
+
+\begin{interpretbox}
+The average household spent about \textbf{Tk 370,000 a year}, or about \textbf{Tk 30,800 a month}, and a little under half of it (45.4\%) went on food. Notice that average spending is a little \textbf{higher} than average income. Chapter 34 explains why surveys almost always find this, and why it does not mean that the average household is going into debt.
+\end{interpretbox}
+
+\needspace{7\baselineskip}\section{Why the answer is not just sitting in the data}
+
+A fair question is: the survey asked people about their income, so why is there any work to do?
+
+Because the survey never asks anyone, “What is your income?” It asks many small, concrete questions instead. For a farmer, it asks how many kilograms of rice she harvested, how much she sold, at what price, how much the family ate, and how much she spent on fertiliser. For a worker, it asks how many months he worked, how many days a month, and how much he was paid per day. For food, it asks the household to record everything they ate, day by day, for fourteen days.
+
+Ask a rice farmer “What was your income last year?” and you will get a guess. Ask her how many kilograms of paddy she harvested and what she sold them for, and you get something close to the truth. The catch is that income and consumption then have to be \textbf{built} from many pieces, and every piece involves a decision. What counts as income? What do we do when two questions cover the same money? How do we turn “the last 14 days” into “the last 12 months”? Most of this book is about making those decisions well.
+
+\begin{plainbox}
+The survey gives you the ingredients, not the meal. Your job is to cook, and to write down the recipe so that someone else can check it.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{Income comes in four pieces}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l Y Y Y@{}}
+\toprule
+\leavevmode\tablehead{Block} & \leavevmode\tablehead{What it is} & \leavevmode\tablehead{Where it is asked} & \leavevmode\tablehead{Households that have it}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Block} & \leavevmode\tablehead{What it is} & \leavevmode\tablehead{Where it is asked} & \leavevmode\tablehead{Households that have it}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode A & \leavevmode Wages and salaries & \leavevmode Section 4 & \leavevmode 9,130 of 14,395\\
+\leavevmode B & \leavevmode Farming, after costs & \leavevmode Section 7 & \leavevmode mostly rural households\\
+\leavevmode C & \leavevmode Family business & \leavevmode Section 5 & \leavevmode 3,785\\
+\leavevmode D & \leavevmode Rent, remittances, gifts, safety net & \leavevmode Sections 8B, 8C and 1C & \leavevmode most households, small amounts\\
+\end{xltabular}
+\endgroup
+
+\textbf{household income = A + B + C + D}
+
+\needspace{7\baselineskip}\section{Consumption comes in five pieces}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{What it covers} & \leavevmode\tablehead{Period asked about}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{What it covers} & \leavevmode\tablehead{Period asked about}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode 9A & \leavevmode Food eaten every day: rice, fish, vegetables, meat… & \leavevmode 14 days, day by day\\
+\leavevmode 9B & \leavevmode Food bought less often: spices, tea, drinks, tobacco & \leavevmode 2 weeks\\
+\leavevmode 9C & \leavevmode Regular non-food: fuel, electricity, soap, transport & \leavevmode last month\\
+\leavevmode 9D1 & \leavevmode Clothes, rent, furniture, health care & \leavevmode last 12 months\\
+\leavevmode 9D2 & \leavevmode Education, travel, phones, ceremonies, taxes & \leavevmode last 12 months\\
+\end{xltabular}
+\endgroup
+
+\textbf{household consumption = food (9A + 9B) + non-food (9C + 9D1 + 9D2)}
+
+Adding the pieces takes one line of code. Getting each piece right, and putting them all on the same yearly footing first, takes the rest of the book.
+
+\needspace{7\baselineskip}\section{Why learn Stata this way?}
+
+You could learn Stata from a list of commands. A list tells you what each command does, though, and says nothing about \textbf{when} to reach for it or \textbf{why}. Here you meet each command first on a tiny dataset and then use it on a real problem, so you pick up both. The habits carry over to other software too. The five steps are the same in R, Python or SPSS; only the spelling of the commands changes.
+
+\needspace{7\baselineskip}\section{The road ahead}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}r Y@{}}
+\toprule
+\leavevmode\tablehead{Chapters} & \leavevmode\tablehead{What you will be able to do}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Chapters} & \leavevmode\tablehead{What you will be able to do}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode 1–3 & \leavevmode Find your way around Stata and write a do-file\\
+\leavevmode 4–14 & \leavevmode Use about forty commands, practised on 74 cars\\
+\leavevmode 15 & \leavevmode Clean a messy survey file by reading its questionnaire\\
+\leavevmode 16–18 & \leavevmode Draw graphs, measure relationships, and interpret any result\\
+\leavevmode 19–22 & \leavevmode Read any questionnaire and find any answer in the data\\
+\leavevmode 23–28 & \leavevmode Build household income, block by block\\
+\leavevmode 29–33 & \leavevmode Build household consumption, part by part\\
+\leavevmode 34–36 & \leavevmode Compare income and consumption, report, and fix errors\\
+\end{xltabular}
+\endgroup
+
+\begin{checkbox}
+\begin{itemize}
+\item You can explain in one sentence why the questionnaire matters more than the variable name.
+\item You can name the five steps from a question to a result.
+\item You can name the four blocks of income and the five parts of consumption.
+\item You understand why the first half of the book uses small practice datasets.
+\end{itemize}
+\end{checkbox}
+

@@ -1,0 +1,423 @@
+% =====================================================================
+\chapter{The Solow Growth Model}\label{ch:solow}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item state the assumptions of the Solow model about production, labour, technology and saving;
+  \item derive the equation of motion for capital per unit of effective labour;
+  \item find the steady state and show, with diagrams, that the economy converges to it;
+  \item describe the balanced growth path and explain why only technological progress sustains growth in
+        output per worker;
+  \item analyse a rise in the saving rate and distinguish level effects from growth effects;
+  \item derive the golden-rule capital stock and the speed of convergence;
+  \item assess what the model explains and what it leaves unexplained.
+\end{itemize}
+\end{objectives}
+
+The Solow model, introduced by Robert Solow (1956), is the starting point for almost all analysis of
+economic growth. It asks how far the accumulation of physical capital can account for growth in living
+standards and for differences in income between countries. Its answer, that capital accumulation alone
+cannot explain sustained growth or the large differences across countries, has shaped the study of growth
+ever since.
+
+% ---------------------------------------------------------------------
+\section{Assumptions}
+% ---------------------------------------------------------------------
+
+The model describes a closed economy that produces a single good, used both for consumption and for
+investment. Time is continuous, and we write variables as functions of time, $K(t)$, $L(t)$ and so on.
+
+\subsection{Production}
+Output is produced by capital and effective labour,
+\begin{equation}\label{eq:sol-prod}
+  Y(t) = F\big(K(t),A(t)L(t)\big),
+\end{equation}
+where $F$ is a neoclassical production function with constant returns to scale and diminishing returns to
+each input (Section~1.3). Technology enters as \textbf{labour-augmenting} (Harrod-neutral) technical
+progress\index{technical progress!labour-augmenting}: $A(t)$ multiplies labour, so $A(t)L(t)$ is the amount
+of \emph{effective labour}. Using the intensive form, output per unit of effective labour is
+\begin{equation}\label{eq:sol-int}
+  y(t) = f\big(k(t)\big), \qquad k = \frac{K}{AL},\quad y=\frac{Y}{AL},
+\end{equation}
+with $f(0)=0$, $f'>0$, $f''<0$, $\lim_{k\to0}f'(k)=\infty$ and $\lim_{k\to\infty}f'(k)=0$.
+
+\subsection{Labour and technology}
+Labour and the effectiveness of labour grow at constant exogenous rates $n$ and $g$:
+\begin{equation}\label{eq:sol-LA}
+  \frac{\dot L(t)}{L(t)} = n, \qquad \frac{\dot A(t)}{A(t)} = g .
+\end{equation}
+Each of these is a simple differential equation. For labour, integrating $\dd\ln L/\dd t = n$ gives
+$\ln L(t) = \ln L(0) + nt$, so
+\[
+  L(t) = L(0)e^{nt}, \qquad A(t) = A(0)e^{gt}.
+\]
+Both grow exponentially. Effective labour $A(t)L(t)$ therefore grows at rate $n+g$.
+
+\subsection{Saving and capital accumulation}
+A constant fraction $s$ of output is saved and invested, and capital depreciates at rate $\delta$:
+\begin{equation}\label{eq:sol-Kdot}
+  \dot K(t) = sY(t) - \delta K(t).
+\end{equation}
+
+\begin{assumption}[The Solow model]\index{Solow model}
+\begin{enumerate}
+  \item Output is produced by a neoclassical production function $Y=F(K,AL)$.
+  \item Labour and technology grow at the exogenous rates $n$ and $g$.
+  \item A constant fraction $s\in(0,1)$ of output is saved; capital depreciates at rate $\delta$.
+  \item The parameters $s$, $n$, $g$ and $\delta$ are given from outside the model. The capital stock, and
+        with it output and consumption, is determined within the model.
+\end{enumerate}
+\end{assumption}
+
+The saving rate is the model's most important exogenous parameter. In Chapter~\ref{ch:olg} we replace it with
+the choices of optimising households.
+
+% ---------------------------------------------------------------------
+\section{The dynamics of the model}
+% ---------------------------------------------------------------------
+
+Because the inputs grow, the levels of $K$ and $Y$ never settle down. The model is analysed instead in terms
+of capital per unit of effective labour, $k=K/(AL)$, which does settle down.
+
+Differentiating $k=K/(AL)$ with respect to time, using the rule that the growth rate of a ratio is the
+difference of the growth rates,
+\[
+  \frac{\dot k}{k} = \frac{\dot K}{K} - \frac{\dot L}{L} - \frac{\dot A}{A}
+  = \frac{sY-\delta K}{K} - n - g .
+\]
+Multiplying by $k$ and using $Y/K = y/k = f(k)/k$:
+\begin{keyresult}[The fundamental equation of the Solow model]
+\begin{equation}\label{eq:sol-kdot}
+  \dot k(t) = s f\big(k(t)\big) - (n+g+\delta)\,k(t).
+\end{equation}
+\end{keyresult}
+
+Equation \eqref{eq:sol-kdot} is the heart of the model. The first term, $sf(k)$, is \textbf{actual
+investment}\index{actual investment} per unit of effective labour. The second, $(n+g+\delta)k$, is
+\textbf{break-even investment}\index{break-even investment}: the investment needed to keep $k$ constant.
+Break-even investment has three parts: $\delta k$ replaces capital that wears out, while $(n+g)k$ equips the
+new effective workers that population growth and technological progress add each period.
+
+\begin{intuition}
+Capital per effective worker rises when the economy invests more than it needs to equip its growing effective
+labour force and replace worn-out machines, and falls when it invests less.
+\end{intuition}
+
+% ---------------------------------------------------------------------
+\section{The steady state}
+% ---------------------------------------------------------------------
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,xmin=0,xmax=7,ymin=0,ymax=0.65,xlabel={$k$},ylabel={Investment per unit of effective labour}]
+  \addplot[curveA,domain=0:6.6,samples=200] {0.2*x^(1/3)} node[pos=0.97,below,font=\small] {$sf(k)$};
+  \addplot[curveB,domain=0:6.6] {0.09*x} node[pos=0.97,above left,font=\small] {$(n+g+\delta)k$};
+  \draw[guide] (axis cs:3.3127,0) -- (axis cs:3.3127,0.2981);
+  \fill[wginavy] (axis cs:3.3127,0.2981) circle (1.6pt);
+  \node[font=\small,below] at (axis cs:3.3127,0) {$k^*$};
+  \draw[-{Stealth[length=2mm]},wgislate,thick] (axis cs:1.2,0.03) -- (axis cs:2.4,0.03);
+  \draw[-{Stealth[length=2mm]},wgislate,thick] (axis cs:5.6,0.03) -- (axis cs:4.3,0.03);
+\end{axis}
+\end{tikzpicture}
+\caption{Actual and break-even investment. Below $k^*$ actual investment exceeds break-even investment and
+$k$ rises; above $k^*$ it falls short and $k$ falls.}
+\label{fig:sol-inv}
+\end{figure}
+
+Figure~\ref{fig:sol-inv} plots the two terms of \eqref{eq:sol-kdot}. Break-even investment is a straight line
+through the origin with slope $n+g+\delta$. Actual investment is proportional to $f(k)$: it starts at zero,
+is very steep near the origin (by the Inada condition), and flattens as $k$ rises because of diminishing
+returns. The two curves therefore cross exactly once at a positive value of $k$.
+
+\begin{definition}[Steady state of the Solow model]\index{steady state!Solow model}
+The \textbf{steady state} is the value $k^*$ at which actual and break-even investment are equal, so that
+$\dot k=0$:
+\begin{equation}\label{eq:sol-ss}
+  s f(k^*) = (n+g+\delta)k^* .
+\end{equation}
+\end{definition}
+
+If $k<k^*$, actual investment exceeds break-even investment and $k$ rises. If $k>k^*$, break-even
+investment exceeds actual investment and $k$ falls. Whatever the initial capital stock (provided it is
+positive), $k$ converges to $k^*$: the steady state is \emph{globally stable}.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,xmin=0,xmax=7,ymin=-0.22,ymax=0.18,xlabel={$k$},ylabel={$\dot k$},
+  axis x line=middle, every axis x label/.style={at={(current axis.right of origin)},anchor=north east,yshift=-4pt}]
+  \addplot[curveA,domain=0:6.6,samples=200] {0.2*x^(1/3)-0.09*x};
+  \fill[wginavy] (axis cs:3.3127,0) circle (1.6pt);
+  \node[font=\small,above right] at (axis cs:3.3127,0) {$k^*$};
+  \draw[-{Stealth[length=2mm]},wgiteal,very thick] (axis cs:0.9,0.012) -- (axis cs:2.6,0.012);
+  \draw[-{Stealth[length=2mm]},wgiteal,very thick] (axis cs:6.2,0.012) -- (axis cs:4.0,0.012);
+  \node[font=\small] at (axis cs:2.3,-0.12) {$\dot k = sf(k)-(n+g+\delta)k$};
+\end{axis}
+\end{tikzpicture}
+\caption{The phase diagram for $k$. Arrows show the direction of motion: $k$ converges to $k^*$ from either
+side.}
+\label{fig:sol-phase}
+\end{figure}
+
+The same information appears in the \textbf{phase diagram}\index{phase diagram!Solow model} of
+Figure~\ref{fig:sol-phase}, which plots $\dot k$ against $k$. The curve is positive between zero and $k^*$ and
+negative beyond it, so the arrows on the horizontal axis point towards $k^*$ from both sides.
+
+\subsection{The balanced growth path}
+In the steady state $k$ is constant. Since $K=AL\,k$, the capital stock grows at the rate of effective
+labour, $n+g$. With constant returns, $Y=AL\,f(k)$ also grows at $n+g$. Capital per worker $K/L$ and output
+per worker $Y/L$ grow at rate $g$.
+
+\begin{keyresult}[The balanced growth path]\index{balanced growth path}
+On the balanced growth path, $K$, $Y$ and $C$ grow at rate $n+g$, while capital per worker, output per worker
+and consumption per worker grow at rate $g$, the rate of technological progress.
+\end{keyresult}
+
+This is the model's central conclusion. In the long run, growth in output per worker depends only on
+technological progress. Saving and capital accumulation cannot by themselves sustain growth in living
+standards, because diminishing returns to capital eventually make additional capital less and less
+productive.
+
+% ---------------------------------------------------------------------
+\section{The Cobb--Douglas case}
+% ---------------------------------------------------------------------
+
+With $f(k)=k^{\alpha}$, the steady-state condition \eqref{eq:sol-ss} becomes $s(k^*)^{\alpha}=(n+g+\delta)k^*$,
+which can be solved explicitly:
+\begin{equation}\label{eq:sol-kstar}
+  k^* = \left(\frac{s}{n+g+\delta}\right)^{\frac{1}{1-\alpha}}, \qquad
+  y^* = \left(\frac{s}{n+g+\delta}\right)^{\frac{\alpha}{1-\alpha}} .
+\end{equation}
+Steady-state output per effective worker is higher when the saving rate is higher and lower when
+population growth, technological progress or depreciation are faster.
+
+\begin{example}[The steady state]
+Let $\alpha=1/3$, $s=0.20$, $n=0.02$, $g=0.02$ and $\delta=0.05$, so $n+g+\delta=0.09$. Then
+\[
+  k^* = \left(\frac{0.20}{0.09}\right)^{3/2} = 2.222^{1.5} = 3.31, \qquad
+  y^* = (3.31)^{1/3} = 1.49,
+\]
+and consumption per unit of effective labour is $c^*=(1-s)y^*=0.8\times1.49=1.19$. On the balanced growth path
+output per worker grows at $g=2$ per cent a year and total output at $n+g=4$ per cent.
+\end{example}
+
+% ---------------------------------------------------------------------
+\section{A rise in the saving rate}
+% ---------------------------------------------------------------------
+
+Suppose that the economy is on its balanced growth path and the saving rate rises permanently from $s$ to
+$s'>s$ at time $t_0$. Actual investment $s'f(k)$ shifts up (Figure~\ref{fig:sol-sup}), so at the old capital
+stock actual investment now exceeds break-even investment and $k$ begins to rise. It continues rising until
+it reaches the new, higher steady state $k^{*}_{\text{new}}$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,xmin=0,xmax=7,ymin=0,ymax=0.65,xlabel={$k$},ylabel={Investment per unit of effective labour}]
+  \addplot[curveA,domain=0:6.6,samples=200] {0.2*x^(1/3)} node[pos=0.97,below,font=\small] {$sf(k)$};
+  \addplot[curveA,dashed,domain=0:6.6,samples=200] {0.25*x^(1/3)} node[pos=0.97,above,font=\small] {$s'f(k)$};
+  \addplot[curveB,domain=0:6.6] {0.09*x} node[pos=0.97,above left,font=\small] {$(n+g+\delta)k$};
+  \draw[guide] (axis cs:3.3127,0) -- (axis cs:3.3127,0.2981);
+  \draw[guide] (axis cs:4.6296,0) -- (axis cs:4.6296,0.4167);
+  \node[font=\small,below] at (axis cs:3.3127,0) {$k^*_{\text{old}}$};
+  \node[font=\small,below] at (axis cs:4.75,0) {$k^*_{\text{new}}$};
+\end{axis}
+\end{tikzpicture}
+\caption{A rise in the saving rate shifts actual investment up and raises the steady-state capital stock.}
+\label{fig:sol-sup}
+\end{figure}
+
+What happens to output per worker? While $k$ is rising, output per worker grows faster than $g$. Once $k$
+reaches its new steady state, the growth rate of output per worker returns to $g$. The rise in the saving rate
+therefore has a \textbf{level effect}\index{level effect} but not a \textbf{growth
+effect}\index{growth effect}: it permanently raises the \emph{path} of output per worker, but only
+temporarily raises its \emph{growth rate}. Figure~\ref{fig:sol-paths} shows the time paths for the
+parameters of the worked example when $s$ rises from 0.20 to 0.25 at $t_0=10$.
+
+\begin{figure}[htbp]
+\centering
+\pgfplotsset{small panel/.style={econ,width=6.6cm,height=3.7cm,xmin=0,xmax=80,xlabel={},
+  xtick={0,20,40,60,80},xticklabel style={font=\scriptsize},yticklabel style={font=\scriptsize},
+  scaled y ticks=false,yticklabel style={/pgf/number format/fixed,font=\scriptsize},
+  every axis x label/.style={at={(current axis.right of origin)},anchor=north east,yshift=-2pt},
+  title style={yshift=2pt},label style={font=\footnotesize}}}
+\begin{tikzpicture}
+\begin{axis}[small panel,ymin=0.15,ymax=0.28,ytick={0.2,0.25},title={Saving rate $s$}]
+  \addplot[curveA,const plot] table[x=t,y=s]{data/solow_s.dat};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[small panel,ymin=3,ymax=4.9,ytick={3.5,4,4.5},title={Capital per effective worker $k$}]
+  \addplot[curveA] table[x=t,y=k]{data/solow_s.dat};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{3mm}
+\begin{tikzpicture}
+\begin{axis}[small panel,ymin=1.6,ymax=3,ytick={2,2.5},title={Growth rate of $Y/L$ (\%)}]
+  \addplot[curveA] table[x=t,y=gr]{data/solow_s.dat};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[small panel,ymin=0.2,ymax=2.3,ytick={0.5,1,1.5,2},title={$\ln(Y/L)$}]
+  \addplot[curveA] table[x=t,y=lny]{data/solow_s.dat};
+  \addplot[guide,domain=10:80] {0.59925+0.02*(x-10)};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{3mm}
+\begin{tikzpicture}
+\begin{axis}[small panel,ymin=1.08,ymax=1.28,ytick={1.1,1.15,1.2,1.25},title={Consumption per effective worker $c$}]
+  \addplot[curveA] table[x=t,y=c]{data/solow_s.dat};
+  \addplot[guide,domain=0:80] {1.19257};
+\end{axis}
+\end{tikzpicture}
+\caption{The effects of a rise in the saving rate from 0.20 to 0.25 at $t_0=10$ (horizontal axes: years) ($\alpha=1/3$, $n=g=0.02$,
+$\delta=0.05$). The growth rate of output per worker jumps and then returns to $g$; the path of $\ln(Y/L)$, normalised by $A(0)=1$ so that it starts at $\ln y^*=0.40$, ends up permanently higher
+than the old path (dashed). Consumption first falls, then rises above its
+old level.}
+\label{fig:sol-paths}
+\end{figure}
+
+\begin{keyresult}[Level and growth effects]
+In the Solow model, changes in the saving rate, population growth or depreciation affect the \emph{level} of
+output per worker on the balanced growth path but not its long-run \emph{growth rate}. Only a change in the
+rate of technological progress $g$ has a growth effect.
+\end{keyresult}
+
+\subsection{How large is the effect on output?}
+From \eqref{eq:sol-kstar}, the elasticity of steady-state output per effective worker with respect to the
+saving rate is
+\[
+  \frac{s}{y^*}\frac{\partial y^*}{\partial s} = \frac{\alpha}{1-\alpha}.
+\]
+With $\alpha=1/3$ this elasticity is $1/2$: a 25 per cent rise in the saving rate, from 0.20 to 0.25, raises
+long-run output per worker by only about $\tfrac12\times25 = 12.5$ per cent (exactly $1.25^{1/2}-1=11.8$ per
+cent). Large differences in saving produce only modest differences in income. This is one reason why the
+Solow model cannot attribute the enormous income differences across countries to differences in saving alone.
+
+\subsection{Consumption and the golden rule}
+Consumption per unit of effective labour in the steady state is
+\begin{equation}\label{eq:sol-cstar}
+  c^* = f(k^*) - s f(k^*) = f(k^*) - (n+g+\delta)k^* ,
+\end{equation}
+using \eqref{eq:sol-ss}. A higher saving rate raises $k^*$, which raises $f(k^*)$ but also raises the
+investment needed to maintain $k^*$. Differentiating \eqref{eq:sol-cstar} with respect to $k^*$, steady-state
+consumption is maximised where
+\begin{equation}\label{eq:sol-gr}
+  f'(k_{GR}) = n+g+\delta .
+\end{equation}
+
+\begin{definition}[Golden rule]\index{golden rule}
+The \textbf{golden-rule} capital stock $k_{GR}$ is the steady-state capital stock that maximises
+consumption per unit of effective labour. At $k_{GR}$ the marginal product of capital equals
+$n+g+\delta$.
+\end{definition}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,xmin=0,xmax=13,ymin=0,ymax=2.6,xlabel={$k^*$},ylabel={Output and investment per unit of effective labour}]
+  \addplot[curveA,domain=0:12.5,samples=200] {x^(1/3)} node[pos=0.97,above,font=\small] {$f(k^*)$};
+  \addplot[curveB,domain=0:12.5] {0.09*x} node[pos=0.97,below,font=\small] {$(n+g+\delta)k^*$};
+  \addplot[guide,domain=3.5:11] {1.9245+0.09*(x-7.1278)};
+  \draw[wgislate,thick,{Stealth[length=2mm]}-{Stealth[length=2mm]}] (axis cs:7.1278,0.6415) -- (axis cs:7.1278,1.9245);
+  \node[font=\small,right] at (axis cs:7.2,1.25) {$c_{GR}$};
+  \draw[guide] (axis cs:7.1278,0) -- (axis cs:7.1278,0.6415);
+  \node[font=\small,below] at (axis cs:7.1278,0) {$k_{GR}$};
+\end{axis}
+\end{tikzpicture}
+\caption{The golden rule. Steady-state consumption is the vertical distance between $f(k^*)$ and break-even
+investment; it is largest where the slope of $f$ equals $n+g+\delta$ (dashed tangent).}
+\label{fig:sol-gr}
+\end{figure}
+
+In the Cobb--Douglas case, $\alpha k^{\alpha-1}=n+g+\delta$ gives $k_{GR}=(\alpha/(n+g+\delta))^{1/(1-\alpha)}$,
+and comparing with \eqref{eq:sol-kstar} shows that the golden rule is reached when the saving rate equals
+capital's share, $s_{GR}=\alpha$. In the worked example, $k_{GR}=(0.333/0.09)^{1.5}=7.13$, well above
+$k^*=3.31$, because the saving rate of 0.20 is below $\alpha=1/3$.
+
+When $k^*<k_{GR}$, as in our example, a higher saving rate lowers consumption at first but raises it in the
+long run: in Figure~\ref{fig:sol-paths} consumption falls from 1.19 to 1.12 and then rises to 1.25. When
+$k^*>k_{GR}$, the economy saves too much: cutting the saving rate would raise consumption both immediately and
+forever. We return to this possibility of \emph{dynamic inefficiency} in Chapter~\ref{ch:olg}.
+
+% ---------------------------------------------------------------------
+\section{The speed of convergence}
+% ---------------------------------------------------------------------
+
+How quickly does an economy approach its balanced growth path? A first-order Taylor approximation of
+\eqref{eq:sol-kdot} around $k^*$ (see Appendix~\ref{app:math}) gives
+\[
+  \dot k \approx -\lambda\,(k-k^*), \qquad \lambda = \big[1-\alpha_K(k^*)\big](n+g+\delta),
+\]
+where $\alpha_K(k^*)=k^*f'(k^*)/f(k^*)$ is capital's share, equal to $\alpha$ in the Cobb--Douglas case. The
+gap between $k$ and $k^*$ shrinks at the rate $\lambda$, and output behaves in the same way. With $\alpha=1/3$
+and $n+g+\delta=0.09$, $\lambda=0.06$: the economy closes 6 per cent of the remaining gap each year, and half
+the gap in $\ln2/0.06\approx11.6$ years.
+
+\begin{keyresult}[Conditional convergence]\index{convergence}
+Economies with the same saving rate, population growth and technology converge to the same balanced growth
+path, and those further below it grow faster. Economies with different parameters converge to different
+paths. The Solow model therefore predicts \emph{conditional} convergence, not convergence of all countries to
+a common income level.
+\end{keyresult}
+
+\begin{policybox}[Policy focus: saving, investment and growth in developing economies]
+The rapid growth of economies such as Singapore and South Korea was accompanied by very high saving and
+investment rates, and Bangladesh's own growth since the 1990s has been accompanied by a marked rise in
+investment. The Solow model explains why such episodes produce fast growth for a period: an economy far
+below its new balanced growth path closes the gap quickly. It also warns that capital accumulation alone runs
+into diminishing returns. Sustained growth in living standards requires continued improvements in the
+effectiveness of labour: better technology, education, health and institutions.
+\end{policybox}
+
+% ---------------------------------------------------------------------
+\section{What the Solow model does and does not explain}
+% ---------------------------------------------------------------------
+
+The model identifies the two possible sources of growth in output per worker: capital per worker and the
+effectiveness of labour. It shows that capital accumulation cannot sustain growth and cannot plausibly
+explain large income differences, because the elasticity of output with respect to saving is small and
+because rich and poor countries would then have implausibly different rates of return on capital.
+
+Its limitations follow from what it takes as given. The rate of technological progress $g$, the only source of
+long-run growth, is exogenous, so the model does not explain growth; it assumes it. The saving rate is also
+exogenous, rather than the outcome of choices. The overlapping generations model of the next chapter makes
+saving a decision of households; models of endogenous growth, beyond the scope of this book, make
+technological progress the result of research, education and investment.
+
+\begin{summarybox}
+\begin{itemize}
+  \item Output is $Y=F(K,AL)$ with constant returns; $L$ and $A$ grow at $n$ and $g$; a fraction $s$ of output
+        is invested; capital depreciates at rate $\delta$.
+  \item Capital per effective worker evolves as $\dot k = sf(k)-(n+g+\delta)k$.
+  \item The economy converges to a unique steady state $k^*$ where $sf(k^*)=(n+g+\delta)k^*$.
+  \item On the balanced growth path, output per worker grows at $g$; total output grows at $n+g$.
+  \item A higher saving rate has a level effect but no long-run growth effect. With Cobb--Douglas production,
+        $k^*=(s/(n+g+\delta))^{1/(1-\alpha)}$ and the elasticity of $y^*$ with respect to $s$ is
+        $\alpha/(1-\alpha)$.
+  \item The golden rule maximises steady-state consumption: $f'(k_{GR})=n+g+\delta$, reached when $s=\alpha$.
+  \item The economy closes the gap to its balanced growth path at rate $(1-\alpha)(n+g+\delta)$.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item Derive $\dot k = sf(k)-(n+g+\delta)k$ from $\dot K=sY-\delta K$, $\dot L/L=n$ and $\dot A/A=g$.
+  \item Explain the three components of break-even investment.
+  \item Let $f(k)=k^{0.4}$, $s=0.25$, $n=0.01$, $g=0.02$ and $\delta=0.04$. Find $k^*$, $y^*$ and $c^*$. Find
+        the golden-rule capital stock and saving rate. Is the economy above or below the golden rule?
+  \item Using a phase diagram, explain why the steady state of the Solow model is stable.
+  \item Describe the effects of a permanent rise in population growth $n$ on $k^*$, on the growth rate of
+        output per worker in the short and long run, and on the level of output per worker.
+  \item Explain the difference between a level effect and a growth effect. Which parameters of the Solow
+        model have growth effects?
+  \item A country saves 15 per cent of output and wants to double its long-run output per worker by saving
+        more. With $\alpha=1/3$, what saving rate would it need? Comment.
+  \item Why does the Solow model predict conditional rather than absolute convergence?
+\end{enumerate}
+\end{exercises}

@@ -1,0 +1,162 @@
+\chapter{Non-food: Monthly, Yearly, and Durables}\label{ch:nonfood}
+
+\begin{goalbox}
+Three short blocks: monthly non-food (9C), yearly non-food (9D1 and 9D2), and durables (9E), which are kept out of the total. About 45 minutes.
+\end{goalbox}
+
+\needspace{7\baselineskip}\section{Part C: monthly non-food, and one more identity}
+
+\begin{formbox}[Section 9C, the value columns]
+\textbf{Column 4:} value received in cash, on credit or as wages · \textbf{Column 5:} value received as home-made, without price, or as a gift · \textbf{Column 6:} Total.
+\end{formbox}
+
+The form implies an identity: column 6 = column 4 + column 5. As always, test it before trusting it.
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 131--153}
+\begin{lstlisting}[style=stataN, firstnumber=131]
+di as text _n "--- C. monthly non-food ---"
+
+use "$raw/HH_SEC_9C.dta", clear
+drop if missing(PSU) | missing(HHID)
+mvencode S9CQ01 S9CQ02 S9CQ03, mv(0) override
+
+gen byte okc = abs(S9CQ03 - (S9CQ01 + S9CQ02)) < 0.5
+sum okc, meanonly
+di as text "   identity 6 = 4 + 5 holds in " %5.2f r(mean)*100 "% of rows"
+drop okc
+
+collapse (sum) nfc_cash = S9CQ01 nfc_inkind = S9CQ02 nfc_total = S9CQ03, ///
+         by(PSU HHID)
+
+* monthly x 12
+gen double nonfood_monthly_annual   = nfc_total  * 12
+gen double nonfood_monthly_cash     = nfc_cash   * 12
+gen double nonfood_monthly_inkind   = nfc_inkind * 12
+
+keep PSU HHID nonfood_monthly_annual nonfood_monthly_cash nonfood_monthly_inkind
+label var nonfood_monthly_annual "Non-food, monthly module x 12 (Tk/yr)"
+di as text "   households in part C        : " _N
+save "$work/C_nonfood_monthly.dta", replace
+\end{lstlisting}
+
+\shot{c04_partC}{112.2mm}{The identity 6 = 4 + 5 holds in 100\% of rows, so column 6 is used. 14,258 households have monthly non-food spending.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{mvencode}\ S9CQ01\ S9CQ02\ S9CQ03,\allowbreak{}\ mv(0)\ override & \leavevmode The three value columns. In the data file they are named Q01, Q02 and Q03, although on the form they are columns 4, 5 and 6. Always check with \code{describe}; do not assume.\\[2pt]
+\leavevmode \kw{gen}\ byte\ okc\ =\ \kw{abs}(S9CQ03\ -\allowbreak{}\ (S9CQ01\ +\ S9CQ02))\ \textless{}\ 0.5 & \leavevmode 1 when the total equals bought plus received, to within half a taka.\\[2pt]
+\leavevmode \kw{sum}\ okc,\allowbreak{}\ meanonly\newline \kw{di}\ … & \leavevmode The identity holds in \textbf{100.00\%} of rows.\\[2pt]
+\leavevmode \kw{collapse}\ (\kw{sum})\ nfc\_\allowbreak{}cash\ =\ S9CQ01\ nfc\_\allowbreak{}inkind\ =\ S9CQ02\ nfc\_\allowbreak{}total\ =\ S9CQ03,\allowbreak{}\ \kw{by}(PSU\ HHID) & \leavevmode One row per household, with new, readable names.\\[2pt]
+\leavevmode \kw{gen}\ double\ nonfood\_\allowbreak{}monthly\_\allowbreak{}annual\ =\ nfc\_\allowbreak{}total\ *\ 12 & \leavevmode \textbf{The rule for Part C:} last month × 12.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{Part D: yearly non-food}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 160--186}
+\begin{lstlisting}[style=stataN, firstnumber=160]
+di as text _n "--- D. annual non-food ---"
+
+*--- D1 clothing, footwear, house rent, repair, furniture, utensils -----------
+use "$raw/HH_SEC_9D1.dta", clear
+drop if missing(PSU) | missing(HHID)
+mvencode S9D1Q05, mv(0) override
+
+* 41111 = actual rent paid by a tenant, 42111 = imputed rent of the owner
+* occupied house. both are consumption and both stay in the total. pulled out
+* here only so the housing share can be reported on its own.
+gen double rent_actual  = S9D1Q05 if S9D1Q02 == 41111
+gen double rent_imputed = S9D1Q05 if S9D1Q02 == 42111
+mvencode rent_actual rent_imputed, mv(0) override
+
+collapse (sum) nonfood_annual_d1 = S9D1Q05 rent_actual rent_imputed, ///
+         by(PSU HHID)
+di as text "   households in part D1       : " _N
+save "$work/D1_nonfood_annual.dta", replace
+
+*--- D2 transport, communication, education, recreation, jewellery, services --
+use "$raw/HH_SEC_9D2.dta", clear
+drop if missing(PSU) | missing(HHID)
+mvencode S9D2Q05, mv(0) override
+
+collapse (sum) nonfood_annual_d2 = S9D2Q05, by(PSU HHID)
+di as text "   households in part D2       : " _N
+save "$work/D2_nonfood_annual.dta", replace
+\end{lstlisting}
+
+\shot{c05a_partD1}{110.7mm}{Part D1, with the two rent items pulled out. Already yearly, so nothing is multiplied.}{STATA ANSWERS}
+
+\shot{c05b_partD2}{110.7mm}{Part D2: 13,959 households.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{use}\ \st{\textquotedbl{}\$raw/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}9D1.dta\textquotedbl{}},\allowbreak{}\ \kw{clear}\newline \kw{mvencode}\ S9D1Q05,\allowbreak{}\ mv(0)\ override & \leavevmode Part D1. Column 5 is the value over the last 12 months.\\[2pt]
+\leavevmode \kw{gen}\ double\ rent\_\allowbreak{}actual\ =\ S9D1Q05\ \kw{if}\ S9D1Q02\ ==\ 41111 & \leavevmode Rent actually paid by tenants (item code 41111).\\[2pt]
+\leavevmode \kw{gen}\ double\ rent\_\allowbreak{}imputed\ =\ S9D1Q05\ \kw{if}\ S9D1Q02\ ==\ 42111 & \leavevmode Imputed rent for owner-occupiers (item code 42111). Both stay in the total; they are pulled out only so housing can be reported on its own.\\[2pt]
+\leavevmode \kw{collapse}\ (\kw{sum})\ nonfood\_\allowbreak{}annual\_\allowbreak{}d1\ =\ S9D1Q05\ rent\_\allowbreak{}actual\ rent\_\allowbreak{}imputed,\allowbreak{}\ \kw{by}(PSU\ HHID) & \leavevmode One row per household: all of D1, plus the two rents. 14,229 households.\\[2pt]
+\leavevmode \kw{use}\ \st{\textquotedbl{}\$raw/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}9D2.dta\textquotedbl{}},\allowbreak{}\ \kw{clear}\ …\ \kw{collapse}\ (\kw{sum})\ nonfood\_\allowbreak{}annual\_\allowbreak{}d2\ =\ S9D2Q05\ … & \leavevmode Part D2 in the same way. 13,959 households.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{Part E: durables, kept separate}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 189--208}
+\begin{lstlisting}[style=stataN, firstnumber=189]
+*==============================================================================*
+* PART E — DURABLE GOODS                                           HH_SEC_9E
+*==============================================================================*
+* Q3 is what the item would sell for today  -> a stock of wealth, not spending
+* Q4 is what was paid for it in the last 12 months -> spending, but on an asset
+* BBS does not put Q4 in the published consumption figure, so it is not in the
+* total here either. both are carried in the output so they can be added back.
+
+di as text _n "--- E. durables (kept out of the total) ---"
+
+use "$raw/HH_SEC_9E.dta", clear
+drop if missing(PSU) | missing(HHID)
+mvencode S9EQ03 S9EQ04, mv(0) override
+
+collapse (sum) durable_stock_value = S9EQ03 durable_purchase_annual = S9EQ04, ///
+         by(PSU HHID)
+di as text "   households in part E        : " _N
+label var durable_stock_value     "Resale value of durables owned (Tk, stock)"
+label var durable_purchase_annual "Durables bought in last 12 months (Tk/yr)"
+save "$work/E_durables.dta", replace
+\end{lstlisting}
+
+\shot{c06_partE}{113.5mm}{Durables. The two amounts are saved, but they will not be added to consumption.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{mvencode}\ S9EQ03\ S9EQ04,\allowbreak{}\ mv(0)\ override & \leavevmode Q3 = what the items would sell for now; Q4 = what was spent buying such items in the last 12 months.\\[2pt]
+\leavevmode \kw{collapse}\ (\kw{sum})\ durable\_\allowbreak{}stock\_\allowbreak{}value\ =\ S9EQ03\ durable\_\allowbreak{}purchase\_\allowbreak{}annual\ =\ S9EQ04,\allowbreak{}\ \kw{by}(PSU\ HHID) & \leavevmode One row per household. The labels say clearly that the first is a stock (wealth) and the second a yearly purchase.\\
+\end{xltabular}
+\endgroup
+
+\begin{checkbox}
+\begin{itemize}
+\item The Part C identity holds in 100\% of rows.
+\item You can say which parts are multiplied by 12 and which are used as they are.
+\item You can explain the two rent items and why both are kept.
+\item You can explain why durables are saved but not added.
+\end{itemize}
+\end{checkbox}
+

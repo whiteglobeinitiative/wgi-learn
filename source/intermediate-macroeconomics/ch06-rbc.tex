@@ -1,0 +1,415 @@
+% =====================================================================
+\chapter{The Real Business Cycle Model}\label{ch:rbc}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item state the assumptions of the real business cycle (RBC) model and identify its three agents;
+  \item solve the household's problem for consumption, labour supply and capital;
+  \item derive the firm's demands for labour and capital and describe the productivity process;
+  \item assemble the baseline RBC model and solve for its steady state;
+  \item explain how a productivity shock and a government purchases shock propagate through the economy, using
+        impulse responses;
+  \item evaluate the strengths and weaknesses of the RBC approach.
+\end{itemize}
+\end{objectives}
+
+% ---------------------------------------------------------------------
+\section{Shocks and the aggregate economy}
+% ---------------------------------------------------------------------
+
+How are economic shocks absorbed by the economy as a whole? The \textbf{real business cycle
+model}\index{real business cycle model}, pioneered by Kydland and Prescott (1982), answers this question in a
+dynamic general equilibrium model built entirely from the optimising decisions of households and firms. Its
+distinctive claim is that business cycles can be explained by \emph{real} shocks, above all changes in
+productivity, in an economy where markets work perfectly. Fluctuations are then not failures of the market but
+the optimal responses of households and firms to changing opportunities.
+
+The model draws together the pieces of the previous chapters. Households make consumption--saving decisions
+governed by an Euler equation (Chapter~\ref{ch:cons}) and, in addition, choose how much to work. Firms hire
+labour and rent capital, which accumulates as in the growth models of Part~II. A government purchases goods
+and finances them with taxes. Output is divided as $Y_t=C_t+I_t+G_t$.
+
+\begin{assumption}[The RBC model]
+\begin{enumerate}
+  \item All markets are perfectly competitive.
+  \item Wages and prices are fully flexible, so that markets clear in every period.
+  \item Households and firms have rational expectations.
+  \item The government finances its purchases with a lump-sum tax and balances its budget, $T_t=G_t$.
+  \item Fluctuations are driven by random shocks to productivity and to government purchases.
+\end{enumerate}
+\end{assumption}
+
+Because wages and prices are flexible, money is neutral in this model: an increase in the money supply raises
+prices and wages in the same proportion and has no effect on output or employment. Monetary factors are
+therefore left out, and all variables are real.
+
+% ---------------------------------------------------------------------
+\section{The household}
+% ---------------------------------------------------------------------
+
+A representative household lives forever. In each period it chooses consumption $C_t$, hours of work $N_t$
+and the capital stock it will own next period, $K_{t+1}$, to maximise expected lifetime utility
+\begin{equation}\label{eq:rbc-U}
+  \max_{\{C_t,N_t,K_{t+1}\}} E_0\sum_{t=0}^{\infty}\beta^t\left[\ln C_t - \chi\frac{N_t^{1+\sigma}}{1+\sigma}\right],
+  \qquad \chi>0,\ \sigma>0 .
+\end{equation}
+Period utility has two components. Utility rises with consumption, at a diminishing rate. Work brings
+disutility, which rises more than proportionally with hours. The parameter $\chi$ is the weight on the
+disutility of work: a higher $\chi$ makes leisure more valuable. The parameter $\sigma$ governs how quickly the
+marginal disutility of work rises with hours; its inverse, $1/\sigma$, is the \textbf{Frisch elasticity of
+labour supply}\index{Frisch elasticity}, the responsiveness of hours to a temporary change in the wage. The
+expectation $E_0$ reflects uncertainty about future productivity and policy.
+
+\subsection{The budget constraint}
+The household owns the capital stock, rents it to firms at the rental rate $r_t$, supplies labour at the real
+wage $w_t$ and pays a lump-sum tax $T_t$. Its budget constraint is
+\begin{equation}\label{eq:rbc-bc}
+  C_t + K_{t+1} = w_tN_t + (1+r_t-\delta)K_t - T_t .
+\end{equation}
+The left-hand side is spending on consumption and on next period's capital; the right-hand side is labour
+income, capital income including the undepreciated capital stock, less taxes.
+
+\subsection{The first-order conditions}
+The Lagrangian, with a multiplier $\lambda_t$ for each period's budget constraint, is
+\[
+  \mathcal{L} = E_0\sum_{t=0}^{\infty}\beta^t\left\{\ln C_t-\chi\frac{N_t^{1+\sigma}}{1+\sigma}
+  +\lambda_t\big[w_tN_t+(1+r_t-\delta)K_t-T_t-C_t-K_{t+1}\big]\right\}.
+\]
+
+\paragraph{Consumption.} $\partial\mathcal L/\partial C_t=0$ gives
+\begin{equation}\label{eq:rbc-lam}
+  \lambda_t = \frac{1}{C_t}.
+\end{equation}
+The multiplier $\lambda_t$ is the marginal utility of an additional unit of resources in period $t$, which at
+the optimum equals the marginal utility of consumption.
+
+\paragraph{Labour supply.} $\partial\mathcal L/\partial N_t=0$ gives $\chi N_t^{\sigma}=\lambda_tw_t$, and using
+\eqref{eq:rbc-lam},
+\begin{equation}\label{eq:rbc-ls}
+  w_t = \chi\,C_t\,N_t^{\sigma}.
+\end{equation}
+This is the \textbf{labour supply condition}\index{labour supply}. The real wage, which is the benefit of an
+additional hour of work in terms of goods, equals the marginal rate of substitution between leisure and
+consumption, the cost of that hour. Solving for hours,
+\[
+  N_t = \left(\frac{w_t}{\chi C_t}\right)^{1/\sigma}.
+\]
+Labour supply rises with the real wage, with elasticity $1/\sigma$, and falls with consumption. The second
+effect is a wealth effect: a household that feels richer, and so consumes more, chooses to enjoy more leisure.
+
+\paragraph{Capital.} $K_{t+1}$ appears in the period-$t$ constraint and in the period-$(t+1)$ constraint.
+Setting $\partial\mathcal L/\partial K_{t+1}=0$ gives $\lambda_t=\beta E_t[\lambda_{t+1}(1+r_{t+1}-\delta)]$, or,
+using \eqref{eq:rbc-lam},
+\begin{equation}\label{eq:rbc-euler}
+  \frac{1}{C_t} = \beta E_t\left[\frac{1+r_{t+1}-\delta}{C_{t+1}}\right].
+\end{equation}
+This is the Euler equation of Chapter~\ref{ch:cons}, now with uncertainty. When the expected return on capital
+rises, the household saves more and consumes less today; when it expects higher consumption in the future,
+discounting lowers the marginal utility of future consumption and it saves less.
+
+% ---------------------------------------------------------------------
+\section{The firm}
+% ---------------------------------------------------------------------
+
+A representative competitive firm produces output with the Cobb--Douglas technology
+\begin{equation}\label{eq:rbc-Y}
+  Y_t = A_tK_t^{\alpha}N_t^{1-\alpha}, \qquad 0<\alpha<1 ,
+\end{equation}
+where $A_t$ is total factor productivity (TFP). Productivity follows a first-order autoregressive process in
+logarithms,
+\begin{equation}\label{eq:rbc-A}
+  \ln A_t = \rho\ln A_{t-1} + \varepsilon^A_t, \qquad 0\le\rho<1 ,
+\end{equation}
+where $\varepsilon^A_t$ is a random shock with mean zero. Today's productivity depends on last period's
+productivity and on the new shock. A positive $\varepsilon^A_t$ is a favourable technology shock; a negative one
+is unfavourable. The parameter $\rho$ measures persistence: the effect of a shock dies out at rate $1-\rho$. If
+$\rho$ is close to one, shocks are long-lasting; if $\rho=0$, they last a single period.
+
+The firm rents capital and hires labour in competitive markets, taking $w_t$ and $r_t$ as given, and chooses
+$K_t$ and $N_t$ to maximise profit, $\pi_t=A_tK_t^{\alpha}N_t^{1-\alpha}-w_tN_t-r_tK_t$. The first-order
+conditions are
+\begin{align}
+  w_t &= (1-\alpha)A_tK_t^{\alpha}N_t^{-\alpha} = (1-\alpha)\frac{Y_t}{N_t}, \label{eq:rbc-ld}\\
+  r_t &= \alpha A_tK_t^{\alpha-1}N_t^{1-\alpha} = \alpha\frac{Y_t}{K_t}. \label{eq:rbc-kd}
+\end{align}
+Equation \eqref{eq:rbc-ld} is the \textbf{labour demand} function: it slopes downward in $N_t$, because of
+diminishing returns, and shifts out when productivity or capital rises. Equation \eqref{eq:rbc-kd} is the
+demand for capital. With constant returns to scale, $w_tN_t+r_tK_t=Y_t$: factor payments exhaust output and
+profits are zero.
+
+Labour demand comes from the firm's problem and labour supply from the household's problem; the labour market
+brings them together.
+
+% ---------------------------------------------------------------------
+\section{The government}
+% ---------------------------------------------------------------------
+
+The government buys goods $G_t$ and levies a lump-sum tax $T_t$. Its budget is balanced in every period,
+\begin{equation}\label{eq:rbc-gov}
+  T_t = G_t ,
+\end{equation}
+so there is no public debt. Government purchases fluctuate around a constant level $\bar G$:
+$G_t=\bar G+\varepsilon^G_t$, where $\varepsilon^G_t$ is a shock with mean zero. Since the tax is lump sum, it does
+not affect the household's choices at the margin, but it does reduce the household's wealth.
+
+\subsection{The aggregate resource constraint}
+Substituting $T_t=G_t$, $w_tN_t+r_tK_t=Y_t$ and $I_t=K_{t+1}-(1-\delta)K_t$ into the household's budget
+constraint \eqref{eq:rbc-bc} gives
+\begin{equation}\label{eq:rbc-res}
+  Y_t = C_t + I_t + G_t ,
+\end{equation}
+the economy's resource constraint.
+
+% ---------------------------------------------------------------------
+\section{The baseline model}
+% ---------------------------------------------------------------------
+
+Collecting the equations, the RBC model consists of
+\begin{align*}
+  &\text{production:}             && Y_t = A_tK_t^{\alpha}N_t^{1-\alpha}\\
+  &\text{labour demand:}          && w_t = (1-\alpha)\,Y_t/N_t\\
+  &\text{capital demand:}         && r_t = \alpha\,Y_t/K_t\\
+  &\text{labour supply:}          && w_t = \chi\,C_tN_t^{\sigma}\\
+  &\text{Euler equation:}         && 1/C_t = \beta E_t\big[(1+r_{t+1}-\delta)/C_{t+1}\big]\\
+  &\text{capital accumulation:}   && K_{t+1} = (1-\delta)K_t + I_t\\
+  &\text{government:}             && T_t = G_t\\
+  &\text{resource constraint:}    && Y_t = C_t + I_t + G_t\\
+  &\text{productivity:}           && \ln A_t = \rho\ln A_{t-1} + \varepsilon^A_t
+\end{align*}
+These nine equations determine the nine endogenous variables $Y_t$, $C_t$, $I_t$, $N_t$, $K_{t+1}$, $w_t$,
+$r_t$, $T_t$ and $A_t$, given the exogenous shocks $\varepsilon^A_t$ and $G_t$.
+
+% ---------------------------------------------------------------------
+\section{The steady state}
+% ---------------------------------------------------------------------
+
+In the steady state there are no shocks: we drop time subscripts and expectations and set productivity at
+$A^*=1$. Steady-state government purchases are a constant share $g_y$ of output, $G^*=g_yY^*$. Let
+$\bar r\equiv1/\beta-1$ denote the real interest rate implied by the household's discount factor.
+
+\paragraph{The capital--output ratio.} In the steady state the Euler equation becomes $1=\beta(1+r^*-\delta)$,
+so the rental rate is $r^*=\bar r+\delta$. Combining with capital demand $r^*=\alpha Y^*/K^*$:
+\begin{equation}\label{eq:rbc-KY}
+  \frac{K^*}{Y^*} = \frac{\alpha}{\bar r+\delta}.
+\end{equation}
+
+\paragraph{The investment--output ratio.} With capital constant, investment replaces depreciation,
+$I^*=\delta K^*$, so
+\begin{equation}\label{eq:rbc-IY}
+  \frac{I^*}{Y^*} = \frac{\delta\alpha}{\bar r+\delta}.
+\end{equation}
+
+\paragraph{The consumption--output ratio.} Dividing the resource constraint by $Y^*$,
+\begin{equation}\label{eq:rbc-CY}
+  \frac{C^*}{Y^*} = 1 - \frac{\delta\alpha}{\bar r+\delta} - g_y .
+\end{equation}
+
+\paragraph{Hours.} Equating labour supply and labour demand, $\chi C^*(N^*)^{\sigma}=(1-\alpha)Y^*/N^*$, so
+\begin{equation}\label{eq:rbc-N}
+  N^* = \left[\frac{1-\alpha}{\chi\,(C^*/Y^*)}\right]^{\frac{1}{1+\sigma}}.
+\end{equation}
+
+\paragraph{Output.} Dividing the production function by $Y^*$ and rearranging gives
+\[
+  Y^* = \left(\frac{K^*}{Y^*}\right)^{\frac{\alpha}{1-\alpha}}N^* .
+\]
+
+\begin{example}[Steady-state ratios]
+Let $\alpha=0.33$, $\bar r=0.04$, $\delta=0.05$ and $g_y=0.20$, with periods measured in years. Then
+\[
+  \frac{K^*}{Y^*}=\frac{0.33}{0.09}=3.67,\qquad
+  \frac{I^*}{Y^*}=0.05\times3.67=0.183,\qquad
+  \frac{C^*}{Y^*}=1-0.183-0.20=0.617 .
+\]
+The capital stock is about three and two-thirds years of output, and about 18 per cent of output is invested.
+If $\sigma=1$ and $\chi$ is chosen so that households work one third of their time, $N^*=1/3$, then
+$\chi=(1-\alpha)/[(C^*/Y^*)(N^*)^2]=0.67/(0.617/9)=9.8$, and output is
+$Y^*=3.67^{0.33/0.67}\times\tfrac13=0.63$.
+\end{example}
+
+The steady-state ratios depend only on preferences and technology. A higher real interest rate $\bar r$, for
+instance from less patient households, lowers the capital--output and investment--output ratios and raises
+the consumption share.
+
+% ---------------------------------------------------------------------
+\section{How the economy responds to shocks}
+% ---------------------------------------------------------------------
+
+The RBC model is a system of nonlinear difference equations with expectations. To study its response to
+shocks, we approximate it around the steady state: each equation is replaced by a linear relationship between
+percentage deviations of the variables from their steady-state values, a technique called
+\emph{log-linearisation}\index{log-linearisation} (Appendix~\ref{app:math}). The resulting linear system is
+solved numerically for the decision rules of households and firms. The responses of the variables to a single
+shock, traced period by period, are the model's \textbf{impulse responses}\index{impulse response}.
+
+The figures below are computed for the annual parameters of the worked example, with $\sigma=1$ and a
+persistence of $\rho=0.9$ for both productivity and government purchases.
+
+\subsection{A productivity shock}
+Suppose productivity rises unexpectedly by 1 per cent and then decays gradually back to normal.
+
+\begin{figure}[htb]
+\centering
+\pgfplotsset{irf/.style={econ,width=6.9cm,height=5.0cm,xmin=0,xmax=30,
+  xtick={0,10,20,30},ytick distance=0.5,xticklabel style={font=\scriptsize},yticklabel style={font=\scriptsize},
+  every axis x label/.style={at={(current axis.right of origin)},anchor=north east,yshift=-2pt},
+  xlabel={},legend style={font=\scriptsize,draw=none,fill=none,at={(0.98,0.98)},anchor=north east},
+  legend cell align=left}}
+\begin{tikzpicture}
+\begin{axis}[irf,ymin=-0.5,ymax=1.35,ytick={-0.5,0,0.5,1},title={Output, consumption, hours, wage (\%)}]
+  \addplot[guide,forget plot,domain=0:30] {0};
+  \addplot[curveA] table[x=t,y=y]{data/rbc_tech.dat}; \addlegendentry{output}
+  \addplot[curveB] table[x=t,y=c]{data/rbc_tech.dat}; \addlegendentry{consumption}
+  \addplot[curveC,dashed] table[x=t,y=n]{data/rbc_tech.dat}; \addlegendentry{hours}
+  \addplot[thick,wgiteal!60!black,dotted] table[x=t,y=w]{data/rbc_tech.dat}; \addlegendentry{wage}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[irf,ymin=-0.5,ymax=4.8,ytick={0,1,2,3,4},title={Investment and capital (\%)}]
+  \addplot[guide,forget plot,domain=0:30] {0};
+  \addplot[curveA] table[x=t,y=i]{data/rbc_tech.dat}; \addlegendentry{investment}
+  \addplot[curveB] table[x=t,y=k]{data/rbc_tech.dat}; \addlegendentry{capital}
+\end{axis}
+\end{tikzpicture}
+\caption{Impulse responses to a 1 per cent productivity shock ($\rho=0.9$), in percentage deviations from the
+steady state; horizontal axis in years.}
+\label{fig:rbc-tech}
+\end{figure}
+
+Figure~\ref{fig:rbc-tech} shows the responses. The shock works through every market at once.
+
+\begin{itemize}
+  \item \textbf{Labour market.} Higher productivity raises the marginal product of labour and shifts labour
+        demand to the right (Figure~\ref{fig:rbc-labour}). The real wage rises by about 0.9 per cent. Because
+        the shock is temporary, it pays to work hard now, while work is unusually well rewarded, and enjoy
+        more leisure later: hours rise by 0.3 per cent. This intertemporal substitution of labour is the
+        model's key mechanism for employment fluctuations.
+  \item \textbf{Goods market.} Output rises by 1.2 per cent, more than the productivity shock itself, because
+        hours also rise.
+  \item \textbf{Capital market.} Households know that the high income is temporary. Wishing to smooth
+        consumption, they raise consumption by only 0.6 per cent and save much of the extra income. Investment
+        rises by 4.5 per cent, far more than output. The capital stock builds up for several years.
+  \item \textbf{Persistence.} Consumption continues to rise for several years, because the larger capital stock
+        keeps income high even as productivity returns to normal. Output, hours and investment fall back
+        gradually.
+\end{itemize}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,xmin=0,xmax=10,ymin=0,ymax=10,xlabel={Hours $N$},ylabel={Real wage $w$}]
+  \addplot[curveA,domain=1:9.2] {9.5-0.8*x} node[pos=0.98,below,font=\small] {$N^d$};
+  \addplot[curveA,dashed,domain=1:9.6] {11.1-0.8*x} node[pos=0.98,above right,font=\small] {$N^{d\prime}$};
+  \addplot[curveB,domain=1:9.2] {1+0.7*x} node[pos=0.98,above,font=\small] {$N^s$};
+  \draw[guide] (axis cs:5.667,0) -- (axis cs:5.667,4.967) -- (axis cs:0,4.967);
+  \draw[guide] (axis cs:6.733,0) -- (axis cs:6.733,5.713) -- (axis cs:0,5.713);
+  \fill[wginavy] (axis cs:5.667,4.967) circle (1.6pt) node[below right,font=\small] {$E_0$};
+  \fill[wginavy] (axis cs:6.733,5.713) circle (1.6pt) node[above right,font=\small] {$E_1$};
+  \node[font=\small,below] at (axis cs:5.5,0) {$N_0$};
+  \node[font=\small,below] at (axis cs:6.8,0) {$N_1$};
+  \node[font=\small,left] at (axis cs:0,4.9) {$w_0$};
+  \node[font=\small,left] at (axis cs:0,5.9) {$w_1$};
+\end{axis}
+\end{tikzpicture}
+\caption{The labour market after a favourable productivity shock. Labour demand shifts right; the real wage and
+hours both rise.}
+\label{fig:rbc-labour}
+\end{figure}
+
+\subsection{A government purchases shock}
+Now suppose government purchases rise unexpectedly by 1 per cent and then decline gradually, financed by
+higher lump-sum taxes.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,width=9.5cm,height=5.4cm,xmin=0,xmax=30,ymin=-0.27,ymax=0.13,ytick={-0.2,-0.1,0,0.1},
+  xtick={0,10,20,30},ytick distance=0.1,xticklabel style={font=\scriptsize},yticklabel style={font=\scriptsize},
+  every axis x label/.style={at={(current axis.right of origin)},anchor=north east,yshift=-2pt},
+  xlabel={},legend style={font=\scriptsize,draw=none,fill=none,at={(1.02,0.5)},anchor=west},
+  legend cell align=left,title={Responses to a 1\% rise in government purchases (\%)}]
+  \addplot[guide,forget plot,domain=0:30] {0};
+  \addplot[curveA] table[x=t,y=y]{data/rbc_gov.dat}; \addlegendentry{output}
+  \addplot[curveB] table[x=t,y=c]{data/rbc_gov.dat}; \addlegendentry{consumption}
+  \addplot[curveC,dashed] table[x=t,y=n]{data/rbc_gov.dat}; \addlegendentry{hours}
+  \addplot[thick,wgiteal!60!black,dotted] table[x=t,y=w]{data/rbc_gov.dat}; \addlegendentry{wage}
+  \addplot[thick,wgiloss] table[x=t,y=i]{data/rbc_gov.dat}; \addlegendentry{investment}
+\end{axis}
+\end{tikzpicture}
+\caption{Impulse responses to a 1 per cent rise in government purchases ($\rho_G=0.9$), in percentage
+deviations from the steady state; horizontal axis in years.}
+\label{fig:rbc-gov}
+\end{figure}
+
+The higher taxes needed to pay for the purchases make the household poorer. It responds by consuming less and,
+through the wealth effect in the labour supply condition \eqref{eq:rbc-ls}, by working more. Labour supply
+shifts out, so hours rise and the real wage falls slightly. Output rises, but by much less than government
+purchases: consumption and investment are \emph{crowded out} (Figure~\ref{fig:rbc-gov}). Because the rise in
+government purchases is temporary, households also reduce saving to cushion the fall in consumption, so
+investment falls and the capital stock declines for some years.
+
+\begin{keyresult}[Propagation of shocks in the RBC model]
+A temporary productivity shock raises output, hours, the real wage, consumption and investment, with investment
+the most volatile and consumption the smoothest. A temporary rise in government purchases raises output and
+hours through a negative wealth effect, while lowering consumption, investment and the real wage.
+\end{keyresult}
+
+% ---------------------------------------------------------------------
+\section{Assessing the RBC model}
+% ---------------------------------------------------------------------
+
+The RBC model was a landmark. It showed that a dynamic general equilibrium model, built entirely from optimising
+behaviour and driven by productivity shocks, can reproduce several features of actual business cycles: output,
+hours, consumption and investment move together; investment is several times more volatile than output; and
+consumption is smoother than output. Its methods, a fully specified model with explicit micro-foundations,
+calibrated and simulated, became the standard toolkit of macroeconomics.
+
+The model has also been sharply criticised.
+\begin{itemize}
+  \item \textbf{The nature of the shocks.} Recessions require negative technology shocks, but it is hard to
+        identify episodes in which technology regressed. Measured productivity falls in recessions partly
+        because firms use their workers and machines less intensively.
+  \item \textbf{Labour supply.} Large movements in hours require a high Frisch elasticity, larger than most
+        micro evidence suggests. The model has no involuntary unemployment.
+  \item \textbf{Money.} In the model monetary policy has no real effects, whereas a large body of evidence
+        suggests that monetary shocks affect output and employment in the short run.
+\end{itemize}
+These criticisms motivate the New Keynesian model of the next chapter, which keeps the RBC framework of
+optimising households and firms but adds monopolistic competition and sticky prices.
+
+\begin{summarybox}
+\begin{itemize}
+  \item The RBC model explains fluctuations by real shocks in an economy with competitive markets, flexible
+        prices and rational expectations.
+  \item The household's conditions are $\lambda_t=1/C_t$, labour supply $w_t=\chi C_tN_t^{\sigma}$, and the Euler
+        equation $1/C_t=\beta E_t[(1+r_{t+1}-\delta)/C_{t+1}]$.
+  \item The firm sets $w_t=(1-\alpha)Y_t/N_t$ and $r_t=\alpha Y_t/K_t$; productivity follows
+        $\ln A_t=\rho\ln A_{t-1}+\varepsilon^A_t$.
+  \item In the steady state $K^*/Y^*=\alpha/(\bar r+\delta)$, $I^*/Y^*=\delta\alpha/(\bar r+\delta)$ and
+        $C^*/Y^*=1-I^*/Y^*-g_y$.
+  \item A productivity shock raises output, hours, wages, consumption and (most of all) investment; intertemporal
+        substitution of labour and capital accumulation propagate it.
+  \item A government purchases shock raises output and hours but crowds out consumption and investment.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item List the assumptions of the RBC model. Which of them implies that money is neutral?
+  \item Derive the household's labour supply condition and Euler equation. Explain the role of $\chi$ and
+        $\sigma$.
+  \item Derive the firm's demand for labour and capital and show that profits are zero.
+  \item Explain the parameter $\rho$ in the productivity process. What happens when $\rho=0$ and when $\rho$
+        is close to one?
+  \item Derive the steady-state capital--output, investment--output and consumption--output ratios. Compute
+        them for $\alpha=0.3$, $\bar r=0.03$, $\delta=0.06$ and $g_y=0.15$.
+  \item Using the labour market diagram, explain why a temporary productivity shock raises both the real wage
+        and hours.
+  \item Why does consumption rise by less than output after a temporary productivity shock, while investment
+        rises by more?
+  \item Explain why a temporary rise in government purchases lowers the real wage in the RBC model.
+  \item Summarise the main criticisms of the RBC model.
+\end{enumerate}
+\end{exercises}

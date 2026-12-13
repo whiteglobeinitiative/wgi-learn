@@ -1,0 +1,226 @@
+\chapter{Joining Files: \code{merge} and \code{append}}\label{ch:merge}
+
+\begin{goalbox}
+\code{merge} adds variables from a second file to the data in memory, matching rows by a key. It is how the pieces of income and the pieces of consumption are put together at the end. Its partner \code{append} stacks two files with the same variables on top of each other. Both projects lean on this chapter heavily, so take your time. About one hour.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \code{merge} — adds variables from a file on disk to the data in memory, matching rows on one or more key variables.
+\item \textbf{master} — the data already in memory.
+\item \textbf{using} — the file on disk that is being brought in.
+\item \textbf{key} — the variable or variables used to match rows.
+\item \code{\_\allowbreak{}merge} — a variable that \code{merge} creates, telling you what happened to each row.
+\item \code{append} — adds the \textbf{rows} of a file on disk below the rows in memory.
+\end{itemize}
+\end{wordbox}
+
+\begin{plainbox}
+If you know Excel, \code{merge} is VLOOKUP. The difference is that it does the whole column in one go and then tells you honestly how many rows could not be matched.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{An example}
+
+First make a tiny file, \code{origin\_\allowbreak{}names.dta}, with just two rows: one for domestic cars and one for foreign cars, each with a Bangla description.
+
+\needspace{7\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+sysuse auto, clear
+keep foreign
+duplicates drop
+generate str20 origin_bangla = "Deshi (made in USA)"
+replace origin_bangla = "Bideshi (imported)" if foreign == 1
+save "Practice/origin_names.dta", replace
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{keep}\ foreign & \leavevmode Keep one variable only.\\[2pt]
+\leavevmode \kw{duplicates}\ \kw{drop} & \leavevmode Remove repeated rows. 74 rows of 0s and 1s become just two rows: one 0 and one 1.\\[2pt]
+\leavevmode \kw{generate}\ str20\ origin\_\allowbreak{}bangla\ =\ … & \leavevmode A text variable of up to 20 characters, first set to the domestic description for both rows…\\[2pt]
+\leavevmode \kw{replace}\ …\ \kw{if}\ foreign\ ==\ 1 & \leavevmode …and then changed for the foreign row.\\[2pt]
+\leavevmode \kw{save}\ \st{\textquotedbl{}Practice/\allowbreak{}origin\_\allowbreak{}names.dta\textquotedbl{}},\allowbreak{}\ \kw{replace} & \leavevmode Saved in your \code{Practice} folder (the path is read from your main folder, as always).\\
+\end{xltabular}
+\endgroup
+
+Now attach the description to every one of the 74 cars:
+
+\needspace{7\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+use "Practice/origin_names.dta", clear
+list
+sysuse auto, clear
+merge m:1 foreign using "Practice/origin_names.dta"
+tabulate _merge
+list make foreign origin_bangla in 1/3
+\end{lstlisting}
+
+\shot{r13_merge}{84.0mm}{The small file has two rows. After the merge, all 74 cars found their description (\code{matched\ 74}), and each car now carries the new variable \code{origin\_\allowbreak{}bangla}.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{use}\ \st{\textquotedbl{}Practice/\allowbreak{}origin\_\allowbreak{}names.dta\textquotedbl{}},\allowbreak{}\ \kw{clear} & \leavevmode Opens the small file so you can see it: two rows, one per value of \code{foreign}.\\[2pt]
+\leavevmode \kw{sysuse}\ auto,\allowbreak{}\ \kw{clear} & \leavevmode Opens the cars again. They are now the \textbf{master} data.\\[2pt]
+\leavevmode \kw{merge} & \leavevmode Bring in variables from a file.\\[2pt]
+\leavevmode m:1 & \leavevmode The shape of the match: \textbf{m}any rows in memory match \textbf{1} row in the file. Many cars, one row per type. Stata \textbf{checks} this claim and stops with an error if the data does not fit it. That check is valuable: it catches mistakes in your key.\\[2pt]
+\leavevmode foreign & \leavevmode The key. Rows are matched where \code{foreign} is the same in both files.\\[2pt]
+\leavevmode \kw{using}\ \st{\textquotedbl{}Practice/\allowbreak{}origin\_\allowbreak{}names.dta\textquotedbl{}} & \leavevmode The file on disk, in quotes, with forward slashes.\\[2pt]
+\leavevmode \kw{tabulate}\ \_\allowbreak{}merge & \leavevmode Shows what happened to every row. All 74 have code 3, “matched”.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{Reading \code{\_\allowbreak{}merge}}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l Y@{}}
+\toprule
+\leavevmode\tablehead{Code} & \leavevmode\tablehead{Meaning}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Code} & \leavevmode\tablehead{Meaning}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode 1 master only & \leavevmode The row was in memory but had no partner in the file.\\
+\leavevmode 2 using only & \leavevmode The row was in the file but had no partner in memory.\\
+\leavevmode 3 matched & \leavevmode The row was found in both.\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+\textbf{Never skip the merge table.} Few things Stata prints are as useful as the small table that \code{merge} prints, and beginners scroll straight past it. Before you run a merge, decide what the numbers \textbf{should} be. Then check. Many 1s may be fine (a household has no farm) or may mean a wrong key. Any 2s usually mean something is wrong.
+\end{carefulbox}
+
+Before the next merge you must remove \code{\_\allowbreak{}merge}, or Stata will refuse. Either \code{drop\ \_\allowbreak{}merge} after you have looked at it, or add the option \code{nogen} so that it is not created at all:
+
+\needspace{3\baselineskip}\begin{lstlisting}[style=stata]
+merge 1:1 PSU HHID using "$work/A_wage.dta", nogen
+\end{lstlisting}
+
+Even with \code{nogen}, Stata still prints the little result table, so you can still check it.
+
+\needspace{7\baselineskip}\section{The pattern behind both projects}
+
+Both projects are built around the idea in this section. If you read only one part of this chapter twice, make it this one.
+
+The household roster file, \code{HH\_\allowbreak{}SEC\_\allowbreak{}1A}, has exactly one row for each of the 14,395 households. The other files have fewer households: only 9,130 have wage income, only 3,785 run a business, and so on.
+
+So each project starts from the roster and merges every block onto it:
+
+\needspace{6\baselineskip}\begin{lstlisting}[style=stata]
+use "$raw/HH_SEC_1A.dta", clear                  // all 14,395 households
+merge 1:1 PSU HHID using "$work/A_wage.dta", nogen    // 9,130 match
+merge 1:1 PSU HHID using "$work/B_agriculture.dta", nogen
+...
+mvencode ..., mv(0) override                    // empty blocks become zero
+\end{lstlisting}
+
+A household with no wage job gets a missing value in the wage variable after the first merge. That missing value is structural (no job means zero wage income), so \code{mvencode} turns it into zero.
+
+\begin{plainbox}
+Start from the list of everybody, attach what each block knows about them, and fill the gaps with zero. At the end you still have all 14,395 households, and nobody has slipped out of the count.
+\end{plainbox}
+
+\code{1:1} means one row per household in both files, and Stata checks it. The key is two variables, \code{PSU} and \code{HHID}, because \code{HHID} alone repeats in different areas (Chapter \ref{ch:weights} explains).
+
+\needspace{7\baselineskip}\section{Stacking files: \code{append}}
+
+\code{merge} puts files \textbf{side by side}: the same rows, more columns. \code{append} puts them \textbf{one below the other}: the same columns, more rows. You need it whenever data arrives in pieces: one file per district, per survey round, or per data-entry team.
+
+\needspace{10\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+sysuse auto, clear
+keep if foreign == 0
+save "Practice/domestic.dta", replace
+sysuse auto, clear
+keep if foreign == 1
+save "Practice/imported.dta", replace
+use "Practice/domestic.dta", clear
+count
+append using "Practice/imported.dta"
+count
+tabulate foreign
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. use "Practice/domestic.dta", clear
+(1978 Automobile Data)
+
+. count
+  52
+
+. append using "Practice/imported.dta"
+(label origin already defined)
+
+. count
+  74
+
+. tabulate foreign
+
+   Car type |      Freq.     Percent        Cum.
+------------+-----------------------------------
+   Domestic |         52       70.27       70.27
+    Foreign |         22       29.73      100.00
+------------+-----------------------------------
+      Total |         74      100.00
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{keep}\ \kw{if}\ foreign\ ==\ 0\ …\ \kw{save} & \leavevmode Split the cars into two files: 52 domestic cars and 22 imported ones.\\[2pt]
+\leavevmode \kw{use}\ \st{\textquotedbl{}Practice/\allowbreak{}domestic.dta\textquotedbl{}},\allowbreak{}\ \kw{clear} & \leavevmode Start with the first piece: 52 rows.\\[2pt]
+\leavevmode \kw{append}\ \kw{using}\ \st{\textquotedbl{}Practice/\allowbreak{}imported.dta\textquotedbl{}} & \leavevmode Add the 22 rows of the second piece below. The note \code{label\ origin\ already\ defined} just says both files carry the same value label; Stata keeps one.\\[2pt]
+\leavevmode \kw{count} & \leavevmode 74 again. After every \code{append}, check that the count is the sum of the pieces.\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+\code{append} matches variables \textbf{by name}. If a variable is called \code{area} in one file and \code{Area} in the other, you get two half-empty columns. And if \code{area} is a number in one file and text in the other, \code{append} stops with an error. Chapter \ref{ch:clean} shows this happening, and how to fix the file before appending.
+\end{carefulbox}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\leavevmode\tablehead{} & \leavevmode\tablehead{\code{merge}} & \leavevmode\tablehead{\code{append}}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{} & \leavevmode\tablehead{\code{merge}} & \leavevmode\tablehead{\code{append}}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Adds & \leavevmode columns (variables) & \leavevmode rows (observations)\\
+\leavevmode Needs & \leavevmode a key that matches rows & \leavevmode the same variable names\\
+\leavevmode Check & \leavevmode the \code{\_\allowbreak{}merge} table & \leavevmode the count before and after\\
+\end{xltabular}
+\endgroup
+
+\begin{turnbox}
+\begin{enumerate}
+\item If the master is the roster and the using file is \code{A\_\allowbreak{}wage.dta}, what would \code{\_\allowbreak{}merge\ ==\ 2} mean? Should it ever happen?
+\item Why do the projects use \code{1:1} rather than \code{m:1} when merging the blocks onto the roster?
+\item Suppose 14,000 rows come out as \code{\_\allowbreak{}merge\ ==\ 1} in the wage merge. Give one harmless and one alarming explanation.
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can merge two files on a key and read the result table.
+\item You know what codes 1, 2 and 3 in \code{\_\allowbreak{}merge} mean.
+\item You can explain why the roster is the master file.
+\item You can stack two files with \code{append}, and check the count.
+\end{itemize}
+\end{checkbox}
+

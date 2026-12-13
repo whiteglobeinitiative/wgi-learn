@@ -1,0 +1,166 @@
+\chapter{Long Documents: Theses and Books}\label{ch:long}
+
+A journal article fits comfortably in one file. A thesis, a report with ten chapters, or a book like this one does not. This chapter shows how to split a long document into many files, and how to add a table of contents, lists of figures and tables, appendices, and front and back matter.
+
+\section{Splitting a project into files}
+
+Keep one short \textbf{main file} that holds the preamble and pulls in the other files:
+
+\begin{codefile}{main.tex}
+\documentclass[12pt,a4paper,oneside]{report}
+\input{preamble}                 % packages and settings in their own file
+
+\begin{document}
+\include{frontmatter/titlepage}
+\tableofcontents
+\listoffigures
+\listoftables
+
+\include{chapters/introduction}
+\include{chapters/literature}
+\include{chapters/methodology}
+\include{chapters/results}
+\include{chapters/conclusion}
+
+\appendix
+\include{chapters/appendix-data}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
+\end{codefile}
+
+and each chapter file contains only content, with no preamble and no \cmd{begin\{document\}}:
+
+\begin{codefile}{chapters/introduction.tex}
+\chapter{Introduction}\label{ch:intro}
+Remittances to Bangladesh exceeded ...
+\end{codefile}
+
+\subsection{\texttt{\textbackslash input} versus \texttt{\textbackslash include}}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+ & \texttt{\textbackslash input\{file\}} & \texttt{\textbackslash include\{file\}} \\
+\midrule
+What it does & Pastes the file's text right there & Starts a new page, then pastes the file \\
+Where & Anywhere, even the preamble & Body only; cannot be nested \\
+Special power & --- & \cmd{includeonly\{chapters/results\}} in the preamble compiles only that chapter but keeps all page numbers and references correct \\
+Use for & Preamble, tables, small parts & Chapters \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{note}
+\cmd{includeonly} is a great time saver for a 200-page thesis: while working on Chapter 4, compile only Chapter 4.
+\end{note}
+
+\section{Front matter, main matter, back matter}
+
+The \texttt{book} class divides a book into three parts with different page numbering:
+
+\begin{lstlisting}
+\frontmatter      % roman page numbers (i, ii, iii); chapters unnumbered
+  title page, abstract, acknowledgements, \tableofcontents
+\mainmatter       % arabic numbers restart at 1; chapters numbered
+  \chapter{Introduction} ...
+\appendix         % chapters become Appendix A, B, ...
+  \chapter{Data sources}
+\backmatter       % chapters unnumbered again
+  bibliography, index
+\end{lstlisting}
+
+In the \texttt{report} class (common for theses) you get the same effect manually with \cmd{pagenumbering\{roman\}} at the start and \cmd{pagenumbering\{arabic\}} before the first chapter.
+
+\section{Tables of contents and lists}
+
+\begin{itemize}
+  \item \cmd{tableofcontents}, \cmd{listoffigures}, \cmd{listoftables} build themselves from your headings and captions. They need two compilations.
+  \item Control depth with \cmd{setcounter\{tocdepth\}\{2\}} (show down to subsections).
+  \item Add an unnumbered heading to the contents by hand:
+\begin{lstlisting}
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+\end{lstlisting}
+  \item Give a short version of a long caption or title for the list: \cmd{caption[Short]\{Very long caption\dots\}}, \cmd{section[Short]\{Long title\}}.
+\end{itemize}
+
+\section{Headers, footers and page numbers}
+
+The \pkg{fancyhdr} package controls running heads and feet:
+
+\begin{lstlisting}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}                                 % clear everything
+\fancyhead[L]{\leftmark}                   % chapter name, left
+\fancyhead[R]{\thepage}                    % page number, right
+\fancyfoot[C]{\small White Globe Initiative}
+\renewcommand{\headrulewidth}{0.4pt}
+\end{lstlisting}
+
+In two-sided documents use \texttt{LE}, \texttt{RO} (left on even pages, right on odd pages) and so on. \cmd{thispagestyle\{empty\}} removes headers on one page (for instance, the title page).
+
+\section{A thesis title page}
+
+\begin{codefile}{frontmatter/titlepage.tex}
+\begin{titlepage}
+  \centering
+  \includegraphics[width=3cm]{figures/university-logo.pdf}\par\vspace{1cm}
+  {\scshape\Large East West University\par}
+  \vspace{1.5cm}
+  {\huge\bfseries Remittances and Household Welfare\\ in Rural Bangladesh\par}
+  \vspace{2cm}
+  {\Large Atikur Rahman\par}
+  \vfill
+  A thesis submitted in partial fulfilment of the requirements\\
+  for the degree of Master of Science in Economics\par
+  \vspace{1cm}
+  Supervisor: Dr.~Name Surname\par
+  \vspace{1cm}
+  {\large December 2026\par}
+\end{titlepage}
+\end{codefile}
+
+\cmd{vfill} pushes everything below it to the bottom of the page; \cmd{par} after a size change ensures the line spacing matches the size.
+
+\section{Appendices}
+
+After \cmd{appendix}, chapters (or sections in \texttt{article}) are lettered A, B, C\dots, and cross-references follow automatically. For appendix tables numbered A.1, A.2, put \cmd{counterwithin\{table\}\{section\}} after \cmd{appendix} in an article.
+
+\section{Organising a large project}
+
+\begin{lstlisting}[style=plaincode]
+thesis/
+  main.tex
+  preamble.tex
+  references.bib
+  frontmatter/   titlepage.tex  abstract.tex  acknowledgements.tex
+  chapters/      introduction.tex  literature.tex  ...
+  figures/       fig_trend.pdf  map_districts.png ...
+  tables/        reg_main.tex   summary_stats.tex ...
+  code/          analysis.do  (Stata do-files that write the tables and figures)
+\end{lstlisting}
+
+Good habits for long projects:
+\begin{itemize}
+  \item Use descriptive labels with prefixes: \texttt{ch:results}, \texttt{sec:data}, \texttt{fig:trend}, \texttt{tab:main}.
+  \item Write your own commands for things that repeat (\cref{ch:layout}), so a change is made once.
+  \item Put the project under version control (Git/GitHub), or at least download dated ZIP backups from your online editor.
+  \item Check your university's thesis template first; many provide a \LaTeX\ class.
+\end{itemize}
+
+\begin{summarybox}
+\begin{itemize}
+  \item Split long documents: a main file plus \cmd{input}/\cmd{include}d parts.
+  \item \cmd{includeonly} compiles chosen chapters while keeping numbering.
+  \item \cmd{frontmatter}, \cmd{mainmatter}, \cmd{appendix}, \cmd{backmatter} structure a book.
+  \item \cmd{tableofcontents}, \cmd{listoffigures}, \cmd{listoftables}; \pkg{fancyhdr} for headers.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}
+Build a thesis skeleton: \file{main.tex}, a \file{preamble.tex}, a title page, an abstract, and three chapter files, each with one section, one figure and one table. Add a table of contents and lists of figures and tables, an appendix, and a bibliography. Use \cmd{includeonly} to compile just the second chapter and check that its page numbers are still correct.
+\end{tryit}

@@ -1,0 +1,221 @@
+\chapter{Getting \LaTeX\ Code from AI, and Making It Work}\label{ch:ai}
+
+AI assistants such as ChatGPT, Claude, Gemini, Microsoft Copilot and DeepSeek have changed how people write \LaTeX. They can turn a photo of a handwritten equation into code in seconds, convert an Excel table into a \pkg{booktabs} table, draft a TikZ diagram, or explain a cryptic error message. Used well, they make you much faster. Used carelessly, they fill your document with code that does not compile, packages that do not exist, and mathematics that is subtly wrong.
+
+This chapter teaches the full cycle: \textbf{how to ask}, \textbf{where to put the answer}, \textbf{how to edit it}, and \textbf{how to check it}. Everything you learned in the previous chapters is what makes this possible: you cannot check code you cannot read.
+
+\section{What AI is good at, and what it is not}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\toprule
+\textbf{Usually reliable} & \textbf{Needs careful checking} \\
+\midrule
+Converting a clear equation (typed, printed or neatly handwritten) into \LaTeX & Long derivations: a single dropped minus sign or swapped index changes the meaning \\
+Turning pasted cells or a screenshot into a \env{tabular} & Every number in a table, after conversion \\
+Explaining an error message & Code that depends on your specific preamble and engine \\
+Drafting TikZ diagrams, CV layouts, Beamer slides & Precise positions in diagrams (coordinates usually need adjusting) \\
+Finding the command for a symbol & Bibliography entries: volumes, pages and DOIs are sometimes invented \\
+Converting Word or Markdown text to \LaTeX & Package names and options: occasionally made up \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{keyidea}
+Treat AI output as a \emph{first draft from a fast but careless assistant}. It saves typing; it does not save checking. You remain the author and are responsible for every symbol.
+\end{keyidea}
+
+\section{Which tool?}
+
+\begin{itemize}
+  \item \textbf{General chat assistants} (ChatGPT, Claude, Gemini, Copilot, DeepSeek): paste text or upload an image or PDF, ask for \LaTeX, copy the result into your editor. All of them understand \LaTeX\ well and most can read images.
+  \item \textbf{AI inside the \LaTeX\ editor:} LetX's built-in agent \emph{Lexi} reads your project and its compile log, edits the source and recompiles until it builds; it can also convert screenshots or PDFs into \LaTeX\ (\cref{ch:setup}). Overleaf also offers AI writing and error-fixing assistance. The advantage of editor-integrated AI is that it sees your whole preamble and the real error, so its fixes fit your document.
+  \item \textbf{Code editors:} GitHub Copilot and similar assistants in VS Code complete \LaTeX\ as you type.
+  \item \textbf{Specialised equation OCR:} tools such as Mathpix Snip are built specifically to convert images of maths into \LaTeX.
+\end{itemize}
+
+The prompts below work with any of them.
+
+\section{How to ask: anatomy of a good prompt}
+
+Vague prompts produce vague code. A good \LaTeX\ prompt states five things:
+
+\begin{enumerate}
+  \item \textbf{What} you want converted or created (attach the image, paste the text or data).
+  \item \textbf{The context}: document class, engine (pdf\LaTeX\ or \XeLaTeX), and packages you already use.
+  \item \textbf{The format of the answer}: ``only the snippet to paste inside my document'' or ``a complete compilable document''.
+  \item \textbf{Style rules}: \pkg{booktabs}, no vertical lines, \env{align} not \env{eqnarray}, numbered or not, labels.
+  \item \textbf{A request to list required packages}, so you know what to add to your preamble.
+\end{enumerate}
+
+\begin{aibox}[A weak prompt]
+convert this to latex
+\end{aibox}
+
+\begin{aibox}[A strong prompt]
+Convert the equations in the attached photo of my handwritten notes into \LaTeX. I use the article class with pdf\LaTeX\ and already load amsmath and amssymb. Give me only the code to paste inside the document body, not a full document. Use an align environment with one equation per line, aligned at the equals sign, and add \textbackslash label\{eq:\dots\} with descriptive names. Do not simplify or change anything; copy the maths exactly as written. After the code, list any symbol you could not read clearly, and any extra package I would need.
+\end{aibox}
+
+The last sentence matters: asking the AI to \emph{flag uncertainty} is the single best way to catch reading errors.
+
+\section{Ready-to-use prompts}
+
+\subsection{Equations from an image or handwritten notes}
+\begin{aibox}[Equation from image]
+Transcribe the mathematics in this image into \LaTeX\ for amsmath. Return only the snippet. Use equation for single equations and align for multi-line derivations. Keep notation exactly as in the image (subscripts, primes, hats). Mark any part you are unsure of with a \% TODO comment.
+\end{aibox}
+
+\subsection{A table from Excel, a CSV or a screenshot}
+\begin{aibox}[Table]
+Convert the table below (pasted from Excel) into a \LaTeX\ table using booktabs (\textbackslash toprule, \textbackslash midrule, \textbackslash bottomrule), no vertical lines, numbers right-aligned. Wrap it in a table float with [htbp], \textbackslash centering, a caption above the table and \textbackslash label\{tab:summary\}. Escape any \%, \& or \_ in the text. Do not round or change any number. List the packages I need.\\
+\texttt{[paste the cells here]}
+\end{aibox}
+
+\subsection{A regression table from Stata or R output}
+\begin{aibox}[Regression table]
+Here is my Stata regression output. Build a journal-style regression table in \LaTeX\ with booktabs: coefficients with standard errors in parentheses below, significance stars (*** p<0.01, ** p<0.05, * p<0.1), rows for fixed effects, observations and R-squared, and a notes row. Use exactly the numbers in the output.
+\end{aibox}
+(For repeated work, \texttt{esttab} or \texttt{modelsummary} is still better: see \cref{ch:tables}.)
+
+\subsection{A TikZ diagram}
+\begin{aibox}[TikZ diagram]
+Write TikZ code (a single tikzpicture, no full document) for an economics diagram: price on the vertical axis, quantity on the horizontal axis, a downward-sloping demand curve D, an upward-sloping supply curve S and a supply curve S$'$ shifted to the right. Mark the two equilibria E0 and E1 with dotted lines to both axes labelled P0, P1, Q0, Q1. Use only the arrows.meta library.
+\end{aibox}
+
+\subsection{Converting text from Word, Google Docs or Markdown}
+\begin{aibox}[Text conversion]
+Convert the following text into \LaTeX\ body text for an article. Use \textbackslash section and \textbackslash subsection for headings, \textbackslash emph for italics, itemize/enumerate for lists, inline maths with \$\dots\$, and \textbackslash footnote for notes. Escape special characters. Use \textasciigrave\textasciigrave\dots'' for quotation marks. Replace in-text citations like (Solow, 1956) with \textbackslash citep\{solow1956\}. Do not rewrite or shorten my sentences.
+\end{aibox}
+
+\subsection{Fixing an error}
+\begin{aibox}[Error fixing]
+My document fails to compile with pdf\LaTeX. Here is the exact error from the log, and the 15 lines of code around the line it mentions, plus my preamble. Explain in one or two sentences what causes the error, then give the corrected lines only.\\
+\texttt{[paste error + code + preamble]}
+\end{aibox}
+
+\subsection{A complete document or template}
+\begin{aibox}[Full document]
+Create a complete, compilable \LaTeX\ document (pdf\LaTeX, article class) for a 10-page research paper in economics: title, author with affiliation footnote, abstract with JEL codes and keywords, sections Introduction, Literature, Data, Empirical Strategy, Results, Conclusion; natbib with author-year citations; one example booktabs table, one figure placeholder, and one numbered equation. Use only widely available packages and comment every package line.
+\end{aibox}
+
+\section{Where does the code go? Using the answer}
+
+The most common problem after copying AI output is not the code itself, but pasting it into the wrong place. Learn to recognise the three kinds of answer:
+
+\begin{center}
+\begin{tikzpicture}[
+   b/.style={draw=wginavy,rounded corners=3pt,text width=44mm,align=left,font=\small,inner sep=5pt,minimum height=24mm},
+   h/.style={font=\sffamily\small\bfseries,text=wginavy}]
+  \node[b,fill=wginavylight] (a) {\ttfamily\footnotesize\textbackslash documentclass\{\dots\}\\\textbackslash usepackage\{\dots\}\\\textbackslash begin\{document\}\\\ \ \dots\\\textbackslash end\{document\}};
+  \node[b,fill=wgiteallight,right=4mm of a] (b) {\ttfamily\footnotesize\textbackslash begin\{table\}\dots\\\ \ \textbackslash begin\{tabular\}\dots\\\ \ \dots\\\textbackslash end\{table\}};
+  \node[b,fill=wgigoldlight,right=4mm of b] (c) {\ttfamily\footnotesize\textbackslash usepackage\{booktabs\}\\\textbackslash newcommand\{\textbackslash E\}\dots};
+  \node[h,above=1mm of a] {1. Full document};
+  \node[h,above=1mm of b] {2. Body snippet};
+  \node[h,above=1mm of c] {3. Preamble lines};
+  \node[below=1mm of a,font=\footnotesize,text width=44mm,align=center] {New project, or compile on its own first};
+  \node[below=1mm of b,font=\footnotesize,text width=44mm,align=center] {Between \cmd{begin\{document\}} and \cmd{end\{document\}}};
+  \node[below=1mm of c,font=\footnotesize,text width=44mm,align=center] {Before \cmd{begin\{document\}}, once only};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item \textbf{A full document} (it starts with \cmd{documentclass}). Paste it into a \emph{new} file or project and compile it on its own first. To merge it into your existing document, take only what lies between \cmd{begin\{document\}} and \cmd{end\{document\}}, and copy any \cmd{usepackage} lines you do not already have into your preamble.
+  \item \textbf{A body snippet} (a table, an equation, a TikZ picture). Paste it where it should appear in your text.
+  \item \textbf{Preamble lines} (\cmd{usepackage}, \cmd{newcommand}, \cmd{definecolor}). Paste them before \cmd{begin\{document\}}. Check that you are not loading the same package twice with different options, which causes an ``\texttt{Option clash}'' error.
+\end{enumerate}
+
+\begin{pitfall}[Two documents in one file]
+Never paste a full document inside your existing document. A second \cmd{documentclass} or \cmd{begin\{document\}} gives errors such as ``\texttt{Can be used only in preamble}'' or ``\texttt{Two \textbackslash documentclass or \textbackslash documentstyle commands}''.
+\end{pitfall}
+
+\section{How to edit AI-generated code}
+
+You do not have to accept the code as it comes. You now know enough to edit it confidently:
+
+\begin{itemize}
+  \item \textbf{Read it from \cmd{begin} to \cmd{end}.} Identify the environments (\env{table}, \env{tabular}, \env{align}, \env{tikzpicture}) and where each starts and ends.
+  \item \textbf{Change content, keep structure.} Edit the numbers in a table cell between the \texttt{\&} signs; edit a coordinate in a TikZ \cmd{draw}; edit text in a caption. Do not delete braces or \texttt{\textbackslash\textbackslash} unless you know why they are there.
+  \item \textbf{Make one change, then compile.} If it breaks, you know exactly which change did it.
+  \item \textbf{Iterate in conversation.} Ask for specific changes: ``make the second column centred'', ``add a row for Rangpur with values 32.4 and 22.1'', ``move the S$'$ label to the end of the line''. Paste back your current version so the AI edits \emph{your} code, not a new invention.
+  \item \textbf{Simplify.} AI often adds packages and options you do not need. Delete what you do not understand, recompile, and keep only what is necessary.
+\end{itemize}
+
+\section{The checklist: before you trust AI code}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{38mm} X@{}}
+\toprule
+Check & What to look for \\
+\midrule
+It compiles & In your real document, with your real preamble and engine, not just in the chat. \\
+Engine & \cmd{usepackage\{fontspec\}}, \cmd{setmainfont} or \pkg{polyglossia} require \XeLaTeX/Lua\LaTeX\ (\cref{ch:engines}). \\
+Packages exist & Search unfamiliar packages on \url{ctan.org}. If CTAN has never heard of it, the AI invented it. \\
+No Markdown leakage & Remove \texttt{```latex} fences, \texttt{**bold**}, \texttt{\#} headings and stray backticks copied from the chat window. \\
+Invisible characters & Curly quotes, non-breaking spaces, en-dash characters or emoji pasted from the chat can break pdf\LaTeX. Retype suspicious lines. \\
+Modern syntax & Replace \texttt{\$\$\dots\$\$} with \texttt{\textbackslash[\dots\textbackslash]}, \env{eqnarray} with \env{align}, \cmd{bf}/\cmd{it} with \cmd{textbf}/\cmd{emph}. \\
+Maths is correct & Compare symbol by symbol with the source: signs, indices, exponents, primes, brackets. \\
+Numbers are correct & Compare every table cell with the original data; AI sometimes rounds, drops or swaps values. \\
+References are real & Look up every AI-written \file{.bib} entry by its DOI or on the journal's website. \\
+Labels are unique & Duplicate \cmd{label}s (``\texttt{Label `x' multiply defined}'') appear when you paste several AI snippets. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{A worked example}
+
+Suppose you photograph a page of notes containing a consumer's problem and ask for \LaTeX. A typical answer looks like this:
+
+\begin{codefile}{what the AI returned}
+```latex
+$$
+\max_{x_1,x_2} U = x_1^\alpha x_2^{1-\alpha}
+\text{ s.t. } p_1x_1 + p_2x_2 = m
+$$
+\begin{eqnarray}
+\mathcal{L} &=& x_1^\alpha x_2^{1-\alpha} + \lambda(m - p_1x_1 - p_2x_2) \\
+x_1^* &=& \frac{\alpha m}{p_1} , \quad x_2^* = \frac{(1-\alpha)m}{p_2}
+\end{eqnarray}
+```
+\end{codefile}
+
+Going through the checklist: the Markdown fences must go; \texttt{\$\$} and \env{eqnarray} are outdated; the two demand functions deserve separate numbered lines with labels; and a comparison with the notes shows the Lagrangian is correct. The cleaned version:
+
+\begin{lxcode}
+\begin{equation}
+  \max_{x_1,x_2} \; U = x_1^{\alpha} x_2^{1-\alpha}
+  \quad \text{s.t.} \quad p_1 x_1 + p_2 x_2 = m
+  \label{eq:cobbdouglas-problem}
+\end{equation}
+\begin{align}
+  \mathcal{L} &= x_1^{\alpha} x_2^{1-\alpha} + \lambda\,(m - p_1 x_1 - p_2 x_2), \\
+  x_1^{*} &= \frac{\alpha m}{p_1}, \label{eq:demand-x1}\\
+  x_2^{*} &= \frac{(1-\alpha) m}{p_2}. \label{eq:demand-x2}
+\end{align}
+\end{lxcode}
+
+Notice that the improvement came from \emph{your} knowledge of \cref{ch:math}, not from the AI.
+
+\section{Privacy, integrity and disclosure}
+
+\begin{itemize}
+  \item \textbf{Unpublished work and data.} Think before pasting confidential data, unpublished results or a referee report into a public AI service. Check whether your tool or plan uses your inputs for training. Some editors, such as LetX, state that documents are not used to train models; read each service's policy yourself.
+  \item \textbf{Academic integrity.} Using AI to typeset your own equations and tables is like using a calculator. Using it to write your arguments is a different matter. Follow your university's rules.
+  \item \textbf{Disclosure.} Many publishers (Elsevier, Springer Nature, Taylor \& Francis, Wiley and others) now ask authors to state how AI tools were used in preparing a manuscript. AI cannot be listed as an author. Keep a short note of what you used AI for, so your disclosure statement is accurate.
+\end{itemize}
+
+\begin{summarybox}
+\begin{itemize}
+  \item AI is excellent at converting equations, tables, diagrams and text into \LaTeX, and at explaining errors.
+  \item Good prompts state the task, class, engine, packages, output format and style, and ask the AI to flag uncertainty.
+  \item Recognise full documents, body snippets and preamble lines, and paste each in the right place.
+  \item Edit in small steps; compile after every change; iterate by pasting your current code back.
+  \item Always check: compiles, engine, real packages, no Markdown, correct maths and numbers, real references.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}
+(1)~Photograph a page of maths from your own notes and get it converted by two different AI assistants using the ``strong prompt'' above. Compare the two answers symbol by symbol with the page. (2)~Paste a small table from Excel and ask for a \pkg{booktabs} table; check every number. (3)~Introduce a deliberate error into a working document (delete a closing brace), compile, and ask an AI to explain the log message. Was the explanation right?
+\end{tryit}

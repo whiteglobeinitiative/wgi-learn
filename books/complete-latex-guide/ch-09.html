@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Citations, Bibliographies and Cross-References — From \begin to \end | WGI Learn</title>
+</head>
+<body class="reader" data-book="complete-latex-guide" data-page="ch-09">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">From \begin to \end</a> &rsaquo; <span>Chapter 9</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="complete-latex-guide"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">From \begin to \end</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Getting Started</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Why LaTeX?</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Setting Up Your Workspace</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">The Engines: pdfLaTeX, XeLaTeX and LuaLaTeX</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Anatomy of a LaTeX Document</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">Formatting Text</span></a></li>
+<li class="side-part">Part II &middot; Core Skills</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Mathematics</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Tables</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Figures and Graphics</span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Citations, Bibliographies and Cross-References</span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Long Documents: Theses and Books</span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Page Layout, Colour, Boxes and Your Own Commands</span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Presentations with Beamer</span></a></li>
+<li class="side-part">Part III &middot; Working Like a Professional</li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Journal Templates and Moving from Word</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Getting LaTeX Code from AI, and Making It Work</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Troubleshooting: Reading Errors Like a Professional</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Creating Your CV and Resume in LaTeX</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Quick Reference</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Mathematical Symbols</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">Further Reading and Resources</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="From-begin-to-end-The-Complete-LaTeX-Guide.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">From \begin to \end &middot; Chapter 9</div><h1>Citations, Bibliographies and Cross-References</h1></header>
+    <article class="chapter">
+
+<p>Managing references by hand is one of the most tedious parts of academic writing in a word processor. In LaTeX you store every reference once, in a database file, and LaTeX produces the in-text citations and the reference list in whatever style you need. This chapter also covers internal cross-references: “see <a href="ch-07.html#sec-regtable">section 7.7</a>”, “as in <a href="ch-08.html#fig-fig-growth">figure 8.1</a>”.</p>
+<h2 data-number="9.1" id="the-idea-a-reference-database"><span class="header-section-number">9.1</span> The idea: a reference database</h2>
+<div class="center">
+
+</div>
+<ol>
+<li><p>You keep a <code>.bib</code> file with one entry per source.</p></li>
+<li><p>In the text you cite with a <strong>key</strong>, e.g. <code>\citet{solow1956}</code>.</p></li>
+<li><p>A helper program (<strong>BibTeX</strong> or <strong>Biber</strong>) collects the cited entries and formats them in the chosen style.</p></li>
+</ol>
+<h2 data-number="9.2" id="the-.bib-file"><span class="header-section-number">9.2</span> The <code>.bib</code> file</h2>
+<div class="codeblock lang-latex"><div class="code-head"><span>references.bib</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>@article<span class="tk-brace">{</span>solow1956,
+  author  = <span class="tk-brace">{</span>Solow, Robert M.<span class="tk-brace">}</span>,
+  title   = <span class="tk-brace">{</span>A Contribution to the Theory of Economic Growth<span class="tk-brace">}</span>,
+  journal = <span class="tk-brace">{</span>The Quarterly Journal of Economics<span class="tk-brace">}</span>,
+  volume  = <span class="tk-brace">{</span>70<span class="tk-brace">}</span>,
+  number  = <span class="tk-brace">{</span>1<span class="tk-brace">}</span>,
+  pages   = <span class="tk-brace">{</span>65--94<span class="tk-brace">}</span>,
+  year    = <span class="tk-brace">{</span>1956<span class="tk-brace">}</span>,
+  doi     = <span class="tk-brace">{</span>10.2307/1884513<span class="tk-brace">}</span>
+<span class="tk-brace">}</span>
+
+@book<span class="tk-brace">{</span>lamport1994,
+  author    = <span class="tk-brace">{</span>Lamport, Leslie<span class="tk-brace">}</span>,
+  title     = <span class="tk-brace">{</span><span class="tk-brace">{</span><span class="tk-cmd">\LaTeX</span><span class="tk-brace">}</span>: A Document Preparation System<span class="tk-brace">}</span>,
+  edition   = <span class="tk-brace">{</span>2nd<span class="tk-brace">}</span>,
+  publisher = <span class="tk-brace">{</span>Addison-Wesley<span class="tk-brace">}</span>,
+  year      = <span class="tk-brace">{</span>1994<span class="tk-brace">}</span>
+<span class="tk-brace">}</span>
+
+@techreport<span class="tk-brace">{</span>bbs2023,
+  author      = <span class="tk-brace">{</span><span class="tk-brace">{</span>Bangladesh Bureau of Statistics<span class="tk-brace">}</span><span class="tk-brace">}</span>,
+  title       = <span class="tk-brace">{</span>Household Income and Expenditure Survey 2022: Final Report<span class="tk-brace">}</span>,
+  institution = <span class="tk-brace">{</span>BBS<span class="tk-brace">}</span>,
+  address     = <span class="tk-brace">{</span>Dhaka<span class="tk-brace">}</span>,
+  year        = <span class="tk-brace">{</span>2023<span class="tk-brace">}</span>
+<span class="tk-brace">}</span></code></pre></div>
+<p>Each entry has a <strong>type</strong> (<code>@article</code>, <code>@book</code>, <code>@incollection</code>, <code>@techreport</code>, <code>@phdthesis</code>, <code>@misc</code>, <code>@online</code>…), a <strong>key</strong> that you choose (<code>solow1956</code>), and <strong>fields</strong>.</p>
+<div class="box box-careful"><div class="box-title">Three classic <code>.bib</code> mistakes</div><div class="box-body">
+<p>(1) Authors are separated by <code>and</code>, never by commas: <code>author = {Banerjee, Abhijit and Duflo, Esther}</code>. (2) An organisation as author needs double braces, <code>{{Bangladesh Bureau of Statistics}}</code>, or it will be cited as “Statistics, B. B. o.”. (3) Styles may lower-case titles; protect capitals with braces: <code>{Bangladesh}</code>, <code>{GDP}</code>.</p>
+</div></div>
+<h2 data-number="9.3" id="where-to-get-.bib-entries"><span class="header-section-number">9.3</span> Where to get <code>.bib</code> entries</h2>
+<p>Never type entries by hand if you can avoid it:</p>
+<ul>
+<li><p><strong>Google Scholar:</strong> click the quotation-mark icon under a result <span class="math inline">\(\rightarrow\)</span> <strong>BibTeX</strong>. (Check it; Scholar’s entries are often incomplete.)</p></li>
+<li><p><strong>doi2bib</strong> (<a href="https://www.doi2bib.org" class="uri">https://www.doi2bib.org</a>): paste a DOI, get a clean entry.</p></li>
+<li><p><strong>Journal websites:</strong> the “Cite” or “Export citation” button usually offers BibTeX.</p></li>
+<li><p><strong>Zotero</strong> (free) with the <strong>Better BibTeX</strong> add-on: collect references in your browser and export a <code>.bib</code> file that updates automatically. Mendeley and JabRef also export <code>.bib</code>.</p></li>
+<li><p><strong>AI assistants</strong> can format a messy reference into a <code>.bib</code> entry, but they sometimes invent volumes, pages or DOIs. Always verify against the DOI (<a href="ch-14.html">chapter 14</a>).</p></li>
+</ul>
+<h2 data-number="9.4" id="option-1-natbib-with-bibtex"><span class="header-section-number">9.4</span> Option 1: <strong>natbib</strong> with BibTeX</h2>
+<p><strong>natbib</strong> is the traditional choice in economics and many journal templates:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\usepackage</span><span class="tk-brace">[</span>round<span class="tk-brace">]</span><span class="tk-brace">{</span>natbib<span class="tk-brace">}</span>          <span class="tk-com">% author-year in round brackets</span>
+<span class="tk-cmd">\bibliographystyle</span><span class="tk-brace">{</span>plainnat<span class="tk-brace">}</span>         <span class="tk-com">% or: aer, apalike, chicago, econometrica...</span>
+...
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span>
+...
+<span class="tk-cmd">\bibliography</span><span class="tk-brace">{</span>references<span class="tk-brace">}</span>            <span class="tk-com">% file name without .bib</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span></code></pre></div>
+<p>The citation commands (this book loads <strong>natbib</strong>, so the output is real):</p>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\citet</span><span class="tk-brace">{</span>solow1956<span class="tk-brace">}</span> shows that ...            <span class="tk-cmd">\\</span>
+... as shown before <span class="tk-cmd">\citep</span><span class="tk-brace">{</span>solow1956<span class="tk-brace">}</span>.      <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\citep</span><span class="tk-brace">[</span>p.~70<span class="tk-brace">]</span><span class="tk-brace">{</span>solow1956<span class="tk-brace">}</span>                    <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\citep</span><span class="tk-brace">[</span>see<span class="tk-brace">]</span><span class="tk-brace">[</span>ch.~3<span class="tk-brace">]</span><span class="tk-brace">{</span>lamport1994<span class="tk-brace">}</span>             <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\citep</span><span class="tk-brace">{</span>solow1956,yang2008<span class="tk-brace">}</span>                  <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\citeauthor</span><span class="tk-brace">{</span>yang2008<span class="tk-brace">}</span> finds in <span class="tk-cmd">\citeyear</span><span class="tk-brace">{</span>yang2008<span class="tk-brace">}</span> that ...</code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/a19ef0ad3a96.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Ccitet%7Bsolow1956%7D%20shows%20that%20...%20%20%20%20%20%20%20%20%20%20%20%20%5C%5C%0A...%20as%20shown%20before%20%5Ccitep%7Bsolow1956%7D.%20%20%20%20%20%20%5C%5C%0A%5Ccitep%5Bp.~70%5D%7Bsolow1956%7D%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%5C%0A%5Ccitep%5Bsee%5D%5Bch.~3%5D%7Blamport1994%7D%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%5C%0A%5Ccitep%7Bsolow1956%2Cyang2008%7D%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5C%5C%0A%5Cciteauthor%7Byang2008%7D%20finds%20in%20%5Cciteyear%7Byang2008%7D%20that%20...">Try it in the Virtual Lab &rarr;</a>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="roman"><strong>Command</strong></span></th>
+<th style="text-align: left;"><strong>Use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">\citet</td>
+<td style="text-align: left;">textual: the author is part of your sentence</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">\citep</td>
+<td style="text-align: left;">parenthetical: the citation is in brackets</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">\citet*, \citep*</td>
+<td style="text-align: left;">list all authors instead of “et al.”</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">\citeauthor, \citeyear</td>
+<td style="text-align: left;">only the name, only the year</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">\nocite{key}</td>
+<td style="text-align: left;">include in the list without citing; <code>\nocite{*}</code> includes everything</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>For numbered citations (“[1]”, common in science and engineering) use <code>\usepackage[numbers,square]{natbib}</code> with <code>\bibliographystyle{plainnat}</code> or <code>unsrtnat</code>.</p>
+<h2 data-number="9.5" id="option-2-biblatex-with-biber"><span class="header-section-number">9.5</span> Option 2: <strong>biblatex</strong> with Biber</h2>
+<p><strong>biblatex</strong> is the modern system: it handles Unicode names (useful with XeLaTeX), many entry types, and styles are configured with options rather than separate <code>.bst</code> files.</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\usepackage</span><span class="tk-brace">[</span>style=authoryear, backend=biber, maxcitenames=2<span class="tk-brace">]</span><span class="tk-brace">{</span>biblatex<span class="tk-brace">}</span>
+<span class="tk-cmd">\addbibresource</span><span class="tk-brace">{</span>references.bib<span class="tk-brace">}</span>      <span class="tk-com">% WITH the .bib extension</span>
+...
+<span class="tk-cmd">\textcite</span><span class="tk-brace">{</span>solow1956<span class="tk-brace">}</span> shows ... <span class="tk-cmd">\parencite</span><span class="tk-brace">{</span>yang2008<span class="tk-brace">}</span>.
+...
+<span class="tk-cmd">\printbibliography</span></code></pre></div>
+<p>Styles include <code>authoryear</code>, <code>numeric</code>, <code>apa</code>, <code>chicago-authordate</code>, <code>ieee</code> and many more.</p>
+<div class="box box-key"><div class="box-title">Key idea</div><div class="box-body">
+<p>Use whatever your <strong>journal template</strong> uses; most use <strong>natbib</strong>/BibTeX. For a thesis or your own documents, <strong>biblatex</strong>/Biber is more flexible. Never load both at once.</p>
+</div></div>
+<div class="box box-note"><div class="box-title">Note</div><div class="box-body">
+<p><strong>natbib</strong> needs the program <strong>bibtex</strong>; <strong>biblatex</strong> needs <strong>biber</strong>. Overleaf and LetX detect this automatically. In TeXstudio set <strong>Options</strong> <span class="math inline">\(\rightarrow\)</span> <strong>Build</strong> <span class="math inline">\(\rightarrow\)</span> <strong>Default Bibliography Tool</strong>; <code>latexmk</code> detects it on its own.</p>
+</div></div>
+<h2 data-number="9.6" id="cross-references"><span class="header-section-number">9.6</span> Cross-references</h2>
+<p>Anything numbered can be labelled and referenced: chapters, sections, equations, figures, tables, footnotes, items in an <code>enumerate</code>.</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\section</span><span class="tk-brace">{</span>Data<span class="tk-brace">}</span><span class="tk-cmd">\label</span><span class="tk-brace">{</span>sec:data<span class="tk-brace">}</span>
+...
+As described in Section~<span class="tk-cmd">\ref</span><span class="tk-brace">{</span>sec:data<span class="tk-brace">}</span> on page~<span class="tk-cmd">\pageref</span><span class="tk-brace">{</span>sec:data<span class="tk-brace">}</span> ...</code></pre></div>
+<h3 data-number="9.6.1" id="smarter-references-with-cleveref"><span class="header-section-number">9.6.1</span> Smarter references with <strong>cleveref</strong></h3>
+<p>Typing “Table”, “Figure” and “Equation” before every <code>\ref</code> is tedious and error-prone. <strong>cleveref</strong> adds the word for you:</p>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>See <span class="tk-cmd">\cref</span><span class="tk-brace">{</span>tab:reg<span class="tk-brace">}</span>, <span class="tk-cmd">\cref</span><span class="tk-brace">{</span>fig:growth<span class="tk-brace">}</span>, <span class="tk-cmd">\cref</span><span class="tk-brace">{</span>sec:floats<span class="tk-brace">}</span> and <span class="tk-cmd">\cref</span><span class="tk-brace">{</span>eq:demand<span class="tk-brace">}</span>.
+At the start of a sentence: <span class="tk-cmd">\Cref</span><span class="tk-brace">{</span>tab:reg<span class="tk-brace">}</span> shows the main results.
+Several at once: <span class="tk-cmd">\cref</span><span class="tk-brace">{</span>fig:growth,fig:two<span class="tk-brace">}</span>.</code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/97eba55a2d8a.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=See%20%5Ccref%7Btab%3Areg%7D%2C%20%5Ccref%7Bfig%3Agrowth%7D%2C%20%5Ccref%7Bsec%3Afloats%7D%20and%20%5Ccref%7Beq%3Ademand%7D.%0AAt%20the%20start%20of%20a%20sentence%3A%20%5CCref%7Btab%3Areg%7D%20shows%20the%20main%20results.%0ASeveral%20at%20once%3A%20%5Ccref%7Bfig%3Agrowth%2Cfig%3Atwo%7D.">Try it in the Virtual Lab &rarr;</a>
+<p>Load it after <strong>hyperref</strong>: <code>\usepackage[capitalise,nameinlink]{cleveref}</code>.</p>
+<h3 data-number="9.6.2" id="hyperlinks"><span class="header-section-number">9.6.2</span> Hyperlinks</h3>
+<p>With <strong>hyperref</strong> every reference and citation becomes a clickable link in the PDF, and the table of contents becomes PDF bookmarks. External links:</p>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\url</span><span class="tk-brace">{</span>https://whiteglobeinitiative.org<span class="tk-brace">}</span> or
+<span class="tk-cmd">\href</span><span class="tk-brace">{</span>https://github.com/whiteglobeinitiative<span class="tk-brace">}</span><span class="tk-brace">{</span>our GitHub<span class="tk-brace">}</span>.</code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/55ee46bc1806.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Curl%7Bhttps%3A//whiteglobeinitiative.org%7D%20or%0A%5Chref%7Bhttps%3A//github.com/whiteglobeinitiative%7D%7Bour%20GitHub%7D.">Try it in the Virtual Lab &rarr;</a>
+<p>Colour links instead of boxing them: <code>\hypersetup{colorlinks=true, linkcolor=blue, citecolor=teal, urlcolor=blue}</code>.</p>
+<h2 data-number="9.7" id="troubleshooting-citations"><span class="header-section-number">9.7</span> Troubleshooting citations</h2>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Symptom</strong></th>
+<th style="text-align: left;"><strong>Cause and fix</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>(?)</strong> or <strong>[?]</strong> in the text</td>
+<td style="text-align: left;">Not compiled enough, or BibTeX/Biber did not run. Recompile; check the key spelling.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Empty reference list</td>
+<td style="text-align: left;">No <code>\bibliography</code>/<code>\printbibliography</code>, wrong file name, or nothing cited.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Citation ‘x’ undefined</code></td>
+<td style="text-align: left;">The key is not in the <code>.bib</code> file (case-sensitive), or the entry has a syntax error.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>I found no \bibdata command</code></td>
+<td style="text-align: left;">BibTeX ran but <code>\bibliography{}</code> is missing.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wrong tool</td>
+<td style="text-align: left;">You used <strong>biblatex</strong> but ran BibTeX (or vice versa).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Names or capitals wrong</td>
+<td style="text-align: left;">See the <code>.bib</code> pitfalls above: <code>and</code>, double braces, protected capitals.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
+<ul>
+<li><p>Keep sources in a <code>.bib</code> file; cite with keys.</p></li>
+<li><p><strong>natbib</strong> + BibTeX: <code>\citet</code>, <code>\citep</code>, <code>\bibliographystyle</code>, <code>\bibliography</code>.</p></li>
+<li><p><strong>biblatex</strong> + Biber: <code>\textcite</code>, <code>\parencite</code>, <code>\addbibresource</code>, <code>\printbibliography</code>.</p></li>
+<li><p>Get entries from Google Scholar, DOIs, Zotero; verify AI-generated entries.</p></li>
+<li><p><code>\label</code> + <code>\ref</code>/<code>\cref</code>; <strong>hyperref</strong> makes everything clickable.</p></li>
+</ul>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Try it yourself</div><div class="box-body">
+<p>Create <code>references.bib</code> with five sources from your field, fetched through Google Scholar or doi2bib. Write a paragraph that uses <code>\citet</code>, <code>\citep</code>, a page number, and two sources in one citation. Compile with <strong>natbib</strong> and <code>plainnat</code>, then switch the style to <code>apalike</code> and see everything reformat. Finally, convert the document to <strong>biblatex</strong>.</p>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-08.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Figures and Graphics</span></a><a class="pn next" href="ch-10.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Long Documents: Theses and Books</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-complete-latex-guide.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

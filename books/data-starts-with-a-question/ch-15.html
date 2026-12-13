@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Cleaning a Messy Survey File — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-15">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 15</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 15</div><h1>Cleaning a Messy Survey File</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p>Nobody has ever been handed a clean raw file. In this chapter a small survey arrives in two messy files, typed in by two different teams. You will read its questionnaire, import both files, fix the text and number problems, stack them, remove a duplicate, label everything, deal with “refused” and “don’t know” codes, apply the skip pattern, find two typing errors, and save one clean file. At every step the questionnaire tells you what to do. This is a rehearsal, in miniature, of everything the HIES projects do. About 90 minutes.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><strong>data cleaning</strong> — finding and fixing problems in raw data <strong>before</strong> you analyse it, and writing down every change.</p></li>
+<li><p><code>import delimited</code> — reads a text file where the values are separated by commas (a CSV file).</p></li>
+<li><p><strong>string variable</strong> — a variable that holds text. A number stored as text cannot be added up.</p></li>
+<li><p><code>destring</code> — turns text that looks like numbers into real numbers.</p></li>
+<li><p><code>duplicates</code> — finds and removes rows that appear more than once.</p></li>
+<li><p><strong>special code</strong> — a number such as −99 that the questionnaire uses to mean “refused” or “don’t know”. It is not a real value.</p></li>
+<li><p><code>mvdecode</code> — turns special codes into missing values.</p></li>
+<li><p><strong>skip pattern</strong> — an instruction on the questionnaire that sends the interviewer past questions that do not apply.</p></li>
+<li><p><code>assert</code> — checks that a statement is true for every row, and stops with an error if it is not.</p></li>
+<li><p><strong>outlier</strong> — a value very far from the rest. It may be true, or it may be a typing error.</p></li>
+</ul>
+</div></div>
+<h2 data-number="15.1" id="the-questionnaire-comes-first"><span class="header-section-number">15.1</span> The questionnaire comes first</h2>
+<p>A small NGO ran a quick survey of 30 households. (It is invented for practice; the households are not real.) Here is the whole questionnaire. Read it carefully before you look at any data: every decision in this chapter comes from it.</p>
+<div class="box box-example"><div class="box-title">Mini Household Survey: the questionnaire</div><div class="box-body">
+<div class="tabular">
+<p><span>ll</span><br />
+Q1 &amp; Household ID  ___<br />
+Q2 &amp; Area 1 Rural Urban<br />
+Q3 &amp; How many people usually live and eat together in this household?  __ persons<br />
+Q4 &amp; Sex of the household head 1 Male Female<br />
+Q5 &amp; Age of the household head, in completed years  __ years<br />
+<br />
+Q6 &amp; In the last 3 months, did any member of this household work for a wage or salary? 1 Yes No <strong> go to Q8</strong><br />
+Q7 &amp; How much did the household’s members earn from that work in each of the last three months? (TAKA) a. month 1 ______ b. month 2 ______ c. month 3 ______ <span class="smallcaps">write <span class="math inline">\(-99\)</span> if the respondent refuses</span><br />
+<br />
+Q8 &amp; In the last 7 days, how much did this household spend on food, including food bought, grown or received? (TAKA)  ______ <span class="smallcaps">write <span class="math inline">\(-98\)</span> if the respondent does not know</span><br />
+Q9 &amp; Does the household own a mobile phone? 1 Yes No<br />
+</p>
+</div>
+</div></div>
+<p>Before touching Stata, ask the six questions of <a href="ch-19.html">Chapter 19</a> about each item. You do not need to wait for that chapter to see the important points:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Question</strong></th>
+<th style="text-align: left;"><strong>What the questionnaire tells us</strong></th>
+<th style="text-align: left;"><strong>What it means for the data</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Q2, Q4, Q6, Q9</td>
+<td style="text-align: left;">Answers are <strong>codes</strong> (1, 2)</td>
+<td style="text-align: left;">Attach value labels, so tables show words</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q6</td>
+<td style="text-align: left;">“2 No <strong>» go to Q8</strong>”</td>
+<td style="text-align: left;">For households that answered No, Q7 was <strong>skipped</strong>. Their empty Q7 means <strong>zero earnings</strong>, not “unknown”</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q7</td>
+<td style="text-align: left;">Asked <strong>per month</strong>, for three months; −99 means <strong>refused</strong></td>
+<td style="text-align: left;">−99 is not money. It must become a missing value, and a different kind of missing from the skipped ones</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q8</td>
+<td style="text-align: left;">Asked for <strong>7 days</strong>; −98 means <strong>don’t know</strong></td>
+<td style="text-align: left;">−98 must become missing. To get a monthly figure, divide by 7 and multiply by 30</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q3, Q5</td>
+<td style="text-align: left;">Counts and ages</td>
+<td style="text-align: left;">Check that the values are possible: an age of 999 is not</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-intuition"><div class="box-title">In plain words</div><div class="box-body">
+<p>A cleaning plan is written from the questionnaire, before you open the data. Then you open the data to see whether it keeps the questionnaire’s promises. Where it does not, you fix it, and you write down why.</p>
+</div></div>
+<h2 data-number="15.2" id="import-the-first-file"><span class="header-section-number">15.2</span> Import the first file</h2>
+<p>The data came from two data-entry teams, as two CSV files: <code>minisurvey_team1.csv</code> and <code>minisurvey_team2.csv</code>. They are in your <code>Practice</code> folder (<a href="ch-03.html">Chapter 3</a>). A CSV file is plain text with commas between the values; you can open it in Notepad to see.</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">cd</span> <span class="tk-str">"C:/MyResearch"</span>
+<span class="tk-kw">import</span> <span class="tk-kw">delimited</span> <span class="tk-kw">using</span> <span class="tk-str">"Practice/minisurvey_team1.csv"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">describe</span>
+<span class="tk-kw">list</span> hhid area hhsize paid_work earn_m1 earn_m2 food7 <span class="tk-kw">in</span> 1/8
+<span class="tk-kw">save</span> <span class="tk-str">"Practice/team1.dta"</span>, <span class="tk-kw">replace</span></code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. import delimited using "Practice/minisurvey_team1.csv", clear
+(11 vars, 16 obs)
+
+. describe
+
+Contains data
+  obs:            16                          
+ vars:            11                          
+-------------------------------------------------------------------------------
+              storage   display    value
+variable name   type    format     label      variable label
+-------------------------------------------------------------------------------
+hhid            int     %8.0g                 
+area            byte    %8.0g                 
+hhsize          byte    %8.0g                 
+head_sex        byte    %8.0g                 
+head_age        byte    %8.0g                 
+paid_work       byte    %8.0g                 
+earn_m1         long    %12.0g                
+earn_m2         int     %8.0g                 
+earn_m3         int     %8.0g                 
+food7           int     %8.0g                 
+phone           byte    %8.0g                 
+-------------------------------------------------------------------------------
+Sorted by: 
+     Note: Dataset has changed since last saved.
+
+. list hhid area hhsize paid_work earn_m1 earn_m2 food7 in 1/8
+
+     +-------------------------------------------------------------+
+     | hhid   area   hhsize   paid_w~k   earn_m1   earn_m2   food7 |
+     |-------------------------------------------------------------|
+  1. |  101      1        5          1     10500     11500    3420 |
+  2. |  102      2        7          2         .         .    4350 |
+  3. |  103      1        8          2         .         .    4660 |
+  4. |  104      2        5          1     19500     18000    3380 |
+  5. |  105      1        3          1     13500     13500    2540 |
+     |-------------------------------------------------------------|
+  6. |  106      1        5          1     40500       -99    2970 |
+  7. |  107      2        6          1     22500     22000    3830 |
+  8. |  107      2        6          1     22500     22000    3830 |
+     +-------------------------------------------------------------+</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>import</code></strong><code> </code><strong><code>delimited</code></strong><code> </code><strong><code>using</code></strong><code> "…csv", </code><strong><code>clear</code></strong></td>
+<td style="text-align: left;">Reads a text file with commas between the values. The first line of the file gives the variable names. Stata reports <code>(11 vars, 16 obs)</code>. The survey had 30 households, so we expect roughly half in each file. 16 is already a little suspicious.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>describe</code></strong></td>
+<td style="text-align: left;">All eleven variables are numbers (<code>byte</code>, <code>int</code>, <code>long</code>), which is good. But there are no labels at all: a raw file never has them.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>list</code></strong><code> … </code><strong><code>in</code></strong><code> 1/8</code></td>
+<td style="text-align: left;">Look at the first rows with your own eyes. Three things jump out: row 6 has <code>-99</code> in <code>earn_m2</code>; household 107 appears <strong>twice</strong>; and households 102 and 103, which answered No to Q6, have dots for earnings.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>save</code></strong><code> "Practice/team1.dta", </code><strong><code>replace</code></strong></td>
+<td style="text-align: left;">Save it in Stata format, ready to be joined with the other file.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="15.3" id="import-the-second-file-and-meet-its-problems"><span class="header-section-number">15.3</span> Import the second file, and meet its problems</h2>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">import</span> <span class="tk-kw">delimited</span> <span class="tk-kw">using</span> <span class="tk-str">"Practice/minisurvey_team2.csv"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">describe</span> area earn_m1 earn_m2 earn_m3
+<span class="tk-kw">tabulate</span> area</code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. import delimited using "Practice/minisurvey_team2.csv", clear
+(11 vars, 15 obs)
+
+. describe area earn_m1 earn_m2 earn_m3
+
+              storage   display    value
+variable name   type    format     label      variable label
+-------------------------------------------------------------------------------
+area            str6    %9s                   
+earn_m1         str6    %9s                   
+earn_m2         str6    %9s                   
+earn_m3         str6    %9s                   
+
+. tabulate area
+
+       area |      Freq.     Percent        Cum.
+------------+-----------------------------------
+      Rural |          2       13.33       13.33
+      RURAL |          2       13.33       26.67
+      Rural |          2       13.33       40.00
+      URBAN |          1        6.67       46.67
+      Urban |          2       13.33       60.00
+      rural |          4       26.67       86.67
+     urban  |          2       13.33      100.00
+------------+-----------------------------------
+      Total |         15      100.00</code></pre></div>
+<p>The second team did two things differently. They typed the area as <strong>words</strong> instead of codes, and not even consistently: <code>Rural</code>, <code>rural</code>, <code>RURAL</code>, <code> Rural</code> (with a space in front), <code>Urban</code>, <code>urban </code> (with a space after) and <code>URBAN</code>. Stata treats every spelling as a different value, so the table has seven rows for two areas. And they typed the earnings with commas, like <code>"13,500"</code>, so Stata read them as text (<code>str6</code>). Text cannot be added up.</p>
+<p>Fix both, following the questionnaire’s own codes (1 = Rural, 2 = Urban):</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">replace</span> area = lower(strtrim(area))
+<span class="tk-kw">tabulate</span> area
+<span class="tk-kw">generate</span> <span class="tk-kw">byte</span> area_code = 1 <span class="tk-kw">if</span> area == <span class="tk-str">"rural"</span>
+<span class="tk-kw">replace</span> area_code = 2 <span class="tk-kw">if</span> area == <span class="tk-str">"urban"</span>
+<span class="tk-kw">assert</span> !<span class="tk-kw">missing</span>(area_code)
+<span class="tk-kw">drop</span> area
+<span class="tk-kw">rename</span> area_code area
+<span class="tk-kw">destring</span> earn_m1 earn_m2 earn_m3, <span class="tk-kw">replace</span> ignore(<span class="tk-str">","</span>)
+<span class="tk-kw">describe</span> area earn_m1 earn_m2 earn_m3
+<span class="tk-kw">save</span> <span class="tk-str">"Practice/team2.dta"</span>, <span class="tk-kw">replace</span></code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. replace area = lower(strtrim(area))
+(11 real changes made)
+
+. tabulate area
+
+       area |      Freq.     Percent        Cum.
+------------+-----------------------------------
+      rural |         10       66.67       66.67
+      urban |          5       33.33      100.00
+------------+-----------------------------------
+      Total |         15      100.00
+
+. generate byte area_code = 1 if area == "rural"
+(5 missing values generated)
+
+. replace area_code = 2 if area == "urban"
+(5 real changes made)
+
+. assert !missing(area_code)
+
+. drop area
+
+. rename area_code area
+
+. destring earn_m1 earn_m2 earn_m3, replace ignore(",")
+earn_m1: character , removed; replaced as long
+(1 missing value generated)
+earn_m2: character , removed; replaced as long
+(1 missing value generated)
+earn_m3: character , removed; replaced as long
+(1 missing value generated)
+
+. describe area earn_m1 earn_m2 earn_m3
+
+              storage   display    value
+variable name   type    format     label      variable label
+-------------------------------------------------------------------------------
+area            byte    %8.0g                 
+earn_m1         long    %10.0g                
+earn_m2         long    %10.0g                
+earn_m3         long    %10.0g                
+
+. save "Practice/team2.dta", replace
+(note: file Practice/team2.dta not found)
+file Practice/team2.dta saved</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>replace</code></strong><code> area = </code><strong><code>lower</code></strong><code>(</code><strong><code>strtrim</code></strong><code>(area))</code></td>
+<td style="text-align: left;"><code>strtrim()</code> removes spaces at the start and end; <code>lower()</code> turns every letter into a small letter. Seven spellings become two. Stata changed 11 of the 15 rows.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>generate</code></strong><code> byte area_code = 1 </code><strong><code>if</code></strong><code> area == "rural"</code></td>
+<td style="text-align: left;">A new <strong>numeric</strong> variable, using the questionnaire’s code. Rows that are not rural get a missing value for now (Stata reports 5).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>replace</code></strong><code> area_code = 2 </code><strong><code>if</code></strong><code> area == "urban"</code></td>
+<td style="text-align: left;">Fills in the 5 urban rows.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>assert</code></strong><code> !</code><strong><code>missing</code></strong><code>(area_code)</code></td>
+<td style="text-align: left;">Here we check a promise: every row must now have a code. If a spelling had slipped through (say <code>rurla</code>), <code>assert</code> would stop the do-file with an error instead of quietly leaving a gap. It printed nothing, which means the promise holds.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>drop</code></strong><code> area</code><strong><code>rename</code></strong><code> area_code area</code></td>
+<td style="text-align: left;">Replace the text variable by the numeric one, with the same name as in the first file. <code>append</code> matches variables by name, so the names must agree.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>destring</code></strong><code> … , </code><strong><code>replace</code></strong><code> ignore(",")</code></td>
+<td style="text-align: left;">Turns the text into numbers, ignoring the commas. The note <code>(1 missing value generated)</code> for each variable is the household that did not work (an empty cell), which is correct.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p>Never type a correction for one row by hand, like <code>replace area = "rural" in 4</code>. It fixes today’s file and breaks as soon as the rows change order. Write a rule that works for every row (“make everything small letters, remove the spaces”), and then <strong>check</strong> that the rule covered everything, as <code>assert</code> did here.</p>
+</div></div>
+<h2 data-number="15.4" id="stack-the-two-files-and-remove-the-duplicate"><span class="header-section-number">15.4</span> Stack the two files and remove the duplicate</h2>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">use</span> <span class="tk-str">"Practice/team1.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">append</span> <span class="tk-kw">using</span> <span class="tk-str">"Practice/team2.dta"</span>
+<span class="tk-kw">count</span>
+<span class="tk-kw">duplicates</span> report hhid
+<span class="tk-kw">duplicates</span> <span class="tk-kw">list</span> hhid
+<span class="tk-kw">duplicates</span> report
+<span class="tk-kw">duplicates</span> <span class="tk-kw">drop</span>
+<span class="tk-kw">isid</span> hhid
+<span class="tk-kw">count</span></code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. use "Practice/team1.dta", clear
+
+. append using "Practice/team2.dta"
+(note: variable head_age was byte, now int to accommodate using data's
+       values)
+(note: variable earn_m2 was int, now long to accommodate using data's values)
+(note: variable earn_m3 was int, now long to accommodate using data's values)
+(note: variable food7 was int, now long to accommodate using data's values)
+
+. count
+  31
+
+. duplicates report hhid
+
+Duplicates in terms of hhid
+
+--------------------------------------
+   copies | observations       surplus
+----------+---------------------------
+        1 |           29             0
+        2 |            2             1
+--------------------------------------
+
+. duplicates list hhid
+
+Duplicates in terms of hhid
+
+  +-------------+
+  | obs:   hhid |
+  |-------------|
+  |    7    107 |
+  |    8    107 |
+  +-------------+
+
+. duplicates report
+
+Duplicates in terms of all variables
+
+--------------------------------------
+   copies | observations       surplus
+----------+---------------------------
+        1 |           29             0
+        2 |            2             1
+--------------------------------------
+
+. duplicates drop
+
+Duplicates in terms of all variables
+
+(1 observation deleted)
+
+. isid hhid
+
+. count
+  30</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>append</code></strong><code> </code><strong><code>using</code></strong><code> "Practice/team2.dta"</code></td>
+<td style="text-align: left;">Stacks the 15 rows of team 2 below the 16 rows of team 1. The notes say that some variables were widened (for example from <code>int</code> to <code>long</code>) to hold the second file’s values. That is harmless.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>count</code></strong></td>
+<td style="text-align: left;">31 rows. But the survey had <strong>30</strong> households.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>duplicates</code></strong><code> </code><strong><code>report</code></strong><code> hhid</code></td>
+<td style="text-align: left;">Counts how often each ID appears. 29 IDs appear once; 2 rows share an ID (“copies 2”), so there is 1 surplus row.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>duplicates</code></strong><code> </code><strong><code>list</code></strong><code> hhid</code></td>
+<td style="text-align: left;">Shows which ID: household 107, in rows 7 and 8.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>duplicates</code></strong><code> </code><strong><code>report</code></strong></td>
+<td style="text-align: left;">Without a variable list, it compares <strong>whole rows</strong>. The two rows for 107 are identical in every variable, so this is simply the same form typed twice.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>duplicates</code></strong><code> </code><strong><code>drop</code></strong></td>
+<td style="text-align: left;">Removes the extra copy of identical rows (1 row deleted).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>isid</code></strong><code> hhid</code></td>
+<td style="text-align: left;">Now <code>hhid</code> identifies every row. <code>isid</code> says nothing, which means yes. 30 households, as the survey promised.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p>Drop a duplicate only when the rows are <strong>identical in every variable</strong>. If two rows had the same ID but different answers, they could be two different households given the same number by mistake, or a form corrected later. Then you must look at the paper forms, or ask the survey team, before you decide. Never drop one at random.</p>
+</div></div>
+<h2 data-number="15.5" id="give-every-variable-its-question"><span class="header-section-number">15.5</span> Give every variable its question</h2>
+<p>A clean dataset explains itself. Copy the questionnaire into the labels: the question number and wording for each variable, and the code lists for the coded answers.</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">label</span> variable hhid      <span class="tk-str">"Q1 Household ID"</span>
+<span class="tk-kw">label</span> variable area      <span class="tk-str">"Q2 Area"</span>
+<span class="tk-kw">label</span> variable hhsize    <span class="tk-str">"Q3 Number of household members"</span>
+<span class="tk-kw">label</span> variable head_sex  <span class="tk-str">"Q4 Sex of household head"</span>
+<span class="tk-kw">label</span> variable head_age  <span class="tk-str">"Q5 Age of household head (years)"</span>
+<span class="tk-kw">label</span> variable paid_work <span class="tk-str">"Q6 Any member worked for pay, last 3 months"</span>
+<span class="tk-kw">label</span> variable earn_m1   <span class="tk-str">"Q7a Earnings, month 1 (Tk)"</span>
+<span class="tk-kw">label</span> variable earn_m2   <span class="tk-str">"Q7b Earnings, month 2 (Tk)"</span>
+<span class="tk-kw">label</span> variable earn_m3   <span class="tk-str">"Q7c Earnings, month 3 (Tk)"</span>
+<span class="tk-kw">label</span> variable food7     <span class="tk-str">"Q8 Food spending, last 7 days (Tk)"</span>
+<span class="tk-kw">label</span> variable phone     <span class="tk-str">"Q9 Household owns a mobile phone"</span>
+<span class="tk-kw">label</span> define area_lbl  1 <span class="tk-str">"Rural"</span> 2 <span class="tk-str">"Urban"</span>
+<span class="tk-kw">label</span> define sex_lbl   1 <span class="tk-str">"Male"</span>  2 <span class="tk-str">"Female"</span>
+<span class="tk-kw">label</span> define yesno_lbl 1 <span class="tk-str">"Yes"</span>   2 <span class="tk-str">"No"</span>
+<span class="tk-kw">label</span> values area      area_lbl
+<span class="tk-kw">label</span> values head_sex  sex_lbl
+<span class="tk-kw">label</span> values paid_work yesno_lbl
+<span class="tk-kw">label</span> values phone     yesno_lbl
+<span class="tk-kw">describe</span>
+<span class="tk-kw">tabulate</span> area paid_work</code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. describe
+
+Contains data from Practice/team1.dta
+  obs:            30                          
+ vars:            11                          26 Sep 2026 10:02
+-------------------------------------------------------------------------------
+              storage   display    value
+variable name   type    format     label      variable label
+-------------------------------------------------------------------------------
+hhid            int     %8.0g                 Q1 Household ID
+area            byte    %8.0g      area_lbl   Q2 Area
+hhsize          byte    %8.0g                 Q3 Number of household members
+head_sex        byte    %8.0g      sex_lbl    Q4 Sex of household head
+head_age        int     %8.0g                 Q5 Age of household head (years)
+paid_work       byte    %8.0g      yesno_lbl
+                                              Q6 Any member worked for pay,
+                                                last 3 months
+earn_m1         long    %12.0g                Q7a Earnings, month 1 (Tk)
+earn_m2         long    %8.0g                 Q7b Earnings, month 2 (Tk)
+earn_m3         long    %8.0g                 Q7c Earnings, month 3 (Tk)
+food7           long    %8.0g                 Q8 Food spending, last 7 days
+                                                (Tk)
+phone           byte    %8.0g      yesno_lbl
+                                              Q9 Household owns a mobile phone
+-------------------------------------------------------------------------------
+Sorted by: 
+     Note: Dataset has changed since last saved.
+
+. tabulate area paid_work
+
+           | Q6 Any member worked
+           |    for pay, last 3
+           |        months
+   Q2 Area |       Yes         No |     Total
+-----------+----------------------+----------
+     Rural |        15          2 |        17 
+     Urban |        10          3 |        13 
+-----------+----------------------+----------
+     Total |        25          5 |        30</code></pre></div>
+<p>Now every variable says which question it came from, and the tables speak in words. Starting each label with the question number (<code>Q7a</code>) costs a few seconds, and from then on anyone can go from the data straight back to the questionnaire.</p>
+<h2 data-number="15.6" id="special-codes-refused-and-dont-know"><span class="header-section-number">15.6</span> Special codes: “refused” and “don’t know”</h2>
+<p>The questionnaire says −99 means “refused” (Q7) and −98 means “don’t know” (Q8). These are not amounts of money. Left as they are, a −99 would pull the average earnings down. Turn them into missing values, and use the extended missing values of <a href="ch-07.html">Chapter 7</a> to remember <strong>why</strong> each one is missing.</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">count</span> <span class="tk-kw">if</span> earn_m1 == -99 | earn_m2 == -99 | earn_m3 == -99
+<span class="tk-kw">count</span> <span class="tk-kw">if</span> food7 == -98
+<span class="tk-kw">mvdecode</span> earn_m1 earn_m2 earn_m3, mv(-99 = .r)
+<span class="tk-kw">mvdecode</span> food7, mv(-98 = .d)
+<span class="tk-kw">list</span> hhid paid_work earn_m1 earn_m2 earn_m3 <span class="tk-kw">if</span> hhid == 106
+<span class="tk-kw">tabulate</span> earn_m2 <span class="tk-kw">if</span> <span class="tk-kw">missing</span>(earn_m2), <span class="tk-kw">missing</span></code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. count if earn_m1 == -99 | earn_m2 == -99 | earn_m3 == -99
+  1
+
+. count if food7 == -98
+  1
+
+. mvdecode earn_m1 earn_m2 earn_m3, mv(-99 = .r)
+     earn_m2: 1 missing value generated
+     earn_m3: 1 missing value generated
+
+. mvdecode food7, mv(-98 = .d)
+       food7: 1 missing value generated
+
+. list hhid paid_work earn_m1 earn_m2 earn_m3 if hhid == 106
+
+     +-----------------------------------------------+
+     | hhid   paid_w~k   earn_m1   earn_m2   earn_m3 |
+     |-----------------------------------------------|
+  6. |  106        Yes     40500        .r        .r |
+     +-----------------------------------------------+
+
+. tabulate earn_m2 if missing(earn_m2), missing
+
+        Q7b |
+  Earnings, |
+    month 2 |
+       (Tk) |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          . |          5       83.33       83.33
+         .r |          1       16.67      100.00
+------------+-----------------------------------
+      Total |          6      100.00</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>count</code></strong><code> </code><strong><code>if</code></strong><code> … == -99</code></td>
+<td style="text-align: left;">Before changing anything, count what you are about to change: one household refused at least one month.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>mvdecode</code></strong><code> earn_m1 earn_m2 earn_m3, mv(-99 = .r)</code></td>
+<td style="text-align: left;">Turns every −99 in these variables into <code>.r</code>, “missing because refused”. Stata reports how many values it changed in each variable.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>mvdecode</code></strong><code> food7, mv(-98 = .d)</code></td>
+<td style="text-align: left;">Turns −98 into <code>.d</code>, “missing because the respondent did not know”.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>list</code></strong><code> … </code><strong><code>if</code></strong><code> hhid == 106</code></td>
+<td style="text-align: left;">Household 106 reported month 1 (Tk 40,500) but refused months 2 and 3.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>tabulate</code></strong><code> earn_m2 </code><strong><code>if</code></strong><code> </code><strong><code>missing</code></strong><code>(earn_m2), </code><strong><code>missing</code></strong></td>
+<td style="text-align: left;">The missing values of <code>earn_m2</code> are now of two kinds: 5 plain dots and 1 <code>.r</code>. The next section explains the 5 dots.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="15.7" id="the-skip-pattern-empty-is-not-the-same-as-unknown"><span class="header-section-number">15.7</span> The skip pattern: empty is not the same as unknown</h2>
+<p>Look at Q6 again: households that answered <strong>No</strong> were sent past Q7. So their earnings are empty because there was nothing to report. For them the true value is <strong>zero</strong>. Household 106 is different: it did work, and refused to say how much. Its missing months are truly unknown.</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">count</span> <span class="tk-kw">if</span> paid_work == 2
+<span class="tk-kw">count</span> <span class="tk-kw">if</span> paid_work == 2 &amp; <span class="tk-kw">missing</span>(earn_m1)
+<span class="tk-kw">foreach</span> m <span class="tk-kw">in</span> 1 2 3 {
+    <span class="tk-kw">replace</span> earn_m<span class="tk-str">`m'</span> = 0 <span class="tk-kw">if</span> paid_work == 2
+}
+<span class="tk-kw">count</span> <span class="tk-kw">if</span> paid_work == 1 &amp; <span class="tk-kw">missing</span>(earn_m2)
+<span class="tk-kw">list</span> hhid paid_work earn_m1 earn_m2 earn_m3 <span class="tk-kw">if</span> <span class="tk-kw">inlist</span>(hhid, 102, 106)</code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. count if paid_work == 2
+  5
+
+. count if paid_work == 2 &amp; missing(earn_m1)
+  5
+
+. foreach m in 1 2 3 {
+  2.     replace earn_m`m' = 0 if paid_work == 2
+  3. }
+(5 real changes made)
+(5 real changes made)
+(5 real changes made)
+
+. count if paid_work == 1 &amp; missing(earn_m2)
+  1
+
+. list hhid paid_work earn_m1 earn_m2 earn_m3 if inlist(hhid, 102, 106)
+
+     +-----------------------------------------------+
+     | hhid   paid_w~k   earn_m1   earn_m2   earn_m3 |
+     |-----------------------------------------------|
+  2. |  102         No         0         0         0 |
+  6. |  106        Yes     40500        .r        .r |
+     +-----------------------------------------------+</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>count</strong> <strong>if</strong> paid_work == 2<strong>count</strong> <strong>if</strong> paid_work == 2 &amp; <strong>missing</strong>(earn_m1)</td>
+<td style="text-align: left;">Five households answered No, and all five have empty earnings. The data keeps the questionnaire’s promise.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>foreach</code></strong><code> m </code><strong><code>in</code></strong><code> 1 2 3 { … }</code></td>
+<td style="text-align: left;">A loop (<a href="ch-14.html">Chapter 14</a>) that fills zero into the three months, <strong>only</strong> for households that answered No. Stata changes 5 rows each time.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>count</strong> <strong>if</strong> paid_work == 1 &amp; <strong>missing</strong>(earn_m2)</td>
+<td style="text-align: left;">After the fill, only one household that did work still has a missing month 2: household 106, the refusal. That is what we expected.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-intuition"><div class="box-title">In plain words</div><div class="box-body">
+<p>The same empty cell can mean “nothing” or “we don’t know”. The questionnaire’s skip instruction is the only thing that tells them apart. Nothing becomes zero; don’t-know stays missing.</p>
+</div></div>
+<h2 data-number="15.8" id="check-that-the-values-are-possible"><span class="header-section-number">15.8</span> Check that the values are possible</h2>
+<p>Codes and skips are done. Now look for values that cannot be true.</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">summarize</span> hhsize head_age food7
+<span class="tk-kw">capture</span> <span class="tk-kw">noisily</span> <span class="tk-kw">assert</span> <span class="tk-kw">inrange</span>(head_age, 15, 100)
+<span class="tk-kw">list</span> hhid head_age <span class="tk-kw">if</span> !<span class="tk-kw">inrange</span>(head_age, 15, 100)
+<span class="tk-kw">replace</span> head_age = . <span class="tk-kw">if</span> head_age == 999
+<span class="tk-kw">summarize</span> food7, detail
+<span class="tk-kw">list</span> hhid hhsize food7 <span class="tk-kw">if</span> food7 &gt; 20000 &amp; !<span class="tk-kw">missing</span>(food7)
+<span class="tk-kw">generate</span> <span class="tk-kw">double</span> food7_raw = food7
+<span class="tk-kw">replace</span> food7 = . <span class="tk-kw">if</span> food7 &gt; 20000 &amp; !<span class="tk-kw">missing</span>(food7)
+<span class="tk-kw">label</span> variable food7_raw <span class="tk-str">"Q8 as entered, before cleaning"</span></code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. summarize hhsize head_age food7
+
+    Variable |        Obs        Mean    Std. Dev.       Min        Max
+-------------+---------------------------------------------------------
+      hhsize |         30    5.166667    1.876963          2          8
+    head_age |         30        75.2    174.8474         25        999
+       food7 |         29    14299.31     58801.5       1550     320000
+
+. capture noisily assert inrange(head_age, 15, 100)
+1 contradiction in 30 observations
+assertion is false
+
+. list hhid head_age if !inrange(head_age, 15, 100)
+
+     +-----------------+
+     | hhid   head_age |
+     |-----------------|
+ 21. |  121        999 |
+     +-----------------+
+
+. replace head_age = . if head_age == 999
+(1 real change made, 1 to missing)
+
+. summarize food7, detail
+
+             Q8 Food spending, last 7 days (Tk)
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%         1550           1550
+ 5%         1610           1610
+10%         2010           2010       Obs                  29
+25%         2820           2300       Sum of Wgt.          29
+
+50%         3440                      Mean           14299.31
+                        Largest       Std. Dev.       58801.5
+75%         4160           4660
+90%         4670           4670       Variance       3.46e+09
+95%         4920           4920       Skewness       5.100588
+99%       320000         320000       Kurtosis       27.02306
+
+. list hhid hhsize food7 if food7 &gt; 20000 &amp; !missing(food7)
+
+     +------------------------+
+     | hhid   hhsize    food7 |
+     |------------------------|
+ 25. |  125        5   320000 |
+     +------------------------+
+
+. generate double food7_raw = food7
+(1 missing value generated)
+
+. replace food7 = . if food7 &gt; 20000 &amp; !missing(food7)
+(1 real change made, 1 to missing)</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>summarize</code></strong><code> hhsize head_age food7</code></td>
+<td style="text-align: left;">The quickest check of all: look at the minimum and maximum. Household size runs from 2 to 8: fine. But the oldest head is <strong>999</strong> years old, and one household spent <strong>Tk 320,000</strong> on food in a week.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>capture</code></strong><code> </code><strong><code>noisily</code></strong><code> </code><strong><code>assert</code></strong><code> </code><strong><code>inrange</code></strong><code>(head_age, 15, 100)</code></td>
+<td style="text-align: left;">States the rule “every head is between 15 and 100” and checks it. It fails: <code>1 contradiction in 30 observations</code>. (<code>capture noisily</code> lets the do-file carry on after the failure so we can look. Without it, the do-file would stop here, which in a real cleaning file is exactly what you want.)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>replace</code></strong><code> head_age = . </code><strong><code>if</code></strong><code> head_age == 999</code></td>
+<td style="text-align: left;">An age of 999 is impossible; it is a typing error or a “not known” code. We cannot guess the real age, so we make it missing.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>summarize</code></strong><code> food7, detail</code></td>
+<td style="text-align: left;">The detailed view shows the problem clearly: the 95th percentile is 4,920, and then the largest value jumps to 320,000.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>list</code></strong><code> … </code><strong><code>if</code></strong><code> food7 &gt; 20000</code></td>
+<td style="text-align: left;">Household 125: five people, Tk 320,000 of food in a week. That is more than 60 times the usual amount. It is almost certainly Tk 3,200 with two zeros too many.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>generate</code></strong><code> double food7_raw = food7</code></td>
+<td style="text-align: left;"><strong>Keep the original.</strong> Before changing a value, save a copy, so that anyone can see what was entered and what you did.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>replace</strong> food7 = . <strong>if</strong> food7 &gt; 20000 &amp; !<strong>missing</strong>(food7)</td>
+<td style="text-align: left;">We set the value to missing rather than to our guess of 3,200. A guess would be a number we made up; missing is honest.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p><strong>An outlier is not automatically an error.</strong> A huge value can be true: a household that held a wedding feast that week really did spend a lot on food. Before you change a value, ask whether it is <strong>possible</strong>, and look at the rest of the row. Then write down what you did and why, keep the original, and report how many values you changed.</p>
+</div></div>
+<h2 data-number="15.9" id="build-the-variables-you-will-analyse-and-save"><span class="header-section-number">15.9</span> Build the variables you will analyse, and save</h2>
+<p>Now the raw answers can be turned into measures: average monthly earnings, monthly food spending, and earnings per person.</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">egen</span> <span class="tk-kw">double</span> earn_month = <span class="tk-kw">rowmean</span>(earn_m1 earn_m2 earn_m3)
+<span class="tk-kw">generate</span> <span class="tk-kw">double</span> food_month = food7 / 7 * 30
+<span class="tk-kw">generate</span> <span class="tk-kw">double</span> earn_pc    = earn_month / hhsize
+<span class="tk-kw">label</span> variable earn_month <span class="tk-str">"Average monthly earnings, last 3 months (Tk)"</span>
+<span class="tk-kw">label</span> variable food_month <span class="tk-str">"Food spending per month (Tk, from 7 days)"</span>
+<span class="tk-kw">label</span> variable earn_pc    <span class="tk-str">"Monthly earnings per household member (Tk)"</span>
+<span class="tk-kw">summarize</span> earn_month food_month earn_pc
+<span class="tk-kw">tabstat</span> earn_month food_month, <span class="tk-kw">by</span>(area) statistics(n <span class="tk-kw">mean</span> p50)
+<span class="tk-kw">compress</span>
+<span class="tk-kw">label</span> data <span class="tk-str">"Mini Household Survey, cleaned"</span>
+<span class="tk-kw">save</span> <span class="tk-str">"Practice/minisurvey_clean.dta"</span>, <span class="tk-kw">replace</span></code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. egen double earn_month = rowmean(earn_m1 earn_m2 earn_m3)
+
+. generate double food_month = food7 / 7 * 30
+(2 missing values generated)
+
+. generate double earn_pc    = earn_month / hhsize
+
+. label variable earn_month "Average monthly earnings, last 3 months (Tk)"
+
+. label variable food_month "Food spending per month (Tk, from 7 days)"
+
+. label variable earn_pc    "Monthly earnings per household member (Tk)"
+
+. summarize earn_month food_month earn_pc
+
+    Variable |        Obs        Mean    Std. Dev.       Min        Max
+-------------+---------------------------------------------------------
+  earn_month |         30    16844.44    12287.27          0      41000
+  food_month |         28    14491.84    3933.939   6642.857   21085.71
+     earn_pc |         30    3905.093    3922.234          0      20250
+
+. tabstat earn_month food_month, by(area) statistics(n mean p50)
+
+Summary statistics: N, mean, p50
+  by categories of: area (Q2 Area)
+
+  area |  earn_m~h  food_m~h
+-------+--------------------
+ Rural |        17        16
+       |  20205.88  14531.25
+       |  15666.67     14700
+-------+--------------------
+ Urban |        13        12
+       |  12448.72  14439.29
+       |     13000  15107.14
+-------+--------------------
+ Total |        30        28
+       |  16844.44  14491.84
+       |  13916.67     14700
+----------------------------
+
+. compress
+  variable head_age was int now byte
+  variable food7 was long now int
+  variable food7_raw was double now long
+  (210 bytes saved)
+
+. label data "Mini Household Survey, cleaned"
+
+. save "Practice/minisurvey_clean.dta", replace
+(note: file Practice/minisurvey_clean.dta not found)
+file Practice/minisurvey_clean.dta saved</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>egen</code></strong><code> double earn_month = </code><strong><code>rowmean</code></strong><code>(earn_m1 earn_m2 earn_m3)</code></td>
+<td style="text-align: left;">The average of the three months, using whichever months are not missing. For household 106 it is the one month it reported (Tk 40,500). Is that acceptable? It assumes the refused months were like the reported one. Write that assumption down.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>generate</code></strong><code> double food_month = food7 / 7 * 30</code></td>
+<td style="text-align: left;">Q8 covered 7 days. Divide by 7 for a day, multiply by 30 for a month. The two households with missing <code>food7</code> (the don’t-know and the outlier) get a missing <code>food_month</code>: Stata says <code>2 missing values generated</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>generate</code></strong><code> double earn_pc = earn_month / hhsize</code></td>
+<td style="text-align: left;">Earnings per person, because a household of eight lives on its money very differently from a household of two.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>compress</code></strong></td>
+<td style="text-align: left;">Stores each variable in the smallest type that holds it exactly. It never changes a value; it just saves space.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>label</code></strong><code> </code><strong><code>data</code></strong><code> "…"</code><strong><code>save</code></strong><code> …</code></td>
+<td style="text-align: left;">A label for the whole dataset, and the clean file. The two raw CSV files are never changed.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-summary"><div class="box-title">How to read this result</div><div class="box-body">
+<p>Read the last table carefully, because a small survey can mislead. In these 30 households, rural households earned <strong>more</strong> on average (Tk 20,206 a month) than urban ones (Tk 12,449). The medians are much closer (Tk 15,667 against Tk 13,000): a few rural households with high earnings pull the rural mean up. With only 17 rural and 13 urban households, one or two households can move an average a long way. Before saying “rural households earn more”, you would want a much larger sample, and a measure of how sure you can be. <a href="ch-18.html">Chapter 18</a> shows how to judge that.</p>
+</div></div>
+<h2 data-number="15.10" id="the-cleaning-checklist"><span class="header-section-number">15.10</span> The cleaning checklist</h2>
+<p>Every cleaning job, small or large, runs through the same list. The HIES projects follow it too.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Step</strong></th>
+<th style="text-align: left;"><strong>Ask</strong></th>
+<th style="text-align: left;"><strong>Tools</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Read the questionnaire</td>
+<td style="text-align: left;">Codes, units, periods, skips, special codes</td>
+<td style="text-align: left;">the paper, not Stata</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Import and look</td>
+<td style="text-align: left;">Right number of rows? Numbers stored as numbers?</td>
+<td style="text-align: left;"><code>import delimited</code>, <code>describe</code>, <code>list</code>, <code>codebook</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3. Fix types and text</td>
+<td style="text-align: left;">Text that should be numbers; inconsistent spellings</td>
+<td style="text-align: left;"><code>destring</code>, <code>lower()</code>, <code>strtrim()</code>, <code>encode</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4. Combine</td>
+<td style="text-align: left;">Pieces stacked or joined correctly?</td>
+<td style="text-align: left;"><code>append</code>, <code>merge</code>, <code>count</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5. Duplicates and IDs</td>
+<td style="text-align: left;">Does the ID identify each unit?</td>
+<td style="text-align: left;"><code>duplicates</code>, <code>isid</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6. Labels</td>
+<td style="text-align: left;">Does every variable say what question it came from?</td>
+<td style="text-align: left;"><code>label variable</code>, <code>label define</code>, <code>label values</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7. Special codes</td>
+<td style="text-align: left;">Don’t know, refused, not applicable</td>
+<td style="text-align: left;"><code>mvdecode</code>, extended missing values</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">8. Skip patterns</td>
+<td style="text-align: left;">Which empty cells mean zero?</td>
+<td style="text-align: left;"><code>replace … if</code>, <code>mvencode</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">9. Possible values</td>
+<td style="text-align: left;">Impossible values; outliers</td>
+<td style="text-align: left;"><code>summarize</code>, <code>assert</code>, <code>list</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10. Keep a record</td>
+<td style="text-align: left;">What changed, and why?</td>
+<td style="text-align: left;">comments, <code>_raw</code> copies, a log file</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p><strong>Never change the raw files.</strong> Clean in a do-file that reads the raw data and saves a <strong>new</strong> clean file. If you find a mistake next month, you fix one line of the do-file and run it again. Anyone can rerun your cleaning, check it, or undo a step they disagree with.</p>
+</div></div>
+<h2 data-number="15.11" id="the-whole-cleaning-do-file"><span class="header-section-number">15.11</span> The whole cleaning do-file</h2>
+<p>Here are all the steps of this chapter in one do-file. It is in the book’s files as <code>clean_minisurvey.do</code>; save it in your <code>Practice</code> folder. Its shape is the shape of every cleaning file you will ever write: setup, import, fix, combine, label, codes, skips, checks, build, save. Notice two small changes from the step-by-step version: the checks that printed a lot are kept (they are the record of what the data looked like), and the age rule is checked with a plain <code>assert</code> <strong>after</strong> the fix, so that the do-file stops if a new impossible age ever appears.</p>
+<p><strong>CLEAN_MINISURVEY.DO, LINES 1–112</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*------------------------------------------------------------------</span>
+<span class="tk-com">*  clean_minisurvey.do  --  clean the Mini Household Survey</span>
+<span class="tk-com">*  reads the two raw CSV files from the two data-entry teams and</span>
+<span class="tk-com">*  saves one clean file: Practice/minisurvey_clean.dta</span>
+<span class="tk-com">*  (the raw files are only read, never changed)</span>
+<span class="tk-com">*------------------------------------------------------------------</span>
+
+<span class="tk-kw">clear</span> all
+<span class="tk-kw">set</span> more off
+<span class="tk-kw">set</span> varabbrev off
+
+<span class="tk-kw">cd</span> <span class="tk-str">"C:/MyResearch"</span>          <span class="tk-com">// your main folder: the only line to change</span>
+
+<span class="tk-kw">capture</span> <span class="tk-kw">log</span> close _all
+<span class="tk-kw">log</span> <span class="tk-kw">using</span> <span class="tk-str">"Practice/clean_minisurvey.log"</span>, <span class="tk-kw">replace</span> text
+
+<span class="tk-com">*--- 1. import the first file (team 1) ------------------------------</span>
+<span class="tk-kw">import</span> <span class="tk-kw">delimited</span> <span class="tk-kw">using</span> <span class="tk-str">"Practice/minisurvey_team1.csv"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">describe</span>
+<span class="tk-kw">list</span> hhid area hhsize paid_work earn_m1 earn_m2 food7 <span class="tk-kw">in</span> 1/8
+<span class="tk-kw">save</span> <span class="tk-str">"Practice/team1.dta"</span>, <span class="tk-kw">replace</span>
+
+<span class="tk-com">*--- 2. import the second file (team 2) and fix its text ------------</span>
+<span class="tk-kw">import</span> <span class="tk-kw">delimited</span> <span class="tk-kw">using</span> <span class="tk-str">"Practice/minisurvey_team2.csv"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">describe</span> area earn_m1 earn_m2 earn_m3
+<span class="tk-kw">tabulate</span> area
+<span class="tk-kw">replace</span> area = lower(strtrim(area))
+<span class="tk-kw">tabulate</span> area
+<span class="tk-kw">generate</span> <span class="tk-kw">byte</span> area_code = 1 <span class="tk-kw">if</span> area == <span class="tk-str">"rural"</span>
+<span class="tk-kw">replace</span> area_code = 2 <span class="tk-kw">if</span> area == <span class="tk-str">"urban"</span>
+<span class="tk-kw">assert</span> !<span class="tk-kw">missing</span>(area_code)
+<span class="tk-kw">drop</span> area
+<span class="tk-kw">rename</span> area_code area
+<span class="tk-kw">destring</span> earn_m1 earn_m2 earn_m3, <span class="tk-kw">replace</span> ignore(<span class="tk-str">","</span>)
+<span class="tk-kw">describe</span> area earn_m1 earn_m2 earn_m3
+<span class="tk-kw">save</span> <span class="tk-str">"Practice/team2.dta"</span>, <span class="tk-kw">replace</span>
+
+<span class="tk-com">*--- 3. stack the two files and remove the duplicate ----------------</span>
+<span class="tk-kw">use</span> <span class="tk-str">"Practice/team1.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">append</span> <span class="tk-kw">using</span> <span class="tk-str">"Practice/team2.dta"</span>
+<span class="tk-kw">count</span>
+<span class="tk-kw">duplicates</span> report hhid
+<span class="tk-kw">duplicates</span> <span class="tk-kw">list</span> hhid
+<span class="tk-kw">duplicates</span> report
+<span class="tk-kw">duplicates</span> <span class="tk-kw">drop</span>
+<span class="tk-kw">isid</span> hhid
+<span class="tk-kw">count</span>
+
+<span class="tk-com">*--- 4. labels, copied from the questionnaire -----------------------</span>
+<span class="tk-kw">label</span> variable hhid      <span class="tk-str">"Q1 Household ID"</span>
+<span class="tk-kw">label</span> variable area      <span class="tk-str">"Q2 Area"</span>
+<span class="tk-kw">label</span> variable hhsize    <span class="tk-str">"Q3 Number of household members"</span>
+<span class="tk-kw">label</span> variable head_sex  <span class="tk-str">"Q4 Sex of household head"</span>
+<span class="tk-kw">label</span> variable head_age  <span class="tk-str">"Q5 Age of household head (years)"</span>
+<span class="tk-kw">label</span> variable paid_work <span class="tk-str">"Q6 Any member worked for pay, last 3 months"</span>
+<span class="tk-kw">label</span> variable earn_m1   <span class="tk-str">"Q7a Earnings, month 1 (Tk)"</span>
+<span class="tk-kw">label</span> variable earn_m2   <span class="tk-str">"Q7b Earnings, month 2 (Tk)"</span>
+<span class="tk-kw">label</span> variable earn_m3   <span class="tk-str">"Q7c Earnings, month 3 (Tk)"</span>
+<span class="tk-kw">label</span> variable food7     <span class="tk-str">"Q8 Food spending, last 7 days (Tk)"</span>
+<span class="tk-kw">label</span> variable phone     <span class="tk-str">"Q9 Household owns a mobile phone"</span>
+<span class="tk-kw">label</span> define area_lbl  1 <span class="tk-str">"Rural"</span> 2 <span class="tk-str">"Urban"</span>
+<span class="tk-kw">label</span> define sex_lbl   1 <span class="tk-str">"Male"</span>  2 <span class="tk-str">"Female"</span>
+<span class="tk-kw">label</span> define yesno_lbl 1 <span class="tk-str">"Yes"</span>   2 <span class="tk-str">"No"</span>
+<span class="tk-kw">label</span> values area      area_lbl
+<span class="tk-kw">label</span> values head_sex  sex_lbl
+<span class="tk-kw">label</span> values paid_work yesno_lbl
+<span class="tk-kw">label</span> values phone     yesno_lbl
+<span class="tk-kw">describe</span>
+<span class="tk-kw">tabulate</span> area paid_work
+
+<span class="tk-com">*--- 5. special codes: -99 refused, -98 don't know ------------------</span>
+<span class="tk-kw">count</span> <span class="tk-kw">if</span> earn_m1 == -99 | earn_m2 == -99 | earn_m3 == -99
+<span class="tk-kw">count</span> <span class="tk-kw">if</span> food7 == -98
+<span class="tk-kw">mvdecode</span> earn_m1 earn_m2 earn_m3, mv(-99 = .r)
+<span class="tk-kw">mvdecode</span> food7, mv(-98 = .d)
+<span class="tk-kw">list</span> hhid paid_work earn_m1 earn_m2 earn_m3 <span class="tk-kw">if</span> hhid == 106
+<span class="tk-kw">tabulate</span> earn_m2 <span class="tk-kw">if</span> <span class="tk-kw">missing</span>(earn_m2), <span class="tk-kw">missing</span>
+
+<span class="tk-com">*--- 6. skip pattern: Q6 = No means Q7 was not asked, so earnings are zero ---</span>
+<span class="tk-kw">count</span> <span class="tk-kw">if</span> paid_work == 2
+<span class="tk-kw">count</span> <span class="tk-kw">if</span> paid_work == 2 &amp; <span class="tk-kw">missing</span>(earn_m1)
+<span class="tk-kw">foreach</span> m <span class="tk-kw">in</span> 1 2 3 {
+    <span class="tk-kw">replace</span> earn_m<span class="tk-str">`m'</span> = 0 <span class="tk-kw">if</span> paid_work == 2
+}
+<span class="tk-kw">count</span> <span class="tk-kw">if</span> paid_work == 1 &amp; <span class="tk-kw">missing</span>(earn_m2)
+<span class="tk-kw">list</span> hhid paid_work earn_m1 earn_m2 earn_m3 <span class="tk-kw">if</span> <span class="tk-kw">inlist</span>(hhid, 102, 106)
+
+<span class="tk-com">*--- 7. possible values: ages and outliers --------------------------</span>
+<span class="tk-kw">summarize</span> hhsize head_age food7
+<span class="tk-kw">list</span> hhid head_age <span class="tk-kw">if</span> !<span class="tk-kw">inrange</span>(head_age, 15, 100)
+<span class="tk-kw">replace</span> head_age = . <span class="tk-kw">if</span> head_age == 999      <span class="tk-com">// 999 is impossible: a typing error</span>
+<span class="tk-kw">assert</span> <span class="tk-kw">inrange</span>(head_age, 15, 100) | <span class="tk-kw">missing</span>(head_age)
+<span class="tk-kw">summarize</span> food7, detail
+<span class="tk-kw">list</span> hhid hhsize food7 <span class="tk-kw">if</span> food7 &gt; 20000 &amp; !<span class="tk-kw">missing</span>(food7)
+<span class="tk-kw">generate</span> <span class="tk-kw">double</span> food7_raw = food7
+<span class="tk-kw">replace</span> food7 = . <span class="tk-kw">if</span> food7 &gt; 20000 &amp; !<span class="tk-kw">missing</span>(food7)   <span class="tk-com">// hh 125: 320,000 in a week</span>
+<span class="tk-kw">label</span> variable food7_raw <span class="tk-str">"Q8 as entered, before cleaning"</span>
+
+<span class="tk-com">*--- 8. build the analysis variables and save -----------------------</span>
+<span class="tk-kw">egen</span> <span class="tk-kw">double</span> earn_month = <span class="tk-kw">rowmean</span>(earn_m1 earn_m2 earn_m3)
+<span class="tk-kw">generate</span> <span class="tk-kw">double</span> food_month = food7 / 7 * 30
+<span class="tk-kw">generate</span> <span class="tk-kw">double</span> earn_pc    = earn_month / hhsize
+<span class="tk-kw">label</span> variable earn_month <span class="tk-str">"Average monthly earnings, last 3 months (Tk)"</span>
+<span class="tk-kw">label</span> variable food_month <span class="tk-str">"Food spending per month (Tk, from 7 days)"</span>
+<span class="tk-kw">label</span> variable earn_pc    <span class="tk-str">"Monthly earnings per household member (Tk)"</span>
+<span class="tk-kw">summarize</span> earn_month food_month earn_pc
+<span class="tk-kw">tabstat</span> earn_month food_month, <span class="tk-kw">by</span>(area) statistics(n <span class="tk-kw">mean</span> p50)
+<span class="tk-kw">compress</span>
+<span class="tk-kw">label</span> data <span class="tk-str">"Mini Household Survey, cleaned"</span>
+<span class="tk-kw">save</span> <span class="tk-str">"Practice/minisurvey_clean.dta"</span>, <span class="tk-kw">replace</span>
+
+<span class="tk-kw">log</span> close</code></pre></div>
+<div class="box box-exercises"><div class="box-title">Your turn</div><div class="box-body">
+<ol>
+<li><p>Open <code>Practice/minisurvey_clean.dta</code> and use <code>codebook earn_m2</code>. How many missing values does it report, and of which kinds?</p></li>
+<li><p>How many households own a mobile phone? What share is that?</p></li>
+<li><p>Household 121’s head age is now missing. Would it have been better to replace it with the average age? Give one reason for and one against.</p></li>
+<li><p>Suppose you had filled the refused months of household 106 with zero instead of <code>.r</code>. What would happen to its <code>earn_month</code>, and to the average earnings of all 30 households? (You can check: the average with the refusal treated as zero is lower. By how much?)</p></li>
+</ol>
+</div></div>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p>You can import a CSV file and check that the number of rows and the variable types are what you expect.</p></li>
+<li><p>You can turn messy text into clean codes, and text numbers into real numbers.</p></li>
+<li><p>You can find and remove exact duplicates, and prove the ID is unique with <code>isid</code>.</p></li>
+<li><p>You can turn special codes into extended missing values, and know why <code>.r</code> and <code>.</code> are different.</p></li>
+<li><p>You can apply a skip pattern: zero for “not asked”, missing for “not known”.</p></li>
+<li><p>You check values with <code>summarize</code> and <code>assert</code>, and you keep the original of anything you change.</p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-14.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a><a class="pn next" href="ch-16.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Graphs: Seeing Your Data</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

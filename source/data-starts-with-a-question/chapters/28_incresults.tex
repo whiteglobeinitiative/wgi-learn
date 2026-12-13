@@ -1,0 +1,463 @@
+\chapter{Income: the Total, the Checks and the Results}\label{ch:incresults}
+
+\begin{goalbox}
+This is where the four blocks are joined onto the roster and added into one total. Then come the checks that every final dataset must pass, and the results: the national average, rural and urban, the median, where the income comes from, a comparison with the official figures, and what the judgement calls were worth. About 90 minutes. At the end, Project 1 is finished.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{aggregate} — the total built from all the pieces.
+\item \textbf{per capita} — per person: household amount divided by household size.
+\item \textbf{quintile} — one fifth of the population, after sorting by some measure. The first quintile is the poorest 20\%.
+\item \textbf{confidence interval} — the range in which the true value most probably lies, given that we only have a sample.
+\item \textbf{sensitivity} — how much a result changes when a choice is made differently.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{Part E: the roster, the weights and the four blocks}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 366--385}
+\begin{lstlisting}[style=stataN, firstnumber=366]
+di as text _n "--- E. total ---"
+
+use "$raw/HH_SEC_1A.dta", clear
+drop if missing(PSU) | missing(HHID)
+keep PSU HHID MEMBER urbrural domain16 ID_01_CODE ID_01_NAME
+rename ID_01_CODE division_code
+rename ID_01_NAME division_name
+di as text "   roster households           : " _N "   (expect 14,395)"
+
+merge 1:1 PSU HHID using "$raw/weight_final_2022.dta", ///
+      keepusing(hh_wgt pop_wgt stratum16) nogen
+
+merge 1:1 PSU HHID using "$work/A_wage.dta",         nogen
+merge 1:1 PSU HHID using "$work/B_agriculture.dta",  nogen
+merge 1:1 PSU HHID using "$work/C_enterprise.dta",   nogen
+merge 1:1 PSU HHID using "$work/D_transfers.dta",    nogen
+
+* households with no wage job / no enterprise come out blank -> zero
+ds, has(type numeric)
+mvencode `r(varlist)', mv(0) override
+\end{lstlisting}
+
+\shot{i07a_total}{99.2mm}{The roster, and the merge with the weights file: all 14,395 households match.}{STATA ANSWERS}
+
+\shot{i07b_total}{84.0mm}{The four blocks. Blocks B and D match all 14,395 households. Block A matches 9,130 and Block C 3,785; the rest are “master only”: households with no wage job or no business.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{use}\ \st{\textquotedbl{}\$raw/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}1A.dta\textquotedbl{}},\allowbreak{}\ \kw{clear} & \leavevmode The roster again: one row for each of the 14,395 households.\\[2pt]
+\leavevmode \kw{keep}\ PSU\ HHID\ MEMBER\ urbrural\ domain16\ ID\_\allowbreak{}01\_\allowbreak{}CODE\ ID\_\allowbreak{}01\_\allowbreak{}NAME & \leavevmode This time we keep some roster variables: \code{MEMBER} (household size) for per-person figures, and the area variables for the tables.\\[2pt]
+\leavevmode \kw{rename}\ ID\_\allowbreak{}01\_\allowbreak{}CODE\ division\_\allowbreak{}code\newline \kw{rename}\ ID\_\allowbreak{}01\_\allowbreak{}NAME\ division\_\allowbreak{}name & \leavevmode The raw names mean nothing. Renaming them once, here, makes the rest of the program readable.\\[2pt]
+\leavevmode \kw{merge}\ 1:1\ PSU\ HHID\ \kw{using}\ \st{\textquotedbl{}\$raw/\allowbreak{}weight\_\allowbreak{}final\_\allowbreak{}2022.dta\textquotedbl{}},\allowbreak{}\ keepusing(hh\_\allowbreak{}wgt\ pop\_\allowbreak{}wgt\ stratum16)\ nogen & \leavevmode Attaches the weights and strata (Chapter \ref{ch:weights}). \code{keepusing()} brings in only these three variables, not everything in the weights file.\\[2pt]
+\leavevmode \kw{merge}\ 1:1\ …\ A\_\allowbreak{}wage\ /\allowbreak{}\ B\_\allowbreak{}agriculture\ /\allowbreak{}\ C\_\allowbreak{}enterprise\ /\allowbreak{}\ D\_\allowbreak{}transfers & \leavevmode The four blocks. Before running this you should already know what to expect: A matches 9,130, C matches 3,785, and B and D match everyone, because they were built on the roster. The tables in Figures \ref{fig:i07a_total} and \ref{fig:i07b_total} confirm it.\\[2pt]
+\leavevmode \kw{ds},\allowbreak{}\ has(type\ numeric) & \leavevmode \code{ds} lists variables; \code{has(type\ numeric)} limits it to number variables. The list is saved in \code{r(varlist)}.\\[2pt]
+\leavevmode \kw{mvencode}\ \textasciigrave{}r(\kw{varlist})\textquotesingle{},\allowbreak{}\ mv(0)\ override & \leavevmode Fills every empty number with zero: no wage job means zero wage income. Giving \code{mvencode} the list from \code{ds} makes it clear that only number variables are meant.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{Check the rural and urban coding}
+
+\needspace{8\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 387--393}
+\begin{lstlisting}[style=stataN, firstnumber=387]
+* 1 = rural, 2 = urban. checked against domain16 parity below.
+label define urbrural_lbl 1 "Rural" 2 "Urban", replace
+label values urbrural urbrural_lbl
+gen byte domodd = mod(domain16, 2)
+di as text "   urbrural vs domain16 parity (rural should be odd):"
+tab urbrural domodd
+drop domodd
+\end{lstlisting}
+
+\shot{i08_parity}{94.1mm}{Every odd-numbered domain is rural and every even-numbered domain is urban. No household is in the wrong cell.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{label}\ \kw{define}\ urbrural\_\allowbreak{}lbl\ 1\ \st{\textquotedbl{}Rural\textquotedbl{}}\ 2\ \st{\textquotedbl{}Urban\textquotedbl{}},\allowbreak{}\ \kw{replace}\newline \kw{label}\ \kw{values}\ … & \leavevmode Words for the codes.\\[2pt]
+\leavevmode \kw{gen}\ byte\ domodd\ =\ \kw{mod}(domain16,\allowbreak{}\ 2) & \leavevmode \code{mod(x,\allowbreak{}2)} is the remainder after dividing by 2: 1 for odd domains, 0 for even ones.\\[2pt]
+\leavevmode \kw{tab}\ urbrural\ domodd & \leavevmode If the coding is right, all rural households are odd (1) and all urban ones even (0). The table shows 7,199 rural and 7,196 urban households, and zeros in the other two cells. Had the coding been the other way round, every rural–urban number in the report would have been swapped, and nothing would have warned us.\\[2pt]
+\leavevmode \kw{drop}\ domodd & \leavevmode The helper variable has done its job.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{The total, and the numbers made from it}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 395--418}
+\begin{lstlisting}[style=stataN, firstnumber=395]
+egen double hh_income_annual = rowtotal(wage_salary_income_annual ///
+     agri_income_annual enterprise_income_annual property_transfer_income_annual)
+
+* same total but with the meat de-duplication, for the sensitivity table
+egen double hh_income_annual_altD3 = rowtotal(wage_salary_income_annual ///
+     agri_income_alt enterprise_income_annual property_transfer_income_annual)
+
+* dividing by 12 is only for presentation. the measure is the 12-month total.
+gen double hh_income_monthly    = hh_income_annual / 12
+gen double hh_income_pc_annual  = hh_income_annual / MEMBER
+gen double hh_income_pc_monthly = hh_income_annual / (12 * MEMBER)
+
+gen byte flag_zero_income     = hh_income_annual == 0
+gen byte flag_negative_income = hh_income_annual <  0
+
+label var hh_income_annual     "Household total income, last 12 months (Tk)"
+label var hh_income_monthly    "Household total income per month (Tk)"
+label var hh_income_pc_annual  "Per capita income, last 12 months (Tk)"
+label var hh_income_pc_monthly "Per capita income per month (Tk)"
+
+xtile income_quintile = hh_income_pc_annual [pw=pop_wgt], nq(5)
+xtile income_decile   = hh_income_pc_annual [pw=pop_wgt], nq(10)
+
+svyset PSU [pweight=hh_wgt], strata(stratum16) singleunit(centered)
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{egen}\ double\ hh\_\allowbreak{}income\_\allowbreak{}annual\ =\ \kw{rowtotal}(wage\_\allowbreak{}…\ agri\_\allowbreak{}…\ enterprise\_\allowbreak{}…\ property\_\allowbreak{}transfer\_\allowbreak{}…) & \leavevmode \textbf{Income = A + B + C + D.} After 400 lines of preparation, the total takes one line. Real data work is often like this: almost all of the effort goes into the preparation.\\[2pt]
+\leavevmode \kw{egen}\ double\ hh\_\allowbreak{}income\_\allowbreak{}annual\_\allowbreak{}altD3\ =\ … & \leavevmode The same total with the D3 alternative, for the sensitivity table.\\[2pt]
+\leavevmode \kw{gen}\ double\ hh\_\allowbreak{}income\_\allowbreak{}monthly\ =\ hh\_\allowbreak{}income\_\allowbreak{}annual\ /\allowbreak{}\ 12 & \leavevmode Monthly income, for presentation. The thing measured is the 12-month total; the comment above the line says so.\\[2pt]
+\leavevmode \kw{gen}\ double\ hh\_\allowbreak{}income\_\allowbreak{}pc\_\allowbreak{}annual\ =\ hh\_\allowbreak{}income\_\allowbreak{}annual\ /\allowbreak{}\ MEMBER & \leavevmode Income per person: divide by household size.\\[2pt]
+\leavevmode \kw{gen}\ byte\ flag\_\allowbreak{}zero\_\allowbreak{}income\ =\ hh\_\allowbreak{}income\_\allowbreak{}annual\ ==\ 0 & \leavevmode 117 households report no income at all. Possible (for example, living on savings) but worth knowing.\\[2pt]
+\leavevmode \kw{gen}\ byte\ flag\_\allowbreak{}negative\_\allowbreak{}income\ =\ hh\_\allowbreak{}income\_\allowbreak{}annual\ \textless{}\ 0 & \leavevmode 203 households have negative income: a farm or business loss larger than all their other income. Kept.\\[2pt]
+\leavevmode \kw{label}\ \kw{var}\ … & \leavevmode Clear labels for the four main results.\\[2pt]
+\leavevmode \kw{xtile}\ income\_\allowbreak{}quintile\ =\ hh\_\allowbreak{}income\_\allowbreak{}pc\_\allowbreak{}annual\ [pw=pop\_\allowbreak{}wgt],\allowbreak{}\ nq(5) & \leavevmode Divides households into five equal groups by income per person. Weighted with \code{pop\_\allowbreak{}wgt} because each fifth should hold a fifth of the \textbf{people} of Bangladesh (Chapter \ref{ch:weights}).\\[2pt]
+\leavevmode \kw{svyset}\ PSU\ [pweight=hh\_\allowbreak{}wgt],\allowbreak{}\ strata(stratum16)\ singleunit(centered) & \leavevmode Declares the survey design once, for the \code{svy:} commands in Part F.\\
+\end{xltabular}
+\endgroup
+
+The file is then put in a sensible column order (\code{order}), made smaller without losing anything (\code{compress}), and saved as \code{hies2022\_\allowbreak{}household\_\allowbreak{}income\_\allowbreak{}simple.dta} in the output folder (lines 420–428).
+
+\needspace{7\baselineskip}\section{Part F: the checks every final dataset must pass}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 439--462}
+\begin{lstlisting}[style=stataN, firstnumber=439]
+*--- F1 key and completeness --------------------------------------------------
+di as text _n "--- F1 key ---"
+di as text "   households : " _N "   (expect 14,395)"
+isid PSU HHID
+di as text "   isid PSU HHID passed"
+
+di as text _n "--- F2 nothing missing ---"
+foreach v of varlist wage_salary_income_annual agri_income_annual ///
+        enterprise_income_annual property_transfer_income_annual hh_income_annual {
+    qui count if missing(`v')
+    di as text "   missing `v' : " r(N)
+}
+
+di as text _n "--- F3 weights ---"
+qui count if missing(hh_wgt)
+di as text "   households with no hh_wgt : " r(N)
+
+di as text _n "--- F4 flags ---"
+foreach v of varlist flag_zero_income flag_negative_income flag_neg_agri ///
+        flag_agri_costs_no_output {
+    qui count if `v' == 1
+    di as text "   `v' : " r(N)
+}
+tab flag_remit_source
+\end{lstlisting}
+
+\shot{i09_checks}{115.8mm}{Checks F1 to F3: 14,395 households, the key is unique, nothing is missing, every household has a weight.}{STATA ANSWERS}
+
+\shot{i09b_flags}{107.1mm}{Check F4: how many households each flag marks, and which remittance rule each household used.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{di}\ as\ text\ \st{\textquotedbl{}\ \allowbreak{}\ \ households\ :\ \textquotedbl{}}\ \_\allowbreak{}N\ \st{\textquotedbl{}\ \allowbreak{}\ \ (expect\ 14,\allowbreak{}395)\textquotedbl{}} & \leavevmode No household was lost or duplicated anywhere in the program.\\[2pt]
+\leavevmode \kw{isid}\ PSU\ HHID & \leavevmode The key is still unique (Chapter \ref{ch:weights}).\\[2pt]
+\leavevmode \kw{foreach}\ v\ \kw{of}\ \kw{varlist}\ …\ \{\ \kw{qui}\ \kw{count}\ \kw{if}\ \kw{missing}(\textasciigrave{}v\textquotesingle{})\ …\ \} & \leavevmode A loop (Chapter \ref{ch:macros}) that counts missing values in the four blocks and the total. All five print 0.\\[2pt]
+\leavevmode \kw{qui}\ \kw{count}\ \kw{if}\ \kw{missing}(hh\_\allowbreak{}wgt) & \leavevmode Every household has a weight.\\[2pt]
+\leavevmode \kw{foreach}\ v\ \kw{of}\ \kw{varlist}\ flag\_\allowbreak{}…\ \{\ …\ \}\newline \kw{tab}\ flag\_\allowbreak{}remit\_\allowbreak{}source & \leavevmode Prints how many households each judgement call touched: 117 zero incomes, 203 negative incomes, 1,196 farm losses, 753 farms with costs but no output.\\
+\end{xltabular}
+\endgroup
+
+These checks are the minimum. Before anyone quotes a number from a dataset, the number of rows must be right, the key must be unique, and nothing must be missing.
+
+\needspace{7\baselineskip}\section{The results}
+
+\needspace{6\baselineskip}\subsection{The national average}
+
+\needspace{4\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 468--469}
+\begin{lstlisting}[style=stataN, firstnumber=468]
+di as text _n "--- F5b weighted, with standard errors ---"
+svy: mean hh_income_annual hh_income_monthly hh_income_pc_annual hh_income_pc_monthly
+\end{lstlisting}
+
+\shot{i10_svy}{118.6mm}{The weighted national means with standard errors and 95\% confidence intervals.}{STATA ANSWERS}
+
+\begin{interpretbox}
+\textbf{“The average household in Bangladesh earned Tk 360,478 a year, or Tk 30,040 a month (95\% confidence interval: Tk 27,360 to Tk 32,720).”} Per person, that is \textbf{Tk 7,442 a month}. The interval is about ±9\% of the mean: the survey pins the national average down well, but not to the last thousand taka.
+\end{interpretbox}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{svy}: & \leavevmode Use the survey design declared by \code{svyset}: weights, PSUs and strata.\\[2pt]
+\leavevmode \kw{mean}\ hh\_\allowbreak{}income\_\allowbreak{}annual\ hh\_\allowbreak{}income\_\allowbreak{}monthly\ … & \leavevmode Weighted means of the four income measures, each with a standard error and a confidence interval. \code{Population\ size\ =\ 39,\allowbreak{}188,\allowbreak{}618} is the sum of the weights: the number of households in Bangladesh.\\
+\end{xltabular}
+\endgroup
+
+\needspace{6\baselineskip}\subsection{Rural, urban, and the median}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 471--483}
+\begin{lstlisting}[style=stataN, firstnumber=471]
+di as text _n "--- F5c by urban/rural ---"
+svy: mean hh_income_monthly, over(urbrural)
+
+di as text _n "--- F5d by division ---"
+svy: mean hh_income_monthly, over(division_code)
+di as text "   (10 Barishal, 20 Chattogram, 30 Dhaka, 40 Khulna,"
+di as text "    45 Mymensingh, 50 Rajshahi, 55 Rangpur, 60 Sylhet)"
+
+di as text _n "--- F5e weighted medians ---"
+_pctile hh_income_monthly [pw=hh_wgt], p(50)
+di as text "   median household monthly  : " %9.0f r(r1)
+_pctile hh_income_pc_monthly [pw=pop_wgt], p(50)
+di as text "   median per capita monthly : " %9.0f r(r1)
+\end{lstlisting}
+
+\shot{i11_urban}{107.1mm}{Urban households earn Tk 43,537 a month, rural households Tk 23,689. The median household earns Tk 17,546.}{STATA ANSWERS}
+
+\begin{interpretbox}
+\textbf{“Urban households earned Tk 43,537 a month on average, about 1.8 times as much as rural households (Tk 23,689).”} The two confidence intervals do not overlap, so the gap is not an accident of sampling. \textbf{“Half of all households earned less than Tk 17,546 a month”}, far below the mean of Tk 30,040. As with car prices in Chapter \ref{ch:summ}, a small number of very high incomes pull the average up. Most households earn much less than the “average household”, so report the median too.
+\end{interpretbox}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{svy}:\ \kw{mean}\ hh\_\allowbreak{}income\_\allowbreak{}monthly,\allowbreak{}\ \kw{over}(urbrural) & \leavevmode The weighted mean separately for each value of \code{urbrural}.\\[2pt]
+\leavevmode \_\allowbreak{}pctile\ hh\_\allowbreak{}income\_\allowbreak{}monthly\ [pw=hh\_\allowbreak{}wgt],\allowbreak{}\ p(50) & \leavevmode The weighted 50th percentile, the median. The answer is stored in \code{r(r1)}.\\[2pt]
+\leavevmode \_\allowbreak{}pctile\ hh\_\allowbreak{}income\_\allowbreak{}pc\_\allowbreak{}monthly\ [pw=pop\_\allowbreak{}wgt],\allowbreak{}\ p(50) & \leavevmode The median income \textbf{per person}, weighted by people: Tk 4,183 a month.\\
+\end{xltabular}
+\endgroup
+
+\needspace{6\baselineskip}\subsection{Where the income comes from}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 485--506}
+\begin{lstlisting}[style=stataN, firstnumber=485]
+*--- F6 composition. built by collapse, then read off with [1] ---------------
+di as text _n "--- F6 composition (weighted mean, Tk/year) ---"
+preserve
+    gen byte one = 1
+    collapse (mean) wage  = wage_salary_income_annual ///
+                    agri  = agri_income_annual        ///
+                    ent   = enterprise_income_annual  ///
+                    prop  = property_income           ///
+                    remit = remittance_income         ///
+                    othtr = other_transfer_income     ///
+                    ssn   = safetynet_income          ///
+                    total = hh_income_annual [pw=hh_wgt], by(one)
+    export delimited using "$out/summary_composition.csv", replace
+
+    di as text "   " %-22s "source" %14s "Tk/year" %10s "share"
+    foreach v of varlist wage ent agri remit prop othtr ssn {
+        di as text "   " %-22s "`v'" %14.0fc `v'[1] %9.1f 100*`v'[1]/total[1] "%"
+    }
+    di as text "   {hline 46}"
+    di as text "   " %-22s "TOTAL" %14.0fc total[1]
+    di as result "   mean monthly household income: " %9.0fc total[1]/12
+restore
+\end{lstlisting}
+
+\shot{i12b_comp}{117.1mm}{Average yearly income by source. Wages and salaries are the largest source, followed by household business.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{preserve}\newline \kw{gen}\ byte\ one\ =\ 1 & \leavevmode A snapshot, and a variable that is 1 for everyone, so that \code{by(one)} makes a single group.\\[2pt]
+\leavevmode \kw{collapse}\ (\kw{mean})\ wage\ =\ …\ [pw=hh\_\allowbreak{}wgt],\allowbreak{}\ \kw{by}(one) & \leavevmode Weighted means of each source, with short new names. One row remains.\\[2pt]
+\leavevmode \kw{export}\ \kw{delimited}\ \kw{using}\ \st{\textquotedbl{}\$out/\allowbreak{}summary\_\allowbreak{}composition.csv\textquotedbl{}},\allowbreak{}\ \kw{replace} & \leavevmode Saves that row as a CSV file that opens in Excel.\\[2pt]
+\leavevmode \kw{foreach}\ v\ \kw{of}\ \kw{varlist}\ wage\ ent\ agri\ remit\ prop\ othtr\ ssn\ \{\ …\ \} & \leavevmode Prints each source with its share of the total. \code{v\textquotesingle{}[1]} means “the value of this variable in row 1”; there is only one row.\\[2pt]
+\leavevmode \kw{restore} & \leavevmode Brings back all 14,395 households.\\
+\end{xltabular}
+\endgroup
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y l l@{}}
+\toprule
+\leavevmode\tablehead{Source} & \leavevmode\tablehead{Tk per year} & \leavevmode\tablehead{Share}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Source} & \leavevmode\tablehead{Tk per year} & \leavevmode\tablehead{Share}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Wages and salaries & \leavevmode 158,001 & \leavevmode 43.8\%\\
+\leavevmode Household business & \leavevmode 85,331 & \leavevmode 23.7\%\\
+\leavevmode Farming, after costs & \leavevmode 52,323 & \leavevmode 14.5\%\\
+\leavevmode Remittances & \leavevmode 36,578 & \leavevmode 10.1\%\\
+\leavevmode Rent from property & \leavevmode 15,346 & \leavevmode 4.3\%\\
+\leavevmode Other transfers & \leavevmode 8,301 & \leavevmode 2.3\%\\
+\leavevmode Safety net & \leavevmode 4,599 & \leavevmode 1.3\%\\
+\leavevmode \textbf{Total} & \leavevmode \textbf{360,478} & \leavevmode \textbf{100\%}\\
+\end{xltabular}
+\endgroup
+
+\begin{interpretbox}
+\textbf{“Wages and salaries were the largest source of household income (44\%), followed by household business (24\%) and farming (15\%). Remittances added 10\%, and the safety net about 1\%.”} Remember what a share of the \textbf{average} means: it is the share of all the income in the country, not the share in a typical household. Safety-net payments are 1.3\% of all income, but for the households that receive them they matter much more (you will calculate how much in the exercises).
+\end{interpretbox}
+
+\needspace{6\baselineskip}\subsection{Against the official figures}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 508--527}
+\begin{lstlisting}[style=stataN, firstnumber=508]
+*--- F7 against the published BBS numbers ------------------------------------
+di as text _n "--- F7 vs BBS (HIES 2022 report, key findings p.11) ---"
+sum hh_income_monthly [aw=hh_wgt], meanonly
+local nat = r(mean)
+sum hh_income_monthly [aw=hh_wgt] if urbrural == 1, meanonly
+local rur = r(mean)
+sum hh_income_monthly [aw=hh_wgt] if urbrural == 2, meanonly
+local urb = r(mean)
+sum hh_income_pc_monthly [aw=hh_wgt], meanonly
+local pc = r(mean)
+
+di as text "   " %-22s "" %12s "this run" %12s "BBS" %10s "diff %"
+di as text "   " %-22s "national monthly HH" %12.0fc `nat' %12.0fc 32422 %9.1f 100*(`nat'-32422)/32422
+di as text "   " %-22s "rural monthly HH"    %12.0fc `rur' %12.0fc 26163 %9.1f 100*(`rur'-26163)/26163
+di as text "   " %-22s "urban monthly HH"    %12.0fc `urb' %12.0fc 45757 %9.1f 100*(`urb'-45757)/45757
+di as text "   " %-22s "monthly per capita"  %12.0fc `pc'  %12.0fc  7614 %9.1f 100*(`pc'-7614)/7614
+di as text ""
+di as text "   the gap is what the questionnaire never asks about: regular"
+di as text "   pensions have no question, and section 6A never asks an owner"
+di as text "   what the house would rent for, so no imputed rent."
+\end{lstlisting}
+
+\shot{i13_bbs}{140.4mm}{This estimate against the figures published by BBS in the HIES 2022 report.}{STATA ANSWERS}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y r r r@{}}
+\toprule
+\leavevmode\tablehead{} & \leavevmode\tablehead{This estimate} & \leavevmode\tablehead{BBS} & \leavevmode\tablehead{Difference}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{} & \leavevmode\tablehead{This estimate} & \leavevmode\tablehead{BBS} & \leavevmode\tablehead{Difference}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode National, per household per month & \leavevmode 30,040 & \leavevmode 32,422 & \leavevmode −7.3\%\\
+\leavevmode Rural & \leavevmode 23,689 & \leavevmode 26,163 & \leavevmode −9.5\%\\
+\leavevmode Urban & \leavevmode 43,537 & \leavevmode 45,757 & \leavevmode −4.9\%\\
+\leavevmode Per person per month & \leavevmode 7,442 & \leavevmode 7,614 & \leavevmode −2.3\%\\
+\end{xltabular}
+\endgroup
+
+This estimate is 7.3\% below the BBS figure. That is fine, provided you can say where the gap comes from. The biggest reason is \textbf{imputed rent}. BBS counts, as income, the rent that a family living in its own house would otherwise have to pay. The income sections of the questionnaire never ask about it, so this program does not include it. (The consumption part of the questionnaire does record imputed rent, in Section 9D1, and in Chapter \ref{ch:saving} you will add it to income yourself and see the gap shrink.) Other reasons are the careful choices you have seen: valuing only part of the harvest, keeping farm losses, and leaving out asset sales.
+
+\begin{plainbox}
+You are not trying to hit the published number. You are trying to understand your own. If your figure differs from the official one and you can explain why, readers can trust it; a figure that matches by luck tells them very little.
+\end{plainbox}
+
+\needspace{6\baselineskip}\subsection{How much did the judgement calls matter?}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 529--545}
+\begin{lstlisting}[style=stataN, firstnumber=529]
+*--- F8 the four alternatives -------------------------------------------------
+di as text _n "--- F8 sensitivity (weighted mean, Tk/month) ---"
+
+* each alternative is just the headline total with one piece swapped
+gen double alt_d1 = hh_income_annual - crop_income_net + crop_income_gross
+gen double alt_d4 = hh_income_annual - salary_gross_annual + salary_net_annual
+gen double alt_d3 = hh_income_annual_altD3
+gen double alt_d2 = hh_income_annual
+replace    alt_d2 = hh_income_annual + agri_raw if flag_agri_costs_no_output == 1
+
+foreach v of varlist hh_income_annual alt_d1 alt_d2 alt_d3 alt_d4 {
+    sum `v' [aw=hh_wgt], meanonly
+    di as text "   " %-40s "`v'" %12.0fc r(mean)/12
+}
+di as text "   (headline = hh_income_annual;  d1 gross crop, d2 no floor,"
+di as text "    d3 meat de-duplicated, d4 net salary)"
+drop alt_d1 alt_d2 alt_d3 alt_d4
+\end{lstlisting}
+
+\shot{i14_sens}{113.5mm}{The headline next to four alternatives, each with one judgement call made the other way.}{STATA ANSWERS}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y r r@{}}
+\toprule
+\leavevmode\tablehead{Version} & \leavevmode\tablehead{Tk per month} & \leavevmode\tablehead{Change}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Version} & \leavevmode\tablehead{Tk per month} & \leavevmode\tablehead{Change}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Headline & \leavevmode 30,040 & \leavevmode \\
+\leavevmode D1: whole harvest valued & \leavevmode 30,593 & \leavevmode +553\\
+\leavevmode D2: costs-but-no-output farms kept negative & \leavevmode 29,858 & \leavevmode −182\\
+\leavevmode D3: meat counted once & \leavevmode 29,517 & \leavevmode −523\\
+\leavevmode D4: net salary instead of gross & \leavevmode 29,409 & \leavevmode −631\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{gen}\ double\ alt\_\allowbreak{}d1\ =\ hh\_\allowbreak{}income\_\allowbreak{}annual\ -\allowbreak{}\ crop\_\allowbreak{}income\_\allowbreak{}net\ +\ crop\_\allowbreak{}income\_\allowbreak{}gross & \leavevmode Takes the headline, removes the crop income that was used, and puts in the other version. One line per alternative.\\[2pt]
+\leavevmode \kw{replace}\ alt\_\allowbreak{}d2\ =\ hh\_\allowbreak{}income\_\allowbreak{}annual\ +\ agri\_\allowbreak{}raw\ \kw{if}\ flag\_\allowbreak{}agri\_\allowbreak{}costs\_\allowbreak{}no\_\allowbreak{}output\ ==\ 1 & \leavevmode For the 753 farms that were set to zero, puts their negative figure back.\\[2pt]
+\leavevmode \kw{foreach}\ v\ \kw{of}\ \kw{varlist}\ hh\_\allowbreak{}income\_\allowbreak{}annual\ alt\_\allowbreak{}d1\ …\ \{\ \kw{sum}\ \textasciigrave{}v\textquotesingle{}\ [aw=hh\_\allowbreak{}wgt],\allowbreak{}\ meanonly\ …\ \} & \leavevmode The weighted mean of each version, divided by 12, printed side by side.\\[2pt]
+\leavevmode \kw{drop}\ alt\_\allowbreak{}d1\ alt\_\allowbreak{}d2\ alt\_\allowbreak{}d3\ alt\_\allowbreak{}d4 & \leavevmode The alternatives are not saved in the final file.\\
+\end{xltabular}
+\endgroup
+
+Changing any one choice moves the national average by at most about Tk 630 a month, around 2\%. Of everything the project prints, this table may do the most to earn a reader’s trust. It names each place where a sensible person could have chosen differently and shows what that choice was worth, so nobody has to take the analyst’s word for it.
+
+\begin{carefulbox}
+\textbf{Do this in your own work.} Whenever you make a choice that others might make differently, calculate the other version too, and report both. It costs one line per choice. Then, when someone says “I would have done that differently”, you can show them exactly how much it changes.
+\end{carefulbox}
+
+The rest of Part F (lines 547–596) prints the averages by quintile and decile and exports the final dataset and two more summary tables as CSV files, using commands you already know: \code{mean\ …\ ,\allowbreak{}\ over()}, \code{export\ delimited}, \code{collapse} and \code{list}.
+
+\begin{turnbox}
+\begin{enumerate}
+\item Use \code{svy:\ mean\ hh\_\allowbreak{}income\_\allowbreak{}monthly,\allowbreak{}\ over(division\_\allowbreak{}code)} to find the richest and the poorest division.
+\item The safety net is 1.3\% of average income. Calculate the average safety-net income only for households that receive something (\code{if\ safetynet\_\allowbreak{}income\ \textgreater{}\ 0}). What does the difference tell you?
+\item Write three sentences describing the income results for someone who will never see the code. Include the mean, the median and one reason why the estimate is below the BBS figure.
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item The checks show 14,395 households, a unique key and no missing values.
+\item You can state the national mean with its confidence interval, and the median.
+\item You can explain the 7.3\% gap to the BBS figure.
+\item You can explain what the sensitivity table shows.
+\item \textbf{Project 1 is finished.}
+\end{itemize}
+\end{checkbox}
+

@@ -1,0 +1,168 @@
+\chapter{Block A: Wages and Salaries}\label{ch:wages}
+
+\begin{goalbox}
+Turn 21,772 job records from Section 4 into yearly wage income for 9,130 households. Every command here is one you learned in Chapters \ref{ch:look} to \ref{ch:macros}. About one hour.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{day labourer} — paid by the day (Section 4, employment status code 1).
+\item \textbf{employee} — paid a salary by an employer (code 4).
+\item \textbf{in-kind} — payment in goods (for example rice or meals) instead of cash.
+\item \textbf{gross / net salary} — before / after deductions such as tax and provident fund.
+\end{itemize}
+\end{wordbox}
+
+\begin{formbox}[Section 4, the questions this block uses]
+\textbf{Part A:} Q2 months worked in the last 12 months · Q3 days per month on average · Q6 agriculture or non-agriculture · Q7 employment status if agriculture · Q8 employment status if non-agriculture (1 Day labour, 2 Self employed, 3 Employer, 4 Employee). \textbf{Part B:} Q9 paid on a daily basis? (1 Yes, 2 No) · Q10 daily cash wage (average) · Q11 received payment in kind? · Q13 in-kind value per day · Q15 gross monthly remuneration · Q16 net take-home monthly remuneration · Q17 value of in-kind or other benefits over the past 12 months.
+\end{formbox}
+
+\needspace{7\baselineskip}\section{Open the file and keep the right jobs}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 44--57}
+\begin{lstlisting}[style=stataN, firstnumber=44]
+di as text _n "--- A. wage and salary ---"
+
+use "$raw/HH_SEC_4A.dta", clear
+drop if missing(PSU) | missing(HHID)
+
+* employment status: Q7 if agriculture, Q8 if not. same code list both columns.
+*   1 day labourer, 4 employee -> Part B wage questions, counted here
+*   2 self employed, 3 employer -> counted in section 5 or section 7 instead
+gen byte status = s4aq07
+replace  status = s4aq08 if s4aq06 == 2
+qui count
+local rows = r(N)
+keep if status == 1 | status == 4
+di as text "   activities: `rows'   kept (day labourer + employee): " _N
+\end{lstlisting}
+
+\shot{i01_partA1}{110.5mm}{What Stata prints for lines 44–57. Of 21,772 jobs, 12,674 are day-labour or employee jobs.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{di}\ as\ text\ \_\allowbreak{}n\ \st{\textquotedbl{}-\allowbreak{}-\allowbreak{}-\allowbreak{}\ A.\ wage\ and\ salary\ -\allowbreak{}-\allowbreak{}-\allowbreak{}\textquotedbl{}} & \leavevmode Prints a heading, so the log is easy to read.\\[2pt]
+\leavevmode \kw{use}\ \st{\textquotedbl{}\$raw/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}4A.dta\textquotedbl{}},\allowbreak{}\ \kw{clear} & \leavevmode Opens Section 4. One row is one job (Chapter \ref{ch:hiesfiles}).\\[2pt]
+\leavevmode \kw{drop}\ \kw{if}\ \kw{missing}(PSU)\ \textbar{}\ \kw{missing}(HHID) & \leavevmode A row without a household number cannot belong to any household, and would break the \code{1:1} merge later. Stata reports \code{(0\ observations\ deleted)}, so the file is clean, but the line stays as a safety check.\\[2pt]
+\leavevmode \kw{gen}\ byte\ status\ =\ s4aq07 & \leavevmode The form asks employment status in two columns: Q7 for farm work and Q8 for non-farm work, with the same code list. This makes one variable, starting with Q7. \code{byte} because it holds a small code.\\[2pt]
+\leavevmode \kw{replace}\ status\ =\ s4aq08\ \kw{if}\ s4aq06\ ==\ 2 & \leavevmode Where Q6 says the work was non-agricultural (code 2), take the status from Q8 instead. This is the “set a default, then replace the exceptions” pattern from Chapter \ref{ch:gen}.\\[2pt]
+\leavevmode \kw{qui}\ \kw{count}\newline \kw{local}\ rows\ =\ r(N) & \leavevmode Counts the rows quietly and saves the number, before anything is dropped, so the message below can show both numbers (Chapter \ref{ch:macros}).\\[2pt]
+\leavevmode \kw{keep}\ \kw{if}\ status\ ==\ 1\ \textbar{}\ status\ ==\ 4 & \leavevmode Keeps day labourers (1) and employees (4). Only they are paid by someone else, and only they are asked Part B. Self-employed people (2) and employers (3) earn through a business or a farm, and their income is counted in Blocks B and C. Keeping them here would count them twice.\\[2pt]
+\leavevmode \kw{di}\ as\ text\ \st{\textquotedbl{}\ \allowbreak{}\ \ activities:\ \textasciigrave{}rows\textquotesingle{}\ \allowbreak{}\ \ kept\ …:\ \textquotedbl{}}\ \_\allowbreak{}N & \leavevmode Prints the count before and after: 21,772 jobs, 12,674 kept.\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+\textbf{This one line prevents the biggest double count in the project.} A self-employed tailor’s earnings appear in Section 5 as business profit. If his Section 4 row were also counted as wages, he would get his income twice. \code{keep\ if\ status\ ==\ 1\ \textbar{}\ status\ ==\ 4} is the border between Block A and Block C, and it is drawn by the questionnaire’s own codes.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Turn each answer into taka per year}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 59--78}
+\begin{lstlisting}[style=stataN, firstnumber=59]
+* days worked over the year = days per month x months worked
+gen double dayyear = s4aq03 * s4aq02
+
+* daily-rated workers. s4bq10c is the reported average daily wage.
+gen double wage_cash_annual   = s4bq10c * dayyear if s4bq09 == 1
+gen double wage_inkind_annual = s4bq13b * dayyear if s4bq09 == 1 & s4bq11 == 1
+
+* salaried workers. x months actually worked, not x 12.
+* s4bq17 is already a 12-month total, so it is added as it is.
+gen double salary_gross_annual  = s4bq15 * s4aq02 if s4bq09 == 2
+gen double salary_net_annual    = s4bq16 * s4aq02 if s4bq09 == 2
+gen double salary_inkind_annual = s4bq17          if s4bq09 == 2
+
+mvencode wage_cash_annual wage_inkind_annual salary_gross_annual ///
+         salary_net_annual salary_inkind_annual, mv(0) override
+
+gen double salary_cash_annual = salary_gross_annual
+
+egen double wage_salary_income_annual = rowtotal(wage_cash_annual ///
+     wage_inkind_annual salary_cash_annual salary_inkind_annual)
+\end{lstlisting}
+
+\shot{i02_partA2}{109.6mm}{Lines 59–78 running. The notes after \code{mvencode} show how many empty values were filled in each variable.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{gen}\ double\ dayyear\ =\ s4aq03\ *\ s4aq02 & \leavevmode Days per month (Q3) × months worked (Q2) = days worked in the year. Calculated once, so the two daily-wage lines below always agree.\\[2pt]
+\leavevmode \kw{gen}\ double\ wage\_\allowbreak{}cash\_\allowbreak{}annual\ =\ s4bq10c\ *\ dayyear\ \kw{if}\ s4bq09\ ==\ 1 & \leavevmode For workers paid by the day (Q9 = 1): daily cash wage × days worked. Taka per day × days = taka per year. The \code{if} leaves this empty for salaried workers instead of filling it with something wrong.\\[2pt]
+\leavevmode \kw{gen}\ double\ wage\_\allowbreak{}inkind\_\allowbreak{}annual\ =\ s4bq13b\ *\ dayyear\ \kw{if}\ …\ \&\ s4bq11\ ==\ 1 & \leavevmode In-kind pay per day × days, but only where Q11 says the person was paid in kind. Without that condition we might multiply leftover numbers for people who got nothing in kind.\\[2pt]
+\leavevmode \kw{gen}\ double\ salary\_\allowbreak{}gross\_\allowbreak{}annual\ =\ s4bq15\ *\ s4aq02\ \kw{if}\ s4bq09\ ==\ 2 & \leavevmode For salaried workers (Q9 = 2): gross monthly salary × \textbf{months actually worked}, not × 12. Someone who worked seven months earned seven months’ salary. Multiplying by 12 here is an easy slip, and a common one.\\[2pt]
+\leavevmode \kw{gen}\ double\ salary\_\allowbreak{}net\_\allowbreak{}annual\ =\ s4bq16\ *\ s4aq02\ \kw{if}\ s4bq09\ ==\ 2 & \leavevmode The same with the net (take-home) salary. It is not used in the total, but it is kept so Chapter \ref{ch:incresults} can show what difference the choice makes (judgement call D4).\\[2pt]
+\leavevmode \kw{gen}\ double\ salary\_\allowbreak{}inkind\_\allowbreak{}annual\ =\ s4bq17\ \kw{if}\ s4bq09\ ==\ 2 & \leavevmode Q17 already asks for the \textbf{last 12 months}, so it is used as it is. Multiplying it would make it twelve times too big. This is why you ask about the period before you multiply (Chapter \ref{ch:bridge}).\\[2pt]
+\leavevmode \kw{mvencode}\ wage\_\allowbreak{}cash\_\allowbreak{}annual\ …\ ,\allowbreak{}\ mv(0)\ override & \leavevmode Every empty value here is structural: a day labourer has no salary because he was never asked about one. Zero is the truth (Chapter \ref{ch:missing}). Stata reports how many values it filled, for example 6,238 in \code{wage\_\allowbreak{}cash\_\allowbreak{}annual}: exactly the number of salaried jobs, which have no daily wage.\\[2pt]
+\leavevmode \kw{gen}\ double\ salary\_\allowbreak{}cash\_\allowbreak{}annual\ =\ salary\_\allowbreak{}gross\_\allowbreak{}annual & \leavevmode Judgement call D4, written as its own line so a reader can find it: \textbf{gross} salary counts as income. Tax and provident fund are things the household pays out of its income.\\[2pt]
+\leavevmode \kw{egen}\ double\ wage\_\allowbreak{}salary\_\allowbreak{}income\_\allowbreak{}annual\ =\ \kw{rowtotal}(…) & \leavevmode Adds the four kinds of pay: daily cash, daily in-kind, salary, and salary benefits. \code{rowtotal} so that nothing is lost if an empty value remains (Chapter \ref{ch:egen}).\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{Check, then one row per household}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 80--98}
+\begin{lstlisting}[style=stataN, firstnumber=80]
+* checks
+qui count if s4bq09 == 1
+di as text "   daily-rated                 : " r(N)
+qui count if s4bq09 == 1 & missing(s4bq10c)
+di as text "     s4bq10c missing           : " r(N) "   (expect 0)"
+qui count if s4bq09 == 2
+di as text "   salaried                    : " r(N)
+qui count if missing(s4bq09)
+di as text "   s4bq09 missing              : " r(N) "   (expect 0)"
+
+* activities -> persons -> households in one collapse
+collapse (sum) wage_cash_annual wage_inkind_annual salary_cash_annual    ///
+               salary_gross_annual salary_net_annual salary_inkind_annual ///
+               wage_salary_income_annual                                  ///
+         (count) n_wage_activities = status, by(PSU HHID)
+
+label var wage_salary_income_annual "COMPONENT A: wage and salary income (Tk/yr)"
+save "$work/A_wage.dta", replace
+di as text "   households with wage income : " _N
+\end{lstlisting}
+
+\shot{i03_partA3}{113.3mm}{Lines 80–98. Both “expect 0” checks print 0, and 12,674 jobs become 9,130 households.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{qui}\ \kw{count}\ \kw{if}\ s4bq09\ ==\ 1\newline \kw{di}\ as\ text\ \st{\textquotedbl{}\ \allowbreak{}\ \ daily-\allowbreak{}rated\ …:\ \textquotedbl{}}\ r(N) & \leavevmode Counts the daily-rated jobs (6,436) and prints the number.\\[2pt]
+\leavevmode \kw{qui}\ \kw{count}\ \kw{if}\ s4bq09\ ==\ 1\ \&\ \kw{missing}(s4bq10c) & \leavevmode Daily-rated jobs with \textbf{no} daily wage. If there were any, those jobs would add nothing and we would never notice. The message says “(expect 0)”, and it is 0.\\[2pt]
+\leavevmode \kw{qui}\ \kw{count}\ \kw{if}\ \kw{missing}(s4bq09) & \leavevmode Jobs where we do not know how the person was paid. Also 0.\\[2pt]
+\leavevmode \kw{collapse}\ (\kw{sum})\ …\ (\kw{count})\ n\_\allowbreak{}wage\_\allowbreak{}activities\ =\ status,\allowbreak{}\ \kw{by}(PSU\ HHID) & \leavevmode Adds up all the money for each household, and counts its jobs as \code{n\_\allowbreak{}wage\_\allowbreak{}activities}. 12,674 jobs become 9,130 households (Chapter \ref{ch:collapse}).\\[2pt]
+\leavevmode \kw{label}\ \kw{var}\ wage\_\allowbreak{}salary\_\allowbreak{}income\_\allowbreak{}annual\ \st{\textquotedbl{}COMPONENT\ A:\ …\textquotedbl{}} & \leavevmode Labels the result so anyone opening the file knows what it is (Chapter \ref{ch:macros}).\\[2pt]
+\leavevmode \kw{save}\ \st{\textquotedbl{}\$work/\allowbreak{}A\_\allowbreak{}wage.dta\textquotedbl{}},\allowbreak{}\ \kw{replace} & \leavevmode Saves Block A as an intermediate file (Chapter \ref{ch:save}).\\
+\end{xltabular}
+\endgroup
+
+Notice the habit in the check lines: the message says what number to \textbf{expect}. You write down your prediction first, then let Stata print the real count next to it. If the two disagree, you see it at a glance.
+
+\begin{checkbox}
+\begin{itemize}
+\item Your Results window shows \code{activities:\ 21772\ \allowbreak{}\ \ kept\ (day\ labourer\ +\ employee):\ 12674}.
+\item Both “(expect 0)” checks print 0.
+\item It shows \code{households\ with\ wage\ income\ :\ 9130}.
+\item You can explain why self-employed people and employers were dropped.
+\item You can explain why salary is multiplied by months worked and not by 12, and why Q17 is not multiplied at all.
+\end{itemize}
+\end{checkbox}
+

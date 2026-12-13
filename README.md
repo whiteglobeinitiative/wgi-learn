@@ -12,14 +12,16 @@ A learning platform of [White Globe Initiative](https://whiteglobeinitiative.org
 | `lab.html`, `calculator.html`, `console.html` | Virtual Lab: graphing; calculator (normal, calculus, matrix); code console (Python, R, STATA, LaTeX) |
 | `my-learning.html` | Reading progress (saved privately in the reader's browser) |
 | `start.html` | Find your starting point: a short adaptive check for a book |
+| `order.html` | Order a printed copy (sends the order to WGI by email) |
 
-Books available now:
+Books available now (each has a web edition, a reading-desk edition, a PDF and can be ordered in print):
 
-- **Public Finance: Theory and Policy** (First edition), Biplob Kumar Nandi and Gazi Quamrul Hasan (interactive web edition + PDF)
-- **Intermediate Macroeconomics II**, Biplob Kumar Nandi (PDF edition; more chapters coming)
-- **STATA** (coming soon)
+- **Public Finance: Theory and Policy**, Biplob Kumar Nandi and Gazi Quamrul Hasan
+- **Intermediate Macroeconomics: Growth, Cycles and Policy**, Biplob Kumar Nandi
+- **Data Starts with a Question: Learning Stata by Reading Survey Questionnaires**, Atikur Rahman and Gazi Quamrul Hasan
+- **From \begin to \end: The Complete LaTeX Guide**, Atikur Rahman
 
-The whole site is plain HTML, CSS and JavaScript. After changing the LaTeX source run `python3 tools/build_book.py source/public-finance`; after changing a design run `python3 tools/build_pages.py`. It needs no server, no database and no build step to run, so it can be hosted free on GitHub Pages.
+The whole site is plain HTML, CSS and JavaScript. After changing a book's LaTeX source run `python3 tools/build_book.py source/<book>` (each source folder has a `book.json` describing the book); then run `python3 tools/build_pages.py`, which also rewrites the book catalogue. Desk pages and covers come from the PDF: `pdftocairo -jpeg -scale-to-x 1000 -scale-to-y -1 book.pdf books/<book>/pages/p`. It needs no server, no database and no build step to run, so it can be hosted free on GitHub Pages.
 
 ---
 

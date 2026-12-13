@@ -1,0 +1,243 @@
+\chapter{Reading Any Survey Questionnaire}\label{ch:questionnaire}
+
+\begin{goalbox}
+Every survey dataset is only as understandable as its questionnaire. This chapter teaches you to read a questionnaire the way an analyst does: how it is organised, what every part of a question tells you, and the six things to check before you use any answer. The examples come from the HIES 2022 questionnaire, but the method works for any survey: a labour force survey, a health survey, a census, or a form you design yourself. No typing, but keep the questionnaire open beside you. About one hour.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{section} (or \textbf{module}) — a part of the questionnaire about one topic, such as education or food. It usually becomes one or more data files.
+\item \textbf{respondent} — the person who answers. It may be each person about themselves, or one person for the whole household.
+\item \textbf{roster} — a list of all members (or all households), with an ID for each. Other sections refer back to it.
+\item \textbf{unit of observation} — what one answer is about: a household, a person, a job, a crop, a food item on one day.
+\item \textbf{recall period} — the length of time a question asks about: last 7 days, last month, last 12 months.
+\item \textbf{skip instruction} — an instruction such as “2 No \textbf{»Q14}” that sends the interviewer past questions that do not apply.
+\item \textbf{code list} — the numbers that stand for answers (1 Yes, 2 No).
+\item \textbf{special code} — a code for “don’t know”, “refused” or “not applicable”, such as 8, 9, 98, 99 or −99.
+\item \textbf{identity} — a sum printed on the form that must hold, such as “4 = 5 + 6 + 7 + 8”.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{How a questionnaire is organised}
+
+Almost every household survey is built the same way.
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{What it holds} & \leavevmode\tablehead{In HIES 2022}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{What it holds} & \leavevmode\tablehead{In HIES 2022}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Cover page & \leavevmode The identifiers: area codes, sample area, household number, interviewer & \leavevmode PSU serial number, household number, division, district, upazila, union, village\\
+\leavevmode Roster & \leavevmode Every member of the household, with an ID code, sex, age and relationship & \leavevmode Section 1, Part A\\
+\leavevmode Topic sections & \leavevmode One section per topic, often split into parts & \leavevmode Education (2), health (3), work (4), business (5), housing (6), agriculture (7), other income (8), consumption (9), food security (10)\\
+\leavevmode Code lists & \leavevmode The meaning of every code, often at the bottom of a page & \leavevmode e.g. the list of safety-net programmes in Section 1C\\
+\end{xltabular}
+\endgroup
+
+Before reading any single question, turn every page once and write down the list of sections, what each is about, and \textbf{who} each is about. The headings usually say it plainly. In HIES 2022, for example:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y@{}}
+\toprule
+\leavevmode\tablehead{Section heading} & \leavevmode\tablehead{Who it is about}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Section heading} & \leavevmode\tablehead{Who it is about}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Section 1, Part B: Employment information & \leavevmode all members 5 years and older\\
+\leavevmode Section 1, Part C: Social security programme & \leavevmode all persons 5 years and older, one row per programme\\
+\leavevmode Section 4, Part A: Activities & \leavevmode all persons 5 years and older, one row per activity\\
+\leavevmode Section 5: Non-agricultural enterprises & \leavevmode the household, one row per enterprise\\
+\leavevmode Section 7, Part B: Crop production & \leavevmode the household, one row per crop\\
+\leavevmode Section 9, Part A: Daily consumed food items & \leavevmode the household, one row per food item per day\\
+\end{xltabular}
+\endgroup
+
+Spend the most time on that second column. It tells you what \textbf{one row of the data file} will be, and so how many rows to expect and how to add them up. Chapter \ref{ch:hiesfiles} checks this against the real files.
+
+\needspace{7\baselineskip}\section{The parts of one question}
+
+Look at one question from HIES Section 4, Part B, about wage work:
+
+\begin{formbox}[Section 4, Part B, Question 9]
+Were you paid on a daily basis?   1 Yes    2 No \textbf{»Q14}
+\end{formbox}
+
+Every question has up to five parts, and each one tells you something about the data:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y Y@{}}
+\toprule
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{Here} & \leavevmode\tablehead{What it tells you}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{Here} & \leavevmode\tablehead{What it tells you}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Number & \leavevmode Section 4, Part B, Q9 & \leavevmode Where to find it, and usually the variable name (\code{s4bq09})\\
+\leavevmode Wording & \leavevmode “Were you paid on a daily basis?” & \leavevmode What the answer means\\
+\leavevmode Response options & \leavevmode 1 Yes, 2 No & \leavevmode It is a \textbf{code}; the data will hold 1 or 2\\
+\leavevmode Skip instruction & \leavevmode 2 No »Q14 & \leavevmode People who answer No skip Q10 to Q13. Those are the daily-wage questions, so they will be \textbf{empty} for salaried workers\\
+\leavevmode Interviewer instruction & \leavevmode (none here) & \leavevmode Often in capitals: “WRITE THE VALUE IN TAKA”, “IF NONE, WRITE 0”\\
+\end{xltabular}
+\endgroup
+
+So one question tells you that the data holds daily-wage answers (Q10 to Q13) only for daily workers, and salary answers (Q14 to Q17) only for the others. Without the skip instruction, you might think every blank daily wage was a person who refused to answer.
+
+\needspace{7\baselineskip}\section{Six questions to ask about every question}
+
+Before you use any variable, answer these six questions. It takes a couple of minutes, which is much less than you would spend later chasing a wrong total. The rest of the book uses them again and again.
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}r Y Y@{}}
+\toprule
+\leavevmode\tablehead{No.} & \leavevmode\tablehead{Ask} & \leavevmode\tablehead{Why it matters}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{No.} & \leavevmode\tablehead{Ask} & \leavevmode\tablehead{Why it matters}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode 1 & \leavevmode \textbf{Who} was asked? & \leavevmode Everyone, or only some people? This tells you whether an empty value means zero.\\
+\leavevmode 2 & \leavevmode Over what \textbf{period}? & \leavevmode Day, week, month, year? This tells you what to multiply by.\\
+\leavevmode 3 & \leavevmode In what \textbf{unit}? & \leavevmode Taka, kilograms, days, a code? Quantities need a price; codes need the code list.\\
+\leavevmode 4 & \leavevmode \textbf{Gross or net}? & \leavevmode Before or after costs and deductions? Mixing them counts things twice or not at all.\\
+\leavevmode 5 & \leavevmode Does it \textbf{overlap} with another question? & \leavevmode Is the same money also asked somewhere else? If so, use only one.\\
+\leavevmode 6 & \leavevmode Does the form state an \textbf{identity}? & \leavevmode If the form says “4 = 5 + 6 + 7 + 8”, test it in the data before you rely on it.\\
+\end{xltabular}
+\endgroup
+
+The rest of this chapter looks at each of these in turn, with real examples.
+
+\needspace{7\baselineskip}\section{Who was asked: skip instructions}
+
+Skip instructions answer the question you will ask most often when cleaning a survey: \textbf{does this empty cell mean zero, or unknown?} Follow every arrow. In Section 4, Part A, a person who works in agriculture is asked their status:
+
+\begin{formbox}[Section 4, Part A, Question 7]
+If you were engaged in agricultural sector, what was your employment status? 1 Day labour \textbf{»Part B}    2 Self employed \textbf{»Section 7}    3 Employer \textbf{»Section 7}    4 Employee \textbf{»Part B}
+\end{formbox}
+
+This one question sends day labourers and employees to the wage questions (Part B), and farmers who work for themselves to the agriculture section (Section 7). So a self-employed farmer has \textbf{no} wage record at all, by design. His wage income is not missing; it is zero, and his farm income is asked elsewhere. The income project in Chapter \ref{ch:wages} uses exactly this question to decide which rows of Section 4 carry wage income.
+
+\begin{carefulbox}
+A blank cell can mean four different things: the question did not apply (skipped), the answer was zero, the person did not know, or the person refused. Only the questionnaire tells you which. Some questionnaires say it outright. HIES Section 2, which asks about spending on schooling, prints: \textbf{“IF NOTHING WAS SPENT, WRITE ‘0’ (ZERO). IF UNKNOWN, LEAVE BLANK.”} There, a 0 is a real zero and a blank is unknown. Read the instructions before you fill any gap.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Over what period: recall periods}
+
+People remember different things over different lengths of time, so a good questionnaire uses different periods for different questions. HIES 2022 uses at least six:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y Y@{}}
+\toprule
+\leavevmode\tablehead{Period} & \leavevmode\tablehead{Example in HIES 2022} & \leavevmode\tablehead{To turn it into a year}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Period} & \leavevmode\tablehead{Example in HIES 2022} & \leavevmode\tablehead{To turn it into a year}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode each day, for 14 days & \leavevmode Section 9A: food eaten, recorded day by day & \leavevmode average per recorded day × 365\\
+\leavevmode 7 days & \leavevmode Section 1B: did you work in the last 7 days? & \leavevmode (a status, not an amount)\\
+\leavevmode 2 weeks & \leavevmode Section 9B: spices, tea, tobacco & \leavevmode average per week × 52 (or per day × 365)\\
+\leavevmode last month & \leavevmode Section 9C: fuel, electricity, soap & \leavevmode × 12\\
+\leavevmode last 12 months & \leavevmode Sections 4, 5, 7, 8B, 9D & \leavevmode as it is\\
+\leavevmode last 2 years & \leavevmode Section 8C: money sent home by each migrant & \leavevmode ÷ 2\\
+\end{xltabular}
+\endgroup
+
+\begin{plainbox}
+You cannot add a week to a month. Before you add any two amounts, put them on the same period, usually a year. The consumption project in Chapter \ref{ch:consperiods} is mostly about doing exactly this.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{In what unit}
+
+Money questions are usually in taka, but read the column heading every time: some ask for a \textbf{quantity} and a \textbf{price} separately. HIES Section 9A records each food in its own unit, and they are not all kilograms:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y l@{}}
+\toprule
+\leavevmode\tablehead{Food (Section 9A)} & \leavevmode\tablehead{Unit on the form}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Food (Section 9A)} & \leavevmode\tablehead{Unit on the form}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode rice & \leavevmode kg\\
+\leavevmode biscuits & \leavevmode gm\\
+\leavevmode hen eggs & \leavevmode 4 pcs (a \emph{hali})\\
+\leavevmode red amaranth, spinach & \leavevmode aati (a bundle)\\
+\leavevmode liquid milk & \leavevmode litre\\
+\end{xltabular}
+\endgroup
+
+Adding these quantities together would be meaningless. Fortunately 9A also records the \textbf{total value in taka} (column 08) for every item, so the consumption project uses the value, not the quantity. The general rule: add money to money, never kilograms to bundles.
+
+\needspace{7\baselineskip}\section{Special codes: “don’t know”, “no response” and top codes}
+
+Many questionnaires use numbers that look like answers but are not. Find them all before you calculate anything.
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y Y@{}}
+\toprule
+\leavevmode\tablehead{Where} & \leavevmode\tablehead{What the form says} & \leavevmode\tablehead{What it means for the data}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Where} & \leavevmode\tablehead{What the form says} & \leavevmode\tablehead{What it means for the data}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Section 1A, age & \leavevmode WRITE “00” FOR LESS THAN 1 YEAR; WRITE “99” FOR 99 OR MORE YEARS & \leavevmode 99 is a \textbf{top code}: the person is 99 \textbf{or older}. An average age is barely affected, but do not treat 99 as exact.\\
+\leavevmode Section 10, food security & \leavevmode 1 Yes, 2 No, \textbf{8 Don’t Know, 9 No response} & \leavevmode 8 and 9 are not answers. Turn them into missing values (\code{.d}, \code{.r}) before counting “yes”.\\
+\leavevmode Section 1C, safety net & \leavevmode IF NOT RECEIVED YET WRITE “99” IN MM AND “9999” IN YY & \leavevmode A date of 99/9999 means “no payment yet”, not the year 9999.\\
+\leavevmode Mini Household Survey & \leavevmode WRITE −99 IF THE RESPONDENT REFUSES & \leavevmode −99 is not a negative income.\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+If you leave a special code in the data, it becomes part of your answer. One “9999” in a year column, or one “99” in a column of 1s and 2s, can wreck an average. \code{codebook} and \code{tabulate} show them at once (Chapter \ref{ch:look}).
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Gross or net, and overlaps}
+
+Some questions ask the same money twice, in two ways. In Section 4B, Q15 asks the \textbf{gross} monthly salary and Q16 the \textbf{net} take-home salary after deductions. Add both and you count the salary twice. Choose one, and write down which. The income project uses gross (Chapter \ref{ch:incsetup}).
+
+Overlaps also happen \textbf{between} sections. Remittances from abroad are asked in Section 8B (one yearly amount for the household) \textbf{and} in Section 8C (the amount sent by each migrant over two years). Adding both would double-count the money. Chapter \ref{ch:transfers} shows how the income project settles it.
+
+\needspace{7\baselineskip}\section{Identities: sums the form promises}
+
+Some forms print a sum that must hold. Be glad when you find one, because you can test it in the data, and if they hold, you know how the parts relate.
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y@{}}
+\toprule
+\leavevmode\tablehead{Where} & \leavevmode\tablehead{The identity on the form}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Where} & \leavevmode\tablehead{The identity on the form}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Section 7A, land & \leavevmode 6 Total operating land = (1 + 2 + 3 + 4 − 5)\\
+\leavevmode Section 7B, crops & \leavevmode 4 = 5 + 6 + 7 + 8 (produced = consumed + sold + stocked + other uses)\\
+\leavevmode Section 5, enterprises & \leavevmode Q20 Net revenues = 13 − (14 + 15 + 16 + 17 + 18 + 19)\\
+\leavevmode Section 9C, monthly non-food & \leavevmode Total = value bought + value home-made or received\\
+\end{xltabular}
+\endgroup
+
+\begin{plainbox}
+An identity printed on the form is the questionnaire telling you how to add its own answers up. If the data keeps the promise, you can use the parts with confidence. If it does not, you have found a problem before it found you.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{Levels: household, person, item}
+
+Different parts of a questionnaire are about different things, and each becomes a file with a different kind of row. In HIES the roster has one row per person; Section 4A one row per \textbf{activity} of a person (a person with two jobs has two rows, A and B); Section 5 one row per \textbf{enterprise}; Section 8C one row per \textbf{migrant}; Section 9A one row per \textbf{food item per day}. Household income and consumption are about the \textbf{household}, so every one of these files must be added up to one row per household before it can be joined to the others. That is what \code{collapse} is for (Chapter \ref{ch:collapse}).
+
+\needspace{7\baselineskip}\section{A worksheet for any questionnaire}
+
+Appendix \ref{ch:worksheet} gives a one-page worksheet you can copy. For each question you plan to use, it asks for the question number, the wording, who was asked, the period, the unit, the codes and special codes, the skip instruction, overlaps and identities, and finally the variable name. Fill it in before you write code. Chapter \ref{ch:bridge} shows the same idea at work on the HIES files.
+
+\begin{turnbox}
+\begin{enumerate}
+\item Turn through the whole HIES 2022 questionnaire. Make a table like the one above with every section and part, and who each is about.
+\item In Section 1A, find the question about marital status. What does the skip instruction on “2 Unmarried” mean for the next question in the data?
+\item Section 8C asks about money sent over the last \textbf{2 years}. Section 8B asks about remittances over the last \textbf{12 months}. If you wanted yearly remittances from 8C, what would you do?
+\item Find each identity in the list above in the questionnaire. Then look for one more that is not in the list.
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can list the sections of a questionnaire and say who each is about.
+\item You can name the five parts of a question, and what each tells you about the data.
+\item You can run the six questions over any question without looking at the list.
+\item You look for skip instructions, special codes and identities before you write any code.
+\item You know that a blank can mean zero, not applicable, don’t know or refused, and that only the questionnaire tells you which.
+\end{itemize}
+\end{checkbox}
+

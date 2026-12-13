@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Making New Variables: generate and replace — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-08">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 8</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 8</div><h1>Making New Variables: <code>generate</code> and <code>replace</code></h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p><code>generate</code> makes a new variable and <code>replace</code> changes an existing one. Between them they build every income and consumption variable in this book. This chapter also shows the useful functions, how to group values with <code>recode</code>, how to rename and drop variables, and how to type a small dataset in by hand. About one hour.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><code>generate</code> — creates a new variable. It refuses if the name is already taken.</p></li>
+<li><p><code>replace</code> — changes values of a variable that already exists.</p></li>
+<li><p><code>double</code> — a storage type that keeps about 16 digits. Use it for money.</p></li>
+<li><p><code>byte</code> — the smallest storage type, for small whole numbers such as 0/1 flags.</p></li>
+<li><p><strong>flag</strong> — a 0/1 variable that marks rows with some feature (1 = yes, 0 = no).</p></li>
+<li><p><strong>function</strong> — a name followed by brackets, like <code>ln(price)</code>, that turns one value into another.</p></li>
+<li><p><code>recode</code> — changes groups of values into new values in one command.</p></li>
+<li><p><code>rename</code>, <code>drop</code>, <code>keep</code> — change a variable’s name, remove variables or rows, or keep only some of them.</p></li>
+<li><p><code>input</code> — typing a small dataset directly into Stata.</p></li>
+</ul>
+</div></div>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">generate</span> <span class="tk-kw">double</span> price_bdt = price * 110
+<span class="tk-kw">list</span> make price price_bdt <span class="tk-kw">in</span> 1/4
+<span class="tk-kw">generate</span> <span class="tk-kw">byte</span> expensive = 0
+<span class="tk-kw">replace</span> expensive = 1 <span class="tk-kw">if</span> price &gt; 6000 &amp; !<span class="tk-kw">missing</span>(price)
+<span class="tk-kw">tabulate</span> expensive</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-r09_gen"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/r09_gen.png" alt="A new money variable made with generate, and a 0/1 flag made with generate followed by replace. Note the line (23 real changes made)." loading="lazy"></div><figcaption><span class="fig-num">Figure 8.1.</span> A new money variable made with <code>generate</code>, and a 0/1 flag made with <code>generate</code> followed by <code>replace</code>. Note the line <code>(23 real changes made)</code>.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>generate</code></strong><code> double price_bdt = price * 110</code></td>
+<td style="text-align: left;">Makes a new variable: the price multiplied by 110 (roughly taka per dollar). The formula works row by row: row 1 uses row 1’s price, row 2 uses row 2’s. <code>double</code> makes Stata keep about 16 digits. The default type (<code>float</code>) keeps only about 7, which is not enough for money: Tk 123,456,789 stored as a float comes back as Tk 123,456,792. <strong>In this book every money variable is a <code>double</code>.</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>list</code></strong><code> make price price_bdt </code><strong><code>in</code></strong><code> 1/4</code></td>
+<td style="text-align: left;">Check the result with your own eyes: 4,099 × 110 = 450,890. The heading <code>price_~t</code> is just a shortened name because the column is narrow.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>generate</code></strong><code> byte expensive = 0</code></td>
+<td style="text-align: left;">Makes a flag that starts at 0 for every car. <code>byte</code> is the right type for a 0/1 flag.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>replace</strong> expensive = 1 <strong>if</strong> price &gt; 6000 &amp; !<strong>missing</strong>(price)</td>
+<td style="text-align: left;">Changes the flag to 1, but only for cars above $6,000. Starting everyone at 0 and then changing some is safer than trying to get every case right in one formula.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> (23 </code><strong><code>real</code></strong><code> changes made)</code></td>
+<td style="text-align: left;"><strong>Always read this line.</strong> It tells you how many rows the command changed. If you expected about a third of 74, then 23 is right. If it says 0, your condition matched nothing: a bug. If it says 74, it matched everything: also a bug.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>tabulate</code></strong><code> expensive</code></td>
+<td style="text-align: left;">51 cars are 0 and 23 are 1. The flag works.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep this little pattern in mind. In <a href="ch-24.html">Chapter 24</a> it comes back as the central line of income Block A:</p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">gen</span> <span class="tk-kw">double</span> wage_cash_annual = s4bq10c * dayyear <span class="tk-kw">if</span> s4bq09 == 1</code></pre></div>
+<p>Daily wage multiplied by days worked, for workers paid by the day and nobody else. It is the car example again, only now the numbers are people’s earnings.</p>
+<h2 data-number="8.1" id="useful-functions-inside-generate"><span class="header-section-number">8.1</span> Useful functions inside <code>generate</code></h2>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">generate</span> <span class="tk-kw">double</span> log_price = <span class="tk-kw">ln</span>(price)
+<span class="tk-kw">generate</span> <span class="tk-kw">double</span> price_k   = <span class="tk-kw">round</span>(price / 1000, 0.1)
+<span class="tk-kw">generate</span> str20  brand     = word(make, 1)
+<span class="tk-kw">list</span> make brand price price_k log_price <span class="tk-kw">in</span> 1/4</code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. generate double log_price = ln(price)
+
+. generate double price_k   = round(price / 1000, 0.1)
+
+. generate str20  brand     = word(make, 1)
+
+. list make brand price price_k log_price in 1/4
+
+     +-----------------------------------------------------+
+     | make            brand   price   price_k   log_price |
+     |-----------------------------------------------------|
+  1. | AMC Concord       AMC   4,099       4.1   8.3184983 |
+  2. | AMC Pacer         AMC   4,749       4.7   8.4656893 |
+  3. | AMC Spirit        AMC   3,799       3.8   8.2424932 |
+  4. | Buick Century   Buick   4,816       4.8    8.479699 |
+     +-----------------------------------------------------+</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>ln</code></strong><code>(price)</code></td>
+<td style="text-align: left;">The natural logarithm. Income and prices are often analysed in logs, because a log turns “twice as much” into “plus 0.69”, whatever the starting level.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>round</code></strong><code>(price / 1000, 0.1)</code></td>
+<td style="text-align: left;">Price in thousands, rounded to one decimal place: 4,099 becomes 4.1.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>generate</code></strong><code> str20 brand = </code><strong><code>word</code></strong><code>(make, 1)</code></td>
+<td style="text-align: left;">A <strong>text</strong> variable (<code>str20</code>, up to 20 characters) holding the first word of <code>make</code>: the brand. <code>word(s, n)</code> gives the n-th word of a text.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The functions you will use most:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Function</strong></th>
+<th style="text-align: left;"><strong>What it gives</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>abs(x)</code></td>
+<td style="text-align: left;">the size of x, ignoring the sign. Used for checks such as “is this difference small?”</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>round(x)</code>, <code>round(x, 0.1)</code></td>
+<td style="text-align: left;">x rounded to a whole number, or to one decimal place</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ln(x)</code>, <code>sqrt(x)</code></td>
+<td style="text-align: left;">the natural log, the square root</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>missing(x)</code></td>
+<td style="text-align: left;">1 if x is missing, 0 if not</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>inlist(x,1,4)</code></td>
+<td style="text-align: left;">1 if x is one of the listed values</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>inrange(x,1,5)</code></td>
+<td style="text-align: left;">1 if x lies between the two values</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>mod(x,2)</code></td>
+<td style="text-align: left;">the remainder after dividing by 2 (0 for even numbers, 1 for odd)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cond(a, b, c)</code></td>
+<td style="text-align: left;">b if a is true, c if it is false</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>lower(s)</code>, <code>upper(s)</code></td>
+<td style="text-align: left;">text in small or capital letters</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>strtrim(s)</code></td>
+<td style="text-align: left;">text without spaces at the start and the end</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>word(s, n)</code>, <code>substr(s, a, n)</code></td>
+<td style="text-align: left;">the n-th word; n characters starting at position a</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>strpos(s, "x")</code></td>
+<td style="text-align: left;">where <code>"x"</code> appears in s (0 if it does not)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>subinstr(s, "a", "b", .)</code></td>
+<td style="text-align: left;">s with every <code>"a"</code> replaced by <code>"b"</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>real(s)</code>, <code>string(x)</code></td>
+<td style="text-align: left;">text to number, number to text</td>
+</tr>
+</tbody>
+</table></div>
+<p>A condition on the right side of <code>=</code> also makes a 0/1 variable. <code>generate byte expensive = price &gt; 6000</code> gives 1 when the condition is true and 0 when it is false. The projects use this often to build checks. (Careful: a missing price is “greater than 6000”, so write <code>generate byte expensive = price &gt; 6000 if !missing(price)</code>.)</p>
+<h2 data-number="8.2" id="grouping-values-recode"><span class="header-section-number">8.2</span> Grouping values: <code>recode</code></h2>
+<p>Often you want fewer categories than the data has: age groups instead of ages, “poor/average/good” instead of a rating from 1 to 5. <code>recode</code> does it in one command.</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">recode</span> rep78 (1/2 = 1 <span class="tk-str">"Poor"</span>) (3 = 2 <span class="tk-str">"Average"</span>) (4/5 = 3 <span class="tk-str">"Good"</span>), <span class="tk-kw">generate</span>(rep_group)
+<span class="tk-kw">tabulate</span> rep78 rep_group, <span class="tk-kw">missing</span></code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. recode rep78 (1/2 = 1 "Poor") (3 = 2 "Average") (4/5 = 3 "Good"), generate(re
+&gt; p_group)
+(67 differences between rep78 and rep_group)
+
+. tabulate rep78 rep_group, missing
+
+    Repair |
+    Record |    RECODE of rep78 (Repair Record 1978)
+      1978 |      Poor    Average       Good          . |     Total
+-----------+--------------------------------------------+----------
+         1 |         2          0          0          0 |         2 
+         2 |         8          0          0          0 |         8 
+         3 |         0         30          0          0 |        30 
+         4 |         0          0         18          0 |        18 
+         5 |         0          0         11          0 |        11 
+         . |         0          0          0          5 |         5 
+-----------+--------------------------------------------+----------
+     Total |        10         30         29          5 |        74</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>recode</code></strong><code> rep78</code></td>
+<td style="text-align: left;">The variable whose values you want to group.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> (1/2 = 1 "Poor")</code></td>
+<td style="text-align: left;">Values 1 to 2 become 1, and the new code 1 gets the label “Poor”. <code>1/2</code> means “from 1 to 2”.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> (3 = 2 "Average") (4/5 = 3 "Good")</code></td>
+<td style="text-align: left;">The other groups. Values not mentioned (here, the missing ones) stay as they were.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> , </code><strong><code>generate</code></strong><code>(rep_group)</code></td>
+<td style="text-align: left;">Put the result in a <strong>new</strong> variable and leave <code>rep78</code> untouched. Always do this: if you make a mistake, the original is still there.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>tabulate</code></strong><code> rep78 rep_group, </code><strong><code>missing</code></strong></td>
+<td style="text-align: left;">The check. Every old value should fall into exactly one new group. Reading down the table: 1 and 2 are Poor, 3 is Average, 4 and 5 are Good, and the 5 missing stay missing.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p>Always check a <code>recode</code> with a cross-table of the old and the new variable, as above. It takes one line and catches the most common mistake: a range written the wrong way round, or a value you forgot, silently left as it was.</p>
+</div></div>
+<h2 data-number="8.3" id="renaming-and-removing-rename-drop-keep"><span class="header-section-number">8.3</span> Renaming and removing: <code>rename</code>, <code>drop</code>, <code>keep</code></h2>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">sysuse</span> auto, <span class="tk-kw">clear</span>
+<span class="tk-kw">rename</span> rep78 repair
+<span class="tk-kw">drop</span> headroom trunk
+<span class="tk-kw">keep</span> make price mpg repair foreign
+<span class="tk-kw">describe</span>, short
+<span class="tk-kw">keep</span> <span class="tk-kw">if</span> foreign == 1
+<span class="tk-kw">count</span></code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. rename rep78 repair
+
+. drop headroom trunk
+
+. keep make price mpg repair foreign
+
+. describe, short
+
+Contains data from C:\Program Files\Stata16\ado\base/a/auto.dta
+  obs:            74                          1978 Automobile Data
+ vars:             5                          13 Apr 2018 17:45
+Sorted by: foreign
+     Note: Dataset has changed since last saved.
+
+. keep if foreign == 1
+(52 observations deleted)
+
+. count
+  22</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>rename</code></strong><code> rep78 repair</code></td>
+<td style="text-align: left;">Gives a variable a new name. Its values and label stay the same.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>drop</code></strong><code> headroom trunk</code></td>
+<td style="text-align: left;">Removes these <strong>variables</strong> (columns).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>keep</code></strong><code> make price mpg repair foreign</code></td>
+<td style="text-align: left;">The opposite: keeps only these variables and removes all others. Use whichever list is shorter.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>keep</code></strong><code> </code><strong><code>if</code></strong><code> foreign == 1</code></td>
+<td style="text-align: left;">With <code>if</code>, <code>keep</code> and <code>drop</code> work on <strong>rows</strong>: keep only the foreign cars. Stata reports how many rows it deleted. Read that number; it is your check.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p><code>drop</code> and <code>keep</code> cannot be undone except by opening the data again. That is fine inside a do-file, because the do-file opens the data again every time you run it. It is one more reason to work in do-files.</p>
+</div></div>
+<h2 data-number="8.4" id="typing-a-small-dataset-in-input"><span class="header-section-number">8.4</span> Typing a small dataset in: <code>input</code></h2>
+<p>Sometimes you want a tiny dataset to test an idea. <code>input</code> lets you type it in.</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">clear</span>
+input hhid str12 district members income
+101 <span class="tk-str">"Dhaka"</span>      4  25000
+102 <span class="tk-str">"Rangpur"</span>    6  12000
+103 <span class="tk-str">"Khulna"</span>     3  18500
+end
+<span class="tk-kw">list</span>
+<span class="tk-kw">generate</span> <span class="tk-kw">double</span> income_pc = income / members
+<span class="tk-kw">list</span> hhid district income_pc</code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. clear
+
+. input hhid str12 district members income
+
+          hhid      district    members     income
+  1. 101 "Dhaka"      4  25000
+  2. 102 "Rangpur"    6  12000
+  3. 103 "Khulna"     3  18500
+  4. end
+
+. list
+
+     +------------------------------------+
+     | hhid   district   members   income |
+     |------------------------------------|
+  1. |  101      Dhaka         4    25000 |
+  2. |  102    Rangpur         6    12000 |
+  3. |  103     Khulna         3    18500 |
+     +------------------------------------+
+
+. generate double income_pc = income / members
+
+. list hhid district income_pc
+
+     +-----------------------------+
+     | hhid   district   income_pc |
+     |-----------------------------|
+  1. |  101      Dhaka        6250 |
+  2. |  102    Rangpur        2000 |
+  3. |  103     Khulna   6166.6667 |
+     +-----------------------------+</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>clear</code></strong></td>
+<td style="text-align: left;">Empties memory first.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>input</code></strong><code> hhid str12 district members income</code></td>
+<td style="text-align: left;">Names the variables. <code>str12</code> before <code>district</code> says it holds text of up to 12 characters; the others are numbers.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> 101 "Dhaka" 4 25000</code></td>
+<td style="text-align: left;">One row per line, values in the same order as the names. Text goes in double quotes.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>end</code></strong></td>
+<td style="text-align: left;">Finishes the typing.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>generate</code></strong><code> double income_pc = income / members</code></td>
+<td style="text-align: left;">Income per person. Household 103 gets 6166.6667: <code>list</code> rounds it to about eight significant digits.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-exercises"><div class="box-title">Your turn</div><div class="box-body">
+<ol>
+<li><p>Make <code>price_per_pound</code> equal to price divided by weight, stored as <code>double</code>. Which car is cheapest per pound? (Hint: <code>sort price_per_pound</code> and then <code>list make price_per_pound in 1</code>.)</p></li>
+<li><p>Make a flag <code>economical</code> that is 1 when <code>mpg</code> is 25 or more. How many real changes does Stata report?</p></li>
+<li><p>Type <code>generate price = 5</code>. Read the error message. What is its number?</p></li>
+<li><p>Use <code>recode</code> to group <code>mpg</code> into three groups: 12–19, 20–29 and 30 or more. Check your groups with a cross-table. How many cars fall in each?</p></li>
+</ol>
+</div></div>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p>You can make a new variable from a formula.</p></li>
+<li><p>You use <code>double</code> for money and <code>byte</code> for flags.</p></li>
+<li><p>You read the “real changes made” line every time.</p></li>
+<li><p>You can group values with <code>recode</code>, and check the result with a cross-table.</p></li>
+<li><p>You can rename, drop and keep variables and rows.</p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-07.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Missing Values</span></a><a class="pn next" href="ch-09.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

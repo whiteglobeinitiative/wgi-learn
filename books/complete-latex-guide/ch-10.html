@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Long Documents: Theses and Books — From \begin to \end | WGI Learn</title>
+</head>
+<body class="reader" data-book="complete-latex-guide" data-page="ch-10">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">From \begin to \end</a> &rsaquo; <span>Chapter 10</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="complete-latex-guide"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">From \begin to \end</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Getting Started</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Why LaTeX?</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Setting Up Your Workspace</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">The Engines: pdfLaTeX, XeLaTeX and LuaLaTeX</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Anatomy of a LaTeX Document</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">Formatting Text</span></a></li>
+<li class="side-part">Part II &middot; Core Skills</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Mathematics</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Tables</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Figures and Graphics</span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Citations, Bibliographies and Cross-References</span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Long Documents: Theses and Books</span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Page Layout, Colour, Boxes and Your Own Commands</span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Presentations with Beamer</span></a></li>
+<li class="side-part">Part III &middot; Working Like a Professional</li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Journal Templates and Moving from Word</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Getting LaTeX Code from AI, and Making It Work</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Troubleshooting: Reading Errors Like a Professional</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Creating Your CV and Resume in LaTeX</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Quick Reference</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Mathematical Symbols</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">Further Reading and Resources</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="From-begin-to-end-The-Complete-LaTeX-Guide.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">From \begin to \end &middot; Chapter 10</div><h1>Long Documents: Theses and Books</h1></header>
+    <article class="chapter">
+
+<p>A journal article fits comfortably in one file. A thesis, a report with ten chapters, or a book like this one does not. This chapter shows how to split a long document into many files, and how to add a table of contents, lists of figures and tables, appendices, and front and back matter.</p>
+<h2 data-number="10.1" id="splitting-a-project-into-files"><span class="header-section-number">10.1</span> Splitting a project into files</h2>
+<p>Keep one short <strong>main file</strong> that holds the preamble and pulls in the other files:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>main.tex</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\documentclass</span><span class="tk-brace">[</span>12pt,a4paper,oneside<span class="tk-brace">]</span><span class="tk-brace">{</span>report<span class="tk-brace">}</span>
+<span class="tk-cmd">\input</span><span class="tk-brace">{</span>preamble<span class="tk-brace">}</span>                 <span class="tk-com">% packages and settings in their own file</span>
+
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span>
+<span class="tk-cmd">\include</span><span class="tk-brace">{</span>frontmatter/titlepage<span class="tk-brace">}</span>
+<span class="tk-cmd">\tableofcontents</span>
+<span class="tk-cmd">\listoffigures</span>
+<span class="tk-cmd">\listoftables</span>
+
+<span class="tk-cmd">\include</span><span class="tk-brace">{</span>chapters/introduction<span class="tk-brace">}</span>
+<span class="tk-cmd">\include</span><span class="tk-brace">{</span>chapters/literature<span class="tk-brace">}</span>
+<span class="tk-cmd">\include</span><span class="tk-brace">{</span>chapters/methodology<span class="tk-brace">}</span>
+<span class="tk-cmd">\include</span><span class="tk-brace">{</span>chapters/results<span class="tk-brace">}</span>
+<span class="tk-cmd">\include</span><span class="tk-brace">{</span>chapters/conclusion<span class="tk-brace">}</span>
+
+<span class="tk-cmd">\appendix</span>
+<span class="tk-cmd">\include</span><span class="tk-brace">{</span>chapters/appendix-data<span class="tk-brace">}</span>
+
+<span class="tk-cmd">\bibliographystyle</span><span class="tk-brace">{</span>plainnat<span class="tk-brace">}</span>
+<span class="tk-cmd">\bibliography</span><span class="tk-brace">{</span>references<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span></code></pre></div>
+<p>and each chapter file contains only content, with no preamble and no <code>\begin{document}</code>:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>chapters/introduction.tex</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\chapter</span><span class="tk-brace">{</span>Introduction<span class="tk-brace">}</span><span class="tk-cmd">\label</span><span class="tk-brace">{</span>ch:intro<span class="tk-brace">}</span>
+Remittances to Bangladesh exceeded ...</code></pre></div>
+<h3 data-number="10.1.1" id="input-versus-include"><span class="header-section-number">10.1.1</span> <code>\input</code> versus <code>\include</code></h3>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><code>\input{file}</code></th>
+<th style="text-align: left;"><code>\include{file}</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">What it does</td>
+<td style="text-align: left;">Pastes the file’s text right there</td>
+<td style="text-align: left;">Starts a new page, then pastes the file</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Where</td>
+<td style="text-align: left;">Anywhere, even the preamble</td>
+<td style="text-align: left;">Body only; cannot be nested</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Special power</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>\includeonly{chapters/results}</code> in the preamble compiles only that chapter but keeps all page numbers and references correct</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Use for</td>
+<td style="text-align: left;">Preamble, tables, small parts</td>
+<td style="text-align: left;">Chapters</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="box box-note"><div class="box-title">Note</div><div class="box-body">
+<p><code>\includeonly</code> is a great time saver for a 200-page thesis: while working on Chapter 4, compile only Chapter 4.</p>
+</div></div>
+<h2 data-number="10.2" id="front-matter-main-matter-back-matter"><span class="header-section-number">10.2</span> Front matter, main matter, back matter</h2>
+<p>The <code>book</code> class divides a book into three parts with different page numbering:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\frontmatter</span>      <span class="tk-com">% roman page numbers (i, ii, iii); chapters unnumbered</span>
+  title page, abstract, acknowledgements, <span class="tk-cmd">\tableofcontents</span>
+<span class="tk-cmd">\mainmatter</span>       <span class="tk-com">% arabic numbers restart at 1; chapters numbered</span>
+  <span class="tk-cmd">\chapter</span><span class="tk-brace">{</span>Introduction<span class="tk-brace">}</span> ...
+<span class="tk-cmd">\appendix</span>         <span class="tk-com">% chapters become Appendix A, B, ...</span>
+  <span class="tk-cmd">\chapter</span><span class="tk-brace">{</span>Data sources<span class="tk-brace">}</span>
+<span class="tk-cmd">\backmatter</span>       <span class="tk-com">% chapters unnumbered again</span>
+  bibliography, index</code></pre></div>
+<p>In the <code>report</code> class (common for theses) you get the same effect manually with <code>\pagenumbering{roman}</code> at the start and <code>\pagenumbering{arabic}</code> before the first chapter.</p>
+<h2 data-number="10.3" id="tables-of-contents-and-lists"><span class="header-section-number">10.3</span> Tables of contents and lists</h2>
+<ul>
+<li><p><code>\tableofcontents</code>, <code>\listoffigures</code>, <code>\listoftables</code> build themselves from your headings and captions. They need two compilations.</p></li>
+<li><p>Control depth with <code>\setcounter{tocdepth}{2}</code> (show down to subsections).</p></li>
+<li><p>Add an unnumbered heading to the contents by hand:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\chapter*</span><span class="tk-brace">{</span>Acknowledgements<span class="tk-brace">}</span>
+<span class="tk-cmd">\addcontentsline</span><span class="tk-brace">{</span>toc<span class="tk-brace">}</span><span class="tk-brace">{</span>chapter<span class="tk-brace">}</span><span class="tk-brace">{</span>Acknowledgements<span class="tk-brace">}</span></code></pre></div></li>
+<li><p>Give a short version of a long caption or title for the list: <code>\caption[Short]{Very long caption…}</code>, <code>\section[Short]{Long title}</code>.</p></li>
+</ul>
+<h2 data-number="10.4" id="headers-footers-and-page-numbers"><span class="header-section-number">10.4</span> Headers, footers and page numbers</h2>
+<p>The <strong>fancyhdr</strong> package controls running heads and feet:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>fancyhdr<span class="tk-brace">}</span>
+<span class="tk-cmd">\pagestyle</span><span class="tk-brace">{</span>fancy<span class="tk-brace">}</span>
+<span class="tk-cmd">\fancyhf</span><span class="tk-brace">{</span><span class="tk-brace">}</span>                                 <span class="tk-com">% clear everything</span>
+<span class="tk-cmd">\fancyhead</span><span class="tk-brace">[</span>L<span class="tk-brace">]</span><span class="tk-brace">{</span><span class="tk-cmd">\leftmark</span><span class="tk-brace">}</span>                   <span class="tk-com">% chapter name, left</span>
+<span class="tk-cmd">\fancyhead</span><span class="tk-brace">[</span>R<span class="tk-brace">]</span><span class="tk-brace">{</span><span class="tk-cmd">\thepage</span><span class="tk-brace">}</span>                    <span class="tk-com">% page number, right</span>
+<span class="tk-cmd">\fancyfoot</span><span class="tk-brace">[</span>C<span class="tk-brace">]</span><span class="tk-brace">{</span><span class="tk-cmd">\small</span> White Globe Initiative<span class="tk-brace">}</span>
+<span class="tk-cmd">\renewcommand</span><span class="tk-brace">{</span><span class="tk-cmd">\headrulewidth</span><span class="tk-brace">}</span><span class="tk-brace">{</span>0.4pt<span class="tk-brace">}</span></code></pre></div>
+<p>In two-sided documents use <code>LE</code>, <code>RO</code> (left on even pages, right on odd pages) and so on. <code>\thispagestyle{empty}</code> removes headers on one page (for instance, the title page).</p>
+<h2 data-number="10.5" id="a-thesis-title-page"><span class="header-section-number">10.5</span> A thesis title page</h2>
+<div class="codeblock lang-latex"><div class="code-head"><span>frontmatter/titlepage.tex</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>titlepage<span class="tk-brace">}</span>
+  <span class="tk-cmd">\centering</span>
+  <span class="tk-cmd">\includegraphics</span><span class="tk-brace">[</span>width=3cm<span class="tk-brace">]</span><span class="tk-brace">{</span>figures/university-logo.pdf<span class="tk-brace">}</span><span class="tk-cmd">\par</span><span class="tk-cmd">\vspace</span><span class="tk-brace">{</span>1cm<span class="tk-brace">}</span>
+  <span class="tk-brace">{</span><span class="tk-cmd">\scshape</span><span class="tk-cmd">\Large</span> East West University<span class="tk-cmd">\par</span><span class="tk-brace">}</span>
+  <span class="tk-cmd">\vspace</span><span class="tk-brace">{</span>1.5cm<span class="tk-brace">}</span>
+  <span class="tk-brace">{</span><span class="tk-cmd">\huge</span><span class="tk-cmd">\bfseries</span> Remittances and Household Welfare<span class="tk-cmd">\\</span> in Rural Bangladesh<span class="tk-cmd">\par</span><span class="tk-brace">}</span>
+  <span class="tk-cmd">\vspace</span><span class="tk-brace">{</span>2cm<span class="tk-brace">}</span>
+  <span class="tk-brace">{</span><span class="tk-cmd">\Large</span> Atikur Rahman<span class="tk-cmd">\par</span><span class="tk-brace">}</span>
+  <span class="tk-cmd">\vfill</span>
+  A thesis submitted in partial fulfilment of the requirements<span class="tk-cmd">\\</span>
+  for the degree of Master of Science in Economics<span class="tk-cmd">\par</span>
+  <span class="tk-cmd">\vspace</span><span class="tk-brace">{</span>1cm<span class="tk-brace">}</span>
+  Supervisor: Dr.~Name Surname<span class="tk-cmd">\par</span>
+  <span class="tk-cmd">\vspace</span><span class="tk-brace">{</span>1cm<span class="tk-brace">}</span>
+  <span class="tk-brace">{</span><span class="tk-cmd">\large</span> December 2026<span class="tk-cmd">\par</span><span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>titlepage<span class="tk-brace">}</span></code></pre></div>
+<p><code>\vfill</code> pushes everything below it to the bottom of the page; <code>\par</code> after a size change ensures the line spacing matches the size.</p>
+<h2 data-number="10.6" id="appendices"><span class="header-section-number">10.6</span> Appendices</h2>
+<p>After <code>\appendix</code>, chapters (or sections in <code>article</code>) are lettered A, B, C…, and cross-references follow automatically. For appendix tables numbered A.1, A.2, put <code>\counterwithin{table}{section}</code> after <code>\appendix</code> in an article.</p>
+<h2 data-number="10.7" id="organising-a-large-project"><span class="header-section-number">10.7</span> Organising a large project</h2>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>thesis/
+  main.tex
+  preamble.tex
+  references.bib
+  frontmatter/   titlepage.tex  abstract.tex  acknowledgements.tex
+  chapters/      introduction.tex  literature.tex  ...
+  figures/       fig_trend.pdf  map_districts.png ...
+  tables/        reg_main.tex   summary_stats.tex ...
+  code/          analysis.do  (Stata do-files that write the tables and figures)</code></pre></div>
+<p>Good habits for long projects:</p>
+<ul>
+<li><p>Use descriptive labels with prefixes: <code>ch:results</code>, <code>sec:data</code>, <code>fig:trend</code>, <code>tab:main</code>.</p></li>
+<li><p>Write your own commands for things that repeat (<a href="ch-11.html">chapter 11</a>), so a change is made once.</p></li>
+<li><p>Put the project under version control (Git/GitHub), or at least download dated ZIP backups from your online editor.</p></li>
+<li><p>Check your university’s thesis template first; many provide a LaTeX class.</p></li>
+</ul>
+<div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
+<ul>
+<li><p>Split long documents: a main file plus <code>\input</code>/<code>\include</code>d parts.</p></li>
+<li><p><code>\includeonly</code> compiles chosen chapters while keeping numbering.</p></li>
+<li><p><code>\frontmatter</code>, <code>\mainmatter</code>, <code>\appendix</code>, <code>\backmatter</code> structure a book.</p></li>
+<li><p><code>\tableofcontents</code>, <code>\listoffigures</code>, <code>\listoftables</code>; <strong>fancyhdr</strong> for headers.</p></li>
+</ul>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Try it yourself</div><div class="box-body">
+<p>Build a thesis skeleton: <code>main.tex</code>, a <code>preamble.tex</code>, a title page, an abstract, and three chapter files, each with one section, one figure and one table. Add a table of contents and lists of figures and tables, an appendix, and a bibliography. Use <code>\includeonly</code> to compile just the second chapter and check that its page numbers are still correct.</p>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-09.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Citations, Bibliographies and Cross-References</span></a><a class="pn next" href="ch-11.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Page Layout, Colour, Boxes and Your Own Commands</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-complete-latex-guide.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

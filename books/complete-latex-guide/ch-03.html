@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>The Engines: pdfLaTeX, XeLaTeX and LuaLaTeX — From \begin to \end | WGI Learn</title>
+</head>
+<body class="reader" data-book="complete-latex-guide" data-page="ch-03">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">From \begin to \end</a> &rsaquo; <span>Chapter 3</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="complete-latex-guide"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">From \begin to \end</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Getting Started</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Why LaTeX?</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Setting Up Your Workspace</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">The Engines: pdfLaTeX, XeLaTeX and LuaLaTeX</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Anatomy of a LaTeX Document</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">Formatting Text</span></a></li>
+<li class="side-part">Part II &middot; Core Skills</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Mathematics</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Tables</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Figures and Graphics</span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Citations, Bibliographies and Cross-References</span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Long Documents: Theses and Books</span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Page Layout, Colour, Boxes and Your Own Commands</span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Presentations with Beamer</span></a></li>
+<li class="side-part">Part III &middot; Working Like a Professional</li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Journal Templates and Moving from Word</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Getting LaTeX Code from AI, and Making It Work</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Troubleshooting: Reading Errors Like a Professional</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Creating Your CV and Resume in LaTeX</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Quick Reference</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Mathematical Symbols</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">Further Reading and Resources</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="From-begin-to-end-The-Complete-LaTeX-Guide.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">From \begin to \end &middot; Chapter 3</div><h1>The Engines: pdfLaTeX, XeLaTeX and LuaLaTeX</h1></header>
+    <article class="chapter">
+
+<p>Sooner or later someone will tell you, “this template must be compiled with XeLaTeX”, or you will see an error saying a package “requires either XeTeX or LuaTeX”. To understand these messages you need to know that LaTeX is not a single program. The same <code>.tex</code> file can be processed by different <strong>engines</strong>, and they do not behave identically. This chapter explains what the three modern engines are, how they differ, and how to choose.</p>
+<h2 data-number="3.1" id="what-is-an-engine"><span class="header-section-number">3.1</span> What is an engine?</h2>
+<p>An <strong>engine</strong> is the program that actually reads your source file and produces the output. The LaTeX commands you write (<code>\section</code>, <code>\begin{table}</code>…) are the same for all engines; what differs is what the engine can do underneath, especially with <strong>characters</strong>, <strong>fonts</strong> and <strong>programming</strong>.</p>
+<p>A short history explains why there are several:</p>
+<div class="center">
+
+</div>
+<p>When we run the LaTeX format on each engine we get the program names you see in editors: <strong><code>pdflatex</code></strong>, <strong><code>xelatex</code></strong> and <strong><code>lualatex</code></strong>. (Modern <code>lualatex</code> in TeX Live is actually LuaHBTeX.) The old <code>latex</code> command, which produces a DVI file, is rarely used today.</p>
+<h2 data-number="3.2" id="pdflatex-the-fast-compatible-classic"><span class="header-section-number">3.2</span> pdfLaTeX: the fast, compatible classic</h2>
+<p><strong>pdfLaTeX</strong> turns <code>.tex</code> straight into <code>.pdf</code>. It is the default in Overleaf, in most editors, and in nearly every journal template.</p>
+<p><strong>How it handles fonts.</strong> pdfLaTeX uses fonts that have been specially prepared for TeX (mostly Type 1 fonts), and you select them through packages:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>pdflatex-preamble.tex</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\documentclass</span><span class="tk-brace">{</span>article<span class="tk-brace">}</span>
+<span class="tk-cmd">\usepackage</span><span class="tk-brace">[</span>T1<span class="tk-brace">]</span><span class="tk-brace">{</span>fontenc<span class="tk-brace">}</span>    <span class="tk-com">% proper encoding for accented letters</span>
+<span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>lmodern<span class="tk-brace">}</span>        <span class="tk-com">% Latin Modern (improved default font)</span>
+<span class="tk-com">% \usepackage{mathptmx}     % Times-like text and maths</span>
+<span class="tk-com">% \usepackage{mathpazo}     % Palatino-like text and maths</span>
+<span class="tk-com">% \usepackage{newtxtext,newtxmath}  % modern Times clone</span>
+<span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>microtype<span class="tk-brace">}</span>      <span class="tk-com">% subtle spacing improvements</span></code></pre></div>
+<p><strong>Strengths.</strong></p>
+<ul>
+<li><p>Fastest of the three engines.</p></li>
+<li><p>Every journal and arXiv supports it; maximum compatibility with old templates and packages.</p></li>
+<li><p>Full support for <strong>microtype</strong>, which subtly improves line breaking.</p></li>
+</ul>
+<p><strong>Limitations.</strong></p>
+<ul>
+<li><p>It cannot use the fonts installed on your computer (you cannot just say “use Calibri”).</p></li>
+<li><p>Unicode input is supported only for Latin, Greek and Cyrillic letters (through the built-in UTF-8 support). Scripts that need complex shaping, such as Bangla, Hindi or Arabic, are practically impossible.</p></li>
+<li><p>Some characters pasted from the web or from AI tools (curly quotes are fine, but emoji, rare symbols or non-breaking spaces) can cause errors.</p></li>
+</ul>
+<h2 data-number="3.3" id="xelatex-unicode-and-your-own-fonts"><span class="header-section-number">3.3</span> XeLaTeX: Unicode and your own fonts</h2>
+<p><strong>XeLaTeX</strong> was created so that LaTeX could read Unicode text directly and use any OpenType or TrueType font installed on the system. Fonts are chosen with the <strong>fontspec</strong> package:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>xelatex-preamble.tex</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\documentclass</span><span class="tk-brace">{</span>article<span class="tk-brace">}</span>
+<span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>fontspec<span class="tk-brace">}</span>
+<span class="tk-cmd">\setmainfont</span><span class="tk-brace">{</span>Times New Roman<span class="tk-brace">}</span>  <span class="tk-com">% any installed font, by name</span>
+<span class="tk-cmd">\setsansfont</span><span class="tk-brace">{</span>Arial<span class="tk-brace">}</span>
+<span class="tk-cmd">\setmonofont</span><span class="tk-brace">{</span>Consolas<span class="tk-brace">}</span></code></pre></div>
+<p>This book is itself compiled with XeLaTeX, which is why it can switch fonts on the fly:</p>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">% switch fonts by their installed name</span>
+<span class="tk-brace">{</span><span class="tk-cmd">\fontspec</span><span class="tk-brace">{</span>TeX Gyre Pagella<span class="tk-brace">}</span> This is TeX Gyre Pagella (a Palatino clone).<span class="tk-brace">}</span><span class="tk-cmd">\\</span>
+<span class="tk-brace">{</span><span class="tk-cmd">\fontspec</span><span class="tk-brace">{</span>Fira Sans<span class="tk-brace">}</span> This is Fira Sans, a modern sans-serif.<span class="tk-brace">}</span><span class="tk-cmd">\\</span>
+<span class="tk-brace">{</span><span class="tk-cmd">\fontspec</span><span class="tk-brace">{</span>DejaVu Sans Mono<span class="tk-brace">}</span> This is DejaVu Sans Mono.<span class="tk-brace">}</span><span class="tk-cmd">\\</span>
+<span class="tk-brace">{</span><span class="tk-cmd">\fontspec</span><span class="tk-brace">{</span>Archivo Black<span class="tk-brace">}</span> This is Archivo Black, the WGI logo font.<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/ccc50458f323.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%25%20switch%20fonts%20by%20their%20installed%20name%0A%7B%5Cfontspec%7BTeX%20Gyre%20Pagella%7D%20This%20is%20TeX%20Gyre%20Pagella%20%28a%20Palatino%20clone%29.%7D%5C%5C%0A%7B%5Cfontspec%7BFira%20Sans%7D%20This%20is%20Fira%20Sans%2C%20a%20modern%20sans-serif.%7D%5C%5C%0A%7B%5Cfontspec%7BDejaVu%20Sans%20Mono%7D%20This%20is%20DejaVu%20Sans%20Mono.%7D%5C%5C%0A%7B%5Cfontspec%7BArchivo%20Black%7D%20This%20is%20Archivo%20Black%2C%20the%20WGI%20logo%20font.%7D">Try it in the Virtual Lab &rarr;</a>
+<p><strong>Writing in Bangla (and other scripts).</strong> With XeLaTeX you can type Bangla directly in your source file. You need a Bangla font installed (for example <em>Noto Serif Bengali</em>, <em>Kalpurush</em> or <em>SolaimanLipi</em>):</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>bangla.tex  (compile with XeLaTeX)</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\documentclass</span><span class="tk-brace">{</span>article<span class="tk-brace">}</span>
+<span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>fontspec<span class="tk-brace">}</span>
+<span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>polyglossia<span class="tk-brace">}</span>
+<span class="tk-cmd">\setdefaultlanguage</span><span class="tk-brace">{</span>english<span class="tk-brace">}</span>
+<span class="tk-cmd">\setotherlanguage</span><span class="tk-brace">{</span>bengali<span class="tk-brace">}</span>
+<span class="tk-cmd">\newfontfamily</span><span class="tk-cmd">\bengalifont</span><span class="tk-brace">{</span>Noto Serif Bengali<span class="tk-brace">}</span><span class="tk-brace">[</span>Script=Bengali<span class="tk-brace">]</span>
+
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span>
+Economics is the study of choice under scarcity.
+
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>bengali<span class="tk-brace">}</span>
+(*<span class="tk-brace">{</span><span class="tk-cmd">\fontspec</span><span class="tk-brace">{</span>FreeSerif<span class="tk-brace">}</span><span class="tk-brace">[</span>Script=Bengali<span class="tk-brace">]</span>অর্থনীতি হলো সীমিত সম্পদের মধ্যে পছন্দের বিজ্ঞান।<span class="tk-brace">}</span>*)
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>bengali<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span></code></pre></div>
+<p>The output is ordinary text in two scripts, correctly shaped:</p>
+<div class="center">
+<p>Economics is the study of choice under scarcity.<br />
+<span>[Script=Bengali]অর্থনীতি হলো সীমিত সম্পদের মধ্যে পছন্দের বিজ্ঞান।</span></p>
+</div>
+<p><strong>Strengths.</strong></p>
+<ul>
+<li><p>Unicode input: type any language, any symbol, directly.</p></li>
+<li><p>Any system font by name; ideal for branded documents, CVs and books.</p></li>
+<li><p>Mature support for complex scripts (Bangla, Hindi, Arabic, Chinese…).</p></li>
+</ul>
+<p><strong>Limitations.</strong></p>
+<ul>
+<li><p>Slower than pdfLaTeX.</p></li>
+<li><p><strong>microtype</strong> works only partly (no font expansion).</p></li>
+<li><p>Some old journal templates, and arXiv in some cases, expect pdfLaTeX.</p></li>
+<li><p>Development of XeTeX itself has slowed; it is maintained but no longer where new features appear.</p></li>
+</ul>
+<h2 data-number="3.4" id="lualatex-unicode-fonts-and-programming"><span class="header-section-number">3.4</span> LuaLaTeX: Unicode, fonts and programming</h2>
+<p><strong>LuaLaTeX</strong> can do everything XeLaTeX does with fonts and Unicode (it uses the same <strong>fontspec</strong> package and the same preamble) and adds an embedded programming language, <strong>Lua</strong>, that you can call from inside your document:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>lua-demo.tex  (compile with LuaLaTeX)</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\documentclass</span><span class="tk-brace">{</span>article<span class="tk-brace">}</span>
+<span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>fontspec<span class="tk-brace">}</span>
+<span class="tk-cmd">\setmainfont</span><span class="tk-brace">{</span>TeX Gyre Pagella<span class="tk-brace">}</span>
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span>
+The square root of 2 is about <span class="tk-cmd">\directlua</span><span class="tk-brace">{</span>tex.print(string.format("<span class="tk-com">%.6f", math.sqrt(2)))}.</span>
+
+<span class="tk-com">% a small loop written in Lua</span>
+<span class="tk-cmd">\directlua</span><span class="tk-brace">{</span>for i = 1, 5 do tex.print(i .. "<span class="tk-cmd">\string</span>^2 = " .. i*i .. "<span class="tk-cmd">\string</span><span class="tk-cmd">\\</span>par") end<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span></code></pre></div>
+<p><strong>Strengths.</strong></p>
+<ul>
+<li><p>Unicode and system fonts like XeLaTeX, plus full <strong>microtype</strong> support.</p></li>
+<li><p>Dynamic memory: very large documents or huge TikZ/pgfplots figures that crash pdfLaTeX with “<code>TeX capacity exceeded</code>” often compile fine.</p></li>
+<li><p>Lua scripting for automation and calculations.</p></li>
+<li><p>It is where the LaTeX developers are putting new work (for example, accessible tagged PDFs). It is generally considered the future of LaTeX.</p></li>
+</ul>
+<p><strong>Limitations.</strong></p>
+<ul>
+<li><p>Usually the slowest of the three, particularly on the first run when it builds its font cache.</p></li>
+<li><p>For Bangla and other complex scripts you should request the HarfBuzz shaper:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\newfontfamily</span><span class="tk-cmd">\bengalifont</span><span class="tk-brace">{</span>Noto Serif Bengali<span class="tk-brace">}</span><span class="tk-brace">[</span>Script=Bengali, Renderer=HarfBuzz<span class="tk-brace">]</span></code></pre></div></li>
+</ul>
+<h2 data-number="3.5" id="side-by-side-comparison"><span class="header-section-number">3.5</span> Side-by-side comparison</h2>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><strong>pdfLaTeX</strong></th>
+<th style="text-align: left;"><strong>XeLaTeX</strong></th>
+<th style="text-align: left;"><strong>LuaLaTeX</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Input</td>
+<td style="text-align: left;">UTF-8, Latin/Greek/Cyrillic</td>
+<td style="text-align: left;">Full Unicode</td>
+<td style="text-align: left;">Full Unicode</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fonts</td>
+<td style="text-align: left;">TeX fonts via packages</td>
+<td style="text-align: left;">Any system font (<strong>fontspec</strong>)</td>
+<td style="text-align: left;">Any system font (<strong>fontspec</strong>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Font packages</td>
+<td style="text-align: left;"><strong>fontenc</strong>, <strong>lmodern</strong>, <strong>mathpazo</strong>…</td>
+<td style="text-align: left;"><strong>fontspec</strong>, <strong>unicode-math</strong></td>
+<td style="text-align: left;"><strong>fontspec</strong>, <strong>unicode-math</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bangla, Arabic, Hindi</td>
+<td style="text-align: left;">No (practically)</td>
+<td style="text-align: left;">Yes, mature</td>
+<td style="text-align: left;">Yes (with HarfBuzz)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Speed</td>
+<td style="text-align: left;">Fastest</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">Slowest</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>microtype</strong></td>
+<td style="text-align: left;">Full</td>
+<td style="text-align: left;">Partial</td>
+<td style="text-align: left;">Full</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Programming</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes (Lua)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Journal / arXiv compatibility</td>
+<td style="text-align: left;">Best</td>
+<td style="text-align: left;">Good</td>
+<td style="text-align: left;">Good</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Typical use</td>
+<td style="text-align: left;">Papers, journal templates</td>
+<td style="text-align: left;">CVs, books, Bangla documents</td>
+<td style="text-align: left;">Large books, heavy graphics, the future</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 data-number="3.6" id="which-one-should-i-use"><span class="header-section-number">3.6</span> Which one should I use?</h2>
+<div class="center">
+
+</div>
+<div class="box box-key"><div class="box-title">Key idea</div><div class="box-body">
+<p>A simple rule: <strong>pdfLaTeX by default</strong>, especially for journal papers; <strong>XeLaTeX when you need fonts or Bangla</strong>; <strong>LuaLaTeX for very large or graphics-heavy documents</strong>, or when a modern template asks for it.</p>
+</div></div>
+<h2 data-number="3.7" id="switching-engines"><span class="header-section-number">3.7</span> Switching engines</h2>
+<h3 data-number="3.7.1" id="in-online-editors"><span class="header-section-number">3.7.1</span> In online editors</h3>
+<ul>
+<li><p><strong>Overleaf:</strong> click <strong>Menu</strong> (top left) <span class="math inline">\(\rightarrow\)</span> <strong>Settings</strong> <span class="math inline">\(\rightarrow\)</span> <strong>Compiler</strong>, and choose pdfLaTeX, LaTeX, XeLaTeX or LuaLaTeX. The setting is saved per project.</p></li>
+<li><p><strong>LetX:</strong> the engine is chosen per project in the project’s compile settings.</p></li>
+</ul>
+<h3 data-number="3.7.2" id="in-a-desktop-editor"><span class="header-section-number">3.7.2</span> In a desktop editor</h3>
+<ul>
+<li><p><strong>TeXstudio:</strong> <strong>Options</strong> <span class="math inline">\(\rightarrow\)</span> <strong>Configure TeXstudio</strong> <span class="math inline">\(\rightarrow\)</span> <strong>Build</strong> <span class="math inline">\(\rightarrow\)</span> <strong>Default Compiler</strong>.</p></li>
+<li><p><strong>VS Code + LaTeX Workshop:</strong> choose a <em>recipe</em> (for example “latexmk (xelatex)”) from the TeX sidebar.</p></li>
+</ul>
+<h3 data-number="3.7.3" id="the-magic-comment"><span class="header-section-number">3.7.3</span> The magic comment</h3>
+<p>You can put a comment in the first line of the file that most editors (TeXstudio, TeXShop, VS Code, and Overleaf in some cases) read to choose the engine automatically:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">% !TEX program = xelatex</span>
+<span class="tk-cmd">\documentclass</span><span class="tk-brace">{</span>article<span class="tk-brace">}</span></code></pre></div>
+<h3 data-number="3.7.4" id="on-the-command-line"><span class="header-section-number">3.7.4</span> On the command line</h3>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>pdflatex main.tex
+xelatex  main.tex
+lualatex main.tex
+
+# latexmk runs the engine (and BibTeX/Biber) as many times as needed:
+latexmk -pdf     main.tex     # pdfLaTeX
+latexmk -xelatex main.tex     # XeLaTeX
+latexmk -lualatex main.tex    # LuaLaTeX
+latexmk -c                    # clean auxiliary files</code></pre></div>
+<h2 data-number="3.8" id="why-do-i-have-to-compile-several-times"><span class="header-section-number">3.8</span> Why do I have to compile several times?</h2>
+<p>LaTeX reads your file from top to bottom in a single pass. When it reaches “see <a href="ch-04.html">chapter 4</a>” on page 3, it does not yet know the number of a chapter that appears on page 40. So during the first run it writes every label and its number into the <code>.aux</code> file, and in the second run it reads them back. With a bibliography the full sequence is:</p>
+<div class="center">
+
+</div>
+<p>Online editors and <code>latexmk</code> do all of this for you automatically. If you ever see <code>??</code> where a number should be, simply compile once more.</p>
+<h2 data-number="3.9" id="writing-code-that-works-on-every-engine"><span class="header-section-number">3.9</span> Writing code that works on every engine</h2>
+<p>Sometimes you want one file that compiles with any engine. The <strong>iftex</strong> package lets you test which engine is running:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>portable-preamble.tex</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\documentclass</span><span class="tk-brace">{</span>article<span class="tk-brace">}</span>
+<span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>iftex<span class="tk-brace">}</span>
+<span class="tk-cmd">\ifPDFTeX</span>
+  <span class="tk-cmd">\usepackage</span><span class="tk-brace">[</span>T1<span class="tk-brace">]</span><span class="tk-brace">{</span>fontenc<span class="tk-brace">}</span>
+  <span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>lmodern<span class="tk-brace">}</span>
+<span class="tk-cmd">\else</span>
+  <span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>fontspec<span class="tk-brace">}</span>
+  <span class="tk-cmd">\setmainfont</span><span class="tk-brace">{</span>TeX Gyre Pagella<span class="tk-brace">}</span>
+<span class="tk-cmd">\fi</span></code></pre></div>
+<div class="box box-careful"><div class="box-title">The most common engine error</div><div class="box-body">
+<p>If you see<br />
+<code>Fatal Package fontspec Error: The fontspec package requires either XeTeX or LuaTeX.</code><br />
+you are compiling a XeLaTeX/LuaLaTeX document with pdfLaTeX. Change the compiler setting (or the magic comment) and recompile. The opposite mistake, loading <code>\usepackage[utf8]{inputenc}</code> under XeLaTeX, produces only a warning and can be deleted.</p>
+</div></div>
+<div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
+<ul>
+<li><p>pdfLaTeX, XeLaTeX and LuaLaTeX are different <em>engines</em> that run the same LaTeX language.</p></li>
+<li><p>pdfLaTeX: fastest and most compatible; fonts via packages; no complex scripts.</p></li>
+<li><p>XeLaTeX: Unicode and system fonts through <strong>fontspec</strong>; the usual choice for Bangla, CVs and branded books.</p></li>
+<li><p>LuaLaTeX: XeLaTeX’s abilities plus Lua scripting, full <strong>microtype</strong> and dynamic memory; the direction LaTeX is moving.</p></li>
+<li><p>Switch engines in your editor’s compiler setting, with a magic comment, or with <code>latexmk</code>.</p></li>
+</ul>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Try it yourself</div><div class="box-body">
+<p>Take your <code>hello.tex</code>. (1) Compile it with pdfLaTeX, then XeLaTeX, then LuaLaTeX, and note how long each takes. (2) Add <code>\usepackage{fontspec}</code> and <code>\setmainfont{TeX Gyre Pagella}</code> after <code>\documentclass</code>; compile with pdfLaTeX and read the error; then switch to XeLaTeX and compile again. (3) If you write Bangla, try the <code>bangla.tex</code> example above with XeLaTeX.</p>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-02.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Setting Up Your Workspace</span></a><a class="pn next" href="ch-04.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Anatomy of a LaTeX Document</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-complete-latex-guide.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+\chapter{Food Recorded Weekly (Section 9B)}\label{ch:weekly}
+
+\begin{goalbox}
+Part 9B covers foods bought less often, such as spices, tea, soft drinks and baby food, plus tobacco and betel. It is recorded for two weeks. The code is almost the same as Part A, so this is a short step, with one new idea: keeping a sensitive item separate so it can be shown on its own. About 30 minutes.
+\end{goalbox}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 86--97}
+\begin{lstlisting}[style=stataN, firstnumber=86]
+di as text _n "--- B. weekly food ---"
+
+use "$raw/HH_SEC_9B2.dta", clear
+drop if missing(PSU) | missing(HHID)
+mvencode S9B2Q08, mv(0) override
+
+bysort PSU HHID WEEK: gen byte firstweek = _n == 1
+
+gen double fw_purchased = S9B2Q08 if S9B2Q09 == 1 | S9B2Q09 == 2
+gen double fw_ownprod   = S9B2Q08 if S9B2Q09 == 4
+gen double fw_inkind    = S9B2Q08 if S9B2Q09 == 3 | inrange(S9B2Q09,5,7)
+mvencode fw_purchased fw_ownprod fw_inkind, mv(0) override
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{use}\ \st{\textquotedbl{}\$raw/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}9B2.dta\textquotedbl{}},\allowbreak{}\ \kw{clear} & \leavevmode The weekly food file. One row = one item in one week for one household.\\[2pt]
+\leavevmode \kw{bysort}\ PSU\ HHID\ WEEK:\ \kw{gen}\ byte\ firstweek\ =\ \_\allowbreak{}n\ ==\ 1 & \leavevmode The same trick as \code{firstday}, now for weeks.\\[2pt]
+\leavevmode \kw{gen}\ double\ fw\_\allowbreak{}purchased\ …\ fw\_\allowbreak{}ownprod\ …\ fw\_\allowbreak{}inkind\ … & \leavevmode The same three sources, with the same codes, as Part A.\\
+\end{xltabular}
+\endgroup
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 99--121}
+\begin{lstlisting}[style=stataN, firstnumber=99]
+* tobacco and betel nut sit inside this module (codes 0221x and 0231x).
+* BBS keeps them in food, so they stay in. kept as its own variable so the
+* food total can be shown without them if a reviewer asks.
+gen double fw_tobacco_betel = S9B2Q08 if inrange(S9B2Q02, 22111, 23119)
+mvencode fw_tobacco_betel, mv(0) override
+
+collapse (sum) fw_value = S9B2Q08 fw_purchased fw_ownprod fw_inkind ///
+               fw_tobacco_betel (sum) nweeks = firstweek, by(PSU HHID)
+
+di as text "   households in part B        : " _N
+sum nweeks, meanonly
+di as text "   mean weeks recorded         : " %4.1f r(mean) "   (expect 2)"
+
+gen double food_weekly_annual     = fw_value        / (nweeks*7) * 365
+gen double food_weekly_purchased  = fw_purchased    / (nweeks*7) * 365
+gen double food_weekly_ownprod    = fw_ownprod      / (nweeks*7) * 365
+gen double food_weekly_inkind     = fw_inkind       / (nweeks*7) * 365
+gen double food_tobacco_betel     = fw_tobacco_betel/ (nweeks*7) * 365
+
+keep PSU HHID nweeks food_weekly_annual food_weekly_purchased ///
+     food_weekly_ownprod food_weekly_inkind food_tobacco_betel
+label var food_weekly_annual "Food from weekly recall, annualised (Tk/yr)"
+save "$work/B_food_weekly.dta", replace
+\end{lstlisting}
+
+\shot{c03_partB}{106.9mm}{14,327 households have weekly food records, on 2.0 weeks on average.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \cm{*\ tobacco\ and\ betel\ nut\ …} & \leavevmode A decision, explained in a comment. Tobacco (codes 02211x and 02212x) and betel (02311x) are in this module. BBS counts them in food, so this program does too.\\[2pt]
+\leavevmode \kw{gen}\ double\ fw\_\allowbreak{}tobacco\_\allowbreak{}betel\ =\ S9B2Q08\ \kw{if}\ \kw{inrange}(S9B2Q02,\allowbreak{}\ 22111,\allowbreak{}\ 23119) & \leavevmode But they are also kept in their own variable, so that food can be shown \textbf{without} them if someone asks. \code{S9B2Q02} is the item code; \code{inrange} picks all codes from 22111 to 23119. (Stata stores the codes as numbers, so the leading zero in 022111 disappears.)\\[2pt]
+\leavevmode \kw{collapse}\ (\kw{sum})\ …\ (\kw{sum})\ nweeks\ =\ firstweek,\allowbreak{}\ \kw{by}(PSU\ HHID) & \leavevmode One row per household, with \code{nweeks}, the number of weeks recorded.\\[2pt]
+\leavevmode \kw{gen}\ double\ food\_\allowbreak{}weekly\_\allowbreak{}annual\ =\ fw\_\allowbreak{}value\ /\allowbreak{}\ (nweeks*7)\ *\ 365 & \leavevmode \textbf{The rule for Part B:} value ÷ (weeks × 7 days) = value per day; × 365 = per year.\\
+\end{xltabular}
+\endgroup
+
+\begin{checkbox}
+\begin{itemize}
+\item 14,327 households have weekly food, on 2.0 weeks on average.
+\item You can write the annualising rule for Part B.
+\item You can explain why tobacco and betel are kept as a separate variable even though they stay in food.
+\end{itemize}
+\end{checkbox}
+

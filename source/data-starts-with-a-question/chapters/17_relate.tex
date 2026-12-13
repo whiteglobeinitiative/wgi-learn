@@ -1,0 +1,229 @@
+\chapter{Relationships: Correlation, Comparing Means and Regression}\label{ch:relate}
+
+\begin{goalbox}
+So far you have described one variable at a time, or one variable across groups. This chapter asks whether two things move together, whether a difference between two groups is real or could be chance, and how much one thing changes when another changes. There are only three commands (\code{correlate}, \code{ttest} and \code{regress}). Most of the chapter is about reading what they print. About one hour.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{correlation} — a number from −1 to +1 that says how closely two measurements move together in a straight line. 0 means no straight-line relationship.
+\item \textbf{standard error} — how much an estimate would vary if you drew a different sample. Small is good.
+\item \textbf{confidence interval} — a range that, with 95\% confidence, contains the true value. The narrower, the more precise.
+\item \textbf{p-value} — how likely it is to see a difference at least as big as yours if, in truth, there were no difference at all. Small (below 0.05) means “unlikely to be chance”.
+\item \textbf{regression} — a line through the data that says how much one variable (the outcome) changes, on average, when another changes.
+\item \textbf{coefficient} — a number in a regression table: the change in the outcome for a one-unit change in that variable.
+\item \textbf{R-squared} — the share of the differences in the outcome that the regression explains, from 0 to 1.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{Do two measurements move together? \code{correlate}}
+
+\needspace{4\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+sysuse auto, clear
+correlate price mpg weight
+\end{lstlisting}
+
+\needspace{9\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. correlate price mpg weight
+(obs=74)
+
+             |    price      mpg   weight
+-------------+---------------------------
+       price |   1.0000
+         mpg |  -0.4686   1.0000
+      weight |   0.5386  -0.8072   1.0000
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{correlate}\ price\ mpg\ weight & \leavevmode The correlation between every pair of the variables. The table is a triangle, because the correlation of price with mpg is the same as that of mpg with price. The diagonal is always 1: every variable moves perfectly with itself.\\[2pt]
+\leavevmode (obs=74) & \leavevmode The number of cars used. \code{correlate} uses only rows where \textbf{all} the listed variables are present.\\
+\end{xltabular}
+\endgroup
+
+\begin{interpretbox}
+Read each number for its \textbf{sign} and its \textbf{size}. Price and weight: \textbf{+0.54}, a moderate positive relationship: heavier cars tend to cost more (you saw it in the scatter plot in Chapter \ref{ch:graphs}). Mpg and weight: \textbf{−0.81}, a strong negative relationship: heavier cars go fewer miles on a gallon. Price and mpg: \textbf{−0.47}: dearer cars tend to use more fuel. As a rough guide, below 0.3 (ignoring the sign) is weak, 0.3 to 0.7 moderate, above 0.7 strong.
+\end{interpretbox}
+
+\begin{carefulbox}
+\textbf{Correlation is not causation.} Heavy cars are dearer, but adding a sack of cement to your car will not raise its price. Something else (size, engine, luxury) drives both. In survey data this trap is everywhere: households with more educated members earn more, but education is not the only difference between those households.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Is a difference between two groups real? \code{ttest}}
+
+In Chapter \ref{ch:summ}, foreign cars cost \$312 more on average than domestic cars. With only 74 cars, could a gap like that appear just by chance?
+
+\needspace{3\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+ttest price, by(foreign)
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. ttest price, by(foreign)
+
+Two-sample t test with equal variances
+------------------------------------------------------------------------------
+   Group |     Obs        Mean    Std. Err.   Std. Dev.   [95% Conf. Interval]
+---------+--------------------------------------------------------------------
+Domestic |      52    6072.423    429.4911    3097.104    5210.184    6934.662
+ Foreign |      22    6384.682    558.9942    2621.915     5222.19    7547.174
+---------+--------------------------------------------------------------------
+combined |      74    6165.257    342.8719    2949.496    5481.914      6848.6
+---------+--------------------------------------------------------------------
+    diff |           -312.2587    754.4488               -1816.225    1191.708
+------------------------------------------------------------------------------
+    diff = mean(Domestic) - mean(Foreign)                         t =  -0.4139
+Ho: diff = 0                                     degrees of freedom =       72
+
+    Ha: diff < 0                 Ha: diff != 0                 Ha: diff > 0
+ Pr(T < t) = 0.3401         Pr(|T| > |t|) = 0.6802          Pr(T > t) = 0.6599
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{ttest}\ price,\allowbreak{}\ \kw{by}(foreign) & \leavevmode Compares the mean of \code{price} between the two groups of \code{foreign}.\\[2pt]
+\leavevmode Mean,\allowbreak{}\ Std.\ Err. & \leavevmode The mean of each group, and its standard error: how much that mean could move if we had a different sample of cars.\\[2pt]
+\leavevmode [95\%\ Conf.\ Interval] & \leavevmode For each group, the range that very probably contains the true mean.\\[2pt]
+\leavevmode diff & \leavevmode Domestic minus foreign: −312. Its confidence interval runs from −1,816 to +1,192.\\[2pt]
+\leavevmode Pr(\textbar{}T\textbar{}\ \textgreater{}\ \textbar{}t\textbar{})\ =\ 0.6802 & \leavevmode The p-value for “is there any difference, in either direction?”. This is the one to read.\\
+\end{xltabular}
+\endgroup
+
+\begin{interpretbox}
+Say it in words: \textbf{“Foreign cars cost \$312 more on average, but the difference is not statistically significant (p = 0.68). The 95\% confidence interval for the difference runs from \$1,816 in favour of foreign cars to \$1,192 in favour of domestic cars, so the data cannot tell us which group is dearer.”} A p-value of 0.68 means a gap at least this large would turn up about two times in three even if the two groups had the same average price. The confidence interval says the same thing more usefully: it includes zero, and it is wide.
+\end{interpretbox}
+
+\begin{plainbox}
+A small p-value says “this difference is probably not just luck”. It does \textbf{not} say the difference is large or important. A big p-value says “we cannot tell”; it does \textbf{not} prove the groups are the same. Always look at the size of the difference and its confidence interval, not only at the p-value.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{How much does one thing change with another? \code{regress}}
+
+A regression draws the best straight line through a scatter of points and tells you its slope.
+
+\needspace{3\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+regress price weight
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. regress price weight
+
+      Source |       SS           df       MS      Number of obs   =        74
+-------------+----------------------------------   F(1, 72)        =     29.42
+       Model |   184233937         1   184233937   Prob > F        =    0.0000
+    Residual |   450831459        72  6261548.04   R-squared       =    0.2901
+-------------+----------------------------------   Adj R-squared   =    0.2802
+       Total |   635065396        73  8699525.97   Root MSE        =    2502.3
+
+------------------------------------------------------------------------------
+       price |      Coef.   Std. Err.      t    P>|t|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+      weight |   2.044063   .3768341     5.42   0.000     1.292857    2.795268
+       _cons |  -6.707353    1174.43    -0.01   0.995     -2347.89    2334.475
+------------------------------------------------------------------------------
+\end{lstlisting}
+
+A regression table has two parts. The top right gives facts about the whole model. The bottom table gives one row per variable. You can ignore the top left (\code{SS}, \code{df}, \code{MS}) for now.
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Number\ \kw{of}\ obs\ =\ 74 & \leavevmode The number of cars used.\\[2pt]
+\leavevmode R-\allowbreak{}squared\ =\ 0.2901 & \leavevmode Weight explains 29\% of the differences in price between cars. The other 71\% come from things not in the model.\\[2pt]
+\leavevmode weight\ Coef.\ 2.044063 & \leavevmode \textbf{The slope.} For each extra pound of weight, the price is on average \$2.04 higher. For 1,000 pounds, about \$2,044.\\[2pt]
+\leavevmode Std.\ Err.,\allowbreak{}\ t,\allowbreak{}\ P\textgreater{}\textbar{}t\textbar{} & \leavevmode The standard error of the slope (0.377), and the p-value for “is the slope really different from zero?”. 0.000 means very unlikely to be chance.\\[2pt]
+\leavevmode [95\%\ Conf.\ Interval]\ 1.29\ to\ 2.80 & \leavevmode The slope is very probably between \$1.29 and \$2.80 per pound.\\[2pt]
+\leavevmode \_\allowbreak{}cons\ −6.707 & \leavevmode The \textbf{constant}: the predicted price of a car that weighs nothing. It is needed to draw the line, but it means nothing here: no car weighs zero.\\
+\end{xltabular}
+\endgroup
+
+\begin{interpretbox}
+In one sentence: \textbf{“Each additional 1,000 pounds of weight is associated with a price about \$2,040 higher (95\% CI \$1,290 to \$2,800), and weight alone explains 29\% of the variation in price.”} Notice the words \textbf{“is associated with”}. The regression describes the pattern in the data; it does not prove that weight causes the price.
+\end{interpretbox}
+
+\needspace{6\baselineskip}\subsection{Comparing like with like: adding a second variable}
+
+Now add \code{foreign} to the regression.
+
+\needspace{3\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+regress price weight foreign
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. regress price weight foreign
+
+      Source |       SS           df       MS      Number of obs   =        74
+-------------+----------------------------------   F(2, 71)        =     35.35
+       Model |   316859273         2   158429637   Prob > F        =    0.0000
+    Residual |   318206123        71  4481776.38   R-squared       =    0.4989
+-------------+----------------------------------   Adj R-squared   =    0.4848
+       Total |   635065396        73  8699525.97   Root MSE        =      2117
+
+------------------------------------------------------------------------------
+       price |      Coef.   Std. Err.      t    P>|t|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+      weight |   3.320737   .3958784     8.39   0.000     2.531378    4.110096
+     foreign |   3637.001    668.583     5.44   0.000     2303.885    4970.118
+       _cons |  -4942.844   1345.591    -3.67   0.000    -7625.876   -2259.812
+------------------------------------------------------------------------------
+\end{lstlisting}
+
+\begin{interpretbox}
+The coefficient on \code{foreign} is \textbf{3,637}. It means: \textbf{among cars of the same weight}, a foreign car costs on average \$3,637 more than a domestic car (95\% CI \$2,304 to \$4,970, p < 0.001). But the simple comparison (the \code{ttest} above) found a gap of only \$312, and it was not significant. Why the difference? Because foreign cars in this data are \textbf{lighter}, and light cars are cheaper. The simple comparison mixes up two things: being foreign (which adds to the price) and being light (which takes away). The regression separates them. R-squared rose from 0.29 to 0.50: the two variables together explain half of the variation in price.
+\end{interpretbox}
+
+If you remember one thing about regression, make it this: each coefficient is the difference \textbf{holding the other variables in the model constant}. The flip side is a warning. A variable you leave out can change the story completely, as adding \code{foreign} just did.
+
+\needspace{7\baselineskip}\section{Survey data: the \code{svy:} prefix}
+
+With survey data you must use the survey weights and the survey design, or your standard errors and p-values will be wrong. Once the data has been \code{svyset} (Chapter \ref{ch:weights}), you only add a prefix:
+
+\needspace{4\baselineskip}\begin{lstlisting}[style=stata]
+svy: mean hh_income_monthly
+svy: regress log_income hh_size urban
+\end{lstlisting}
+
+Everything you learned in this chapter about reading the output stays the same. Chapter \ref{ch:incresults} uses \code{svy:\ mean} on the real data.
+
+\begin{turnbox}
+\begin{enumerate}
+\item Run \code{correlate\ mpg\ weight\ length}. Which two variables have the strongest relationship? Is it positive or negative?
+\item Run \code{ttest\ mpg,\allowbreak{}\ by(foreign)}. Do foreign cars go further on a gallon? Is the difference significant? Write one sentence with the difference, its confidence interval and the p-value.
+\item Run \code{regress\ mpg\ weight}. By how much does \code{mpg} change, on average, for each extra 1,000 pounds? What share of the differences in \code{mpg} does weight explain?
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can read a correlation for its sign and size, and you know it is not causation.
+\item You can compare two means with \code{ttest}, and read the difference, its confidence interval and its p-value.
+\item You can read a regression coefficient as “the average change in the outcome for one more unit, holding the other variables constant”.
+\item You know what R-squared means, and why the constant is often meaningless.
+\item You write “is associated with”, not “causes”.
+\end{itemize}
+\end{checkbox}
+

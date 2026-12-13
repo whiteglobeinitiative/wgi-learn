@@ -1,0 +1,142 @@
+\chapter{Working Inside Groups: \code{bysort}, \code{\_\allowbreak{}n}, \code{\_\allowbreak{}N} and \code{egen}}\label{ch:groups}
+
+\begin{goalbox}
+Sometimes you need to do something separately for each group of rows: each household, each day, each type of car. The prefix \code{bysort} does this, and two special words, \code{\_\allowbreak{}n} and \code{\_\allowbreak{}N}, let you number the rows inside each group. And \code{egen} can put a group’s total or average on every row of the group. The consumption project needs these tools to count how many days of food each household recorded. About 40 minutes.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \code{bysort} — sorts the data by one or more variables and then runs a command separately inside each group.
+\item \textbf{prefix} — a word written before a command, followed by a colon, that changes how the command runs (\code{bysort\ foreign:}).
+\item \code{\_\allowbreak{}n} — the number of the current row. Inside \code{bysort}, it counts from 1 within each group.
+\item \code{\_\allowbreak{}N} — the total number of rows. Inside \code{bysort}, it is the number of rows in the group.
+\item \code{egen\ …\ ,\allowbreak{}\ by()} — calculates a statistic for each group and writes it on every row of the group.
+\end{itemize}
+\end{wordbox}
+
+\needspace{6\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+bysort foreign: generate n_in_group    = _n
+bysort foreign: generate size_of_group = _N
+list make foreign n_in_group size_of_group in 50/55
+bysort rep78: generate byte first = _n == 1
+count if first == 1
+\end{lstlisting}
+
+\shot{r11_bysort}{77.2mm}{Inside each group, \code{\_\allowbreak{}n} counts 1, 2, 3… and \code{\_\allowbreak{}N} is the size of the group. Row 53 is the first foreign car, so the count starts again at 1.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{bysort}\ foreign: & \leavevmode Sort the data by \code{foreign} and treat the domestic cars and the foreign cars as two separate groups for the command that follows.\\[2pt]
+\leavevmode \kw{generate}\ n\_\allowbreak{}in\_\allowbreak{}group\ =\ \_\allowbreak{}n & \leavevmode \code{\_\allowbreak{}n} is the row number \textbf{within the group}. The 52 domestic cars are numbered 1 to 52, and the numbering starts again at 1 for the foreign cars.\\[2pt]
+\leavevmode \kw{generate}\ size\_\allowbreak{}of\_\allowbreak{}group\ =\ \_\allowbreak{}N & \leavevmode \code{\_\allowbreak{}N} is the number of rows \textbf{in the group}: 52 for every domestic car and 22 for every foreign car.\\[2pt]
+\leavevmode \kw{list}\ …\ \kw{in}\ 50/\allowbreak{}55 & \leavevmode We look at rows 50 to 55 because that is where the groups change. You can see the count restart at the first foreign car.\\[2pt]
+\leavevmode \kw{bysort}\ rep78:\ \kw{generate}\ byte\ first\ =\ \_\allowbreak{}n\ ==\ 1 & \leavevmode You will use this trick again and again. \code{\_\allowbreak{}n\ ==\ 1} is true only for the first row of each group, so \code{first} is 1 on exactly one row per group and 0 elsewhere.\\[2pt]
+\leavevmode \kw{count}\ \kw{if}\ first\ ==\ 1 & \leavevmode Counts the groups. There are 6 different values of \code{rep78} (1, 2, 3, 4, 5 and missing), so the answer is 6.\\
+\end{xltabular}
+\endgroup
+
+\begin{plainbox}
+\code{bysort} is like sorting a pile of receipts into envelopes, one envelope per household, and then doing the same job inside each envelope. \code{\_\allowbreak{}n} is “which receipt in this envelope am I?”. \code{\_\allowbreak{}N} is “how many receipts are in this envelope?”.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{Why the consumption project needs this}
+
+In Section 9A, each household recorded the food it ate, day by day, for up to 14 days. Most households have 14 days, but a few have fewer. To turn their food spending into a yearly amount we must know how many days each household \textbf{actually} recorded. The consumption project does it like this (Chapter \ref{ch:food}):
+
+\needspace{3\baselineskip}\begin{lstlisting}[style=stata]
+bysort PSU HHID DAY: gen byte firstday = _n == 1
+\end{lstlisting}
+
+Inside each household (\code{PSU\ HHID}) and each day (\code{DAY}), the first row gets a 1. Adding up \code{firstday} for a household then gives the number of different days it recorded. If that looks familiar, it should: it is the same trick you just used to count the groups of \code{rep78}.
+
+\needspace{7\baselineskip}\section{A group’s average on every row: \code{egen\ …\ ,\allowbreak{}\ by()}}
+
+\code{bysort} with \code{egen} puts a group statistic on \textbf{every} row of the group, without squashing the rows together. That lets you compare each row with its own group.
+
+\needspace{7\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+sysuse auto, clear
+bysort foreign: egen double mean_price = mean(price)
+bysort foreign: egen n_cars = count(price)
+generate double gap = price - mean_price
+list make foreign price mean_price gap n_cars in 1/3
+list make foreign price mean_price gap n_cars in 53/55
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. bysort foreign: egen double mean_price = mean(price)
+
+. bysort foreign: egen n_cars = count(price)
+
+. generate double gap = price - mean_price
+
+. list make foreign price mean_price gap n_cars in 1/3
+
+     +------------------------------------------------------------------+
+     | make           foreign   price   mean_pr~e          gap   n_cars |
+     |------------------------------------------------------------------|
+  1. | AMC Concord   Domestic   4,099   6072.4231   -1973.4231       52 |
+  2. | AMC Pacer     Domestic   4,749   6072.4231   -1323.4231       52 |
+  3. | AMC Spirit    Domestic   3,799   6072.4231   -2273.4231       52 |
+     +------------------------------------------------------------------+
+
+. list make foreign price mean_price gap n_cars in 53/55
+
+     +---------------------------------------------------------------+
+     | make        foreign   price   mean_pr~e          gap   n_cars |
+     |---------------------------------------------------------------|
+ 53. | Audi 5000   Foreign   9,690   6384.6818    3305.3182       22 |
+ 54. | Audi Fox    Foreign   6,295   6384.6818   -89.681818       22 |
+ 55. | BMW 320i    Foreign   9,735   6384.6818    3350.3182       22 |
+     +---------------------------------------------------------------+
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{bysort}\ foreign:\ \kw{egen}\ double\ mean\_\allowbreak{}price\ =\ \kw{mean}(price) & \leavevmode For each group, the mean price, written on every row of that group: 6,072.42 on all 52 domestic cars, 6,384.68 on all 22 foreign cars.\\[2pt]
+\leavevmode \kw{egen}\ n\_\allowbreak{}cars\ =\ \kw{count}(price) & \leavevmode The number of non-missing prices in the group.\\[2pt]
+\leavevmode \kw{generate}\ double\ gap\ =\ price\ -\allowbreak{}\ mean\_\allowbreak{}price & \leavevmode How far each car is from the average \textbf{of its own group}. The AMC Concord is \$1,973 cheaper than the average domestic car; the Audi 5000 is \$3,305 dearer than the average foreign car.\\
+\end{xltabular}
+\endgroup
+
+In a survey this is how you would, for example, compare each household with the average of its own district, or give each person the total income of their household. Other \code{egen} functions work the same way with \code{by}: \code{total()}, \code{max()}, \code{min()}, \code{median()}, \code{sd()}.
+
+\begin{plainbox}
+\code{collapse} (next chapter) turns each group into \textbf{one row}. \code{egen\ …\ ,\allowbreak{}\ by()} keeps \textbf{all} the rows and writes the group’s number on each of them.
+\end{plainbox}
+
+\begin{carefulbox}
+\code{by} without “sort” needs the data to be sorted already, and stops with an error if it is not. \code{bysort} sorts first and is always safe. Use \code{bysort}.
+\end{carefulbox}
+
+\begin{turnbox}
+\begin{enumerate}
+\item Make a variable that numbers the cars 1, 2, 3… within each value of \code{rep78}. How many cars have \code{rep78\ ==\ 3}? (Use \code{\_\allowbreak{}N}.)
+\item \code{bysort\ foreign\ (price):\ generate\ cheapest\ =\ \_\allowbreak{}n\ ==\ 1}. The variable in brackets sorts \textbf{inside} each group but does not make new groups. Which car is the cheapest domestic car, and which is the cheapest foreign car?
+\item Use \code{egen} to put the median \code{mpg} of each \code{foreign} group on every row. Then count the foreign cars that use more fuel (have a \textbf{lower} \code{mpg}) than the median foreign car.
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can number rows inside groups with \code{bysort} and \code{\_\allowbreak{}n}.
+\item You know the difference between \code{\_\allowbreak{}n} and \code{\_\allowbreak{}N}.
+\item You can mark the first row of each group with \code{\_\allowbreak{}n\ ==\ 1} and use it to count groups.
+\item You can put a group’s mean or total on every row with \code{egen\ …\ ,\allowbreak{}\ by()}.
+\end{itemize}
+\end{checkbox}
+

@@ -1,0 +1,134 @@
+\chapter{Presentations with Beamer}\label{ch:beamer}
+
+Seminar talks, thesis defences and conference presentations in economics and mathematics are very often made with \textbf{Beamer}, the \LaTeX\ class for slides. Its great advantage is that your equations, tables and references come straight from your paper with no retyping, and they look identical.
+
+\section{A minimal presentation}
+
+\begin{codefile}{slides.tex}
+\documentclass[aspectratio=169]{beamer}   % 16:9 slides
+\usetheme{Madrid}                          % overall look
+\usepackage{booktabs}
+
+\title{Remittances and Consumption}
+\subtitle{Evidence from Bangladesh}
+\author{Atikur Rahman}
+\institute{White Globe Initiative}
+\date{December 2026}
+
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Motivation}
+  \begin{itemize}
+    \item<1-> Remittances are a major source of household income
+    \item<2-> Do they smooth consumption after shocks?
+    \item<3-> We use household survey data with district fixed effects
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Model and results}
+  \begin{columns}
+    \column{0.5\textwidth}
+    \[ \ln c_{id} = \alpha + \beta R_{id} + X_{id}'\gamma + \mu_d + \varepsilon_{id} \]
+    \begin{block}{Main finding}
+      Receiving remittances raises consumption by about 12\%.
+    \end{block}
+    \column{0.45\textwidth}
+    \centering
+    \begin{tabular}{lcc}
+      \toprule
+       & (1) & (2) \\  \midrule
+      Remit. & 0.184 & 0.121 \\
+             & (0.021) & (0.019) \\
+      FE & No & Yes \\ \bottomrule
+    \end{tabular}
+  \end{columns}
+\end{frame}
+\end{document}
+\end{codefile}
+
+With a few extra lines that set the WGI colours (shown in \cref{sec:beamercolours}), this produces the slides in \cref{fig:slides}.
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{\includegraphics[width=0.47\linewidth,page=1]{examples/slides.pdf}}\hfill
+  \fbox{\includegraphics[width=0.47\linewidth,page=4]{examples/slides.pdf}}\\[3mm]
+  \fbox{\includegraphics[width=0.47\linewidth,page=5]{examples/slides.pdf}}
+  \caption{Three slides from \file{slides.tex}: the title page, the ``Motivation'' slide after all three bullets have appeared, and a two-column slide with an equation, a block and a table.}
+  \label{fig:slides}
+\end{figure}
+
+\section{Frames}
+
+Every slide is a \env{frame}. The title goes in braces after \cmd{begin\{frame\}}, or with \cmd{frametitle}. Inside a frame you use ordinary \LaTeX: lists, maths, tables, \cmd{includegraphics}.
+
+\begin{pitfall}
+If a frame contains verbatim text or code listings, it needs the \texttt{fragile} option: \cmd{begin\{frame\}[fragile]\{Code\}}. Without it you get mysterious errors.
+\end{pitfall}
+
+\section{Revealing content step by step}
+
+\begin{itemize}
+  \item \cmd{pause} reveals what follows on the next click.
+  \item Overlay specifications give precise control: \cmd{item<2->} appears from slide 2 onwards; \texttt{<2-3>} only on slides 2 and 3; \texttt{<3>} only on slide 3.
+  \item \cmd{only<2>\{\dots\}}, \cmd{uncover<2->\{\dots\}}, \cmd{alert<2>\{\dots\}} (highlight on slide 2).
+\end{itemize}
+
+One \env{frame} with three overlays becomes three pages in the PDF; in presentation mode they look like one slide being built up. For a printable handout with only the final state of every slide, use \cmd{documentclass[handout]\{beamer\}}.
+
+\section{Blocks, columns and images}
+
+\begin{lstlisting}
+\begin{block}{Hypothesis}  ... \end{block}           % neutral box
+\begin{alertblock}{Caveat} ... \end{alertblock}      % red box
+\begin{exampleblock}{Example} ... \end{exampleblock} % green box
+
+\begin{columns}[T]                                   % top-aligned
+  \column{0.55\textwidth}  text on the left
+  \column{0.40\textwidth}  \includegraphics[width=\linewidth]{fig.pdf}
+\end{columns}
+\end{lstlisting}
+
+\section{Themes and colours}\label{sec:beamercolours}
+
+Change the look with one line each:
+\begin{itemize}
+  \item \cmd{usetheme\{\dots\}}: \texttt{Madrid}, \texttt{Berlin}, \texttt{CambridgeUS}, \texttt{Copenhagen}, \texttt{metropolis} (modern and minimal, very popular), \texttt{default}.
+  \item \cmd{usecolortheme\{\dots\}}: \texttt{beaver}, \texttt{dolphin}, \texttt{seahorse}, \texttt{whale}\dots
+  \item \cmd{setbeamertemplate\{navigation symbols\}\{\}} removes the small navigation icons.
+\end{itemize}
+
+To use your own brand colours:
+
+\begin{lstlisting}
+\definecolor{wginavy}{HTML}{12355B}
+\definecolor{wgiteal}{HTML}{1B9AAA}
+\setbeamercolor{structure}{fg=wginavy}
+\setbeamercolor{palette primary}{bg=wginavy,fg=white}
+\setbeamercolor{palette secondary}{bg=wgiteal,fg=white}
+\setbeamercolor{frametitle}{bg=wginavy,fg=white}
+\setbeamercolor{title}{bg=wginavy,fg=white}
+\end{lstlisting}
+
+\section{Tips for good academic slides}
+\begin{itemize}
+  \item One idea per slide; no more than about five bullets.
+  \item Show the key equation, not the whole derivation. Put the derivation in backup slides after \cmd{appendix}.
+  \item Simplify tables: three or four numbers that matter, larger font.
+  \item Number your slides (\cmd{setbeamertemplate\{footline\}[frame number]}) so the audience can ask about ``slide 12''.
+\end{itemize}
+
+\begin{summarybox}
+\begin{itemize}
+  \item \cmd{documentclass\{beamer\}}; each slide is a \env{frame}.
+  \item Overlays (\cmd{pause}, \texttt{<2->}) build slides step by step.
+  \item Blocks and \env{columns} structure the slide; themes and \cmd{setbeamercolor} control the look.
+  \item Use \texttt{[fragile]} for frames with code.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}
+Turn the paper you wrote in earlier chapters into a five-slide presentation: title, motivation (with overlays), model (one equation), results (a simplified table), conclusion. Try three different themes, then apply your own colours.
+\end{tryit}

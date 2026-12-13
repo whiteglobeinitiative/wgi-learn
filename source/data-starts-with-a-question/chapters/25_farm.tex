@@ -1,0 +1,288 @@
+\chapter{Block B: Farming, After Costs}\label{ch:farm}
+
+\begin{goalbox}
+Farming is the longest block because it is asked in seven files: crops, livestock, animal products, fish, forestry, farm machinery rent and farm costs. Each file is short and follows the same pattern. About 90 minutes; you can stop halfway, because the seven pieces are independent.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{net} income — what is left after costs have been subtracted.
+\item \textbf{summary row} — a “Total” row that some questionnaire tables include. If it were stored in the data, it would double every sum.
+\item \textbf{floor at zero} — replace a negative number with zero.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{Seven files, one answer}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l l Y r@{}}
+\toprule
+\leavevmode\tablehead{Piece} & \leavevmode\tablehead{File} & \leavevmode\tablehead{What it adds (or subtracts)} & \leavevmode\tablehead{Households with data}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Piece} & \leavevmode\tablehead{File} & \leavevmode\tablehead{What it adds (or subtracts)} & \leavevmode\tablehead{Households with data}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode B1 & \leavevmode 7B & \leavevmode crops & \leavevmode 4,637\\
+\leavevmode B2 & \leavevmode 7C1 & \leavevmode livestock (animals sold, died, eaten, minus bought or born) & \leavevmode 6,713\\
+\leavevmode B3 & \leavevmode 7C2 & \leavevmode animal products: milk, eggs, meat, dung & \leavevmode 5,626\\
+\leavevmode B4 & \leavevmode 7C3 & \leavevmode fish & \leavevmode 1,379\\
+\leavevmode B5 & \leavevmode 7C4 & \leavevmode forestry: trees and forest products sold or used & \leavevmode 4,406\\
+\leavevmode B6 & \leavevmode 7E & \leavevmode rent earned from farm machinery & \leavevmode 7,833\\
+\leavevmode B7 & \leavevmode 7D & \leavevmode farm costs: \textbf{subtracted} & \leavevmode 10,205\\
+\end{xltabular}
+\endgroup
+
+\textbf{B = crops + livestock + animal products + fish + forestry + machinery rent − farm costs}
+
+\needspace{7\baselineskip}\section{B1: crops, and how to avoid counting the harvest twice}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 105--117}
+\begin{lstlisting}[style=stataN, firstnumber=105]
+di as text _n "--- B. agriculture ---"
+
+*--- B1 crops. s7bq04a = kg produced, s7bq04b = price per kg -------------------
+use "$raw/HH_SEC_7B.dta", clear
+drop if missing(PSU) | missing(HHID)
+mvencode s7bq04a s7bq04b s7bq05 s7bq06 s7bq07 ///
+         s7bq08a s7bq08b s7bq08c s7bq08d s7bq08e s7bq08f, mv(0) override
+
+* the form prints 4 = 5 + 6 + 7 + 8. check it before trusting the split.
+egen double alluses = rowtotal(s7bq08a s7bq08b s7bq08c s7bq08d s7bq08e s7bq08f)
+gen byte okcrop = abs(s7bq04a - (s7bq05 + s7bq06 + s7bq07 + alluses)) < 0.5
+sum okcrop, meanonly
+di as text "   crop identity 4=5+6+7+8 holds in " %5.2f r(mean)*100 "% of rows"
+\end{lstlisting}
+
+\shot{i04_crop}{112.0mm}{Lines 105–117. Eleven crop variables are filled, and then the form’s identity is tested: it holds in 100\% of rows.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{use}\ \st{\textquotedbl{}\$raw/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}7B.dta\textquotedbl{}},\allowbreak{}\ \kw{clear} & \leavevmode Opens the crop file. One row is one crop grown by one household.\\[2pt]
+\leavevmode \kw{mvencode}\ s7bq04a\ …\ s7bq08f,\allowbreak{}\ mv(0)\ override & \leavevmode Fills empty quantities with zero. The notes show 49,915 empty values in each: the file has a row for every listed crop, and most households did not grow most crops.\\[2pt]
+\leavevmode \kw{egen}\ double\ alluses\ =\ \kw{rowtotal}(s7bq08a\ …\ s7bq08f) & \leavevmode Adds the six “other uses” columns (Q8a to Q8f).\\[2pt]
+\leavevmode \kw{gen}\ byte\ okcrop\ =\ \kw{abs}(s7bq04a\ -\allowbreak{}\ (s7bq05\ +\ s7bq06\ +\ s7bq07\ +\ alluses))\ \textless{}\ 0.5 & \leavevmode Tests the identity printed on the form: produced (Q4) = eaten (Q5) + sold (Q6) + stocked (Q7) + other uses (Q8). \code{abs()} removes the sign, so this asks “do the two sides differ by less than half a kilogram?”. A condition on the right of \code{=} gives 1 (true) or 0 (false), so \code{okcrop} is a flag.\\[2pt]
+\leavevmode \kw{sum}\ okcrop,\allowbreak{}\ meanonly\newline \kw{di}\ …\ r(\kw{mean})*100\ \st{\textquotedbl{}\%\ of\ rows\textquotedbl{}} & \leavevmode The mean of a 0/1 flag is the share of rows where it is 1. Multiplied by 100 it is a percentage: \textbf{100.00\%}.\\
+\end{xltabular}
+\endgroup
+
+With the identity holding in every single row, the program is free to work with the parts. Because the form’s sum holds everywhere, the program can value the \textbf{parts} instead of the total:
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 119--129}
+\begin{lstlisting}[style=stataN, firstnumber=119]
+* counted as income : 05 consumed, 06 sold, 07 stock, 08f other
+* not counted       : 08a landlord share and 08b in-kind wages (both are costs)
+*                     08c seed and 08d feed (inputs, come back as later output)
+*                     08e waste (never realised)
+egen double kg_income = rowtotal(s7bq05 s7bq06 s7bq07 s7bq08f)
+
+gen double crop_income_net   = kg_income * s7bq04b
+gen double crop_income_gross = s7bq04a   * s7bq04b
+
+collapse (sum) crop_income_net crop_income_gross, by(PSU HHID)
+save "$work/B1_crop.dta", replace
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \cm{*\ counted\ as\ income\ …\ (lines\ 119–122)} & \leavevmode The decision, written as a comment: eaten, sold, stocked and “other” uses count. The landlord’s share and in-kind wages are payments \textbf{to other people}, so they are costs, not income. Seed and animal feed go back into production and will be counted when they become next year’s crop or this year’s milk, so counting them now would count them twice. Waste was never used at all.\\[2pt]
+\leavevmode \kw{egen}\ double\ kg\_\allowbreak{}income\ =\ \kw{rowtotal}(s7bq05\ s7bq06\ s7bq07\ s7bq08f) & \leavevmode The kilograms that count as income.\\[2pt]
+\leavevmode \kw{gen}\ double\ crop\_\allowbreak{}income\_\allowbreak{}net\ =\ kg\_\allowbreak{}income\ *\ s7bq04b & \leavevmode Kilograms are not money. Multiplying by the price per kilogram (Q4b) turns them into taka. This is judgement call D1.\\[2pt]
+\leavevmode \kw{gen}\ double\ crop\_\allowbreak{}income\_\allowbreak{}gross\ =\ s7bq04a\ *\ s7bq04b & \leavevmode The other choice: the whole harvest valued. Calculated and kept only so Chapter \ref{ch:incresults} can show what the choice was worth.\\[2pt]
+\leavevmode \kw{collapse}\ (\kw{sum})\ …\ ,\allowbreak{}\ \kw{by}(PSU\ HHID)\newline \kw{save}\ \st{\textquotedbl{}\$work/\allowbreak{}B1\_\allowbreak{}crop.dta\textquotedbl{}},\allowbreak{}\ \kw{replace} & \leavevmode One row per household, saved.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{B2 to B6: five short files}
+
+Each opens a file, picks the right column, and collapses to households. The interesting part of each is what it leaves \textbf{out}.
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 131--145}
+\begin{lstlisting}[style=stataN, firstnumber=131]
+*--- B2 livestock. all taka columns are totals, so no multiplying -------------
+* Q02B owned now is wealth, left out. Q03B born/bought out, Q04B died/sold and
+* Q05B consumed in. births cannot be told from purchases in this data, nor
+* deaths from sales — that limitation belongs in the write-up.
+use "$raw/HH_SEC_7C1.dta", clear
+drop if missing(PSU) | missing(HHID)
+mvencode S7C1Q03B S7C1Q04B S7C1Q05B, mv(0) override
+qui count if S7C1Q00 == 210
+di as text "   7C1 summary rows (code 210) : " r(N) "   (expect 0)"
+
+gen double livestock_income  = S7C1Q04B + S7C1Q05B - S7C1Q03B
+gen double animal_disposals  = S7C1Q04B + S7C1Q05B
+collapse (sum) livestock_income animal_disposals, by(PSU HHID)
+gen byte has_animal_disposal = animal_disposals > 0
+save "$work/B2_livestock.dta", replace
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{use}\ \st{\textquotedbl{}\$raw/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}7C1.dta\textquotedbl{}},\allowbreak{}\ \kw{clear} & \leavevmode Livestock and poultry. One row per type of animal per household.\\[2pt]
+\leavevmode \kw{mvencode}\ S7C1Q03B\ S7C1Q04B\ S7C1Q05B,\allowbreak{}\ mv(0)\ override & \leavevmode The taka columns: Q3 born or bought, Q4 died or sold, Q5 eaten by the household. They are already totals for the year, so nothing is multiplied.\\[2pt]
+\leavevmode \kw{qui}\ \kw{count}\ \kw{if}\ S7C1Q00\ ==\ 210\newline \kw{di}\ …\ \st{\textquotedbl{}(expect\ 0)\textquotedbl{}} & \leavevmode The form has a “Total value” row, code 210. If that row were in the data, every sum would be doubled. The check prints 0: there is no such row.\\[2pt]
+\leavevmode \kw{gen}\ double\ livestock\_\allowbreak{}income\ =\ S7C1Q04B\ +\ S7C1Q05B\ -\allowbreak{}\ S7C1Q03B & \leavevmode Animals that left the household (sold, died, or eaten) minus animals that came in (born or bought). Q2B, the value of animals owned \textbf{now}, is left out: that is wealth, not this year’s income.\\[2pt]
+\leavevmode \kw{gen}\ double\ animal\_\allowbreak{}disposals\ =\ S7C1Q04B\ +\ S7C1Q05B\newline \kw{gen}\ byte\ has\_\allowbreak{}animal\_\allowbreak{}disposal\ =\ animal\_\allowbreak{}disposals\ \textgreater{}\ 0 & \leavevmode Used only for judgement call D3 (below).\\
+\end{xltabular}
+\endgroup
+
+The next five files follow exactly the same pattern, so here is a summary instead of the full code (you can read lines 147–196 in the do-file):
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y Y@{}}
+\toprule
+\leavevmode\tablehead{Piece} & \leavevmode\tablehead{Counted} & \leavevmode\tablehead{Left out, and why}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Piece} & \leavevmode\tablehead{Counted} & \leavevmode\tablehead{Left out, and why}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode B3 animal products (7C2) & \leavevmode \code{S7C2Q06B}, the value produced & \leavevmode Q7 (sold) and Q8 (eaten) are the \textbf{split} of Q6. Adding all three would count the milk three times.\\
+\leavevmode B4 fish (7C3) & \leavevmode \code{S7C3Q10B}, the value caught or produced & \leavevmode Q11 and Q12 are again the split of Q10.\\
+\leavevmode B5 forestry (7C4) & \leavevmode \code{S7C4Q15\ +\ S7C4Q16}, sold plus used at home & \leavevmode Q14, the value of trees owned: wealth, not income.\\
+\leavevmode B6 machinery rent (7E) & \leavevmode \code{S7EQ04}, rent earned & \leavevmode Buying and selling machines: moving wealth around, not earning.\\
+\leavevmode B7 costs (7D) & \leavevmode \code{S7DQ03B}, the amount spent & \leavevmode Collected per household, so it is subtracted once in total, not split between crops.\\
+\end{xltabular}
+\endgroup
+
+Each of these files also has its own “summary row” check (codes 220, 230, 240 and 330), and every one prints 0.
+
+\begin{plainbox}
+A pattern you have now seen three times: whenever the form gives a total \textbf{and} its parts, use one or the other, never both. Q4 or Q5–Q8. Q6 or Q7+Q8. Q10 or Q11+Q12.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{Put Block B together on the roster}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 198--221}
+\begin{lstlisting}[style=stataN, firstnumber=198]
+*--- put B together on the roster --------------------------------------------
+use "$raw/HH_SEC_1A.dta", clear
+drop if missing(PSU) | missing(HHID)
+keep PSU HHID
+
+merge 1:1 PSU HHID using "$work/B1_crop.dta",      nogen
+merge 1:1 PSU HHID using "$work/B2_livestock.dta", nogen
+merge 1:1 PSU HHID using "$work/B3_products.dta",  nogen
+merge 1:1 PSU HHID using "$work/B4_fish.dta",      nogen
+merge 1:1 PSU HHID using "$work/B5_forest.dta",    nogen
+merge 1:1 PSU HHID using "$work/B6_rental.dta",    nogen
+merge 1:1 PSU HHID using "$work/B7_costs.dta",     nogen
+
+* blank after the merge means the household simply has no farm, so it is zero
+mvencode _all, mv(0) override
+
+gen double crop_income = crop_income_net
+
+gen double farm_output        = crop_income + livestock_income + animal_product_all ///
+                              + fisheries_income + forestry_income + agri_rental_income
+gen double farm_output_nomeat = farm_output - animal_product_meat * has_animal_disposal
+
+gen double agri_raw        = farm_output        - agri_input_costs
+gen double agri_raw_nomeat  = farm_output_nomeat - agri_input_costs
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{use}\ \st{\textquotedbl{}\$raw/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}1A.dta\textquotedbl{}},\allowbreak{}\ \kw{clear}\newline \kw{keep}\ PSU\ HHID & \leavevmode Starts from the roster, keeping only the key. The roster is used here just as the list of all 14,395 households (Chapter \ref{ch:merge}).\\[2pt]
+\leavevmode \kw{merge}\ 1:1\ PSU\ HHID\ \kw{using}\ \st{\textquotedbl{}\$work/\allowbreak{}B1\_\allowbreak{}crop.dta\textquotedbl{}},\allowbreak{}\ nogen & \leavevmode Attaches the crop income. The merge table (not shown) reports 4,637 matched and 9,758 “master only”: households that grew no crops. That is expected.\\[2pt]
+\leavevmode \kw{merge}\ …\ B2\ …\ B7 & \leavevmode The same for the other six pieces.\\[2pt]
+\leavevmode \kw{mvencode}\ \_\allowbreak{}all,\allowbreak{}\ mv(0)\ override & \leavevmode \code{\_\allowbreak{}all} means every variable. After the merges, an empty value means “this household has no fish pond” (or no crops, or no cattle), so zero is correct for all of them at once.\\[2pt]
+\leavevmode \kw{gen}\ double\ farm\_\allowbreak{}output\ =\ crop\_\allowbreak{}income\ +\ livestock\_\allowbreak{}income\ +\ …\ +\ agri\_\allowbreak{}rental\_\allowbreak{}income & \leavevmode The six sources of farm income added up. Plain \code{+} is safe here because \code{mvencode} has just removed every missing value.\\[2pt]
+\leavevmode \kw{gen}\ double\ farm\_\allowbreak{}output\_\allowbreak{}nomeat\ =\ farm\_\allowbreak{}output\ -\allowbreak{}\ animal\_\allowbreak{}product\_\allowbreak{}meat\ *\ has\_\allowbreak{}animal\_\allowbreak{}disposal & \leavevmode Judgement call D3. A household that slaughters a goat may report it as an animal eaten (7C1) \textbf{and} as meat produced (7C2). This alternative removes the meat product when an animal disposal was also reported. It is kept for comparison in Chapter \ref{ch:incresults}; the headline keeps both.\\[2pt]
+\leavevmode \kw{gen}\ double\ agri\_\allowbreak{}raw\ =\ farm\_\allowbreak{}output\ -\allowbreak{}\ agri\_\allowbreak{}input\_\allowbreak{}costs & \leavevmode Output minus costs: net farm income, before the D2 decision below.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{Judgement call D2: farms that lose money}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 223--239}
+\begin{lstlisting}[style=stataN, firstnumber=223]
+* a real farm loss is kept. but costs with literally no recorded output is a
+* reporting gap, not a loss, so only those households are floored at zero.
+gen byte flag_agri_costs_no_output = agri_input_costs > 0 & farm_output <= 0
+
+gen double agri_income_annual = agri_raw
+replace    agri_income_annual = 0 if flag_agri_costs_no_output == 1
+
+gen double agri_income_alt = agri_raw_nomeat
+replace    agri_income_alt = 0 if flag_agri_costs_no_output == 1
+
+gen byte flag_neg_agri = agri_income_annual < 0
+
+label var agri_income_annual "COMPONENT B: net agricultural income (Tk/yr)"
+qui count if flag_agri_costs_no_output == 1
+di as text "   costs but no output         : " r(N)
+qui count if flag_neg_agri == 1
+di as text "   negative net agriculture    : " r(N)
+\end{lstlisting}
+
+\needspace{4\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+   costs but no output         : 753
+   negative net agriculture    : 1196
+\end{lstlisting}
+
+Some households spend more on farming than they get out of it. What should their farm income be? There are two different situations:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y r Y Y@{}}
+\toprule
+\leavevmode\tablehead{Situation} & \leavevmode\tablehead{Households} & \leavevmode\tablehead{What the program does} & \leavevmode\tablehead{Why}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Situation} & \leavevmode\tablehead{Households} & \leavevmode\tablehead{What the program does} & \leavevmode\tablehead{Why}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Farm income comes out negative (costs, or animals bought, are larger than what was produced) & \leavevmode 1,196 & \leavevmode \textbf{Keep the loss} & \leavevmode A bad season, or a year of buying animals, is real. Setting it to zero would invent income that does not exist.\\
+\leavevmode Costs recorded, but \textbf{no output at all} & \leavevmode 753 & \leavevmode \textbf{Set to zero} & \leavevmode A farm with costs and literally zero harvest is much more likely a gap in the answers (for example, the crop is not harvested yet) than a real total loss.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{gen}\ byte\ flag\_\allowbreak{}agri\_\allowbreak{}costs\_\allowbreak{}no\_\allowbreak{}output\ =\ agri\_\allowbreak{}input\_\allowbreak{}costs\ \textgreater{}\ 0\ \&\ farm\_\allowbreak{}output\ \textless{}=\ 0 & \leavevmode A flag for the second situation: costs but no output.\\[2pt]
+\leavevmode \kw{gen}\ double\ agri\_\allowbreak{}income\_\allowbreak{}annual\ =\ agri\_\allowbreak{}raw\newline \kw{replace}\ agri\_\allowbreak{}income\_\allowbreak{}annual\ =\ 0\ \kw{if}\ flag\_\allowbreak{}agri\_\allowbreak{}costs\_\allowbreak{}no\_\allowbreak{}output\ ==\ 1 & \leavevmode Net farm income, set to zero only for those 753 households.\\[2pt]
+\leavevmode \kw{gen}\ double\ agri\_\allowbreak{}income\_\allowbreak{}alt\ =\ … & \leavevmode The same, using the D3 alternative. Kept for Chapter \ref{ch:incresults}.\\[2pt]
+\leavevmode \kw{gen}\ byte\ flag\_\allowbreak{}neg\_\allowbreak{}agri\ =\ agri\_\allowbreak{}income\_\allowbreak{}annual\ \textless{}\ 0 & \leavevmode A flag for households whose farm income is still negative (1,196).\\[2pt]
+\leavevmode \kw{label}\ \kw{var}\ …\newline \kw{qui}\ \kw{count}\ …\newline \kw{di}\ … & \leavevmode Label the result and print both counts, so the reader of the log can see how many households each decision affects.\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+\textbf{Flag every judgement call; never hide it.} Each time this project chooses between two sensible answers, it makes a flag variable and prints how many households are affected. Anyone who disagrees can reverse the decision with one line, without rerunning the block. A reader does not have to take the estimate on trust; they can check it, and change it.
+\end{carefulbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item The crop identity holds in 100.00\% of rows.
+\item All five “summary rows” checks print 0.
+\item The log shows \code{costs\ but\ no\ output\ :\ 753} and \code{negative\ net\ agriculture\ :\ 1196}.
+\item \code{B\_\allowbreak{}agriculture.dta} is in your \code{work} folder.
+\item You can explain the difference between the 753 and the 1,196 households.
+\end{itemize}
+\end{checkbox}
+

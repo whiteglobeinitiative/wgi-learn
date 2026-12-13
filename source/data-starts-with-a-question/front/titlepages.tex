@@ -1,0 +1,136 @@
+%==============================================================================
+%  Cover, half-title, series page, title page and imprint
+%  The cover is the WGI series cover (navy field, globe grid, orbit swoosh,
+%  white base band with the WGI logo); the Stata logo sits in the same band
+%  so the subject of the book is clear at a glance.
+%==============================================================================
+
+%--- the cover art shared by the front and back covers -------------------------
+% \wgicoverart[y-left][y-right]
+\NewDocumentCommand{\wgicoverart}{O{86mm}O{150mm}}{%
+  \fill[wginavy] (current page.south west) rectangle (current page.north east);
+  \begin{scope}
+    \clip (current page.south west) rectangle (current page.north east);
+    \wgiglobe{([xshift=-24mm,yshift=-74mm]current page.north east)}{78mm}{wginavy!76!white,line width=0.6pt}
+  \end{scope}
+  \wgiorbit{([xshift=-6mm,yshift=#1]current page.south west)}{([xshift=5mm,yshift=#2]current page.south east)}{26mm}{3.6mm}{wgiteal}
+  \wgiorbit{([xshift=-6mm,yshift=#1-8mm]current page.south west)}{([xshift=5mm,yshift=#2-11mm]current page.south east)}{26mm}{0.8mm}{white!88!wginavy}
+}
+\newcommand{\wgicoverband}{%
+  \fill[white] (current page.south west) rectangle ([yshift=31mm]current page.south east);
+  \fill[wgiteal] ([yshift=31mm]current page.south west) rectangle ([yshift=32.4mm]current page.south east);
+  \node[anchor=south west,inner sep=0] at ([xshift=17mm,yshift=8.5mm]current page.south west)
+    {\includegraphics[height=14mm]{assets/wgi-logo}};}
+
+%--- front cover -----------------------------------------------------------------
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \wgicoverart
+  \wgicoverband
+  % Stata logo, right of the band
+  \node[anchor=south east,inner sep=0] (stata) at ([xshift=-17mm,yshift=11mm]current page.south east)
+    {\includegraphics[height=9.6mm]{assets/stata-logo-blue}};
+  \node[anchor=south east,text=wgislate,font=\wgidisplay\itshape\small,inner sep=0]
+    at ([yshift=2.4mm]stata.north east) {a hands-on guide to};
+  % series line (left) and edition (right)
+  \node[anchor=north west,text=wgiteal,font=\wgidisplay\scshape] at ([xshift=17mm,yshift=-17mm]current page.north west)
+    {\addfontfeature{LetterSpace=14}\MakeLowercase{\bookseries}};
+  \draw[wgiteal,line width=0.8pt] ([xshift=17mm,yshift=-25mm]current page.north west) -- ++(22mm,0);
+  \node[anchor=north east,text=white!80!wginavy,font=\wgidisplay\scshape] at ([xshift=-17mm,yshift=-17mm]current page.north east)
+    {\addfontfeature{LetterSpace=14}\MakeLowercase{\bookedition}};
+  % title block
+  \node[anchor=north west,text=white,align=left,font=\wgidisplay\fontsize{54}{57}\selectfont]
+    (T) at ([xshift=15.5mm,yshift=-36mm]current page.north west) {\booktitle};
+  \node[anchor=north west,text=wgiteal!55!white,align=left,font=\wgidisplay\itshape\fontsize{23}{27}\selectfont]
+    (S) at ([xshift=1.0mm,yshift=-3mm]T.south west) {\booksubtitle};
+  \node[anchor=north west,text=white!78!wginavy,align=left,font=\wgidisplay\large]
+    (G) at ([yshift=-4mm]S.south west) {\booktagline};
+  % a line typed at Stata's prompt: the first variable the book meets
+  \node[anchor=north west,text=wgiteal!70!white,font=\ttfamily\normalsize,inner sep=0]
+    at ([xshift=0.4mm,yshift=-6mm]G.south west) {.\ describe s4bq15};
+  % authors
+  \node[anchor=south west,text=white,align=left,font=\wgidisplay\fontsize{17}{22}\selectfont]
+    at ([xshift=17mm,yshift=42mm]current page.south west) {\bookauthors};
+\end{tikzpicture}
+\end{titlepage}
+\cleardoublepage
+
+%--- half-title ----------------------------------------------------------------------
+\thispagestyle{empty}\vspace*{48mm}
+{\raggedright\wgidisplay\color{wginavy}\fontsize{30}{34}\selectfont\booktitleflat\par}
+\vspace{2mm}{\raggedright\wgidisplay\itshape\Large\color{wgitealdark}\booksubtitleflat\par}
+\clearpage
+
+%--- series page ---------------------------------------------------------------------
+\thispagestyle{empty}\vspace*{\fill}
+{\small\raggedright
+{\wgidisplay\scshape\color{wginavy}\addfontfeature{LetterSpace=8}\MakeLowercase{\bookseries}\par}\vspace{2mm}
+White Globe Initiative publishes books that carry good teaching to every student who wants to
+learn, wherever they are. Each title starts from first principles, works through real examples
+step by step, and is written with the needs of students and researchers in developing
+economies in mind.\par}
+\vspace*{30mm}\clearpage
+
+%--- title page ---------------------------------------------------------------------
+\thispagestyle{empty}
+\noindent\begin{tikzpicture}[remember picture,overlay]
+  \wgiorbit{([xshift=-4mm,yshift=-30mm]current page.north west)}{([xshift=4mm,yshift=-8mm]current page.north east)}{12mm}{1.6mm}{wgiteal!60}
+\end{tikzpicture}\par
+\vspace*{30mm}
+{\raggedright
+ {\wgidisplay\color{wginavy}\fontsize{40}{44}\selectfont\booktitle\par}\vspace{3mm}
+ {\wgidisplay\itshape\color{wgitealdark}\fontsize{22}{26}\selectfont\booksubtitle\par}\vspace{3mm}
+ {\wgidisplay\large\color{wgislate}\booktagline\par}\vspace{22mm}
+ {\wgidisplay\fontsize{17}{23}\selectfont\color{wginavy}\bookauthors\par}
+ \vfill
+ \includegraphics[height=13mm]{assets/wgi-logo}\par\vspace{2mm}
+ {\wgidisplay\color{wgislate}White Globe Initiative\enspace\textperiodcentered\enspace Dhaka\par}}
+\clearpage
+
+%--- imprint -------------------------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{\fill}
+{\small\raggedright\color{wgislate}
+\noindent Published by White Globe Initiative, Dhaka, Bangladesh\\
+\href{https://whiteglobeinitiative.org}{whiteglobeinitiative.org}\par\medskip
+
+\noindent Copyright \textcopyright{} 2026 Atikur Rahman and Gazi Quamrul Hasan\\
+All rights reserved. No part of this book may be reproduced, stored in a
+retrieval system or transmitted in any form or by any means without the
+prior written permission of the publisher, except for brief quotations in
+reviews and for the program code, which readers may copy and adapt for
+their own work.\par\medskip
+
+\noindent First edition published 2026\par\medskip
+
+\noindent Atikur Rahman and Gazi Quamrul Hasan\\
+\emph{Data Starts with a Question: Learning Stata by Reading Survey Questionnaires}\par\medskip
+
+\noindent ISBN \rule{50mm}{0.4pt}\enspace(print)\\[3pt]
+ISBN \rule{50mm}{0.4pt}\enspace(e-book)\par\medskip
+
+\noindent\textbf{Data.} The household data used in Chapters~\ref{ch:hiesfiles}
+to~\ref{ch:errors} come from the Household Income and Expenditure Survey
+(HIES) 2022 of the Bangladesh Bureau of Statistics (BBS). The data files
+are not distributed with this book; readers must obtain them from BBS.
+Question wording quoted from the HIES 2022 questionnaire is used for
+teaching and belongs to BBS. The ``Mini Household Survey'' in
+Chapter~\ref{ch:clean} is invented for practice and describes no real
+households.\par\medskip
+
+\noindent\textbf{Software.} Stata and the Stata logo are registered trademarks of
+StataCorp LLC, used here to identify the software the book teaches. This
+book is independent and is not produced, sponsored or endorsed by
+StataCorp. Every example was run in Stata/MP~16.1; nearly all of it works
+in Stata~14 and later. Every screen picture is a real screenshot, and
+every number in the text was printed by Stata.\par\medskip
+
+\noindent\textbf{Disclaimer.} The authors have taken care to check every program
+and every number in this book, but they make no warranty of any kind and
+accept no liability for any use of the methods or programs described.\par\medskip
+
+\noindent Typeset by the authors in TeX Gyre Pagella and EB Garamond, with code in
+DejaVu Sans Mono. Code is coloured as in Stata's Do-file Editor.\par\medskip
+
+\noindent 10\enspace 9\enspace 8\enspace 7\enspace 6\enspace 5\enspace 4\enspace 3\enspace 2\enspace 1\par}
+\clearpage

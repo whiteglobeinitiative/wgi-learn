@@ -1,0 +1,79 @@
+\chapter{The Joint Program: Income Meets Consumption}\label{ch:savprog}
+
+The complete program from Chapter \ref{ch:saving}, \code{HIES2022\_\allowbreak{}SAVING.do} from your \code{STATA/\allowbreak{}Capstone} folder. Run the income and consumption programs first; this one reads their output. Line 12 is the \code{cd} line.
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_SAVING.DO, LINES 1--71}
+\begin{lstlisting}[style=stataN, firstnumber=1]
+*==============================================================================*
+*      HIES 2022  —  INCOME MEETS CONSUMPTION                                  *
+*      saving = household income - household consumption                       *
+*      needs the finished files from the income and consumption projects       *
+*==============================================================================*
+
+clear all
+set more off
+set varabbrev off
+
+*--- change the directory: the ONE line to edit is the cd line -------------
+cd "C:/MyResearch"
+global income "STATA/Income/output"
+global cons   "STATA/Consumption/output"
+global out    "STATA/Capstone/output"
+capture mkdir "$out"
+
+capture log close _all
+log using "$out/hies2022_saving.log", replace text
+
+*--- 1. start from the income file, keeping only what we need ----------------
+use PSU HHID MEMBER urbrural stratum16 hh_wgt pop_wgt hh_income_annual ///
+    using "$income/hies2022_household_income_simple.dta", clear
+di as text "   households in the income file : " _N
+
+*--- 2. bring in consumption from the other project --------------------------
+merge 1:1 PSU HHID using "$cons/hies2022_household_consumption_simple.dta", ///
+      keepusing(hh_consumption_annual food_consumption_annual cons_quintile)
+assert _merge == 3
+drop _merge
+
+*--- 3. saving for every household -------------------------------------------
+gen double saving_annual  = hh_income_annual - hh_consumption_annual
+gen double income_monthly = hh_income_annual      / 12
+gen double cons_monthly   = hh_consumption_annual / 12
+gen double saving_monthly = saving_annual         / 12
+gen byte   dissaver       = saving_annual < 0
+
+label var income_monthly "Income per month (Tk)"
+label var cons_monthly   "Consumption per month (Tk)"
+label var saving_monthly "Saving per month (Tk)"
+label var dissaver       "Spends more than it earns (1 = yes)"
+label define q5 1 "Poorest 20%" 2 "Second" 3 "Middle" 4 "Fourth" 5 "Richest 20%"
+label values cons_quintile q5
+
+*--- 4. the national picture -------------------------------------------------
+svyset PSU [pweight=hh_wgt], strata(stratum16) singleunit(centered)
+svy: mean income_monthly cons_monthly saving_monthly dissaver
+
+*--- 5. by consumption quintile ----------------------------------------------
+preserve
+    collapse (mean) income_monthly cons_monthly saving_monthly dissaver ///
+             [pw=hh_wgt], by(cons_quintile)
+    replace dissaver = 100 * dissaver
+    format income_monthly cons_monthly saving_monthly %9.0fc
+    format dissaver %5.1f
+    list, clean noobs
+    export delimited using "$out/saving_by_quintile.csv", replace
+restore
+
+*--- 6. a picture of the same table ------------------------------------------
+graph bar (mean) income_monthly cons_monthly [pw=hh_wgt],        ///
+      over(cons_quintile)                                        ///
+      legend(order(1 "Income" 2 "Consumption"))                  ///
+      ytitle("Taka per month")                                   ///
+      title("Income and consumption by consumption quintile")    ///
+      note("Source: HIES 2022, weighted by household weight")
+graph export "$out/saving_by_quintile.png", replace width(1600)
+
+save "$out/hies2022_saving.dta", replace
+log close
+\end{lstlisting}
+

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Relationships: Correlation, Comparing Means and Regression — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-17">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 17</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 17</div><h1>Relationships: Correlation, Comparing Means and Regression</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p>So far you have described one variable at a time, or one variable across groups. This chapter asks whether two things move together, whether a difference between two groups is real or could be chance, and how much one thing changes when another changes. There are only three commands (<code>correlate</code>, <code>ttest</code> and <code>regress</code>). Most of the chapter is about reading what they print. About one hour.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><strong>correlation</strong> — a number from −1 to +1 that says how closely two measurements move together in a straight line. 0 means no straight-line relationship.</p></li>
+<li><p><strong>standard error</strong> — how much an estimate would vary if you drew a different sample. Small is good.</p></li>
+<li><p><strong>confidence interval</strong> — a range that, with 95% confidence, contains the true value. The narrower, the more precise.</p></li>
+<li><p><strong>p-value</strong> — how likely it is to see a difference at least as big as yours if, in truth, there were no difference at all. Small (below 0.05) means “unlikely to be chance”.</p></li>
+<li><p><strong>regression</strong> — a line through the data that says how much one variable (the outcome) changes, on average, when another changes.</p></li>
+<li><p><strong>coefficient</strong> — a number in a regression table: the change in the outcome for a one-unit change in that variable.</p></li>
+<li><p><strong>R-squared</strong> — the share of the differences in the outcome that the regression explains, from 0 to 1.</p></li>
+</ul>
+</div></div>
+<h2 data-number="17.1" id="do-two-measurements-move-together-correlate"><span class="header-section-number">17.1</span> Do two measurements move together? <code>correlate</code></h2>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">sysuse</span> auto, <span class="tk-kw">clear</span>
+correlate price mpg weight</code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. correlate price mpg weight
+(obs=74)
+
+             |    price      mpg   weight
+-------------+---------------------------
+       price |   1.0000
+         mpg |  -0.4686   1.0000
+      weight |   0.5386  -0.8072   1.0000</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>correlate</code></strong><code> price mpg weight</code></td>
+<td style="text-align: left;">The correlation between every pair of the variables. The table is a triangle, because the correlation of price with mpg is the same as that of mpg with price. The diagonal is always 1: every variable moves perfectly with itself.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> (obs=74)</code></td>
+<td style="text-align: left;">The number of cars used. <code>correlate</code> uses only rows where <strong>all</strong> the listed variables are present.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-summary"><div class="box-title">How to read this result</div><div class="box-body">
+<p>Read each number for its <strong>sign</strong> and its <strong>size</strong>. Price and weight: <strong>+0.54</strong>, a moderate positive relationship: heavier cars tend to cost more (you saw it in the scatter plot in <a href="ch-16.html">Chapter 16</a>). Mpg and weight: <strong>−0.81</strong>, a strong negative relationship: heavier cars go fewer miles on a gallon. Price and mpg: <strong>−0.47</strong>: dearer cars tend to use more fuel. As a rough guide, below 0.3 (ignoring the sign) is weak, 0.3 to 0.7 moderate, above 0.7 strong.</p>
+</div></div>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p><strong>Correlation is not causation.</strong> Heavy cars are dearer, but adding a sack of cement to your car will not raise its price. Something else (size, engine, luxury) drives both. In survey data this trap is everywhere: households with more educated members earn more, but education is not the only difference between those households.</p>
+</div></div>
+<h2 data-number="17.2" id="is-a-difference-between-two-groups-real-ttest"><span class="header-section-number">17.2</span> Is a difference between two groups real? <code>ttest</code></h2>
+<p>In <a href="ch-05.html">Chapter 5</a>, foreign cars cost $312 more on average than domestic cars. With only 74 cars, could a gap like that appear just by chance?</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>ttest price, <span class="tk-kw">by</span>(foreign)</code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. ttest price, by(foreign)
+
+Two-sample t test with equal variances
+------------------------------------------------------------------------------
+   Group |     Obs        Mean    Std. Err.   Std. Dev.   [95% Conf. Interval]
+---------+--------------------------------------------------------------------
+Domestic |      52    6072.423    429.4911    3097.104    5210.184    6934.662
+ Foreign |      22    6384.682    558.9942    2621.915     5222.19    7547.174
+---------+--------------------------------------------------------------------
+combined |      74    6165.257    342.8719    2949.496    5481.914      6848.6
+---------+--------------------------------------------------------------------
+    diff |           -312.2587    754.4488               -1816.225    1191.708
+------------------------------------------------------------------------------
+    diff = mean(Domestic) - mean(Foreign)                         t =  -0.4139
+Ho: diff = 0                                     degrees of freedom =       72
+
+    Ha: diff &lt; 0                 Ha: diff != 0                 Ha: diff &gt; 0
+ Pr(T &lt; t) = 0.3401         Pr(|T| &gt; |t|) = 0.6802          Pr(T &gt; t) = 0.6599</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>ttest</code></strong><code> price, </code><strong><code>by</code></strong><code>(foreign)</code></td>
+<td style="text-align: left;">Compares the mean of <code>price</code> between the two groups of <code>foreign</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> Mean, Std. Err.</code></td>
+<td style="text-align: left;">The mean of each group, and its standard error: how much that mean could move if we had a different sample of cars.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> [95% Conf. Interval]</code></td>
+<td style="text-align: left;">For each group, the range that very probably contains the true mean.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> diff</code></td>
+<td style="text-align: left;">Domestic minus foreign: −312. Its confidence interval runs from −1,816 to +1,192.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> Pr(T &gt; t) = 0.6802</code></td>
+<td style="text-align: left;">The p-value for “is there any difference, in either direction?”. This is the one to read.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-summary"><div class="box-title">How to read this result</div><div class="box-body">
+<p>Say it in words: <strong>“Foreign cars cost $312 more on average, but the difference is not statistically significant (p = 0.68). The 95% confidence interval for the difference runs from $1,816 in favour of foreign cars to $1,192 in favour of domestic cars, so the data cannot tell us which group is dearer.”</strong> A p-value of 0.68 means a gap at least this large would turn up about two times in three even if the two groups had the same average price. The confidence interval says the same thing more usefully: it includes zero, and it is wide.</p>
+</div></div>
+<div class="box box-intuition"><div class="box-title">In plain words</div><div class="box-body">
+<p>A small p-value says “this difference is probably not just luck”. It does <strong>not</strong> say the difference is large or important. A big p-value says “we cannot tell”; it does <strong>not</strong> prove the groups are the same. Always look at the size of the difference and its confidence interval, not only at the p-value.</p>
+</div></div>
+<h2 data-number="17.3" id="how-much-does-one-thing-change-with-another-regress"><span class="header-section-number">17.3</span> How much does one thing change with another? <code>regress</code></h2>
+<p>A regression draws the best straight line through a scatter of points and tells you its slope.</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">regress</span> price weight</code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. regress price weight
+
+      Source |       SS           df       MS      Number of obs   =        74
+-------------+----------------------------------   F(1, 72)        =     29.42
+       Model |   184233937         1   184233937   Prob &gt; F        =    0.0000
+    Residual |   450831459        72  6261548.04   R-squared       =    0.2901
+-------------+----------------------------------   Adj R-squared   =    0.2802
+       Total |   635065396        73  8699525.97   Root MSE        =    2502.3
+
+------------------------------------------------------------------------------
+       price |      Coef.   Std. Err.      t    P&gt;|t|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+      weight |   2.044063   .3768341     5.42   0.000     1.292857    2.795268
+       _cons |  -6.707353    1174.43    -0.01   0.995     -2347.89    2334.475
+------------------------------------------------------------------------------</code></pre></div>
+<p>A regression table has two parts. The top right gives facts about the whole model. The bottom table gives one row per variable. You can ignore the top left (<code>SS</code>, <code>df</code>, <code>MS</code>) for now.</p>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> Number </code><strong><code>of</code></strong><code> obs = 74</code></td>
+<td style="text-align: left;">The number of cars used.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> R-squared = 0.2901</code></td>
+<td style="text-align: left;">Weight explains 29% of the differences in price between cars. The other 71% come from things not in the model.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> weight Coef. 2.044063</code></td>
+<td style="text-align: left;"><strong>The slope.</strong> For each extra pound of weight, the price is on average $2.04 higher. For 1,000 pounds, about $2,044.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> Std. Err., t, P&gt;t</code></td>
+<td style="text-align: left;">The standard error of the slope (0.377), and the p-value for “is the slope really different from zero?”. 0.000 means very unlikely to be chance.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> [95% Conf. Interval] 1.29 to 2.80</code></td>
+<td style="text-align: left;">The slope is very probably between $1.29 and $2.80 per pound.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> _cons −6.707</code></td>
+<td style="text-align: left;">The <strong>constant</strong>: the predicted price of a car that weighs nothing. It is needed to draw the line, but it means nothing here: no car weighs zero.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-summary"><div class="box-title">How to read this result</div><div class="box-body">
+<p>In one sentence: <strong>“Each additional 1,000 pounds of weight is associated with a price about $2,040 higher (95% CI $1,290 to $2,800), and weight alone explains 29% of the variation in price.”</strong> Notice the words <strong>“is associated with”</strong>. The regression describes the pattern in the data; it does not prove that weight causes the price.</p>
+</div></div>
+<h3 data-number="17.3.1" id="comparing-like-with-like-adding-a-second-variable"><span class="header-section-number">17.3.1</span> Comparing like with like: adding a second variable</h3>
+<p>Now add <code>foreign</code> to the regression.</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">regress</span> price weight foreign</code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. regress price weight foreign
+
+      Source |       SS           df       MS      Number of obs   =        74
+-------------+----------------------------------   F(2, 71)        =     35.35
+       Model |   316859273         2   158429637   Prob &gt; F        =    0.0000
+    Residual |   318206123        71  4481776.38   R-squared       =    0.4989
+-------------+----------------------------------   Adj R-squared   =    0.4848
+       Total |   635065396        73  8699525.97   Root MSE        =      2117
+
+------------------------------------------------------------------------------
+       price |      Coef.   Std. Err.      t    P&gt;|t|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+      weight |   3.320737   .3958784     8.39   0.000     2.531378    4.110096
+     foreign |   3637.001    668.583     5.44   0.000     2303.885    4970.118
+       _cons |  -4942.844   1345.591    -3.67   0.000    -7625.876   -2259.812
+------------------------------------------------------------------------------</code></pre></div>
+<div class="box box-summary"><div class="box-title">How to read this result</div><div class="box-body">
+<p>The coefficient on <code>foreign</code> is <strong>3,637</strong>. It means: <strong>among cars of the same weight</strong>, a foreign car costs on average $3,637 more than a domestic car (95% CI $2,304 to $4,970, p &lt; 0.001). But the simple comparison (the <code>ttest</code> above) found a gap of only $312, and it was not significant. Why the difference? Because foreign cars in this data are <strong>lighter</strong>, and light cars are cheaper. The simple comparison mixes up two things: being foreign (which adds to the price) and being light (which takes away). The regression separates them. R-squared rose from 0.29 to 0.50: the two variables together explain half of the variation in price.</p>
+</div></div>
+<p>If you remember one thing about regression, make it this: each coefficient is the difference <strong>holding the other variables in the model constant</strong>. The flip side is a warning. A variable you leave out can change the story completely, as adding <code>foreign</code> just did.</p>
+<h2 data-number="17.4" id="survey-data-the-svy-prefix"><span class="header-section-number">17.4</span> Survey data: the <code>svy:</code> prefix</h2>
+<p>With survey data you must use the survey weights and the survey design, or your standard errors and p-values will be wrong. Once the data has been <code>svyset</code> (<a href="ch-22.html">Chapter 22</a>), you only add a prefix:</p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">svy</span>: <span class="tk-kw">mean</span> hh_income_monthly
+<span class="tk-kw">svy</span>: <span class="tk-kw">regress</span> log_income hh_size urban</code></pre></div>
+<p>Everything you learned in this chapter about reading the output stays the same. <a href="ch-28.html">Chapter 28</a> uses <code>svy: mean</code> on the real data.</p>
+<div class="box box-exercises"><div class="box-title">Your turn</div><div class="box-body">
+<ol>
+<li><p>Run <code>correlate mpg weight length</code>. Which two variables have the strongest relationship? Is it positive or negative?</p></li>
+<li><p>Run <code>ttest mpg, by(foreign)</code>. Do foreign cars go further on a gallon? Is the difference significant? Write one sentence with the difference, its confidence interval and the p-value.</p></li>
+<li><p>Run <code>regress mpg weight</code>. By how much does <code>mpg</code> change, on average, for each extra 1,000 pounds? What share of the differences in <code>mpg</code> does weight explain?</p></li>
+</ol>
+</div></div>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p>You can read a correlation for its sign and size, and you know it is not causation.</p></li>
+<li><p>You can compare two means with <code>ttest</code>, and read the difference, its confidence interval and its p-value.</p></li>
+<li><p>You can read a regression coefficient as “the average change in the outcome for one more unit, holding the other variables constant”.</p></li>
+<li><p>You know what R-squared means, and why the constant is often meaningless.</p></li>
+<li><p>You write “is associated with”, not “causes”.</p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-16.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Graphs: Seeing Your Data</span></a><a class="pn next" href="ch-18.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">How to Interpret Any Result</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

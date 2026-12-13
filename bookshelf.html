@@ -288,14 +288,14 @@ a{color:#212D61}a:hover{color:#151D42}
 <div class="wgi-table" style="{{ deskView }}">
 <div style="position: absolute; left: 50%; top: 50%; width: min(100cqw, 160cqh); aspect-ratio: 16 / 10; transform: translate(-50%, -50%) scale({{ zoom }}); transform-origin: 50% 50%; transition: transform .25s ease; container-type: inline-size">
 
-<button type="button" class="wgi-tapable" onClick="{{ openDonate }}" aria-label="Support White Globe Initiative" style="position: absolute; left: 78cqw; top: 3cqw; width: 18cqw; height: 15cqw; transform: rotate(5deg); border: 0; padding: 1.6cqw 1.6cqw; box-sizing: border-box; background: #FFFDF4; box-shadow: 0.3cqw 0.5cqw 1cqw rgba(0,0,0,0.35); text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.5cqw; font: inherit">
+<button type="button" class="wgi-tapable" onClick="{{ openDonate }}" aria-label="Support White Globe Initiative" style="position: absolute; left: 78cqw; top: 9.0cqw; width: 18cqw; height: 15cqw; transform: rotate(5deg); border: 0; padding: 1.6cqw 1.6cqw; box-sizing: border-box; background: #FFFDF4; box-shadow: 0.3cqw 0.5cqw 1cqw rgba(0,0,0,0.35); text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.5cqw; font: inherit">
 <span style="font-family: Caveat, cursive; font-size: 1.75cqw; line-height: 1.1; color: #212D61; max-width: 9.5cqw">Learning here is free.</span>
 <span style="font-family: Caveat, cursive; font-size: 1.75cqw; line-height: 1.1; color: #212D61; max-width: 9.5cqw">Help keep it that way — buy us a coffee</span>
 <span style="font-family: Inter, sans-serif; font-size: 0.95cqw; font-weight: 700; color: #22A4A4; letter-spacing: 0.04em">SUPPORT WGI →</span>
 </button>
-<div aria-hidden="true" style="position: absolute; left: 87cqw; top: 1.2cqw; width: 9cqw; height: 9cqw; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #3A1F0E 0%, #4B2812 52%, #2B160A 58%, #F3EEE6 60%, #E2DBD0 78%, #CFC6B8 100%); box-shadow: 0.6cqw 0.9cqw 1.4cqw rgba(0,0,0,0.45)"></div>
-<div aria-hidden="true" style="position: absolute; left: 85cqw; top: 4.6cqw; width: 2.6cqw; height: 2.2cqw; border: 0.7cqw solid #E2DBD0; border-right: 0; border-radius: 1.4cqw 0 0 1.4cqw; box-sizing: border-box"></div>
-<div aria-hidden="true" style="position: absolute; left: 89.5cqw; top: 3.6cqw; width: 2.5cqw; height: 1.2cqw; border-radius: 50%; background: rgba(255,240,220,0.16)"></div>
+<div aria-hidden="true" style="position: absolute; left: 87cqw; top: 7.2cqw; width: 9cqw; height: 9cqw; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #3A1F0E 0%, #4B2812 52%, #2B160A 58%, #F3EEE6 60%, #E2DBD0 78%, #CFC6B8 100%); box-shadow: 0.6cqw 0.9cqw 1.4cqw rgba(0,0,0,0.45)"></div>
+<div aria-hidden="true" style="position: absolute; left: 85cqw; top: 10.6cqw; width: 2.6cqw; height: 2.2cqw; border: 0.7cqw solid #E2DBD0; border-right: 0; border-radius: 1.4cqw 0 0 1.4cqw; box-sizing: border-box"></div>
+<div aria-hidden="true" style="position: absolute; left: 89.5cqw; top: 9.6cqw; width: 2.5cqw; height: 1.2cqw; border-radius: 50%; background: rgba(255,240,220,0.16)"></div>
 
 <button type="button" class="wgi-tapable" onClick="{{ openNotebook }}" aria-label="{{ notebookAria }}" style="position: absolute; left: 2.5cqw; top: 33cqw; width: 17cqw; height: 22cqw; transform: rotate(-6deg); border: 0; padding: 0; cursor: pointer; background: transparent; font: inherit">
 <span style="position: absolute; inset: 0; background-color: #FFFDF6; background-image: linear-gradient(90deg, transparent 0, transparent 2.9cqw, rgba(196,74,74,0.35) 2.9cqw, rgba(196,74,74,0.35) 3.05cqw, transparent 3.05cqw), repeating-linear-gradient(0deg, transparent 0, transparent 1.85cqw, #CFDCEB 1.85cqw, #CFDCEB 1.95cqw); border-radius: 0.4cqw 0.8cqw 0.8cqw 0.4cqw; box-shadow: 0.4cqw 0.6cqw 1.2cqw rgba(0,0,0,0.4)"></span>
@@ -370,7 +370,7 @@ a{color:#212D61}a:hover{color:#151D42}
 <button type="button" class="wgi-desk-btn" onClick="{{ deskBack }}" aria-label="{{ deskBackLabel }}" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(20,14,8,0.55); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M15 6l-6 6 6 6"></path></svg></button>
 </div>
 <div style="position: absolute; top: 14px; right: 14px; z-index: 6; display: flex; gap: 8px; align-items: center">
-<sc-if value="{{ hasWeb }}" hint-placeholder-val="{{ true }}"><a href="{{ webHref }}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(20,14,8,0.7); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18"></path></svg>Web version</a></sc-if><sc-if value="{{ hasPdf }}" hint-placeholder-val="{{ false }}"><a href="{{ pdfHref }}" download style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(20,14,8,0.7); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>PDF</a></sc-if>
+<sc-if value="{{ hasWeb }}" hint-placeholder-val="{{ true }}"><a href="{{ webHref }}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(20,14,8,0.7); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18"></path></svg>Web version</a></sc-if><sc-if value="{{ hasPdf }}" hint-placeholder-val="{{ false }}"><a href="{{ pdfHref }}" download style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(20,14,8,0.7); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>PDF</a></sc-if><sc-if value="{{ hasBuy }}" hint-placeholder-val="{{ false }}"><a href="{{ buyHref }}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(20,14,8,0.7); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 19V6a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2"></path><path d="M8 8h7"></path></svg>Buy print</a></sc-if>
 <button type="button" class="wgi-desk-btn" onClick="{{ toggleFull }}" aria-label="{{ fullLabel }}" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(20,14,8,0.55); cursor: pointer; display: flex; align-items: center; justify-content: center">
 <sc-if value="{{ notFull }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 9V4h5"></path><path d="M20 9V4h-5"></path><path d="M4 15v5h5"></path><path d="M20 15v5h-5"></path></svg></sc-if>
 <sc-if value="{{ full }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M9 4v5H4"></path><path d="M15 4v5h5"></path><path d="M9 20v-5H4"></path><path d="M15 20v-5h5"></path></svg></sc-if>
@@ -416,6 +416,7 @@ a{color:#212D61}a:hover{color:#151D42}
 </div>
 </x-dc></template>
 <script>window.WGI_SITE = true;</script>
+<script src="assets/js/catalog.js"></script>
 <script src="assets/js/dc-lite.js"></script>
 <script>
 DC.def('BookPage', (function () {
@@ -448,6 +449,11 @@ DC.def('Bookshelf', (function () {
 class Component extends DCLogic {
   renderVals() {
     const self = this;
+    if (!this.state && typeof window !== 'undefined' && window.WGI_SITE && window.location) {
+      const hm = /desk=([\w-]+)/.exec(window.location.hash || '');
+      const AT = { 'public-finance': [2, 0], 'intermediate-macroeconomics': [1, 0], 'data-starts-with-a-question': [8, 0], 'complete-latex-guide': [8, 1] };
+      if (hm && AT[hm[1]]) this.state = { phase: 'desk', sel: AT[hm[1]][0], book: AT[hm[1]][1], open: false };
+    }
     const st = this.state || {};
     const phase = st.phase || 'case';
     const sel0 = st.sel == null ? 2 : st.sel;
@@ -464,21 +470,32 @@ class Component extends DCLogic {
     const X = function (t, by, from, url, pdf) { return [t, '', false, { by: by, from: from, url: url, pdf: pdf }]; };
     const shelves = [
       { name: 'Microeconomics', books: [X('Principles of Microeconomics 3e', 'Greenlaw, Shapiro & MacDonald', 'OpenStax', 'https://openstax.org/details/books/principles-microeconomics-3e', true), X('The Economy 2.0: Microeconomics', 'The CORE Team', 'CORE Econ', 'https://www.core-econ.org/the-economy/', false)] },
-      { name: 'Macroeconomics', books: [['Intermediate Macroeconomics II', 'Macroeconomics'], X('Principles of Macroeconomics 3e', 'Greenlaw, Shapiro & MacDonald', 'OpenStax', 'https://openstax.org/details/books/principles-macroeconomics-3e', true), X('The Economy 2.0: Macroeconomics', 'The CORE Team', 'CORE Econ', 'https://www.core-econ.org/the-economy/', false)] },
+      { name: 'Macroeconomics', books: [['Intermediate Macroeconomics', 'Macroeconomics'], X('Principles of Macroeconomics 3e', 'Greenlaw, Shapiro & MacDonald', 'OpenStax', 'https://openstax.org/details/books/principles-macroeconomics-3e', true), X('The Economy 2.0: Macroeconomics', 'The CORE Team', 'CORE Econ', 'https://www.core-econ.org/the-economy/', false)] },
       { name: 'Public Economics', books: [['Public Finance', 'Public Economics']] },
       { name: 'Development', books: [X('World Development Report 2024: The Middle-Income Trap', 'World Bank', 'World Bank', 'https://www.worldbank.org/en/publication/wdr2024', true)] },
       { name: 'International', books: [X('International Trade: Theory and Policy', 'Steve Suranovic', 'Saylor Foundation', 'https://open.umn.edu/opentextbooks/textbooks/19', true), X('International Finance: Theory and Policy', 'Steve Suranovic', 'Saylor Foundation', 'https://open.umn.edu/opentextbooks/textbooks/international-finance-theory-and-policy', true)] },
       { name: 'Mathematics', books: [X('Calculus Volume 1', 'Strang & Herman', 'OpenStax', 'https://openstax.org/details/books/calculus-volume-1', true), X('Active Calculus', 'Matthew Boelkins', 'Grand Valley State University', 'https://activecalculus.org/', true), X('Linear Algebra', 'Jim Hefferon', 'Saint Michael’s College', 'https://hefferon.net/linearalgebra/', true)] },
       { name: 'Statistics', books: [X('Introductory Statistics 2e', 'Illowsky & Dean', 'OpenStax', 'https://openstax.org/details/books/introductory-statistics-2e', true), X('OpenIntro Statistics', 'Diez, Çetinkaya-Rundel & Barr', 'OpenIntro', 'https://www.openintro.org/book/os/', true)] },
       { name: 'Econometrics', books: [X('Introduction to Econometrics with R', 'Hanck, Arnold, Gerber & Schmelzer', 'Universität Duisburg-Essen', 'https://www.econometrics-with-r.org/', false), X('Causal Inference: The Mixtape', 'Scott Cunningham', 'Yale University Press', 'https://mixtape.scunning.com/', false), X('The Effect', 'Nick Huntington-Klein', 'Chapman & Hall', 'https://theeffectbook.net/', false)] },
-      { name: 'Programming & Skills', books: [['STATA', 'Programming & Skills', true], X('R for Data Science 2e', 'Wickham, Çetinkaya-Rundel & Grolemund', 'O’Reilly', 'https://r4ds.hadley.nz/', false), X('Python for Data Analysis 3e', 'Wes McKinney', 'O’Reilly', 'https://wesmckinney.com/book/', false)] }
+      { name: 'Programming & Skills', books: [['Data Starts with a Question', 'Programming & Skills'], ['From \\begin to \\end', 'Programming & Skills'], X('R for Data Science 2e', 'Wickham, Çetinkaya-Rundel & Grolemund', 'O’Reilly', 'https://r4ds.hadley.nz/', false), X('Python for Data Analysis 3e', 'Wes McKinney', 'O’Reilly', 'https://wesmckinney.com/book/', false)] }
     ];
     const SITE = typeof window !== 'undefined' && !!window.WGI_SITE;
-    const COVER = { 'Public Finance': 'books/public-finance/cover.jpg', 'Intermediate Macroeconomics II': 'books/eco477-macro/cover.jpg' };
-    const SCANS = SITE ? { 'Public Finance': { dir: 'books/public-finance/pages/', n: 148 }, 'Intermediate Macroeconomics II': { dir: 'books/eco477-macro/pages/', n: 63 } } : {};
-    const WEB = { 'Public Finance': SITE ? 'books/public-finance/index.html' : 'books/public-finance/ch-03.html' };
-    const PDF = { 'Public Finance': 'books/public-finance/Public-Finance-Theory-and-Policy.pdf', 'Intermediate Macroeconomics II': 'books/eco477-macro/ECO477-Intermediate-Macroeconomics-II.pdf' };
-    const OWN_HREF = { 'Public Finance': 'books/public-finance/index.html', 'Intermediate Macroeconomics II': 'books/eco477-macro/ECO477-Intermediate-Macroeconomics-II.pdf' };
+    const BOOKS = {
+      'Public Finance': { slug: 'public-finance', cover: 'books/public-finance/cover.jpg', n: 148, pdf: 'Public-Finance-Theory-and-Policy.pdf' },
+      'Intermediate Macroeconomics': { slug: 'intermediate-macroeconomics', cover: 'books/intermediate-macroeconomics/cover.jpg', n: 112, pdf: 'Intermediate-Macroeconomics-Growth-Cycles-and-Policy.pdf' },
+      'Data Starts with a Question': { slug: 'data-starts-with-a-question', cover: 'books/data-starts-with-a-question/cover.jpg', n: 406, pdf: 'Data-Starts-with-a-Question.pdf' },
+      'From \\begin to \\end': { slug: 'complete-latex-guide', cover: 'books/complete-latex-guide/cover.jpg', n: 124, pdf: 'From-begin-to-end-The-Complete-LaTeX-Guide.pdf' }
+    };
+    const COVER = {}, SCANS = {}, WEB = {}, PDF = {}, BUY = {}, OWN_HREF = {};
+    Object.keys(BOOKS).forEach(function (t) {
+      const b = BOOKS[t], base = 'books/' + b.slug + '/';
+      COVER[t] = b.cover;
+      if (SITE) SCANS[t] = { dir: base + 'pages/', n: b.n };
+      WEB[t] = SITE ? base + 'index.html' : 'books/public-finance/ch-03.html';
+      PDF[t] = base + b.pdf;
+      BUY[t] = SITE ? 'order.html?book=' + b.slug : 'order.html';
+      OWN_HREF[t] = base + 'index.html';
+    });
     const goOwn = function (title) { if (SITE && OWN_HREF[title]) { window.location.href = OWN_HREF[title]; return true; } return false; };
     const sel = shelves[sel0] && shelves[sel0].books.length ? sel0 : 2;
     const CLOTH = ['#212D61', '#1D7C7C', '#6E2F34', '#2F4A3E', '#8A5A1E', '#3B4A5C', '#5B3A63', '#7A3B22', '#2B5D6B', '#4A3A2A'];
@@ -488,8 +505,8 @@ class Component extends DCLogic {
     const W = [34, 28, 40, 30, 36, 32];
 
     // ---------- bookcase ----------
-    const SHORT = { 'Principles of Microeconomics 3e': 'Principles of Micro', 'Principles of Macroeconomics 3e': 'Principles of Macro', 'The Economy 2.0: Microeconomics': 'The Economy: Micro', 'The Economy 2.0: Macroeconomics': 'The Economy: Macro', 'World Development Report 2024: The Middle-Income Trap': 'World Dev. Report 2024', 'International Trade: Theory and Policy': 'International Trade', 'International Finance: Theory and Policy': 'International Finance', 'Introductory Statistics 2e': 'Introductory Statistics', 'Introduction to Econometrics with R': 'Econometrics with R', 'Causal Inference: The Mixtape': 'The Mixtape', 'R for Data Science 2e': 'R for Data Science', 'Python for Data Analysis 3e': 'Python for Data Analysis', 'Intermediate Macroeconomics II': 'Interm. Macro II' };
-    const spineLabel = function (t) { const x = SHORT[t] || t; return x.length > 24 ? x.slice(0, 23) + '…' : x; };
+    const SHORT = { 'Principles of Microeconomics 3e': 'Principles of Micro', 'Principles of Macroeconomics 3e': 'Principles of Macro', 'The Economy 2.0: Microeconomics': 'The Economy: Micro', 'The Economy 2.0: Macroeconomics': 'The Economy: Macro', 'World Development Report 2024: The Middle-Income Trap': 'World Dev. Report 2024', 'International Trade: Theory and Policy': 'International Trade', 'International Finance: Theory and Policy': 'International Finance', 'Introductory Statistics 2e': 'Introductory Statistics', 'Introduction to Econometrics with R': 'Econometrics with R', 'Causal Inference: The Mixtape': 'The Mixtape', 'R for Data Science 2e': 'R for Data Science', 'Python for Data Analysis 3e': 'Python for Data Analysis', 'Intermediate Macroeconomics': 'Intermediate Macro', 'Data Starts with a Question': 'Data Starts w/ a Question', 'From \\begin to \\end': 'From \\begin to \\end' };
+    const spineLabel = function (t) { const x = SHORT[t] || t; return x.length > 26 ? x.slice(0, 25) + '…' : x; };
     const leave = function (si) {
       self.setState({ phase: 'leaving', sel: si, q: '' });
       setTimeout(function () { self.setState({ phase: 'shelf' }); }, 300);
@@ -646,7 +663,7 @@ class Component extends DCLogic {
       deskBack: function () { if (isOpen) self.setState({ open: false, drag: null }); else self.setState({ phase: 'shelf', full: false }); },
       deskBackLabel: isOpen ? 'Close the book' : 'Back to the shelf',
       bookTitle: bk[0], bookShelf: shelf.name, bookColor: CLOTH[bcc], bookFoil: FOIL[bcc], bookImg: COVER[bk[0]] || '', bookCloth: !COVER[bk[0]],
-      webHref: WEB[bk[0]] || '', hasWeb: !!WEB[bk[0]], pdfHref: PDF[bk[0]] || '', hasPdf: SITE && !!PDF[bk[0]],
+      webHref: WEB[bk[0]] || '', hasWeb: !!WEB[bk[0]], pdfHref: PDF[bk[0]] || '', hasPdf: SITE && !!PDF[bk[0]], buyHref: BUY[bk[0]] || '', hasBuy: !!BUY[bk[0]],
       closedBook: !isOpen, openBookView: isOpen,
       openBook: function () { self.setState({ open: true, spread: 0, drag: null }); },
       baseL: baseL, baseR: baseR,

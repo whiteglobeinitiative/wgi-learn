@@ -1,0 +1,250 @@
+\chapter{Do-files, Log Files and Your Main Folder}\label{ch:dofiles}
+
+\begin{goalbox}
+Typing in the Command window is fine for quick questions, but real work must be written down in a file. This chapter moves you into do-files, where you will work for the rest of the book. It also sets up the one main folder that holds all your work, and shows you the single line that tells Stata where it is. 
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{do-file} — a plain text file that holds a list of Stata commands. Stata runs them from top to bottom.
+\item \textbf{Do-file Editor} — the text editor inside Stata where you write do-files.
+\item \textbf{comment} — a line (or part of a line) that Stata ignores. It is a note for readers.
+\item \textbf{log file} — a text file that keeps a copy of everything Stata printed.
+\item \textbf{working folder} — the folder Stata is “standing in”. File names without a full path are looked for here.
+\item \code{cd} — “change directory”: tells Stata which folder to stand in.
+\item \textbf{relative path} — a path written from the working folder, such as \code{Practice/\allowbreak{}practice.log}.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{Why the Command window is not enough}
+
+Everything you type in the Command window works. Then you close Stata, and it is gone.
+
+Imagine that three weeks later your supervisor asks, “How did you get Tk 30,040?” You will want to show every step. If you typed the steps into the Command window, there is nothing to show. You have a number you cannot repeat, cannot check, and cannot fix.
+
+A do-file solves this. It is a text file with your commands in it. Press one key and Stata runs them all, in order, the same way every time. If you change one line and press the key again, the whole analysis is rebuilt.
+
+\begin{plainbox}
+Typing in the Command window is like doing a sum on the back of an envelope and then throwing the envelope away. The answer may be right, but nobody can ever check it. A do-file is the page in your notebook that you keep.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{Make your main folder}
+
+Before you write a do-file, decide where your work will live. Keep \textbf{everything} for this book in one main folder. Make it now, in Windows Explorer (or Finder on a Mac):
+
+\begin{enumerate}
+\item Make a folder anywhere you like. In this book it is \code{C:/\allowbreak{}MyResearch}, but \code{D:/\allowbreak{}Thesis/\allowbreak{}Stata} or \code{/\allowbreak{}Users/\allowbreak{}rahim/\allowbreak{}MyResearch} is just as good.
+\item Inside it, make a folder called \code{Practice}.
+\item Copy the two book files \code{minisurvey\_\allowbreak{}team1.csv} and \code{minisurvey\_\allowbreak{}team2.csv} into \code{Practice}. (You will need them in Chapter \ref{ch:clean}.)
+\end{enumerate}
+
+Later, in Chapter \ref{ch:hiesfiles}, you will add the folders for the survey projects, so that in the end it looks like this:
+
+\needspace{9\baselineskip}\begin{lstlisting}[style=tree]
+C:/MyResearch
+|-- Practice                   <- everything in Chapters 3 to 18
+|-- RawData
+|   `-- HIES-2022              <- the survey files (Chapter 20)
+`-- STATA
+    |-- Income
+    |-- Consumption
+    `-- Capstone
+\end{lstlisting}
+
+\begin{carefulbox}
+\textbf{Avoid spaces and unusual characters in folder names} if you can. \code{C:/\allowbreak{}My\ Research\ Work/\allowbreak{}} works, but only if you remember the double quotes every single time. \code{C:/\allowbreak{}MyResearch} never causes trouble. Also avoid keeping your working folders inside a cloud-synced folder (OneDrive, Dropbox) while Stata is writing to them; the sync program can lock a file just as Stata tries to save it.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Open the Do-file Editor and write a do-file}
+
+In Stata press \textbf{Ctrl+9}, or click the small notepad-and-pencil button in the toolbar. A new window opens: the Do-file Editor. Type the lines below into it. (The numbers on the left are not part of the file. They are line numbers, which the editor shows too.)
+
+\needspace{10\baselineskip}\typethis
+\begin{lstlisting}[style=stataN, firstnumber=1]
+*------------------------------------------------------------------
+*  practice.do  --  my first do-file
+*  it opens the practice data and asks two simple questions
+*------------------------------------------------------------------
+
+clear all
+set more off
+set varabbrev off
+
+cd "C:/MyResearch"          // your main folder: the only line to change
+
+capture log close _all
+log using "Practice/practice.log", replace text
+
+*--- the actual work ----------------------------------------------
+
+sysuse auto, clear
+
+display "Number of cars: " _N
+summarize price
+tabulate foreign
+
+log close
+\end{lstlisting}
+
+Change line 10 to the path of \textbf{your} main folder, keeping the double quotes and using forward slashes. Then save the file with \textbf{Ctrl+S}, name it \code{practice.do}, and put it in your \code{Practice} folder.
+
+\shot{u02_editor}{1000.0mm}{The Do-file Editor with practice.do. Notice the colours: comments are green, commands are blue, and text in quotes is dark red. The code boxes in this book use the same colours.}{}
+
+Now run the do-file: press \textbf{Ctrl+D}, or click the \textbf{Execute (do)} button, the last button on the editor’s toolbar.
+
+\shot{r02_practice}{98.1mm}{The end of the Results window after running practice.do. The first lines have scrolled off the top; scroll up in your own window to see them. Every line of the do-file appears with a full stop in front, followed by what Stata printed.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\section{Line by line}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \cm{*-\allowbreak{}-\allowbreak{}-\allowbreak{}-\allowbreak{}-\allowbreak{}-\allowbreak{}-\allowbreak{}-\allowbreak{}-\allowbreak{}-\allowbreak{}\ (lines\ 1–4)} & \leavevmode A line that starts with \code{*} is a \textbf{comment}. Stata shows it in the Results window but does nothing with it. We use a box of comments at the top to say what the file does. The person who reads this later is usually you, three months from now, having forgotten everything.\\[2pt]
+\leavevmode \kw{clear}\ all & \leavevmode Removes any data, value labels, stored results, programs and matrices left over from earlier work. Without it, your do-file might work today (because of something left in memory) and fail tomorrow. Start clean every time and you get the same result every time.\\[2pt]
+\leavevmode \kw{set}\ more\ off & \leavevmode In older versions of Stata, when the screen filled up, Stata stopped and waited for a key press. From Stata 16 this is already switched off, but the line does no harm and makes your do-file behave the same in any version.\\[2pt]
+\leavevmode \kw{set}\ varabbrev\ off & \leavevmode Stata normally lets you shorten a variable name, for example \code{pri} for \code{price}. That is risky: if you later add a variable called \code{prize}, \code{pri} no longer means what you think. This line switches shortening off, so every name must be typed in full. In a survey with hundreds of similar names this is essential.\\[2pt]
+\leavevmode \kw{cd}\ \st{\textquotedbl{}C:/\allowbreak{}MyResearch\textquotedbl{}} & \leavevmode \textbf{The one line you change.} \code{cd} means “change directory”: from now on Stata stands inside your main folder. Everything after \code{/\allowbreak{}/\allowbreak{}} on this line is a comment for the reader.\\[2pt]
+\leavevmode \kw{capture}\ \kw{log}\ \kw{close}\ \_\allowbreak{}all & \leavevmode Closes any log file that is still open from an earlier run. \code{capture} means “try this, and if it fails, carry on quietly”. On a fresh start there is no log to close, and Stata would otherwise stop with an error.\\[2pt]
+\leavevmode \kw{log}\ \kw{using}\ \st{\textquotedbl{}Practice/\allowbreak{}practice.log\textquotedbl{}},\allowbreak{}\ \kw{replace}\ text & \leavevmode Starts a log file. From now on, everything printed in the Results window is also written into \code{practice.log}. The path has no \code{C:/\allowbreak{}} in front, so Stata reads it \textbf{from the working folder}: \code{C:/\allowbreak{}MyResearch/\allowbreak{}Practice/\allowbreak{}practice.log}. \code{replace} means overwrite the old log. \code{text} means plain text, so any program (even Notepad) can open it.\\[2pt]
+\leavevmode \kw{sysuse}\ auto,\allowbreak{}\ \kw{clear} & \leavevmode Opens the practice dataset that comes with Stata. You will learn this command properly in Chapter \ref{ch:look}.\\[2pt]
+\leavevmode \kw{display}\ \st{\textquotedbl{}Number\ of\ cars:\ \textquotedbl{}}\ \_\allowbreak{}N & \leavevmode Prints some text followed by \code{\_\allowbreak{}N}, a special Stata word that always means “the number of rows in the data”. Here it is 74.\\[2pt]
+\leavevmode \kw{summarize}\ price & \leavevmode Prints the average, smallest and largest price. Chapter \ref{ch:summ} explains it.\\[2pt]
+\leavevmode \kw{tabulate}\ foreign & \leavevmode Counts how many cars are domestic and how many are foreign. Chapter \ref{ch:summ} explains it too.\\[2pt]
+\leavevmode \kw{log}\ \kw{close} & \leavevmode Closes the log file. Everything is now saved in \code{practice.log}.\\
+\end{xltabular}
+\endgroup
+
+The do-file and its log together answer the two questions anyone will ask about your result: \textbf{what did you run}, and \textbf{what did it say}.
+
+\needspace{7\baselineskip}\section{How the one \code{cd} line works}
+
+Every file on a computer has an address, called its \textbf{path}: \code{C:/\allowbreak{}MyResearch/\allowbreak{}Practice/\allowbreak{}practice.log}. You can give Stata the full address every time. But then your do-file only works on \textbf{your} computer, in \textbf{your} folder. Send it to a friend, or move your work to a new laptop, and every path is wrong.
+
+The better way is to tell Stata once where the main folder is, and then write every other path \textbf{from} there:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y@{}}
+\toprule
+\leavevmode\tablehead{Written in the do-file} & \leavevmode\tablehead{What Stata actually uses (after \code{cd\ \textquotedbl{}C:/\allowbreak{}MyResearch\textquotedbl{}})}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Written in the do-file} & \leavevmode\tablehead{What Stata actually uses (after \code{cd\ \textquotedbl{}C:/\allowbreak{}MyResearch\textquotedbl{}})}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{\textquotedbl{}Practice/\allowbreak{}practice.log\textquotedbl{}} & \leavevmode \code{C:/\allowbreak{}MyResearch/\allowbreak{}Practice/\allowbreak{}practice.log}\\
+\leavevmode \code{\textquotedbl{}Practice/\allowbreak{}cars.dta\textquotedbl{}} & \leavevmode \code{C:/\allowbreak{}MyResearch/\allowbreak{}Practice/\allowbreak{}cars.dta}\\
+\leavevmode \code{\textquotedbl{}RawData/\allowbreak{}HIES-\allowbreak{}2022/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}1A.dta\textquotedbl{}} & \leavevmode \code{C:/\allowbreak{}MyResearch/\allowbreak{}RawData/\allowbreak{}HIES-\allowbreak{}2022/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}1A.dta}\\
+\end{xltabular}
+\endgroup
+
+If your friend keeps the same folders inside \code{D:/\allowbreak{}Rahim/\allowbreak{}Stata}, she changes only the \code{cd} line to \code{cd\ \textquotedbl{}D:/\allowbreak{}Rahim/\allowbreak{}Stata\textquotedbl{}}, and the whole do-file works for her. Every do-file in this book, including the two big projects, is written this way.
+
+Two commands help you check where Stata is standing:
+
+\needspace{5\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+pwd
+cd "C:/MyResearch"
+pwd
+\end{lstlisting}
+
+\needspace{9\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. pwd
+C:\MyResearch
+
+. cd "C:/MyResearch"
+C:\MyResearch
+
+. pwd
+C:\MyResearch
+\end{lstlisting}
+
+\code{pwd} (“print working directory”) prints the folder Stata is in. You will also see it at the bottom left of the Stata window. If Stata ever says \code{file\ ...\ not\ found}, the first thing to do is type \code{pwd} and check that you are standing where you think.
+
+\begin{carefulbox}
+\textbf{Use forward slashes in paths.} Windows shows paths with backslashes, like \code{C:\textbackslash{}MyResearch\textbackslash{}Practice}. In Stata, always type forward slashes: \code{\textquotedbl{}C:/\allowbreak{}MyResearch/\allowbreak{}Practice\textquotedbl{}}. A backslash can confuse Stata in some places (it is also the “escape” character for macros), and a forward slash always works, on Windows and on a Mac. And always put paths inside double quotes: a path with a space in it only works inside quotes.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{The shape of every do-file}
+
+From now on, every do-file you write will have this shape. Both projects in this book start exactly like this.
+
+\needspace{10\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+*------------------------------------------------------------------
+*  what this file does, in one sentence
+*  who wrote it, and when
+*------------------------------------------------------------------
+
+clear all
+set more off
+set varabbrev off
+
+cd "C:/MyResearch"          // your main folder: the only line to change
+
+capture log close _all
+log using "Practice/name.log", replace text
+
+*--- the actual work ----------------------------------------------
+
+log close
+\end{lstlisting}
+
+A comment box, three safety lines, the folder line, the log, your work, and one line to finish.
+
+\needspace{7\baselineskip}\section{Three ways to run a do-file}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y@{}}
+\toprule
+\leavevmode\tablehead{How} & \leavevmode\tablehead{What happens}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{How} & \leavevmode\tablehead{What happens}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Ctrl+D in the Do-file Editor & \leavevmode Runs the whole file, or only the lines you have selected. The easiest way while you are working.\\
+\leavevmode \code{do\ \textquotedbl{}Practice/\allowbreak{}practice.do\textquotedbl{}} in the Command window & \leavevmode Runs the whole file and shows every line and its output.\\
+\leavevmode \code{run\ \textquotedbl{}Practice/\allowbreak{}practice.do\textquotedbl{}} in the Command window & \leavevmode Runs the whole file silently: no lines and no output are shown.\\
+\end{xltabular}
+\endgroup
+
+A trick you will use daily: select a few lines in the Do-file Editor with the mouse and press Ctrl+D. Only those lines run, so you can test a new piece of code without running everything again.
+
+\needspace{7\baselineskip}\section{Comments: three ways}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y@{}}
+\toprule
+\leavevmode\tablehead{Written as} & \leavevmode\tablehead{Use it for}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Written as} & \leavevmode\tablehead{Use it for}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{*\ a\ note} & \leavevmode a whole line of comment (the \code{*} must be the first character on the line, apart from spaces)\\
+\leavevmode \code{summarize\ price\ \allowbreak{}\ /\allowbreak{}/\allowbreak{}\ a\ note} & \leavevmode a short note at the end of a command\\
+\leavevmode \code{/\allowbreak{}*\ a\ note\ */\allowbreak{}} & \leavevmode a comment in the middle of a line, or over several lines\\
+\end{xltabular}
+\endgroup
+
+Write comments that say \textbf{why}, not what. \code{*\ multiply\ by\ 12} is useless; anyone can see the \code{*\ 12}. \code{*\ Q15\ is\ per\ month,\allowbreak{}\ so\ multiply\ by\ 12} tells the next reader something they could not have guessed.
+
+\begin{turnbox}
+\begin{enumerate}
+\item Save \code{practice.do}, close Stata completely, open it again, open \code{practice.do} (File → Open) and run it. You should get the same output without typing anything else.
+\item Open \code{practice.log} in Notepad. Find the line that shows the number of cars.
+\item In the editor, select only the line \code{summarize\ price} and press Ctrl+D. What happens?
+\item Change the \code{cd} line so that it points to a folder that does not exist, and run the do-file. What does Stata say? Change it back.
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You have a main folder with a \code{Practice} folder inside it.
+\item \code{practice.do} runs with Ctrl+D, and \code{practice.log} appears in \code{Practice}.
+\item You can explain what the \code{cd} line does and why every other path is written without \code{C:/\allowbreak{}}.
+\item You write paths with forward slashes, inside double quotes.
+\end{itemize}
+\end{checkbox}
+

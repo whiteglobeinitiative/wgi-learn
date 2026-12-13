@@ -4,7 +4,6 @@
   "subtitle": "Theory and Policy",
   "tagline": "Taxation, Behaviour, Deficits and Public Debt",
   "author": "Biplob Kumar Nandi and Gazi Quamrul Hasan",
-  "author_affiliation": "",
   "prepared_by": "Atikur Rahman and Anisur Rahman",
   "edition": "First edition, 2026",
   "shelf": "Public Economics",
@@ -15,7 +14,6 @@
   "front": {
     "file": "front.tex",
     "start": "\\chapter*{Preface}",
-    "end": "\\tableofcontents",
     "page": "preface",
     "title": "Preface"
   },
@@ -134,5 +132,6 @@
     "lab-supply",
     "ev-enforce",
     "ev-opt"
-  ]
+  ],
+  "placement": true
 }

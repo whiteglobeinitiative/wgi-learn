@@ -1,0 +1,367 @@
+% =====================================================================
+\chapter{The Overlapping Generations Model}\label{ch:olg}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item explain why it is useful to derive saving from household optimisation;
+  \item set up the two-period overlapping generations model with households, firms and markets;
+  \item derive the household's Euler equation and saving function;
+  \item derive the equilibrium law of motion for capital and solve it with logarithmic utility and
+        Cobb--Douglas production;
+  \item find the steady state, check its stability and draw the phase diagram;
+  \item explain dynamic inefficiency and show when an overlapping generations economy saves too much.
+\end{itemize}
+\end{objectives}
+
+In the Solow model the saving rate is a fixed parameter. Yet saving is a decision: people save in order to
+consume later, and how much they save depends on their income, their patience and the return they expect.
+The \textbf{overlapping generations (OLG) model}\index{overlapping generations model}, developed by Peter
+Diamond (1965) from earlier work by Samuelson, makes saving the outcome of such decisions. It is the simplest
+general equilibrium model in which households, firms and markets interact over time, and it is one of the
+backbones of modern macroeconomics.
+
+% ---------------------------------------------------------------------
+\section{Micro-foundations and intertemporal choice}
+% ---------------------------------------------------------------------
+
+The model has the three building blocks introduced in Chapter~\ref{ch:intro}: a household block, a firm block,
+and an equilibrium block in which markets clear. Each agent has an objective and a constraint:
+\begin{itemize}
+  \item households maximise lifetime utility subject to their budget constraints;
+  \item firms maximise profits, given the technology and factor prices;
+  \item markets for labour, capital and goods clear in every period.
+\end{itemize}
+
+The household problem is one of \textbf{intertemporal choice}\index{intertemporal choice}: deciding how to
+allocate income between consumption in the present and consumption in the future. Because saving is chosen,
+it becomes an \emph{endogenous} variable of the model, rather than the exogenous parameter it is in the
+Solow model.
+
+% ---------------------------------------------------------------------
+\section{The structure of the model}
+% ---------------------------------------------------------------------
+
+Time is discrete, $t=0,1,2,\dots$. Each person lives for two periods. In the first period of life, when
+\emph{young}, a person supplies one unit of labour, earns the wage, consumes part of it and saves the rest.
+In the second period, when \emph{old}, the person does not work and consumes the savings together with the
+return on them. In every period two generations are alive: the young, born in period $t$, and the old, born
+in $t-1$ (Figure~\ref{fig:olg-gen}).
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=2.3cm,y=0.75cm,font=\small]
+  \foreach \t/\lab in {0/{$t-1$},1/{$t$},2/{$t+1$},3/{$t+2$}}{
+    \draw[wgislate!60] (\t,0.4) -- (\t,-3.6);
+    \node[above] at (\t+0.5,0.4) {\lab};}
+  \draw[wgislate!60] (4,0.4) -- (4,-3.6);
+  \foreach \g/\y in {0/-0.5,1/-1.5,2/-2.5}{
+    \fill[wginavy!12] (\g,\y-0.35) rectangle (\g+1,\y+0.35);
+    \fill[wgiteal!18] (\g+1,\y-0.35) rectangle (\g+2,\y+0.35);
+    \node at (\g+0.5,\y) {young};
+    \node at (\g+1.5,\y) {old};}
+  \node[left] at (0,-0.5) {born $t-1$};
+  \node[left] at (0,-1.5) {born $t$};
+  \node[left] at (0,-2.5) {born $t+1$};
+\end{tikzpicture}
+\caption{Overlapping generations. In each period one young and one old generation are alive.}
+\label{fig:olg-gen}
+\end{figure}
+
+The number of young people born in period $t$ is $N_t$, and it grows at the constant rate $n$:
+\begin{equation}\label{eq:olg-N}
+  N_t = (1+n)N_{t-1}, \qquad n>-1 .
+\end{equation}
+If $n>0$, each generation is larger than the one before; if $n=0$, the population is constant.
+
+% ---------------------------------------------------------------------
+\section{Block 1: the household}
+% ---------------------------------------------------------------------
+
+A household born in period $t$ consumes $c_{y,t}$ when young and $c_{o,t+1}$ when old. Its lifetime utility is
+\begin{equation}\label{eq:olg-U}
+  U_t = u(c_{y,t}) + \beta\,u(c_{o,t+1}), \qquad 0<\beta<1,
+\end{equation}
+where $\beta$ is the discount factor and $u$ is increasing and concave: $u'(c)>0$ and $u''(c)<0$. Concavity
+means that the household prefers a smooth consumption profile to one that alternates between feast and
+famine.
+
+\subsection{Budget constraints}
+When young, the household divides its wage $w_t$ between consumption and saving $s_t$:
+\begin{equation}\label{eq:olg-bc1}
+  c_{y,t} + s_t = w_t .
+\end{equation}
+Its saving is lent to firms as capital for use in period $t+1$. Each unit of capital earns the rental rate
+$R_{t+1}$ and, after depreciation at rate $\delta$, a fraction $1-\delta$ of it remains. When old, therefore,
+the household consumes
+\begin{equation}\label{eq:olg-bc2}
+  c_{o,t+1} = \big(1+R_{t+1}-\delta\big)s_t .
+\end{equation}
+The gross return on saving is $1+R_{t+1}-\delta$, and the net real interest rate is $r_{t+1}=R_{t+1}-\delta$.
+
+\subsection{Optimal saving: the Euler equation}
+Substituting the two constraints into \eqref{eq:olg-U}, the household chooses $s_t$ to maximise
+\[
+  U_t = u\big(w_t-s_t\big) + \beta\,u\big((1+R_{t+1}-\delta)s_t\big).
+\]
+The first-order condition $\partial U_t/\partial s_t=0$ is
+\[
+  -u'(w_t-s_t) + \beta(1+R_{t+1}-\delta)\,u'\big((1+R_{t+1}-\delta)s_t\big) = 0,
+\]
+which, written in terms of consumption, is the household's Euler equation\index{Euler equation}.
+
+\begin{keyresult}[The Euler equation]
+\begin{equation}\label{eq:olg-euler}
+  u'(c_{y,t}) = \beta\,(1+R_{t+1}-\delta)\,u'(c_{o,t+1}).
+\end{equation}
+\end{keyresult}
+
+The left-hand side is the \emph{marginal utility cost} of saving one more unit: consumption when young falls
+by one unit and utility by $u'(c_{y,t})$. The right-hand side is the \emph{marginal utility benefit}: the
+unit saved yields $1+R_{t+1}-\delta$ units in old age, each worth $\beta u'(c_{o,t+1})$ in today's utility.
+At the optimum, cost and benefit are equal. If cost were lower than benefit, the household could raise its
+lifetime utility by saving more, and vice versa.
+
+\begin{intuition}
+The Euler equation, sometimes called the Keynes--Ramsey rule, says that the household cannot gain by moving
+consumption between youth and old age. A higher return on saving or greater patience tilts consumption
+towards old age.
+\end{intuition}
+
+% ---------------------------------------------------------------------
+\section{Block 2: the firm}
+% ---------------------------------------------------------------------
+
+Competitive firms produce output with capital and labour,
+\begin{equation}\label{eq:olg-Y}
+  Y_t = A\,F(K_t,N_t),
+\end{equation}
+where $F$ has constant returns to scale and $A$ is a constant level of technology. The capital used in period
+$t$ was saved by the old when they were young, and labour is supplied by the young. Firms rent capital at
+$R_t$ and hire labour at $w_t$, and choose $K_t$ and $N_t$ to maximise profits
+$\pi_t = AF(K_t,N_t) - R_tK_t - w_tN_t$. The first-order conditions equate each factor price to its marginal
+product:
+\begin{equation}\label{eq:olg-prices}
+  R_t = A F_K(K_t,N_t), \qquad w_t = A F_N(K_t,N_t).
+\end{equation}
+With constant returns, the marginal products depend only on capital per worker $k_t=K_t/N_t$. Writing
+$f(k)=F(k,1)$, we have $R_t = Af'(k_t)$ and $w_t = A[f(k_t)-k_tf'(k_t)]$. Factor payments exhaust output,
+$R_tK_t+w_tN_t=Y_t$, so firms earn zero profit and we need not ask who owns them.
+
+% ---------------------------------------------------------------------
+\section{Block 3: equilibrium}
+% ---------------------------------------------------------------------
+
+The capital stock in period $t+1$ is the saving of the young in period $t$:
+\begin{equation}\label{eq:olg-K}
+  K_{t+1} = N_t s_t .
+\end{equation}
+The old in period $t+1$ consume all their wealth: they lend nothing to firms after their last period of life.
+
+\subsection{The aggregate resource constraint}
+Total consumption of the young is $N_tc_{y,t}$, and that of the old is
+$N_{t-1}c_{o,t}=N_{t-1}(1+R_t-\delta)s_{t-1}=(1+R_t-\delta)K_t$. Adding the two budget constraints across
+households, and using \eqref{eq:olg-K} and $R_tK_t+w_tN_t=Y_t$,
+\[
+  N_tc_{y,t} + N_{t-1}c_{o,t} + K_{t+1} - (1-\delta)K_t = Y_t .
+\]
+Writing $C_t=N_tc_{y,t}+N_{t-1}c_{o,t}$ for aggregate consumption and $I_t=K_{t+1}-(1-\delta)K_t$ for
+investment, this is the familiar resource constraint $C_t+I_t=Y_t$. The young invest, while the old in effect
+disinvest by consuming the capital they own.
+
+\subsection{The law of motion for capital}
+Dividing \eqref{eq:olg-K} by $N_{t+1}=(1+n)N_t$ gives capital per young worker:
+\begin{equation}\label{eq:olg-kgen}
+  k_{t+1} = \frac{s_t}{1+n}.
+\end{equation}
+Saving depends, through the Euler equation, on the wage $w_t$ and on the return $R_{t+1}$, which in turn
+depend on $k_t$ and $k_{t+1}$. Equation \eqref{eq:olg-kgen} therefore implicitly defines $k_{t+1}$ as a
+function of $k_t$. This is the central equation of the OLG model: a first-order difference equation for
+capital per worker.
+
+% ---------------------------------------------------------------------
+\section{Logarithmic utility and Cobb--Douglas production}
+% ---------------------------------------------------------------------
+
+To solve the model explicitly, let $u(c)=\ln c$ and $F(K,N)=K^{\alpha}N^{1-\alpha}$.
+
+\paragraph{The household.} The problem is to maximise $\ln(w_t-s_t)+\beta\ln\big((1+R_{t+1}-\delta)s_t\big)$.
+The first-order condition is
+\[
+  -\frac{1}{w_t-s_t} + \frac{\beta}{s_t} = 0 \quad\Longrightarrow\quad \beta(w_t-s_t)=s_t ,
+\]
+so that
+\begin{equation}\label{eq:olg-s}
+  s_t = \frac{\beta}{1+\beta}\,w_t .
+\end{equation}
+With logarithmic utility the young save a constant fraction $\beta/(1+\beta)$ of their wage, whatever the
+interest rate. (The income and substitution effects of the interest rate exactly cancel; Chapter~\ref{ch:cons}
+explains why.) The model then resembles the Solow model, except that the saving rate is derived from an
+optimisation problem rather than assumed. The fraction saved rises with patience: as $\beta$ approaches 1,
+the household weights the two periods equally and saves half its wage.
+
+\paragraph{The firm.} With $Y_t=AK_t^{\alpha}N_t^{1-\alpha}=AN_tk_t^{\alpha}$, the factor prices are
+\begin{equation}\label{eq:olg-wR}
+  R_t = \alpha A k_t^{\alpha-1}, \qquad w_t = (1-\alpha)A k_t^{\alpha}.
+\end{equation}
+
+\paragraph{The law of motion.} Substituting \eqref{eq:olg-s} and \eqref{eq:olg-wR} into \eqref{eq:olg-kgen}:
+\begin{keyresult}[Capital accumulation in the OLG model]
+\begin{equation}\label{eq:olg-motion}
+  k_{t+1} = \frac{\beta(1-\alpha)A}{(1+n)(1+\beta)}\,k_t^{\alpha} \equiv a\,k_t^{\alpha}.
+\end{equation}
+\end{keyresult}
+This is a nonlinear difference equation, with coefficient $a=\beta(1-\alpha)A/[(1+n)(1+\beta)]$. Capital per
+worker next period rises with patience $\beta$ and productivity $A$, and falls with population growth $n$,
+which spreads the saving of the young over more workers.
+
+% ---------------------------------------------------------------------
+\section{The steady state and its stability}
+% ---------------------------------------------------------------------
+
+In the steady state $k_{t+1}=k_t=\bar k$. From \eqref{eq:olg-motion}, $\bar k=a\bar k^{\alpha}$, so
+\begin{equation}\label{eq:olg-kbar}
+  \bar k = a^{\frac{1}{1-\alpha}} = \left[\frac{\beta(1-\alpha)A}{(1+n)(1+\beta)}\right]^{\frac{1}{1-\alpha}} .
+\end{equation}
+(The equation also has the trivial solution $\bar k=0$, which is irrelevant for an economy with positive
+capital.)
+
+\paragraph{Stability.} The slope of the right-hand side of \eqref{eq:olg-motion} at $\bar k$ is
+$\alpha a\bar k^{\alpha-1}=\alpha$, since $a\bar k^{\alpha-1}=1$. Because $0<\alpha<1$, the slope is less than
+one, and the positive steady state is stable: an economy that starts with any positive capital stock
+converges to $\bar k$ without oscillating.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,xmin=0,xmax=0.2,ymin=0,ymax=0.2,xlabel={$k_t$},ylabel={$k_{t+1}$},
+  scaled ticks=false]
+  \addplot[guide,domain=0:0.19] {x} node[pos=0.97,above left,font=\small] {$45^\circ$};
+  \addplot[curveA,domain=0.0005:0.19,samples=200] {0.259259*x^0.3} node[pos=0.97,above,font=\small] {$a k_t^{\alpha}$};
+  \draw[wgiteal,thick,-{Stealth[length=2mm]}] (axis cs:0.05,0) -- (axis cs:0.05,0.1055);
+  \draw[wgiteal,thick,-{Stealth[length=2mm]}] (axis cs:0.05,0.1055) -- (axis cs:0.1055,0.1055);
+  \draw[wgiteal,thick,-{Stealth[length=2mm]}] (axis cs:0.1055,0.1055) -- (axis cs:0.1055,0.1321);
+  \draw[wgiteal,thick,-{Stealth[length=2mm]}] (axis cs:0.1055,0.1321) -- (axis cs:0.1321,0.1321);
+  \draw[wgiteal,thick,-{Stealth[length=2mm]}] (axis cs:0.1321,0.1321) -- (axis cs:0.1321,0.1412);
+  \draw[guide] (axis cs:0.1454,0) -- (axis cs:0.1454,0.1454);
+  \fill[wginavy] (axis cs:0.1454,0.1454) circle (1.6pt);
+  \node[font=\small,below] at (axis cs:0.05,0) {$k_0$};
+  \node[font=\small,below] at (axis cs:0.1454,0) {$\bar k$};
+\end{axis}
+\end{tikzpicture}
+\caption{The phase diagram of the OLG model for $A=1$, $\alpha=0.3$, $\beta=0.8$ and $n=0.2$. From
+$k_0=0.05$, capital per worker rises monotonically towards $\bar k=0.145$.}
+\label{fig:olg-phase}
+\end{figure}
+
+Figure~\ref{fig:olg-phase} shows the dynamics. The curve $ak_t^{\alpha}$ is steep near the origin and flattens
+as $k_t$ rises; it crosses the $45^\circ$ line once from above at $\bar k$. To the left of $\bar k$ the curve
+lies above the $45^\circ$ line, so capital rises; to the right it lies below, so capital falls.
+
+\begin{example}[Solving the OLG model]
+Let $A=1$, $\alpha=0.3$, $\beta=0.8$ and $n=0.2$ (each period is a generation of about thirty years). The
+coefficient in \eqref{eq:olg-motion} is
+\[
+  a = \frac{0.8\times0.7\times1}{1.2\times1.8} = \frac{0.56}{2.16} = 0.2593,
+\]
+so $k_{t+1}=0.2593\,k_t^{0.3}$ and the steady state is $\bar k = 0.2593^{1/0.7}=0.1454$. In the steady state
+the wage is $\bar w=0.7\times0.1454^{0.3}=0.393$ and the rental rate is $\bar R=0.3\times0.1454^{-0.7}=1.157$.
+Starting from $k_0=0.05$, the path is
+\[
+  0.050,\; 0.106,\; 0.132,\; 0.141,\; 0.144,\; 0.145,\;\dots
+\]
+converging quickly to $\bar k$.
+\end{example}
+
+\subsection{Comparative statics}
+From \eqref{eq:olg-kbar}:
+\begin{itemize}
+  \item a more patient population (higher $\beta$) saves more and has a higher $\bar k$;
+  \item faster population growth (higher $n$) lowers $\bar k$, because each generation's saving must equip a
+        larger next generation;
+  \item higher productivity $A$ raises wages, saving and $\bar k$.
+\end{itemize}
+A permanent rise in $\beta$ shifts the curve in Figure~\ref{fig:olg-phase} up; capital then rises gradually
+towards the new, higher steady state, just as after a rise in the saving rate in the Solow model.
+
+% ---------------------------------------------------------------------
+\section{The golden rule and dynamic inefficiency}
+% ---------------------------------------------------------------------
+
+Can a decentralised economy in which everyone optimises accumulate \emph{too much} capital? In the Solow model
+the answer depended on the arbitrary saving rate. In the OLG model saving is chosen optimally by each
+household, and yet the answer can still be yes.
+
+\subsection{Steady-state consumption}
+Dividing the resource constraint $N_tc_{y,t}+N_{t-1}c_{o,t}+K_{t+1}-(1-\delta)K_t=Y_t$ by $N_t$ and imposing the
+steady state, consumption per young worker, $c=c_y+c_o/(1+n)$, satisfies
+\begin{equation}\label{eq:olg-c}
+  c = Af(\bar k) - (n+\delta)\bar k .
+\end{equation}
+This is the analogue of \eqref{eq:sol-cstar} for the Solow model. It is maximised at the golden-rule capital
+stock\index{golden rule!OLG model}, where
+\begin{equation}\label{eq:olg-gr}
+  Af'(k_{GR}) = n+\delta, \qquad\text{equivalently}\qquad R_{GR}-\delta = n .
+\end{equation}
+At the golden rule, the net return on capital equals the population growth rate.
+
+\begin{definition}[Dynamic inefficiency]\index{dynamic inefficiency}
+An economy is \textbf{dynamically inefficient} if its steady-state capital stock exceeds the golden-rule level,
+$\bar k>k_{GR}$, or equivalently if the net return on capital is below the growth rate of the economy,
+$\bar R-\delta<n$. In this case $\dd c/\dd\bar k<0$: a reduction in capital would raise consumption in every
+period.
+\end{definition}
+
+Dynamic inefficiency is a striking possibility. If the economy has more capital than the golden rule, every
+generation could consume more if the capital stock were reduced, so the equilibrium is not Pareto efficient.
+This cannot happen in an economy with infinitely lived households, but it can happen with overlapping
+generations, because the young can only provide for old age by accumulating capital, even when the return on
+capital is low.
+
+\begin{example}[An economy that saves too much]
+In the previous example, suppose capital depreciates fully over a generation, $\delta=1$. The golden rule
+requires $0.3\,k_{GR}^{-0.7}=n+\delta=1.2$, so $k_{GR}=(0.3/1.2)^{1/0.7}=0.138$. The equilibrium capital stock
+is $\bar k=0.145>k_{GR}$. Equivalently, the net return on capital is $\bar R-\delta=1.157-1=0.157$ per
+generation, less than the population growth rate $n=0.2$. This economy is dynamically inefficient: it
+accumulates more capital than maximises steady-state consumption.
+\end{example}
+
+\begin{policybox}[Policy focus: pensions and public debt]
+In a dynamically inefficient economy, a government can make every generation better off by providing for old
+age in a way that does not require capital. A pay-as-you-go pension, in which the young are taxed to pay the
+old, or government debt held by the young, reduces private saving and capital accumulation. When the economy
+is dynamically efficient, the same policies crowd out productive capital and lower long-run output. Diamond
+(1965) used this model to study exactly these questions. Evidence for advanced economies suggests that they
+are dynamically efficient, but the possibility shows that optimising behaviour by individuals does not
+guarantee an efficient outcome for the economy as a whole.
+\end{policybox}
+
+\begin{summarybox}
+\begin{itemize}
+  \item People live for two periods: they work and save when young and consume their savings when old.
+  \item The Euler equation $u'(c_{y,t})=\beta(1+R_{t+1}-\delta)u'(c_{o,t+1})$ governs saving.
+  \item Firms pay factors their marginal products: $R_t=Af'(k_t)$ and $w_t=A[f(k_t)-k_tf'(k_t)]$.
+  \item Capital per worker evolves as $k_{t+1}=s_t/(1+n)$.
+  \item With log utility and Cobb--Douglas production, $s_t=\beta w_t/(1+\beta)$ and
+        $k_{t+1}=\beta(1-\alpha)Ak_t^{\alpha}/[(1+n)(1+\beta)]$; the unique positive steady state is stable.
+  \item The golden rule requires $R-\delta=n$. If $\bar R-\delta<n$, the economy is dynamically inefficient,
+        and pensions or government debt can make every generation better off.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item Explain why saving is exogenous in the Solow model and endogenous in the OLG model.
+  \item Derive the Euler equation of the OLG model and interpret each side.
+  \item Show that with $u(c)=\ln c$ the young save $\beta w_t/(1+\beta)$, independently of the interest rate.
+  \item Derive \eqref{eq:olg-motion} and the steady state \eqref{eq:olg-kbar}. Show that the steady state is
+        stable.
+  \item Let $A=1$, $\alpha=1/3$, $\beta=0.9$ and $n=0.1$. Find $\bar k$, $\bar w$ and $\bar R$. If $\delta=1$,
+        is the economy dynamically efficient?
+  \item Using a phase diagram, show the effect of a permanent fall in the population growth rate on capital
+        per worker.
+  \item Explain why an overlapping generations economy, unlike the Solow model with a well-chosen saving rate,
+        may save too much even though every household optimises.
+\end{enumerate}
+\end{exercises}

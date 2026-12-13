@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>The HIES 2022 Survey and Its Files — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-20">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 20</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 20</div><h1>The HIES 2022 Survey and Its Files</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p>Meet the real data. Put the files in the right place in your main folder, find out why the survey comes as more than thirty files instead of one, learn which files matter for the two projects, and point Stata at your copy. About 30 minutes.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><strong>HIES</strong> — the Household Income and Expenditure Survey, carried out by the Bangladesh Bureau of Statistics (BBS).</p></li>
+<li><p><strong>roster</strong> — the list of all households in the survey (file <code>HH_SEC_1A</code>).</p></li>
+<li><p><strong>unit of observation</strong> — what one row of a file stands for: a household, a person, a job, a crop, a food item on one day…</p></li>
+<li><p><strong>module</strong> — one section or part of the questionnaire, and the data file that holds its answers.</p></li>
+</ul>
+</div></div>
+<h2 data-number="20.1" id="the-survey-in-a-few-lines"><span class="header-section-number">20.1</span> The survey in a few lines</h2>
+<p>HIES 2022 interviewed <strong>14,395 households</strong> across all eight divisions of Bangladesh. It asked each household hundreds of questions about its members, education, health, work, business, farming, assets, income, and what it ate and bought. The households were chosen so that, with the right weights, they represent the whole country: about <strong>39.2 million households</strong>. Interviewers visited each household several times over a period of weeks, so that food eaten over fourteen days could be recorded as it happened.</p>
+<h2 data-number="20.2" id="why-more-than-thirty-files"><span class="header-section-number">20.2</span> Why more than thirty files?</h2>
+<p>Because the questionnaire has sections, and each section asks about a different kind of thing. Different things need tables of different shapes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>File</strong></th>
+<th style="text-align: left;"><strong>One row is</strong></th>
+<th style="text-align: left;"><strong>Used in</strong></th>
+<th style="text-align: left;"><strong>What it holds</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>HH_SEC_1A</code></td>
+<td style="text-align: left;">a household</td>
+<td style="text-align: left;">both</td>
+<td style="text-align: left;">the roster: household size, area, division. <strong>The backbone of both projects.</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>weight_final_2022</code></td>
+<td style="text-align: left;">a household</td>
+<td style="text-align: left;">both</td>
+<td style="text-align: left;">survey weights and strata</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>HH_SEC_4A</code></td>
+<td style="text-align: left;">a job</td>
+<td style="text-align: left;">income</td>
+<td style="text-align: left;">who worked, for how long, and for how much (21,772 rows)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>HH_SEC_05</code></td>
+<td style="text-align: left;">a business</td>
+<td style="text-align: left;">income</td>
+<td style="text-align: left;">household businesses and their accounts</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>HH_SEC_7B</code></td>
+<td style="text-align: left;">a crop</td>
+<td style="text-align: left;">income</td>
+<td style="text-align: left;">crops grown, harvested, sold and eaten</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>HH_SEC_7C1</code> to <code>7C4</code></td>
+<td style="text-align: left;">an animal, product, fish type or tree</td>
+<td style="text-align: left;">income</td>
+<td style="text-align: left;">livestock, milk and eggs, fish, forestry</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>HH_SEC_7D</code>, <code>7E</code></td>
+<td style="text-align: left;">a cost item, an asset</td>
+<td style="text-align: left;">income</td>
+<td style="text-align: left;">farm costs, rent from farm machinery</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>HH_SEC_8B</code></td>
+<td style="text-align: left;">a household</td>
+<td style="text-align: left;">income</td>
+<td style="text-align: left;">fourteen yearly amounts: rent, interest, remittances, gifts…</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>HH_SEC_8C</code></td>
+<td style="text-align: left;">a migrant</td>
+<td style="text-align: left;">income</td>
+<td style="text-align: left;">money sent home by each migrant member</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>HH_SEC_1C</code></td>
+<td style="text-align: left;">a benefit</td>
+<td style="text-align: left;">income</td>
+<td style="text-align: left;">safety-net programme receipts</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>HH_SEC_9A1</code></td>
+<td style="text-align: left;">a food item on one day</td>
+<td style="text-align: left;">consumption</td>
+<td style="text-align: left;">food eaten, day by day (2,724,541 rows)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>HH_SEC_9B2</code></td>
+<td style="text-align: left;">a food item in one week</td>
+<td style="text-align: left;">consumption</td>
+<td style="text-align: left;">spices, tea, drinks, tobacco</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>HH_SEC_9C</code></td>
+<td style="text-align: left;">a non-food item</td>
+<td style="text-align: left;">consumption</td>
+<td style="text-align: left;">monthly spending: fuel, soap, transport…</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>HH_SEC_9D1</code>, <code>9D2</code></td>
+<td style="text-align: left;">a non-food item</td>
+<td style="text-align: left;">consumption</td>
+<td style="text-align: left;">yearly spending: clothes, rent, education…</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>HH_SEC_9E</code></td>
+<td style="text-align: left;">a durable good</td>
+<td style="text-align: left;">consumption</td>
+<td style="text-align: left;">furniture, TV, fridge, phones…</td>
+</tr>
+</tbody>
+</table></div>
+<p>A household that grows three crops has three rows in <code>HH_SEC_7B</code>. A household that grows nothing has no row there at all. Putting everything into one rectangular table would mean either thousands of empty columns or throwing information away. So the survey keeps each kind of thing in its own file, and that is why <code>collapse</code> and <code>merge</code> are the two commands the projects use most.</p>
+<div class="box box-intuition"><div class="box-title">In plain words</div><div class="box-body">
+<p>Before you touch any file, ask one question: <strong>what is one row here?</strong> Almost every serious mistake in survey work starts with getting that wrong.</p>
+</div></div>
+<h2 data-number="20.3" id="put-the-files-in-your-main-folder"><span class="header-section-number">20.3</span> Put the files in your main folder</h2>
+<p>The HIES 2022 data files come from the Bangladesh Bureau of Statistics as a folder of Stata files (<code>HH_SEC_1A.dta</code>, <code>HH_SEC_4A.dta</code>, …). Put that folder inside your main folder, and add three folders for the projects, so that your main folder looks like this:</p>
+<div class="codeblock is-output"><div class="code-head"><span>Folders</span></div><pre><code>C:/MyResearch
+|-- Practice
+|-- RawData
+|   `-- HIES-2022
+|       |-- HH_SEC_1A.dta
+|       |-- HH_SEC_1C.dta
+|       |-- ...                  &lt;- all the HIES files, unchanged
+|       `-- weight_final_2022.dta
+`-- STATA
+    |-- Income
+    |   `-- HIES2022_INCOME.do
+    |-- Consumption
+    |   `-- HIES2022_CONSUMPTION.do
+    `-- Capstone
+        `-- HIES2022_SAVING.do</code></pre></div>
+<p>Copy the three do-files from the book’s files into their folders. You do not need to make the <code>work</code> and <code>output</code> folders; the do-files make them the first time they run.</p>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p><strong>Never save anything into <code>RawData</code>.</strong> Treat it as read-only. If you ever change a raw file by accident, you can no longer prove what the original said, and every result built on it is in doubt. Every file the projects make goes into <code>STATA/…/work</code> or <code>STATA/…/output</code>.</p>
+</div></div>
+<h2 data-number="20.4" id="point-stata-at-your-data"><span class="header-section-number">20.4</span> Point Stata at your data</h2>
+<p>Both project do-files begin with the same few lines that say where everything is. Here they are in the income program:</p>
+<p><strong>HIES2022_INCOME.DO, LINES 12–21</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*--- change the directory ---------------------------------------------------</span>
+<span class="tk-com">* the ONE line to edit: your main folder (the one holding RawData and STATA)</span>
+<span class="tk-kw">cd</span> <span class="tk-str">"C:/MyResearch"</span>
+<span class="tk-kw">global</span> raw  <span class="tk-str">"RawData/HIES-2022"</span>       <span class="tk-com">// the HIES 2022 files (only read)</span>
+<span class="tk-kw">global</span> proj <span class="tk-str">"STATA/Income"</span>            <span class="tk-com">// this project's own files</span>
+
+<span class="tk-kw">global</span> work <span class="tk-str">"$proj/work"</span>
+<span class="tk-kw">global</span> out  <span class="tk-str">"$proj/output"</span>
+<span class="tk-kw">capture</span> mkdir <span class="tk-str">"$work"</span>
+<span class="tk-kw">capture</span> mkdir <span class="tk-str">"$out"</span></code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>cd</code></strong><code> "C:/MyResearch"</code></td>
+<td style="text-align: left;"><strong>The only line you change</strong>: the path of your main folder. After it, every path in the program is read from inside that folder.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>global</code></strong><code> raw "RawData/HIES-2022"</code></td>
+<td style="text-align: left;">The folder with the raw HIES files, written from the main folder. Everything else in the program refers to it as <code>$raw</code>. We only ever read from this folder.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>global</code></strong><code> proj "STATA/Income"</code></td>
+<td style="text-align: left;">This project’s own folder, where the do-file lives. In the consumption program it is <code>"STATA/Consumption"</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>global</code></strong><code> work "$proj/work"</code></td>
+<td style="text-align: left;">A folder for the intermediate block files (<a href="ch-13.html">Chapter 13</a>). You can delete everything in it at any time; the program will make it again.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>global</code></strong><code> out "$proj/output"</code></td>
+<td style="text-align: left;">A folder for the final dataset, the summary tables and the log.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>capture</code></strong><code> </code><strong><code>mkdir</code></strong><code> "$work"</code></td>
+<td style="text-align: left;">Makes the folder. <code>capture</code> is there because on the second run the folder already exists, and <code>mkdir</code> would otherwise stop the program with an error.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Test that Stata can find your data before going any further:</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">cd</span> <span class="tk-str">"C:/MyResearch"</span>
+<span class="tk-kw">global</span> raw <span class="tk-str">"RawData/HIES-2022"</span>
+<span class="tk-kw">use</span> <span class="tk-str">"$raw/HH_SEC_1A.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">describe</span>, short
+<span class="tk-kw">count</span></code></pre></div>
+<p>If <code>count</code> prints <strong>14,395</strong>, you are ready. If Stata says <code>file … not found</code>, one of the two paths is wrong. Type <code>pwd</code> to see where Stata is standing, and <code>display "$raw"</code> to see the path it is using. Then look for a backslash, a missing folder, or a spelling mistake, and check that the files are directly inside <code>HIES-2022</code>, not inside another folder within it.</p>
+<div class="box box-exercises"><div class="box-title">Your turn</div><div class="box-body">
+<ol>
+<li><p>Open <code>HH_SEC_4A.dta</code> and count the rows. You should get 21,772. What is one row in this file?</p></li>
+<li><p><code>describe</code> the same file. How many variables does it have? Now you can see why the questionnaire matters.</p></li>
+<li><p>Open <code>HH_SEC_7B.dta</code> and count. Is the number bigger or smaller than 14,395? Why?</p></li>
+</ol>
+</div></div>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p>The HIES files are in <code>RawData/HIES-2022</code> inside your main folder, and the three do-files are in their project folders.</p></li>
+<li><p>Your <code>cd</code> line points to your main folder, and <code>$raw</code> to the data.</p></li>
+<li><p><code>use "$raw/HH_SEC_1A.dta", clear</code> followed by <code>count</code> gives 14,395.</p></li>
+<li><p>For every file you open, you first ask “what is one row?”.</p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-19.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Reading Any Survey Questionnaire</span></a><a class="pn next" href="ch-21.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">From Question to Variable</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

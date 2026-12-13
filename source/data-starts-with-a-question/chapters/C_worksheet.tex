@@ -1,0 +1,71 @@
+\chapter{The Question-to-Variable Worksheet}\label{ch:worksheet}
+
+Copy this page, and fill in one worksheet for every question you plan to use, \textbf{before} you write any code. The first sheet below is filled in for a real HIES question; the second is blank. Chapters \ref{ch:questionnaire} and \ref{ch:bridge} explain every line.
+
+\needspace{6\baselineskip}\subsection{A filled example}
+
+\begin{formbox}[Worksheet: HIES 2022, Section 4, Part B, Question 15]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{0.3\linewidth} X@{}}
+Question number & Section 4, Part B, Q15\\
+Exact wording & What is your gross remuneration per month?\\
+Who was asked & Only people in a wage job who were \emph{not} paid by the day (Q9 = 2 skips to Q14)\\
+Unit of observation & One row per activity (job) of one person\\
+Period & Per month\\
+Unit & Taka\\
+Codes / special codes & None; an amount\\
+Skip in / skip out & Reached from Q9 = 2; blank for daily workers by design\\
+Gross or net & Gross (Q16 asks the net amount: use one, not both)\\
+Overlaps & Q16 (net salary); Q17 (in-kind benefits, a separate yearly amount)\\
+Identity on the form & None\\
+Variable name & \texttt{s4bq15} in \texttt{HH\_SEC\_4A.dta}\\
+Checked in the data & \texttt{describe s4bq15}; \texttt{summarize}; blank for all daily workers?\\
+What I will do & $\times$ months worked in the last 12 months (4A Q2); blank for daily workers $\rightarrow$ 0\\
+\end{tabularx}
+\end{formbox}
+
+\needspace{6\baselineskip}\subsection{A blank worksheet}
+
+\begin{formbox}[Worksheet]
+\renewcommand{\arraystretch}{2.05}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{0.3\linewidth} X@{}}
+Question number & \dotfill\\
+Exact wording & \dotfill\\
+ & \dotfill\\
+Who was asked & \dotfill\\
+Unit of observation & \dotfill\\
+Period & \dotfill\\
+Unit & \dotfill\\
+Codes / special codes & \dotfill\\
+Skip in / skip out & \dotfill\\
+Gross or net & \dotfill\\
+Overlaps & \dotfill\\
+Identity on the form & \dotfill\\
+Variable name & \dotfill\\
+Checked in the data & \dotfill\\
+What I will do & \dotfill\\
+\end{tabularx}
+\end{formbox}
+
+\needspace{6\baselineskip}\subsection{The bridge table for a whole project}
+
+When every question has a worksheet, copy the key facts into one table. This is the plan your do-file will follow.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.9}
+\noindent\begin{tabularx}{\linewidth}{@{}p{0.12\linewidth} p{0.14\linewidth} X p{0.13\linewidth} p{0.1\linewidth} p{0.1\linewidth}@{}}
+\toprule
+\tablehead{Question} & \tablehead{Variable} & \tablehead{What it asks} & \tablehead{Who} & \tablehead{Period} & \tablehead{Unit}\\
+\midrule
+ & & & & & \\ \hline
+ & & & & & \\ \hline
+ & & & & & \\ \hline
+ & & & & & \\ \hline
+ & & & & & \\ \hline
+ & & & & & \\ \hline
+ & & & & & \\ \hline
+ & & & & & \\
+\bottomrule
+\end{tabularx}
+\endgroup
+

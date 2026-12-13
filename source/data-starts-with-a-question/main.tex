@@ -1,0 +1,39 @@
+%==============================================================================
+%  Data Starts with a Question
+%  Learning Stata by Reading Survey Questionnaires
+%  Atikur Rahman and Gazi Quamrul Hasan -- White Globe Initiative books
+%
+%  Build with XeLaTeX, twice (the second run fills in the page numbers):
+%      xelatex main.tex
+%      xelatex main.tex
+%==============================================================================
+\documentclass[11pt,twoside,openright]{book}
+\input{preamble}
+
+\hypersetup{
+  pdftitle={Data Starts with a Question: Learning Stata by Reading Survey Questionnaires},
+  pdfauthor={Atikur Rahman and Gazi Quamrul Hasan},
+  pdfsubject={Stata textbook, White Globe Initiative books},
+  pdfkeywords={Stata, survey data, questionnaire, HIES 2022, household income, consumption, Bangladesh}}
+
+\begin{document}
+
+\frontmatter
+\input{front/titlepages}
+\briefcontents
+\tableofcontents
+\input{chapters/00_preface}
+\input{chapters/00_howto}
+
+\mainmatter
+\input{chapters/chapters}
+
+\appendix
+\cleardoublepage
+\part*{Appendices}
+\addcontentsline{toc}{part}{Appendices}
+\input{chapters/appendices}
+
+\backmatter
+\input{front/backcover}
+\end{document}

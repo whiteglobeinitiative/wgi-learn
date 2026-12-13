@@ -1,0 +1,307 @@
+\chapter{The Engines: pdf\LaTeX, \XeLaTeX\ and Lua\LaTeX}\label{ch:engines}
+
+Sooner or later someone will tell you, ``this template must be compiled with \XeLaTeX'', or you will see an error saying a package ``requires either XeTeX or LuaTeX''. To understand these messages you need to know that \LaTeX\ is not a single program. The same \file{.tex} file can be processed by different \textbf{engines}, and they do not behave identically. This chapter explains what the three modern engines are, how they differ, and how to choose.
+
+\section{What is an engine?}
+
+An \textbf{engine} is the program that actually reads your source file and produces the output. The \LaTeX\ commands you write (\cmd{section}, \cmd{begin\{table\}}\dots) are the same for all engines; what differs is what the engine can do underneath, especially with \textbf{characters}, \textbf{fonts} and \textbf{programming}.
+
+A short history explains why there are several:
+
+\begin{center}
+\begin{tikzpicture}[x=11mm,
+   ev/.style={circle,fill=wgiteal,inner sep=2pt},
+   lab/.style={font=\sffamily\footnotesize,align=center,text width=26mm}]
+  \draw[wginavy,line width=1.2pt,-{Stealth}] (0,0) -- (13.4,0);
+  \foreach \x/\y/\t/\d [count=\i] in {
+     0.4/1978/\TeX/Knuth's original engine; output: DVI,
+     3.2/1996/pdf\TeX/Writes PDF directly; still the most used,
+     6.2/2004/Xe\TeX/Unicode + any font on your computer,
+     9.2/2007/Lua\TeX/Unicode + fonts + Lua programming,
+     12.2/2019/LuaHB\TeX/Lua\TeX\ with the HarfBuzz shaper}
+  {
+     \node[ev] at (\x,0) {};
+     \ifodd\i
+       \node[lab,above=2pt] at (\x,0.15) {\textbf{\t}\\[-1pt]\d};
+       \node[font=\sffamily\scriptsize\bfseries,text=wginavy,below] at (\x,-0.1) {\y};
+     \else
+       \node[lab,below=2pt] at (\x,-0.15) {\textbf{\t}\\[-1pt]\d};
+       \node[font=\sffamily\scriptsize\bfseries,text=wginavy,above] at (\x,0.1) {\y};
+     \fi
+  }
+\end{tikzpicture}
+\end{center}
+
+When we run the \LaTeX\ format on each engine we get the program names you see in editors: \textbf{\texttt{pdflatex}}, \textbf{\texttt{xelatex}} and \textbf{\texttt{lualatex}}. (Modern \texttt{lualatex} in TeX Live is actually LuaHB\TeX.) The old \texttt{latex} command, which produces a DVI file, is rarely used today.
+
+\section{pdf\LaTeX: the fast, compatible classic}
+
+\textbf{pdf\LaTeX} turns \file{.tex} straight into \file{.pdf}. It is the default in Overleaf, in most editors, and in nearly every journal template.
+
+\textbf{How it handles fonts.} pdf\LaTeX\ uses fonts that have been specially prepared for \TeX\ (mostly Type\,1 fonts), and you select them through packages:
+
+\begin{codefile}{pdflatex-preamble.tex}
+\documentclass{article}
+\usepackage[T1]{fontenc}    % proper encoding for accented letters
+\usepackage{lmodern}        % Latin Modern (improved default font)
+% \usepackage{mathptmx}     % Times-like text and maths
+% \usepackage{mathpazo}     % Palatino-like text and maths
+% \usepackage{newtxtext,newtxmath}  % modern Times clone
+\usepackage{microtype}      % subtle spacing improvements
+\end{codefile}
+
+\textbf{Strengths.}
+\begin{itemize}
+  \item Fastest of the three engines.
+  \item Every journal and arXiv supports it; maximum compatibility with old templates and packages.
+  \item Full support for \pkg{microtype}, which subtly improves line breaking.
+\end{itemize}
+
+\textbf{Limitations.}
+\begin{itemize}
+  \item It cannot use the fonts installed on your computer (you cannot just say ``use Calibri'').
+  \item Unicode input is supported only for Latin, Greek and Cyrillic letters (through the built-in UTF-8 support). Scripts that need complex shaping, such as Bangla, Hindi or Arabic, are practically impossible.
+  \item Some characters pasted from the web or from AI tools (curly quotes are fine, but emoji, rare symbols or non-breaking spaces) can cause errors.
+\end{itemize}
+
+\section{\XeLaTeX: Unicode and your own fonts}
+
+\textbf{\XeLaTeX} was created so that \LaTeX\ could read Unicode text directly and use any OpenType or TrueType font installed on the system. Fonts are chosen with the \pkg{fontspec} package:
+
+\begin{codefile}{xelatex-preamble.tex}
+\documentclass{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}  % any installed font, by name
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\end{codefile}
+
+This book is itself compiled with \XeLaTeX, which is why it can switch fonts on the fly:
+
+\begin{lxcode}
+% switch fonts by their installed name
+{\fontspec{TeX Gyre Pagella} This is TeX Gyre Pagella (a Palatino clone).}\\
+{\fontspec{Fira Sans} This is Fira Sans, a modern sans-serif.}\\
+{\fontspec{DejaVu Sans Mono} This is DejaVu Sans Mono.}\\
+{\fontspec{Archivo Black} This is Archivo Black, the WGI logo font.}
+\end{lxcode}
+
+\textbf{Writing in Bangla (and other scripts).} With \XeLaTeX\ you can type Bangla directly in your source file. You need a Bangla font installed (for example \emph{Noto Serif Bengali}, \emph{Kalpurush} or \emph{SolaimanLipi}):
+
+\begin{codefile}[listing options={style=wgicode,frame=none,xleftmargin=0pt,backgroundcolor={},escapeinside={(*}{*)}}]{bangla.tex  (compile with XeLaTeX)}
+\documentclass{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{bengali}
+\newfontfamily\bengalifont{Noto Serif Bengali}[Script=Bengali]
+
+\begin{document}
+Economics is the study of choice under scarcity.
+
+\begin{bengali}
+(*{\fontspec{FreeSerif}[Script=Bengali]অর্থনীতি হলো সীমিত সম্পদের মধ্যে পছন্দের বিজ্ঞান।}*)
+\end{bengali}
+\end{document}
+\end{codefile}
+
+The output is ordinary text in two scripts, correctly shaped:
+
+\begin{center}
+Economics is the study of choice under scarcity.\\
+{\fontspec{FreeSerif}[Script=Bengali]অর্থনীতি হলো সীমিত সম্পদের মধ্যে পছন্দের বিজ্ঞান।}
+\end{center}
+
+\textbf{Strengths.}
+\begin{itemize}
+  \item Unicode input: type any language, any symbol, directly.
+  \item Any system font by name; ideal for branded documents, CVs and books.
+  \item Mature support for complex scripts (Bangla, Hindi, Arabic, Chinese\dots).
+\end{itemize}
+
+\textbf{Limitations.}
+\begin{itemize}
+  \item Slower than pdf\LaTeX.
+  \item \pkg{microtype} works only partly (no font expansion).
+  \item Some old journal templates, and arXiv in some cases, expect pdf\LaTeX.
+  \item Development of Xe\TeX\ itself has slowed; it is maintained but no longer where new features appear.
+\end{itemize}
+
+\section{Lua\LaTeX: Unicode, fonts and programming}
+
+\textbf{Lua\LaTeX} can do everything \XeLaTeX\ does with fonts and Unicode (it uses the same \pkg{fontspec} package and the same preamble) and adds an embedded programming language, \textbf{Lua}, that you can call from inside your document:
+
+\begin{codefile}{lua-demo.tex  (compile with LuaLaTeX)}
+\documentclass{article}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\begin{document}
+The square root of 2 is about \directlua{tex.print(string.format("%.6f", math.sqrt(2)))}.
+
+% a small loop written in Lua
+\directlua{for i = 1, 5 do tex.print(i .. "\string^2 = " .. i*i .. "\string\\par") end}
+\end{document}
+\end{codefile}
+
+\textbf{Strengths.}
+\begin{itemize}
+  \item Unicode and system fonts like \XeLaTeX, plus full \pkg{microtype} support.
+  \item Dynamic memory: very large documents or huge TikZ/pgfplots figures that crash pdf\LaTeX\ with ``\texttt{TeX capacity exceeded}'' often compile fine.
+  \item Lua scripting for automation and calculations.
+  \item It is where the \LaTeX\ developers are putting new work (for example, accessible tagged PDFs). It is generally considered the future of \LaTeX.
+\end{itemize}
+
+\textbf{Limitations.}
+\begin{itemize}
+  \item Usually the slowest of the three, particularly on the first run when it builds its font cache.
+  \item For Bangla and other complex scripts you should request the HarfBuzz shaper:
+\begin{lstlisting}
+\newfontfamily\bengalifont{Noto Serif Bengali}[Script=Bengali, Renderer=HarfBuzz]
+\end{lstlisting}
+\end{itemize}
+
+\section{Side-by-side comparison}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{30mm} X X X@{}}
+\toprule
+ & \textbf{pdf\LaTeX} & \textbf{\XeLaTeX} & \textbf{Lua\LaTeX} \\
+\midrule
+Input & UTF-8, Latin/Greek/Cyrillic & Full Unicode & Full Unicode \\
+Fonts & \TeX\ fonts via packages & Any system font (\pkg{fontspec}) & Any system font (\pkg{fontspec}) \\
+Font packages & \pkg{fontenc}, \pkg{lmodern}, \pkg{mathpazo}\dots & \pkg{fontspec}, \pkg{unicode-math} & \pkg{fontspec}, \pkg{unicode-math} \\
+Bangla, Arabic, Hindi & No (practically) & Yes, mature & Yes (with HarfBuzz) \\
+Speed & Fastest & Medium & Slowest \\
+\pkg{microtype} & Full & Partial & Full \\
+Programming & No & No & Yes (Lua) \\
+Journal / arXiv compatibility & Best & Good & Good \\
+Typical use & Papers, journal templates & CVs, books, Bangla documents & Large books, heavy graphics, the future \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Which one should I use?}
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm and 10mm,
+   q/.style={draw=wginavy,fill=wginavylight,rounded corners=3pt,align=center,font=\sffamily\small,text width=46mm,minimum height=10mm},
+   a/.style={draw=wgiteal,fill=wgiteallight,rounded corners=8pt,align=center,font=\sffamily\small\bfseries,text width=26mm,minimum height=9mm},
+   arr/.style={-{Stealth},thick,wginavy},
+   lbl/.style={font=\sffamily\scriptsize,text=wgiteal!70!black}]
+  \node[q] (q1) {Does a journal template or your supervisor specify an engine?};
+  \node[a,right=of q1] (a1) {Use that one};
+  \node[q,below=of q1] (q2) {Do you need Bangla or another non-Latin script?};
+  \node[a,right=of q2] (a2) {\XeLaTeX\\(or Lua\LaTeX)};
+  \node[q,below=of q2] (q3) {Do you want a specific installed font (e.g.\ Times New Roman, Garamond)?};
+  \node[a,right=of q3] (a3) {\XeLaTeX\ or Lua\LaTeX};
+  \node[q,below=of q3] (q4) {Is the document huge, or full of heavy graphics, or do you want Lua scripting?};
+  \node[a,right=of q4] (a4) {Lua\LaTeX};
+  \node[a,below=of q4] (a5) {pdf\LaTeX};
+  \draw[arr] (q1) -- node[lbl,above]{yes} (a1);
+  \draw[arr] (q2) -- node[lbl,above]{yes} (a2);
+  \draw[arr] (q3) -- node[lbl,above]{yes} (a3);
+  \draw[arr] (q4) -- node[lbl,above]{yes} (a4);
+  \draw[arr] (q1) -- node[lbl,left]{no} (q2);
+  \draw[arr] (q2) -- node[lbl,left]{no} (q3);
+  \draw[arr] (q3) -- node[lbl,left]{no} (q4);
+  \draw[arr] (q4) -- node[lbl,left]{no} (a5);
+\end{tikzpicture}
+\end{center}
+
+\begin{keyidea}
+A simple rule: \textbf{pdf\LaTeX\ by default}, especially for journal papers; \textbf{\XeLaTeX\ when you need fonts or Bangla}; \textbf{Lua\LaTeX\ for very large or graphics-heavy documents}, or when a modern template asks for it.
+\end{keyidea}
+
+\section{Switching engines}
+
+\subsection{In online editors}
+\begin{itemize}
+  \item \textbf{Overleaf:} click \menu{Menu} (top left) $\rightarrow$ \menu{Settings} $\rightarrow$ \menu{Compiler}, and choose pdf\LaTeX, \LaTeX, \XeLaTeX\ or Lua\LaTeX. The setting is saved per project.
+  \item \textbf{LetX:} the engine is chosen per project in the project's compile settings.
+\end{itemize}
+
+\subsection{In a desktop editor}
+\begin{itemize}
+  \item \textbf{TeXstudio:} \menu{Options} $\rightarrow$ \menu{Configure TeXstudio} $\rightarrow$ \menu{Build} $\rightarrow$ \menu{Default Compiler}.
+  \item \textbf{VS Code + LaTeX Workshop:} choose a \emph{recipe} (for example ``latexmk (xelatex)'') from the \TeX\ sidebar.
+\end{itemize}
+
+\subsection{The magic comment}
+You can put a comment in the first line of the file that most editors (TeXstudio, TeXShop, VS Code, and Overleaf in some cases) read to choose the engine automatically:
+
+\begin{lstlisting}
+% !TEX program = xelatex
+\documentclass{article}
+\end{lstlisting}
+
+\subsection{On the command line}
+\begin{lstlisting}[style=plaincode]
+pdflatex main.tex
+xelatex  main.tex
+lualatex main.tex
+
+# latexmk runs the engine (and BibTeX/Biber) as many times as needed:
+latexmk -pdf     main.tex     # pdfLaTeX
+latexmk -xelatex main.tex     # XeLaTeX
+latexmk -lualatex main.tex    # LuaLaTeX
+latexmk -c                    # clean auxiliary files
+\end{lstlisting}
+
+\section{Why do I have to compile several times?}
+
+\LaTeX\ reads your file from top to bottom in a single pass. When it reaches ``see \cref{ch:anatomy}'' on page~3, it does not yet know the number of a chapter that appears on page~40. So during the first run it writes every label and its number into the \file{.aux} file, and in the second run it reads them back. With a bibliography the full sequence is:
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm,
+   s/.style={draw=wginavy,fill=wginavylight,rounded corners=3pt,font=\ttfamily\small,minimum height=8mm,inner xsep=4pt},
+   arr/.style={-{Stealth},thick,wgiteal}]
+  \node[s] (1) {pdflatex};
+  \node[s,right=of 1,fill=wgiteallight,draw=wgiteal] (2) {bibtex / biber};
+  \node[s,right=of 2] (3) {pdflatex};
+  \node[s,right=of 3] (4) {pdflatex};
+  \draw[arr] (1)--(2); \draw[arr] (2)--(3); \draw[arr] (3)--(4);
+  \node[below=1mm of 1,font=\sffamily\scriptsize,align=center]{writes labels\\and citations to .aux};
+  \node[below=1mm of 2,font=\sffamily\scriptsize,align=center]{builds the\\reference list};
+  \node[below=1mm of 4,font=\sffamily\scriptsize,align=center]{all numbers\\resolved};
+\end{tikzpicture}
+\end{center}
+
+Online editors and \texttt{latexmk} do all of this for you automatically. If you ever see \texttt{??} where a number should be, simply compile once more.
+
+\section{Writing code that works on every engine}
+
+Sometimes you want one file that compiles with any engine. The \pkg{iftex} package lets you test which engine is running:
+
+\begin{codefile}{portable-preamble.tex}
+\documentclass{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Pagella}
+\fi
+\end{codefile}
+
+\begin{pitfall}[The most common engine error]
+If you see\\
+\texttt{Fatal Package fontspec Error: The fontspec package requires either XeTeX or LuaTeX.}\\
+you are compiling a \XeLaTeX/Lua\LaTeX\ document with pdf\LaTeX. Change the compiler setting (or the magic comment) and recompile. The opposite mistake, loading \texttt{\textbackslash usepackage[utf8]\{inputenc\}} under \XeLaTeX, produces only a warning and can be deleted.
+\end{pitfall}
+
+\begin{summarybox}
+\begin{itemize}
+  \item pdf\LaTeX, \XeLaTeX\ and Lua\LaTeX\ are different \emph{engines} that run the same \LaTeX\ language.
+  \item pdf\LaTeX: fastest and most compatible; fonts via packages; no complex scripts.
+  \item \XeLaTeX: Unicode and system fonts through \pkg{fontspec}; the usual choice for Bangla, CVs and branded books.
+  \item Lua\LaTeX: \XeLaTeX's abilities plus Lua scripting, full \pkg{microtype} and dynamic memory; the direction \LaTeX\ is moving.
+  \item Switch engines in your editor's compiler setting, with a magic comment, or with \texttt{latexmk}.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}
+Take your \file{hello.tex}. (1)~Compile it with pdf\LaTeX, then \XeLaTeX, then Lua\LaTeX, and note how long each takes. (2)~Add \texttt{\textbackslash usepackage\{fontspec\}} and \texttt{\textbackslash setmainfont\{TeX Gyre Pagella\}} after \cmd{documentclass}; compile with pdf\LaTeX\ and read the error; then switch to \XeLaTeX\ and compile again. (3)~If you write Bangla, try the \file{bangla.tex} example above with \XeLaTeX.
+\end{tryit}

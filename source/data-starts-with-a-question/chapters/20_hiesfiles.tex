@@ -1,0 +1,147 @@
+\chapter{The HIES 2022 Survey and Its Files}\label{ch:hiesfiles}
+
+\begin{goalbox}
+Meet the real data. Put the files in the right place in your main folder, find out why the survey comes as more than thirty files instead of one, learn which files matter for the two projects, and point Stata at your copy. About 30 minutes.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{HIES} — the Household Income and Expenditure Survey, carried out by the Bangladesh Bureau of Statistics (BBS).
+\item \textbf{roster} — the list of all households in the survey (file \code{HH\_\allowbreak{}SEC\_\allowbreak{}1A}).
+\item \textbf{unit of observation} — what one row of a file stands for: a household, a person, a job, a crop, a food item on one day…
+\item \textbf{module} — one section or part of the questionnaire, and the data file that holds its answers.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{The survey in a few lines}
+
+HIES 2022 interviewed \textbf{14,395 households} across all eight divisions of Bangladesh. It asked each household hundreds of questions about its members, education, health, work, business, farming, assets, income, and what it ate and bought. The households were chosen so that, with the right weights, they represent the whole country: about \textbf{39.2 million households}. Interviewers visited each household several times over a period of weeks, so that food eaten over fourteen days could be recorded as it happened.
+
+\needspace{7\baselineskip}\section{Why more than thirty files?}
+
+Because the questionnaire has sections, and each section asks about a different kind of thing. Different things need tables of different shapes.
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y l Y@{}}
+\toprule
+\leavevmode\tablehead{File} & \leavevmode\tablehead{One row is} & \leavevmode\tablehead{Used in} & \leavevmode\tablehead{What it holds}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{File} & \leavevmode\tablehead{One row is} & \leavevmode\tablehead{Used in} & \leavevmode\tablehead{What it holds}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}1A} & \leavevmode a household & \leavevmode both & \leavevmode the roster: household size, area, division. \textbf{The backbone of both projects.}\\
+\leavevmode \code{weight\_\allowbreak{}final\_\allowbreak{}2022} & \leavevmode a household & \leavevmode both & \leavevmode survey weights and strata\\
+\leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}4A} & \leavevmode a job & \leavevmode income & \leavevmode who worked, for how long, and for how much (21,772 rows)\\
+\leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}05} & \leavevmode a business & \leavevmode income & \leavevmode household businesses and their accounts\\
+\leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}7B} & \leavevmode a crop & \leavevmode income & \leavevmode crops grown, harvested, sold and eaten\\
+\leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}7C1} to \code{7C4} & \leavevmode an animal, product, fish type or tree & \leavevmode income & \leavevmode livestock, milk and eggs, fish, forestry\\
+\leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}7D}, \code{7E} & \leavevmode a cost item, an asset & \leavevmode income & \leavevmode farm costs, rent from farm machinery\\
+\leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}8B} & \leavevmode a household & \leavevmode income & \leavevmode fourteen yearly amounts: rent, interest, remittances, gifts…\\
+\leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}8C} & \leavevmode a migrant & \leavevmode income & \leavevmode money sent home by each migrant member\\
+\leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}1C} & \leavevmode a benefit & \leavevmode income & \leavevmode safety-net programme receipts\\
+\leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}9A1} & \leavevmode a food item on one day & \leavevmode consumption & \leavevmode food eaten, day by day (2,724,541 rows)\\
+\leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}9B2} & \leavevmode a food item in one week & \leavevmode consumption & \leavevmode spices, tea, drinks, tobacco\\
+\leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}9C} & \leavevmode a non-food item & \leavevmode consumption & \leavevmode monthly spending: fuel, soap, transport…\\
+\leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}9D1}, \code{9D2} & \leavevmode a non-food item & \leavevmode consumption & \leavevmode yearly spending: clothes, rent, education…\\
+\leavevmode \code{HH\_\allowbreak{}SEC\_\allowbreak{}9E} & \leavevmode a durable good & \leavevmode consumption & \leavevmode furniture, TV, fridge, phones…\\
+\end{xltabular}
+\endgroup
+
+A household that grows three crops has three rows in \code{HH\_\allowbreak{}SEC\_\allowbreak{}7B}. A household that grows nothing has no row there at all. Putting everything into one rectangular table would mean either thousands of empty columns or throwing information away. So the survey keeps each kind of thing in its own file, and that is why \code{collapse} and \code{merge} are the two commands the projects use most.
+
+\begin{plainbox}
+Before you touch any file, ask one question: \textbf{what is one row here?} Almost every serious mistake in survey work starts with getting that wrong.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{Put the files in your main folder}
+
+The HIES 2022 data files come from the Bangladesh Bureau of Statistics as a folder of Stata files (\code{HH\_\allowbreak{}SEC\_\allowbreak{}1A.dta}, \code{HH\_\allowbreak{}SEC\_\allowbreak{}4A.dta}, …). Put that folder inside your main folder, and add three folders for the projects, so that your main folder looks like this:
+
+\needspace{10\baselineskip}\begin{lstlisting}[style=tree]
+C:/MyResearch
+|-- Practice
+|-- RawData
+|   `-- HIES-2022
+|       |-- HH_SEC_1A.dta
+|       |-- HH_SEC_1C.dta
+|       |-- ...                  <- all the HIES files, unchanged
+|       `-- weight_final_2022.dta
+`-- STATA
+    |-- Income
+    |   `-- HIES2022_INCOME.do
+    |-- Consumption
+    |   `-- HIES2022_CONSUMPTION.do
+    `-- Capstone
+        `-- HIES2022_SAVING.do
+\end{lstlisting}
+
+Copy the three do-files from the book’s files into their folders. You do not need to make the \code{work} and \code{output} folders; the do-files make them the first time they run.
+
+\begin{carefulbox}
+\textbf{Never save anything into \code{RawData}.} Treat it as read-only. If you ever change a raw file by accident, you can no longer prove what the original said, and every result built on it is in doubt. Every file the projects make goes into \code{STATA/\allowbreak{}…/\allowbreak{}work} or \code{STATA/\allowbreak{}…/\allowbreak{}output}.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Point Stata at your data}
+
+Both project do-files begin with the same few lines that say where everything is. Here they are in the income program:
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 12--21}
+\begin{lstlisting}[style=stataN, firstnumber=12]
+*--- change the directory ---------------------------------------------------
+* the ONE line to edit: your main folder (the one holding RawData and STATA)
+cd "C:/MyResearch"
+global raw  "RawData/HIES-2022"       // the HIES 2022 files (only read)
+global proj "STATA/Income"            // this project's own files
+
+global work "$proj/work"
+global out  "$proj/output"
+capture mkdir "$work"
+capture mkdir "$out"
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{cd}\ \st{\textquotedbl{}C:/\allowbreak{}MyResearch\textquotedbl{}} & \leavevmode \textbf{The only line you change}: the path of your main folder. After it, every path in the program is read from inside that folder.\\[2pt]
+\leavevmode \kw{global}\ raw\ \st{\textquotedbl{}RawData/\allowbreak{}HIES-\allowbreak{}2022\textquotedbl{}} & \leavevmode The folder with the raw HIES files, written from the main folder. Everything else in the program refers to it as \code{\$raw}. We only ever read from this folder.\\[2pt]
+\leavevmode \kw{global}\ proj\ \st{\textquotedbl{}STATA/\allowbreak{}Income\textquotedbl{}} & \leavevmode This project’s own folder, where the do-file lives. In the consumption program it is \code{\textquotedbl{}STATA/\allowbreak{}Consumption\textquotedbl{}}.\\[2pt]
+\leavevmode \kw{global}\ work\ \st{\textquotedbl{}\$proj/\allowbreak{}work\textquotedbl{}} & \leavevmode A folder for the intermediate block files (Chapter \ref{ch:save}). You can delete everything in it at any time; the program will make it again.\\[2pt]
+\leavevmode \kw{global}\ out\ \st{\textquotedbl{}\$proj/\allowbreak{}output\textquotedbl{}} & \leavevmode A folder for the final dataset, the summary tables and the log.\\[2pt]
+\leavevmode \kw{capture}\ \kw{mkdir}\ \st{\textquotedbl{}\$work\textquotedbl{}} & \leavevmode Makes the folder. \code{capture} is there because on the second run the folder already exists, and \code{mkdir} would otherwise stop the program with an error.\\
+\end{xltabular}
+\endgroup
+
+Test that Stata can find your data before going any further:
+
+\needspace{6\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+cd "C:/MyResearch"
+global raw "RawData/HIES-2022"
+use "$raw/HH_SEC_1A.dta", clear
+describe, short
+count
+\end{lstlisting}
+
+If \code{count} prints \textbf{14,395}, you are ready. If Stata says \code{file\ …\ not\ found}, one of the two paths is wrong. Type \code{pwd} to see where Stata is standing, and \code{display\ \textquotedbl{}\$raw\textquotedbl{}} to see the path it is using. Then look for a backslash, a missing folder, or a spelling mistake, and check that the files are directly inside \code{HIES-\allowbreak{}2022}, not inside another folder within it.
+
+\begin{turnbox}
+\begin{enumerate}
+\item Open \code{HH\_\allowbreak{}SEC\_\allowbreak{}4A.dta} and count the rows. You should get 21,772. What is one row in this file?
+\item \code{describe} the same file. How many variables does it have? Now you can see why the questionnaire matters.
+\item Open \code{HH\_\allowbreak{}SEC\_\allowbreak{}7B.dta} and count. Is the number bigger or smaller than 14,395? Why?
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item The HIES files are in \code{RawData/\allowbreak{}HIES-\allowbreak{}2022} inside your main folder, and the three do-files are in their project folders.
+\item Your \code{cd} line points to your main folder, and \code{\$raw} to the data.
+\item \code{use\ \textquotedbl{}\$raw/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}1A.dta\textquotedbl{},\allowbreak{}\ clear} followed by \code{count} gives 14,395.
+\item For every file you open, you first ask “what is one row?”.
+\end{itemize}
+\end{checkbox}
+

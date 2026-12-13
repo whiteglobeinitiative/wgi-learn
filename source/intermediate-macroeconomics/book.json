@@ -1,0 +1,24 @@
+{
+  "slug": "intermediate-macroeconomics",
+  "title": "Intermediate Macroeconomics",
+  "subtitle": "Growth, Cycles and Policy",
+  "tagline": "Dynamic Models of the Aggregate Economy",
+  "author": "Biplob Kumar Nandi",
+  "prepared_by": "Khan Mahi Uddin Farhan and Atikur Rahman",
+  "edition": "First edition, 2026",
+  "shelf": "Macroeconomics",
+  "pdf": "Intermediate-Macroeconomics-Growth-Cycles-and-Policy.pdf",
+  "description": "Why do some countries grow rich while others stay poor? How do households decide how much to consume and save, and firms how much to invest? Why does output fluctuate, and what can monetary policy do about it? This book answers these questions with a small number of carefully built dynamic models, from the Solow and overlapping generations models of growth to the real business cycle and New Keynesian models of fluctuations, each derived step by step and illustrated with diagrams and numerical examples.",
+  "front": {"file": "front.tex", "start": "\\chapter*{Preface}", "page": "preface", "title": "Preface"},
+  "back": {"file": "back.tex", "page": "further-reading", "title": "Further Reading"},
+  "parts": [
+    {"title": "Foundations", "chapters": ["ch01-intro.tex"]},
+    {"title": "Long-Run Growth", "chapters": ["ch02-solow.tex", "ch03-olg.tex"]},
+    {"title": "Households and Firms", "chapters": ["ch04-consumption.tex", "ch05-investment.tex"]},
+    {"title": "Fluctuations and Policy", "chapters": ["ch06-rbc.tex", "ch07-nk.tex"]}
+  ],
+  "appendix": {"file": "appA-math.tex", "letter": "A", "page": "appendix-a.html"},
+  "pandoc_macros": "\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\dd}{\\,\\mathrm{d}}",
+  "snippet_files": ["wgibook.sty", "data"],
+  "figure_preamble": "\\documentclass[11pt]{book}\n\\usepackage{wgibook}\n\\usepackage[active,tightpage]{preview}\n\\setlength\\PreviewBorder{6pt}\n\\begin{document}\n\\begin{preview}\n@@BODY@@\n\\end{preview}\n\\end{document}\n"
+}

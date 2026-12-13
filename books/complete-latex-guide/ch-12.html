@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Presentations with Beamer — From \begin to \end | WGI Learn</title>
+</head>
+<body class="reader" data-book="complete-latex-guide" data-page="ch-12">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">From \begin to \end</a> &rsaquo; <span>Chapter 12</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="complete-latex-guide"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">From \begin to \end</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Getting Started</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Why LaTeX?</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Setting Up Your Workspace</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">The Engines: pdfLaTeX, XeLaTeX and LuaLaTeX</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Anatomy of a LaTeX Document</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">Formatting Text</span></a></li>
+<li class="side-part">Part II &middot; Core Skills</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Mathematics</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Tables</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Figures and Graphics</span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Citations, Bibliographies and Cross-References</span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Long Documents: Theses and Books</span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Page Layout, Colour, Boxes and Your Own Commands</span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Presentations with Beamer</span></a></li>
+<li class="side-part">Part III &middot; Working Like a Professional</li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Journal Templates and Moving from Word</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Getting LaTeX Code from AI, and Making It Work</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Troubleshooting: Reading Errors Like a Professional</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Creating Your CV and Resume in LaTeX</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Quick Reference</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Mathematical Symbols</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">Further Reading and Resources</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="From-begin-to-end-The-Complete-LaTeX-Guide.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">From \begin to \end &middot; Chapter 12</div><h1>Presentations with Beamer</h1></header>
+    <article class="chapter">
+
+<p>Seminar talks, thesis defences and conference presentations in economics and mathematics are very often made with <strong>Beamer</strong>, the LaTeX class for slides. Its great advantage is that your equations, tables and references come straight from your paper with no retyping, and they look identical.</p>
+<h2 data-number="12.1" id="a-minimal-presentation"><span class="header-section-number">12.1</span> A minimal presentation</h2>
+<div class="codeblock lang-latex"><div class="code-head"><span>slides.tex</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\documentclass</span><span class="tk-brace">[</span>aspectratio=169<span class="tk-brace">]</span><span class="tk-brace">{</span>beamer<span class="tk-brace">}</span>   <span class="tk-com">% 16:9 slides</span>
+<span class="tk-cmd">\usetheme</span><span class="tk-brace">{</span>Madrid<span class="tk-brace">}</span>                          <span class="tk-com">% overall look</span>
+<span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>booktabs<span class="tk-brace">}</span>
+
+<span class="tk-cmd">\title</span><span class="tk-brace">{</span>Remittances and Consumption<span class="tk-brace">}</span>
+<span class="tk-cmd">\subtitle</span><span class="tk-brace">{</span>Evidence from Bangladesh<span class="tk-brace">}</span>
+<span class="tk-cmd">\author</span><span class="tk-brace">{</span>Atikur Rahman<span class="tk-brace">}</span>
+<span class="tk-cmd">\institute</span><span class="tk-brace">{</span>White Globe Initiative<span class="tk-brace">}</span>
+<span class="tk-cmd">\date</span><span class="tk-brace">{</span>December 2026<span class="tk-brace">}</span>
+
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span>
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>frame<span class="tk-brace">}</span>
+  <span class="tk-cmd">\titlepage</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>frame<span class="tk-brace">}</span>
+
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>frame<span class="tk-brace">}</span><span class="tk-brace">{</span>Motivation<span class="tk-brace">}</span>
+  <span class="tk-cmd">\begin</span><span class="tk-brace">{</span>itemize<span class="tk-brace">}</span>
+    <span class="tk-cmd">\item</span>&lt;1-&gt; Remittances are a major source of household income
+    <span class="tk-cmd">\item</span>&lt;2-&gt; Do they smooth consumption after shocks?
+    <span class="tk-cmd">\item</span>&lt;3-&gt; We use household survey data with district fixed effects
+  <span class="tk-cmd">\end</span><span class="tk-brace">{</span>itemize<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>frame<span class="tk-brace">}</span>
+
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>frame<span class="tk-brace">}</span><span class="tk-brace">{</span>Model and results<span class="tk-brace">}</span>
+  <span class="tk-cmd">\begin</span><span class="tk-brace">{</span>columns<span class="tk-brace">}</span>
+    <span class="tk-cmd">\column</span><span class="tk-brace">{</span>0.5<span class="tk-cmd">\textwidth</span><span class="tk-brace">}</span>
+    <span class="tk-cmd">\[</span> <span class="tk-cmd">\ln</span> c_<span class="tk-brace">{</span>id<span class="tk-brace">}</span> = <span class="tk-cmd">\alpha</span> + <span class="tk-cmd">\beta</span> R_<span class="tk-brace">{</span>id<span class="tk-brace">}</span> + X_<span class="tk-brace">{</span>id<span class="tk-brace">}</span>'<span class="tk-cmd">\gamma</span> + <span class="tk-cmd">\mu</span>_d + <span class="tk-cmd">\varepsilon</span>_<span class="tk-brace">{</span>id<span class="tk-brace">}</span> <span class="tk-cmd">\]</span>
+    <span class="tk-cmd">\begin</span><span class="tk-brace">{</span>block<span class="tk-brace">}</span><span class="tk-brace">{</span>Main finding<span class="tk-brace">}</span>
+      Receiving remittances raises consumption by about 12<span class="tk-cmd">\%</span>.
+    <span class="tk-cmd">\end</span><span class="tk-brace">{</span>block<span class="tk-brace">}</span>
+    <span class="tk-cmd">\column</span><span class="tk-brace">{</span>0.45<span class="tk-cmd">\textwidth</span><span class="tk-brace">}</span>
+    <span class="tk-cmd">\centering</span>
+    <span class="tk-cmd">\begin</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span><span class="tk-brace">{</span>lcc<span class="tk-brace">}</span>
+      <span class="tk-cmd">\toprule</span>
+       &amp; (1) &amp; (2) <span class="tk-cmd">\\</span>  <span class="tk-cmd">\midrule</span>
+      Remit. &amp; 0.184 &amp; 0.121 <span class="tk-cmd">\\</span>
+             &amp; (0.021) &amp; (0.019) <span class="tk-cmd">\\</span>
+      FE &amp; No &amp; Yes <span class="tk-cmd">\\</span> <span class="tk-cmd">\bottomrule</span>
+    <span class="tk-cmd">\end</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span>
+  <span class="tk-cmd">\end</span><span class="tk-brace">{</span>columns<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>frame<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span></code></pre></div>
+<p>With a few extra lines that set the WGI colours (shown in <a href="ch-12.html#sec-beamercolours">section 12.5</a>), this produces the slides in <a href="ch-12.html#fig-fig-slides">figure 12.1</a>.</p>
+<figure class="wgi-figure is-image" id="fig-fig-slides"><div class="fig-static"><img src="fig/slides.png" alt="Three slides from slides.tex: the title page, the “Motivation” slide after all three bullets have appeared, and a two-column slide with an equation, a block and a table." loading="lazy"><img src="fig/slides.png" alt="Three slides from slides.tex: the title page, the “Motivation” slide after all three bullets have appeared, and a two-column slide with an equation, a block and a table." loading="lazy"><img src="fig/slides.png" alt="Three slides from slides.tex: the title page, the “Motivation” slide after all three bullets have appeared, and a two-column slide with an equation, a block and a table." loading="lazy"></div><figcaption><span class="fig-num">Figure 12.1.</span> Three slides from <code>slides.tex</code>: the title page, the “Motivation” slide after all three bullets have appeared, and a two-column slide with an equation, a block and a table.</figcaption></figure>
+<h2 data-number="12.2" id="frames"><span class="header-section-number">12.2</span> Frames</h2>
+<p>Every slide is a <code>frame</code>. The title goes in braces after <code>\begin{frame}</code>, or with <code>\frametitle</code>. Inside a frame you use ordinary LaTeX: lists, maths, tables, <code>\includegraphics</code>.</p>
+<div class="box box-careful"><div class="box-title">Common pitfall</div><div class="box-body">
+<p>If a frame contains verbatim text or code listings, it needs the <code>fragile</code> option: <code>\begin{frame}[fragile]{Code}</code>. Without it you get mysterious errors.</p>
+</div></div>
+<h2 data-number="12.3" id="revealing-content-step-by-step"><span class="header-section-number">12.3</span> Revealing content step by step</h2>
+<ul>
+<li><p><code>\pause</code> reveals what follows on the next click.</p></li>
+<li><p>Overlay specifications give precise control: <code>\item&lt;2-&gt;</code> appears from slide 2 onwards; <code>&lt;2-3&gt;</code> only on slides 2 and 3; <code>&lt;3&gt;</code> only on slide 3.</p></li>
+<li><p><code>\only&lt;2&gt;{…}</code>, <code>\uncover&lt;2-&gt;{…}</code>, <code>\alert&lt;2&gt;{…}</code> (highlight on slide 2).</p></li>
+</ul>
+<p>One <code>frame</code> with three overlays becomes three pages in the PDF; in presentation mode they look like one slide being built up. For a printable handout with only the final state of every slide, use <code>\documentclass[handout]{beamer}</code>.</p>
+<h2 data-number="12.4" id="blocks-columns-and-images"><span class="header-section-number">12.4</span> Blocks, columns and images</h2>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>block<span class="tk-brace">}</span><span class="tk-brace">{</span>Hypothesis<span class="tk-brace">}</span>  ... <span class="tk-cmd">\end</span><span class="tk-brace">{</span>block<span class="tk-brace">}</span>           <span class="tk-com">% neutral box</span>
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>alertblock<span class="tk-brace">}</span><span class="tk-brace">{</span>Caveat<span class="tk-brace">}</span> ... <span class="tk-cmd">\end</span><span class="tk-brace">{</span>alertblock<span class="tk-brace">}</span>      <span class="tk-com">% red box</span>
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>exampleblock<span class="tk-brace">}</span><span class="tk-brace">{</span>Example<span class="tk-brace">}</span> ... <span class="tk-cmd">\end</span><span class="tk-brace">{</span>exampleblock<span class="tk-brace">}</span> <span class="tk-com">% green box</span>
+
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>columns<span class="tk-brace">}</span><span class="tk-brace">[</span>T<span class="tk-brace">]</span>                                   <span class="tk-com">% top-aligned</span>
+  <span class="tk-cmd">\column</span><span class="tk-brace">{</span>0.55<span class="tk-cmd">\textwidth</span><span class="tk-brace">}</span>  text on the left
+  <span class="tk-cmd">\column</span><span class="tk-brace">{</span>0.40<span class="tk-cmd">\textwidth</span><span class="tk-brace">}</span>  <span class="tk-cmd">\includegraphics</span><span class="tk-brace">[</span>width=<span class="tk-cmd">\linewidth</span><span class="tk-brace">]</span><span class="tk-brace">{</span>fig.pdf<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>columns<span class="tk-brace">}</span></code></pre></div>
+<h2 data-number="12.5" id="sec:beamercolours"><span class="header-section-number">12.5</span> Themes and colours</h2>
+<p>Change the look with one line each:</p>
+<ul>
+<li><p><code>\usetheme{…}</code>: <code>Madrid</code>, <code>Berlin</code>, <code>CambridgeUS</code>, <code>Copenhagen</code>, <code>metropolis</code> (modern and minimal, very popular), <code>default</code>.</p></li>
+<li><p><code>\usecolortheme{…}</code>: <code>beaver</code>, <code>dolphin</code>, <code>seahorse</code>, <code>whale</code>…</p></li>
+<li><p><code>\setbeamertemplate{navigation symbols}{}</code> removes the small navigation icons.</p></li>
+</ul>
+<p>To use your own brand colours:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\definecolor</span><span class="tk-brace">{</span>wginavy<span class="tk-brace">}</span><span class="tk-brace">{</span>HTML<span class="tk-brace">}</span><span class="tk-brace">{</span>12355B<span class="tk-brace">}</span>
+<span class="tk-cmd">\definecolor</span><span class="tk-brace">{</span>wgiteal<span class="tk-brace">}</span><span class="tk-brace">{</span>HTML<span class="tk-brace">}</span><span class="tk-brace">{</span>1B9AAA<span class="tk-brace">}</span>
+<span class="tk-cmd">\setbeamercolor</span><span class="tk-brace">{</span>structure<span class="tk-brace">}</span><span class="tk-brace">{</span>fg=wginavy<span class="tk-brace">}</span>
+<span class="tk-cmd">\setbeamercolor</span><span class="tk-brace">{</span>palette primary<span class="tk-brace">}</span><span class="tk-brace">{</span>bg=wginavy,fg=white<span class="tk-brace">}</span>
+<span class="tk-cmd">\setbeamercolor</span><span class="tk-brace">{</span>palette secondary<span class="tk-brace">}</span><span class="tk-brace">{</span>bg=wgiteal,fg=white<span class="tk-brace">}</span>
+<span class="tk-cmd">\setbeamercolor</span><span class="tk-brace">{</span>frametitle<span class="tk-brace">}</span><span class="tk-brace">{</span>bg=wginavy,fg=white<span class="tk-brace">}</span>
+<span class="tk-cmd">\setbeamercolor</span><span class="tk-brace">{</span>title<span class="tk-brace">}</span><span class="tk-brace">{</span>bg=wginavy,fg=white<span class="tk-brace">}</span></code></pre></div>
+<h2 data-number="12.6" id="tips-for-good-academic-slides"><span class="header-section-number">12.6</span> Tips for good academic slides</h2>
+<ul>
+<li><p>One idea per slide; no more than about five bullets.</p></li>
+<li><p>Show the key equation, not the whole derivation. Put the derivation in backup slides after <code>\appendix</code>.</p></li>
+<li><p>Simplify tables: three or four numbers that matter, larger font.</p></li>
+<li><p>Number your slides (<code>\setbeamertemplate{footline}[frame number]</code>) so the audience can ask about “slide 12”.</p></li>
+</ul>
+<div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
+<ul>
+<li><p><code>\documentclass{beamer}</code>; each slide is a <code>frame</code>.</p></li>
+<li><p>Overlays (<code>\pause</code>, <code>&lt;2-&gt;</code>) build slides step by step.</p></li>
+<li><p>Blocks and <code>columns</code> structure the slide; themes and <code>\setbeamercolor</code> control the look.</p></li>
+<li><p>Use <code>[fragile]</code> for frames with code.</p></li>
+</ul>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Try it yourself</div><div class="box-body">
+<p>Turn the paper you wrote in earlier chapters into a five-slide presentation: title, motivation (with overlays), model (one equation), results (a simplified table), conclusion. Try three different themes, then apply your own colours.</p>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-11.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Page Layout, Colour, Boxes and Your Own Commands</span></a><a class="pn next" href="ch-13.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Journal Templates and Moving from Word</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-complete-latex-guide.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

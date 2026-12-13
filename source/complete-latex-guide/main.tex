@@ -1,0 +1,134 @@
+% =====================================================================
+%  From \begin to \end: The Complete LaTeX Guide
+%  White Globe Initiative Books
+%  Compile:  latexmk -xelatex main.tex     (or xelatex x2)
+% =====================================================================
+\documentclass[11pt,twoside,openright]{book}
+\usepackage{wgibook}
+\usepackage{siunitx}
+\usepackage{natbib}
+\usepackage{subcaption}
+% commands used by the resume demonstration in Chapter 16
+\newcommand{\entry}[4]{\textbf{#1} \hfill #2\\ \textit{#3} \hfill \textit{#4}\par\vspace{1pt}}
+
+\hypersetup{pdftitle={From \\begin to \\end: The Complete LaTeX Guide},
+  pdfauthor={Atikur Rahman, White Globe Initiative},
+  pdfsubject={LaTeX self-study textbook}}
+
+\begin{document}
+\frontmatter
+\input{cover}
+
+% ---------------- Half-title ----------------
+\cleardoublepage
+\thispagestyle{empty}
+\vspace*{60mm}
+\begin{center}
+{\sffamily\bfseries\Huge\color{wginavy}From {\ttfamily\textbackslash begin} to {\ttfamily\textbackslash end}}\\[5mm]
+{\sffamily\Large\color{wgiteal}The Complete \LaTeX\ Guide}
+\end{center}
+
+% ---------------- Title page ----------------
+\cleardoublepage
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[wginavy] (current page.north west) rectangle ([yshift=-8mm]current page.north east);
+  \fill[wgiteal] ([yshift=-8mm]current page.north west) rectangle ([yshift=-9.5mm]current page.north east);
+\end{tikzpicture}
+\vspace*{30mm}
+\begin{flushleft}
+{\sffamily\bfseries\fontsize{34}{40}\selectfont\color{wginavy}From {\ttfamily\color{wgiteal}\textbackslash begin}\\[2mm] to {\ttfamily\color{wgiteal}\textbackslash end}}\\[8mm]
+{\sffamily\LARGE\color{wginavy}The Complete \LaTeX\ Guide}\\[4mm]
+{\itshape\large A self-study textbook for students, researchers and teachers}\\[30mm]
+{\sffamily\Large\bfseries Atikur Rahman}\\[1mm]
+{\sffamily Research Associate, White Globe Initiative}
+\vfill
+{\color{wginavy}\wgimark{0.42}{wginavy}}\\[3mm]
+{\sffamily\small\textbf{White Globe Initiative} \textcolor{wgiteal}{|} Education without borders}\\
+{\sffamily\footnotesize Dhaka \textperiodcentered\ 2026}
+\end{flushleft}
+
+% ---------------- Copyright page ----------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{\fill}
+{\small\raggedright
+\textbf{From \textbackslash begin to \textbackslash end: The Complete \LaTeX\ Guide}\\
+First edition, December 2026\\[3mm]
+Part of the \emph{White Globe Initiative books} series.\\[3mm]
+\textcopyright\ 2026 Atikur Rahman and White Globe Initiative.\\
+This book may be read, printed and shared freely for non-commercial learning, with credit to the author and White Globe Initiative.\\[3mm]
+Typeset by the author in \LaTeX\ with the \XeLaTeX\ engine, using TeX Gyre Pagella, Fira Sans and DejaVu Sans Mono. Every code example in this book was compiled while the book itself was being built: what you see in the output boxes is the real result of the code above it.\\[3mm]
+Companion files and the original training materials:\\
+\url{https://github.com/whiteglobeinitiative/LaTeX-Training}\\[3mm]
+Website: \url{https://whiteglobeinitiative.org}\\[3mm]
+Product names, prices and features of online services (Overleaf, LetX, AI assistants and others) are described as they stood in December 2026. Online services change quickly; check their own websites for current details.\\[3mm]
+\emph{Disclosure.} AI tools were used as typesetting and drafting assistants during the preparation of this book, in the way \cref{ch:ai} describes. All content was reviewed and edited by the author.
+\par}
+
+% ---------------- Preface ----------------
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+This book grew out of the seven-day \LaTeX\ training course that White Globe Initiative ran for students and young researchers. The course slides, practice sheets and source files are still available in the WGI \emph{LaTeX-Training} repository on GitHub. Participants kept asking the same question at the end of the week: \emph{``Is there one book I can keep beside me and learn the rest on my own?''} This is that book.
+
+It is written for a reader who has never typed a backslash command in their life. By the last chapter, that reader should be able to write a thesis, a journal article with numbered equations and regression tables, a bibliography that formats itself, a set of slides, and a clean one-page CV, and should be able to fix the errors that inevitably appear along the way.
+
+Three things make this book different from the many \LaTeX\ guides already available.
+
+\begin{itemize}
+  \item \textbf{Every example is real.} The code boxes in this book are not screenshots. Each one is compiled as the book is built, and the output you see underneath is exactly what that code produces.
+  \item \textbf{It is honest about the modern workflow.} Most people today write \LaTeX\ in a browser (Overleaf, or the newer LetX) and many get their first draft of a table or equation from an AI assistant. \Cref{ch:setup} and \cref{ch:ai} treat these tools seriously: how to use them well, and how to check what they give you.
+  \item \textbf{It explains the engines.} Students are often told ``compile with \XeLaTeX'' without being told why. \Cref{ch:engines} explains what pdf\LaTeX, \XeLaTeX\ and Lua\LaTeX\ are, how they differ, and which one to choose.
+\end{itemize}
+
+Many of the examples come from economics, because that is where the original course participants worked, but nothing in the book requires economics. A regression table is simply a good test of whether you can build a difficult table.
+
+\subsection*{How to use this book}
+Read Part~I in order: it sets up your tools and teaches the basic grammar of \LaTeX. Part~II can be read in any order, as you need equations, tables, figures or citations. Part~III covers professional work: templates, AI tools, debugging and, finally, your CV.
+
+Each chapter ends with a \emph{Chapter Summary} and a \emph{Try It Yourself} exercise. Do the exercises. You learn \LaTeX\ with your fingers, not your eyes. The boxes you will meet are:
+
+\begin{keyidea}The one idea in a section that you must not forget.\end{keyidea}
+\begin{note}Extra detail, background or a useful shortcut.\end{note}
+\begin{pitfall}A mistake that almost every beginner makes, and how to avoid it.\end{pitfall}
+
+\subsection*{Acknowledgements}
+I thank the participants of the WGI \LaTeX\ training, whose questions shaped every chapter, and my colleagues at White Globe Initiative, who believe that good learning material should reach everyone, everywhere.
+
+\begin{flushright}
+\emph{Atikur Rahman}\\
+Badda, Dhaka, December 2026
+\end{flushright}
+
+\tableofcontents
+
+\mainmatter
+\part{Getting Started}
+\input{chapters/ch01-why}
+\input{chapters/ch02-setup}
+\input{chapters/ch03-engines}
+\input{chapters/ch04-anatomy}
+\input{chapters/ch05-text}
+
+\part{Core Skills}
+\input{chapters/ch06-math}
+\input{chapters/ch07-tables}
+\input{chapters/ch08-figures}
+\input{chapters/ch09-citations}
+\input{chapters/ch10-long}
+\input{chapters/ch11-layout}
+\input{chapters/ch12-beamer}
+
+\part{Working Like a Professional}
+\input{chapters/ch13-templates}
+\input{chapters/ch14-ai}
+\input{chapters/ch15-troubleshoot}
+\input{chapters/ch16-resume}
+
+\appendix
+\input{chapters/appendix}
+
+\backmatter
+\input{backcover}
+\end{document}

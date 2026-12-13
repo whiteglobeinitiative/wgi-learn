@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>The Solow Growth Model — Intermediate Macroeconomics | WGI Learn</title>
+</head>
+<body class="reader" data-book="intermediate-macroeconomics" data-page="ch-02">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Intermediate Macroeconomics</a> &rsaquo; <span>Chapter 2</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="intermediate-macroeconomics"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Intermediate Macroeconomics</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Foundations</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Dynamic Macroeconomics: Questions and Tools</span></a></li>
+<li class="side-part">Part II &middot; Long-Run Growth</li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">The Solow Growth Model</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">The Overlapping Generations Model</span></a></li>
+<li class="side-part">Part III &middot; Households and Firms</li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Consumption and Saving</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">Investment</span></a></li>
+<li class="side-part">Part IV &middot; Fluctuations and Policy</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">The Real Business Cycle Model</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">The New Keynesian Model</span></a></li>
+<li class="side-part">Appendix</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Mathematical Appendix</span></a></li>
+<li class="side-part">&nbsp;</li>
+<li><a href="further-reading.html" data-page="further-reading">Further Reading</a></li>
+</ul></nav>
+    <a class="side-pdf" href="Intermediate-Macroeconomics-Growth-Cycles-and-Policy.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Intermediate Macroeconomics &middot; Chapter 2</div><h1>The Solow Growth Model</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">Learning objectives</div><div class="box-body">
+<p>After studying this chapter you should be able to:</p>
+<ul>
+<li><p>state the assumptions of the Solow model about production, labour, technology and saving;</p></li>
+<li><p>derive the equation of motion for capital per unit of effective labour;</p></li>
+<li><p>find the steady state and show, with diagrams, that the economy converges to it;</p></li>
+<li><p>describe the balanced growth path and explain why only technological progress sustains growth in output per worker;</p></li>
+<li><p>analyse a rise in the saving rate and distinguish level effects from growth effects;</p></li>
+<li><p>derive the golden-rule capital stock and the speed of convergence;</p></li>
+<li><p>assess what the model explains and what it leaves unexplained.</p></li>
+</ul>
+</div></div>
+<p>The Solow model, introduced by Robert Solow (1956), is the starting point for almost all analysis of economic growth. It asks how far the accumulation of physical capital can account for growth in living standards and for differences in income between countries. Its answer, that capital accumulation alone cannot explain sustained growth or the large differences across countries, has shaped the study of growth ever since.</p>
+<h2 data-number="2.1" id="assumptions"><span class="header-section-number">2.1</span> Assumptions</h2>
+<p>The model describes a closed economy that produces a single good, used both for consumption and for investment. Time is continuous, and we write variables as functions of time, <span class="math inline">\(K(t)\)</span>, <span class="math inline">\(L(t)\)</span> and so on.</p>
+<h3 data-number="2.1.1" id="production"><span class="header-section-number">2.1.1</span> Production</h3>
+<p>Output is produced by capital and effective labour,</p>
+<p><span class="eq-anchor" id="eq-eq-sol-prod"></span> <span class="math display">\[Y(t) = F\big(K(t),A(t)L(t)\big),
+\tag{2.1}\]</span> where <span class="math inline">\(F\)</span> is a neoclassical production function with constant returns to scale and diminishing returns to each input (Section 1.3). Technology enters as <strong>labour-augmenting</strong> (Harrod-neutral) technical progress: <span class="math inline">\(A(t)\)</span> multiplies labour, so <span class="math inline">\(A(t)L(t)\)</span> is the amount of <em>effective labour</em>. Using the intensive form, output per unit of effective labour is</p>
+<p><span class="eq-anchor" id="eq-eq-sol-int"></span> <span class="math display">\[y(t) = f\big(k(t)\big), \qquad k = \frac{K}{AL},\quad y=\frac{Y}{AL},
+\tag{2.2}\]</span> with <span class="math inline">\(f(0)=0\)</span>, <span class="math inline">\(f&#39;&gt;0\)</span>, <span class="math inline">\(f&#39;&#39;&lt;0\)</span>, <span class="math inline">\(\lim_{k\to0}f&#39;(k)=\infty\)</span> and <span class="math inline">\(\lim_{k\to\infty}f&#39;(k)=0\)</span>.</p>
+<h3 data-number="2.1.2" id="labour-and-technology"><span class="header-section-number">2.1.2</span> Labour and technology</h3>
+<p>Labour and the effectiveness of labour grow at constant exogenous rates <span class="math inline">\(n\)</span> and <span class="math inline">\(g\)</span>:</p>
+<p><span class="eq-anchor" id="eq-eq-sol-LA"></span> <span class="math display">\[\frac{\dot L(t)}{L(t)} = n, \qquad \frac{\dot A(t)}{A(t)} = g .
+\tag{2.3}\]</span> Each of these is a simple differential equation. For labour, integrating <span class="math inline">\(\,\mathrm{d}\ln L/\,\mathrm{d}t = n\)</span> gives <span class="math inline">\(\ln L(t) = \ln L(0) + nt\)</span>, so <span class="math display">\[L(t) = L(0)e^{nt}, \qquad A(t) = A(0)e^{gt}.\]</span> Both grow exponentially. Effective labour <span class="math inline">\(A(t)L(t)\)</span> therefore grows at rate <span class="math inline">\(n+g\)</span>.</p>
+<h3 data-number="2.1.3" id="saving-and-capital-accumulation"><span class="header-section-number">2.1.3</span> Saving and capital accumulation</h3>
+<p>A constant fraction <span class="math inline">\(s\)</span> of output is saved and invested, and capital depreciates at rate <span class="math inline">\(\delta\)</span>:</p>
+<p><span class="eq-anchor" id="eq-eq-sol-Kdot"></span> <span class="math display">\[\dot K(t) = sY(t) - \delta K(t).
+\tag{2.4}\]</span></p>
+<div class="box box-assumption"><div class="box-title">Assumption 2.1: The Solow model</div><div class="box-body">
+<ol>
+<li><p>Output is produced by a neoclassical production function <span class="math inline">\(Y=F(K,AL)\)</span>.</p></li>
+<li><p>Labour and technology grow at the exogenous rates <span class="math inline">\(n\)</span> and <span class="math inline">\(g\)</span>.</p></li>
+<li><p>A constant fraction <span class="math inline">\(s\in(0,1)\)</span> of output is saved; capital depreciates at rate <span class="math inline">\(\delta\)</span>.</p></li>
+<li><p>The parameters <span class="math inline">\(s\)</span>, <span class="math inline">\(n\)</span>, <span class="math inline">\(g\)</span> and <span class="math inline">\(\delta\)</span> are given from outside the model. The capital stock, and with it output and consumption, is determined within the model.</p></li>
+</ol>
+</div></div>
+<p>The saving rate is the model’s most important exogenous parameter. In <a href="ch-03.html">Chapter 3</a> we replace it with the choices of optimising households.</p>
+<h2 data-number="2.2" id="the-dynamics-of-the-model"><span class="header-section-number">2.2</span> The dynamics of the model</h2>
+<p>Because the inputs grow, the levels of <span class="math inline">\(K\)</span> and <span class="math inline">\(Y\)</span> never settle down. The model is analysed instead in terms of capital per unit of effective labour, <span class="math inline">\(k=K/(AL)\)</span>, which does settle down.</p>
+<p>Differentiating <span class="math inline">\(k=K/(AL)\)</span> with respect to time, using the rule that the growth rate of a ratio is the difference of the growth rates, <span class="math display">\[\frac{\dot k}{k} = \frac{\dot K}{K} - \frac{\dot L}{L} - \frac{\dot A}{A}
+  = \frac{sY-\delta K}{K} - n - g .\]</span> Multiplying by <span class="math inline">\(k\)</span> and using <span class="math inline">\(Y/K = y/k = f(k)/k\)</span>:</p>
+<div class="box box-key"><div class="box-title">The fundamental equation of the Solow model</div><div class="box-body">
+<p><span class="eq-anchor" id="eq-eq-sol-kdot"></span> <span class="math display">\[\dot k(t) = s f\big(k(t)\big) - (n+g+\delta)\,k(t).
+\tag{2.5}\]</span></p>
+</div></div>
+<p>Equation <a href="ch-02.html#eq-eq-sol-kdot">(2.5)</a> is the heart of the model. The first term, <span class="math inline">\(sf(k)\)</span>, is <strong>actual investment</strong> per unit of effective labour. The second, <span class="math inline">\((n+g+\delta)k\)</span>, is <strong>break-even investment</strong>: the investment needed to keep <span class="math inline">\(k\)</span> constant. Break-even investment has three parts: <span class="math inline">\(\delta k\)</span> replaces capital that wears out, while <span class="math inline">\((n+g)k\)</span> equips the new effective workers that population growth and technological progress add each period.</p>
+<div class="box box-intuition"><div class="box-title">Economic intuition</div><div class="box-body">
+<p>Capital per effective worker rises when the economy invests more than it needs to equip its growing effective labour force and replace worn-out machines, and falls when it invests less.</p>
+</div></div>
+<h2 data-number="2.3" id="the-steady-state"><span class="header-section-number">2.3</span> The steady state</h2>
+<figure class="wgi-figure" id="fig-fig-sol-inv"><div class="fig-static"><img src="fig/sol-inv.svg" alt="Actual and break-even investment. Below \(k^*\) actual investment exceeds break-even investment and \(k\) rises; above \(k^*\) it falls short and \(k\) falls." loading="lazy" style="width:782px"></div><figcaption><span class="fig-num">Figure 2.1.</span> Actual and break-even investment. Below <span class="math inline">\(k^*\)</span> actual investment exceeds break-even investment and <span class="math inline">\(k\)</span> rises; above <span class="math inline">\(k^*\)</span> it falls short and <span class="math inline">\(k\)</span> falls.</figcaption></figure>
+<p><a href="ch-02.html#fig-fig-sol-inv">Figure 2.1</a> plots the two terms of <a href="ch-02.html#eq-eq-sol-kdot">(2.5)</a>. Break-even investment is a straight line through the origin with slope <span class="math inline">\(n+g+\delta\)</span>. Actual investment is proportional to <span class="math inline">\(f(k)\)</span>: it starts at zero, is very steep near the origin (by the Inada condition), and flattens as <span class="math inline">\(k\)</span> rises because of diminishing returns. The two curves therefore cross exactly once at a positive value of <span class="math inline">\(k\)</span>.</p>
+<div class="box box-definition"><div class="box-title">Definition 2.1: Steady state of the Solow model</div><div class="box-body">
+<p>The <strong>steady state</strong> is the value <span class="math inline">\(k^*\)</span> at which actual and break-even investment are equal, so that <span class="math inline">\(\dot k=0\)</span>:</p>
+<p><span class="eq-anchor" id="eq-eq-sol-ss"></span> <span class="math display">\[s f(k^*) = (n+g+\delta)k^* .
+\tag{2.6}\]</span></p>
+</div></div>
+<p>If <span class="math inline">\(k&lt;k^*\)</span>, actual investment exceeds break-even investment and <span class="math inline">\(k\)</span> rises. If <span class="math inline">\(k&gt;k^*\)</span>, break-even investment exceeds actual investment and <span class="math inline">\(k\)</span> falls. Whatever the initial capital stock (provided it is positive), <span class="math inline">\(k\)</span> converges to <span class="math inline">\(k^*\)</span>: the steady state is <em>globally stable</em>.</p>
+<figure class="wgi-figure" id="fig-fig-sol-phase"><div class="fig-static"><img src="fig/sol-phase.svg" alt="The phase diagram for \(k\). Arrows show the direction of motion: \(k\) converges to \(k^*\) from either side." loading="lazy" style="width:782px"></div><figcaption><span class="fig-num">Figure 2.2.</span> The phase diagram for <span class="math inline">\(k\)</span>. Arrows show the direction of motion: <span class="math inline">\(k\)</span> converges to <span class="math inline">\(k^*\)</span> from either side.</figcaption></figure>
+<p>The same information appears in the <strong>phase diagram</strong> of <a href="ch-02.html#fig-fig-sol-phase">Figure 2.2</a>, which plots <span class="math inline">\(\dot k\)</span> against <span class="math inline">\(k\)</span>. The curve is positive between zero and <span class="math inline">\(k^*\)</span> and negative beyond it, so the arrows on the horizontal axis point towards <span class="math inline">\(k^*\)</span> from both sides.</p>
+<h3 data-number="2.3.1" id="the-balanced-growth-path"><span class="header-section-number">2.3.1</span> The balanced growth path</h3>
+<p>In the steady state <span class="math inline">\(k\)</span> is constant. Since <span class="math inline">\(K=AL\,k\)</span>, the capital stock grows at the rate of effective labour, <span class="math inline">\(n+g\)</span>. With constant returns, <span class="math inline">\(Y=AL\,f(k)\)</span> also grows at <span class="math inline">\(n+g\)</span>. Capital per worker <span class="math inline">\(K/L\)</span> and output per worker <span class="math inline">\(Y/L\)</span> grow at rate <span class="math inline">\(g\)</span>.</p>
+<div class="box box-key"><div class="box-title">The balanced growth path</div><div class="box-body">
+<p>On the balanced growth path, <span class="math inline">\(K\)</span>, <span class="math inline">\(Y\)</span> and <span class="math inline">\(C\)</span> grow at rate <span class="math inline">\(n+g\)</span>, while capital per worker, output per worker and consumption per worker grow at rate <span class="math inline">\(g\)</span>, the rate of technological progress.</p>
+</div></div>
+<p>This is the model’s central conclusion. In the long run, growth in output per worker depends only on technological progress. Saving and capital accumulation cannot by themselves sustain growth in living standards, because diminishing returns to capital eventually make additional capital less and less productive.</p>
+<h2 data-number="2.4" id="the-cobbdouglas-case"><span class="header-section-number">2.4</span> The Cobb–Douglas case</h2>
+<p>With <span class="math inline">\(f(k)=k^{\alpha}\)</span>, the steady-state condition <a href="ch-02.html#eq-eq-sol-ss">(2.6)</a> becomes <span class="math inline">\(s(k^*)^{\alpha}=(n+g+\delta)k^*\)</span>, which can be solved explicitly:</p>
+<p><span class="eq-anchor" id="eq-eq-sol-kstar"></span> <span class="math display">\[k^* = \left(\frac{s}{n+g+\delta}\right)^{\frac{1}{1-\alpha}}, \qquad
+  y^* = \left(\frac{s}{n+g+\delta}\right)^{\frac{\alpha}{1-\alpha}} .
+\tag{2.7}\]</span> Steady-state output per effective worker is higher when the saving rate is higher and lower when population growth, technological progress or depreciation are faster.</p>
+<div class="box box-example"><div class="box-title">Worked example 2.1: The steady state</div><div class="box-body">
+<p>Let <span class="math inline">\(\alpha=1/3\)</span>, <span class="math inline">\(s=0.20\)</span>, <span class="math inline">\(n=0.02\)</span>, <span class="math inline">\(g=0.02\)</span> and <span class="math inline">\(\delta=0.05\)</span>, so <span class="math inline">\(n+g+\delta=0.09\)</span>. Then <span class="math display">\[k^* = \left(\frac{0.20}{0.09}\right)^{3/2} = 2.222^{1.5} = 3.31, \qquad
+  y^* = (3.31)^{1/3} = 1.49,\]</span> and consumption per unit of effective labour is <span class="math inline">\(c^*=(1-s)y^*=0.8\times1.49=1.19\)</span>. On the balanced growth path output per worker grows at <span class="math inline">\(g=2\)</span> per cent a year and total output at <span class="math inline">\(n+g=4\)</span> per cent.</p>
+</div></div>
+<h2 data-number="2.5" id="a-rise-in-the-saving-rate"><span class="header-section-number">2.5</span> A rise in the saving rate</h2>
+<p>Suppose that the economy is on its balanced growth path and the saving rate rises permanently from <span class="math inline">\(s\)</span> to <span class="math inline">\(s&#39;&gt;s\)</span> at time <span class="math inline">\(t_0\)</span>. Actual investment <span class="math inline">\(s&#39;f(k)\)</span> shifts up (<a href="ch-02.html#fig-fig-sol-sup">Figure 2.3</a>), so at the old capital stock actual investment now exceeds break-even investment and <span class="math inline">\(k\)</span> begins to rise. It continues rising until it reaches the new, higher steady state <span class="math inline">\(k^{*}_{\text{new}}\)</span>.</p>
+<figure class="wgi-figure" id="fig-fig-sol-sup"><div class="fig-static"><img src="fig/sol-sup.svg" alt="A rise in the saving rate shifts actual investment up and raises the steady-state capital stock." loading="lazy" style="width:782px"></div><figcaption><span class="fig-num">Figure 2.3.</span> A rise in the saving rate shifts actual investment up and raises the steady-state capital stock.</figcaption></figure>
+<p>What happens to output per worker? While <span class="math inline">\(k\)</span> is rising, output per worker grows faster than <span class="math inline">\(g\)</span>. Once <span class="math inline">\(k\)</span> reaches its new steady state, the growth rate of output per worker returns to <span class="math inline">\(g\)</span>. The rise in the saving rate therefore has a <strong>level effect</strong> but not a <strong>growth effect</strong>: it permanently raises the <em>path</em> of output per worker, but only temporarily raises its <em>growth rate</em>. <a href="ch-02.html#fig-fig-sol-paths">Figure 2.4</a> shows the time paths for the parameters of the worked example when <span class="math inline">\(s\)</span> rises from 0.20 to 0.25 at <span class="math inline">\(t_0=10\)</span>.</p>
+<figure class="wgi-figure" id="fig-fig-sol-paths"><div class="fig-static"><img src="fig/sol-paths.svg" alt="The effects of a rise in the saving rate from 0.20 to 0.25 at \(t_0=10\) (horizontal axes: years) (\(\alpha=1/3\), \(n=g=0.02\), \(\delta=0.05\)). The growth rate of output per worker jumps and then returns to \(g\); the path of \(\ln(Y/L)\), normalised by \(A(0)=1\) so that it starts at \(\ln y^*=0.40\), ends up permanently higher than the old path (dashed). Consumption first falls, then rises above its old level." loading="lazy" style="width:782px"></div><figcaption><span class="fig-num">Figure 2.4.</span> The effects of a rise in the saving rate from 0.20 to 0.25 at <span class="math inline">\(t_0=10\)</span> (horizontal axes: years) (<span class="math inline">\(\alpha=1/3\)</span>, <span class="math inline">\(n=g=0.02\)</span>, <span class="math inline">\(\delta=0.05\)</span>). The growth rate of output per worker jumps and then returns to <span class="math inline">\(g\)</span>; the path of <span class="math inline">\(\ln(Y/L)\)</span>, normalised by <span class="math inline">\(A(0)=1\)</span> so that it starts at <span class="math inline">\(\ln y^*=0.40\)</span>, ends up permanently higher than the old path (dashed). Consumption first falls, then rises above its old level.</figcaption></figure>
+<div class="box box-key"><div class="box-title">Level and growth effects</div><div class="box-body">
+<p>In the Solow model, changes in the saving rate, population growth or depreciation affect the <em>level</em> of output per worker on the balanced growth path but not its long-run <em>growth rate</em>. Only a change in the rate of technological progress <span class="math inline">\(g\)</span> has a growth effect.</p>
+</div></div>
+<h3 data-number="2.5.1" id="how-large-is-the-effect-on-output"><span class="header-section-number">2.5.1</span> How large is the effect on output?</h3>
+<p>From <a href="ch-02.html#eq-eq-sol-kstar">(2.7)</a>, the elasticity of steady-state output per effective worker with respect to the saving rate is <span class="math display">\[\frac{s}{y^*}\frac{\partial y^*}{\partial s} = \frac{\alpha}{1-\alpha}.\]</span> With <span class="math inline">\(\alpha=1/3\)</span> this elasticity is <span class="math inline">\(1/2\)</span>: a 25 per cent rise in the saving rate, from 0.20 to 0.25, raises long-run output per worker by only about <span class="math inline">\(\tfrac12\times25 = 12.5\)</span> per cent (exactly <span class="math inline">\(1.25^{1/2}-1=11.8\)</span> per cent). Large differences in saving produce only modest differences in income. This is one reason why the Solow model cannot attribute the enormous income differences across countries to differences in saving alone.</p>
+<h3 data-number="2.5.2" id="consumption-and-the-golden-rule"><span class="header-section-number">2.5.2</span> Consumption and the golden rule</h3>
+<p>Consumption per unit of effective labour in the steady state is</p>
+<p><span class="eq-anchor" id="eq-eq-sol-cstar"></span> <span class="math display">\[c^* = f(k^*) - s f(k^*) = f(k^*) - (n+g+\delta)k^* ,
+\tag{2.8}\]</span> using <a href="ch-02.html#eq-eq-sol-ss">(2.6)</a>. A higher saving rate raises <span class="math inline">\(k^*\)</span>, which raises <span class="math inline">\(f(k^*)\)</span> but also raises the investment needed to maintain <span class="math inline">\(k^*\)</span>. Differentiating <a href="ch-02.html#eq-eq-sol-cstar">(2.8)</a> with respect to <span class="math inline">\(k^*\)</span>, steady-state consumption is maximised where</p>
+<p><span class="eq-anchor" id="eq-eq-sol-gr"></span> <span class="math display">\[f&#39;(k_{GR}) = n+g+\delta .
+\tag{2.9}\]</span></p>
+<div class="box box-definition"><div class="box-title">Definition 2.2: Golden rule</div><div class="box-body">
+<p>The <strong>golden-rule</strong> capital stock <span class="math inline">\(k_{GR}\)</span> is the steady-state capital stock that maximises consumption per unit of effective labour. At <span class="math inline">\(k_{GR}\)</span> the marginal product of capital equals <span class="math inline">\(n+g+\delta\)</span>.</p>
+</div></div>
+<figure class="wgi-figure" id="fig-fig-sol-gr"><div class="fig-static"><img src="fig/sol-gr.svg" alt="The golden rule. Steady-state consumption is the vertical distance between \(f(k^*)\) and break-even investment; it is largest where the slope of \(f\) equals \(n+g+\delta\) (dashed tangent)." loading="lazy" style="width:782px"></div><figcaption><span class="fig-num">Figure 2.5.</span> The golden rule. Steady-state consumption is the vertical distance between <span class="math inline">\(f(k^*)\)</span> and break-even investment; it is largest where the slope of <span class="math inline">\(f\)</span> equals <span class="math inline">\(n+g+\delta\)</span> (dashed tangent).</figcaption></figure>
+<p>In the Cobb–Douglas case, <span class="math inline">\(\alpha k^{\alpha-1}=n+g+\delta\)</span> gives <span class="math inline">\(k_{GR}=(\alpha/(n+g+\delta))^{1/(1-\alpha)}\)</span>, and comparing with <a href="ch-02.html#eq-eq-sol-kstar">(2.7)</a> shows that the golden rule is reached when the saving rate equals capital’s share, <span class="math inline">\(s_{GR}=\alpha\)</span>. In the worked example, <span class="math inline">\(k_{GR}=(0.333/0.09)^{1.5}=7.13\)</span>, well above <span class="math inline">\(k^*=3.31\)</span>, because the saving rate of 0.20 is below <span class="math inline">\(\alpha=1/3\)</span>.</p>
+<p>When <span class="math inline">\(k^*&lt;k_{GR}\)</span>, as in our example, a higher saving rate lowers consumption at first but raises it in the long run: in <a href="ch-02.html#fig-fig-sol-paths">Figure 2.4</a> consumption falls from 1.19 to 1.12 and then rises to 1.25. When <span class="math inline">\(k^*&gt;k_{GR}\)</span>, the economy saves too much: cutting the saving rate would raise consumption both immediately and forever. We return to this possibility of <em>dynamic inefficiency</em> in <a href="ch-03.html">Chapter 3</a>.</p>
+<h2 data-number="2.6" id="the-speed-of-convergence"><span class="header-section-number">2.6</span> The speed of convergence</h2>
+<p>How quickly does an economy approach its balanced growth path? A first-order Taylor approximation of <a href="ch-02.html#eq-eq-sol-kdot">(2.5)</a> around <span class="math inline">\(k^*\)</span> (see <a href="appendix-a.html">Appendix A</a>) gives <span class="math display">\[\dot k \approx -\lambda\,(k-k^*), \qquad \lambda = \big[1-\alpha_K(k^*)\big](n+g+\delta),\]</span> where <span class="math inline">\(\alpha_K(k^*)=k^*f&#39;(k^*)/f(k^*)\)</span> is capital’s share, equal to <span class="math inline">\(\alpha\)</span> in the Cobb–Douglas case. The gap between <span class="math inline">\(k\)</span> and <span class="math inline">\(k^*\)</span> shrinks at the rate <span class="math inline">\(\lambda\)</span>, and output behaves in the same way. With <span class="math inline">\(\alpha=1/3\)</span> and <span class="math inline">\(n+g+\delta=0.09\)</span>, <span class="math inline">\(\lambda=0.06\)</span>: the economy closes 6 per cent of the remaining gap each year, and half the gap in <span class="math inline">\(\ln2/0.06\approx11.6\)</span> years.</p>
+<div class="box box-key"><div class="box-title">Conditional convergence</div><div class="box-body">
+<p>Economies with the same saving rate, population growth and technology converge to the same balanced growth path, and those further below it grow faster. Economies with different parameters converge to different paths. The Solow model therefore predicts <em>conditional</em> convergence, not convergence of all countries to a common income level.</p>
+</div></div>
+<div class="box box-policy"><div class="box-title">Policy focus: saving, investment and growth in developing economies</div><div class="box-body">
+<p>The rapid growth of economies such as Singapore and South Korea was accompanied by very high saving and investment rates, and Bangladesh’s own growth since the 1990s has been accompanied by a marked rise in investment. The Solow model explains why such episodes produce fast growth for a period: an economy far below its new balanced growth path closes the gap quickly. It also warns that capital accumulation alone runs into diminishing returns. Sustained growth in living standards requires continued improvements in the effectiveness of labour: better technology, education, health and institutions.</p>
+</div></div>
+<h2 data-number="2.7" id="what-the-solow-model-does-and-does-not-explain"><span class="header-section-number">2.7</span> What the Solow model does and does not explain</h2>
+<p>The model identifies the two possible sources of growth in output per worker: capital per worker and the effectiveness of labour. It shows that capital accumulation cannot sustain growth and cannot plausibly explain large income differences, because the elasticity of output with respect to saving is small and because rich and poor countries would then have implausibly different rates of return on capital.</p>
+<p>Its limitations follow from what it takes as given. The rate of technological progress <span class="math inline">\(g\)</span>, the only source of long-run growth, is exogenous, so the model does not explain growth; it assumes it. The saving rate is also exogenous, rather than the outcome of choices. The overlapping generations model of the next chapter makes saving a decision of households; models of endogenous growth, beyond the scope of this book, make technological progress the result of research, education and investment.</p>
+<div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
+<ul>
+<li><p>Output is <span class="math inline">\(Y=F(K,AL)\)</span> with constant returns; <span class="math inline">\(L\)</span> and <span class="math inline">\(A\)</span> grow at <span class="math inline">\(n\)</span> and <span class="math inline">\(g\)</span>; a fraction <span class="math inline">\(s\)</span> of output is invested; capital depreciates at rate <span class="math inline">\(\delta\)</span>.</p></li>
+<li><p>Capital per effective worker evolves as <span class="math inline">\(\dot k = sf(k)-(n+g+\delta)k\)</span>.</p></li>
+<li><p>The economy converges to a unique steady state <span class="math inline">\(k^*\)</span> where <span class="math inline">\(sf(k^*)=(n+g+\delta)k^*\)</span>.</p></li>
+<li><p>On the balanced growth path, output per worker grows at <span class="math inline">\(g\)</span>; total output grows at <span class="math inline">\(n+g\)</span>.</p></li>
+<li><p>A higher saving rate has a level effect but no long-run growth effect. With Cobb–Douglas production, <span class="math inline">\(k^*=(s/(n+g+\delta))^{1/(1-\alpha)}\)</span> and the elasticity of <span class="math inline">\(y^*\)</span> with respect to <span class="math inline">\(s\)</span> is <span class="math inline">\(\alpha/(1-\alpha)\)</span>.</p></li>
+<li><p>The golden rule maximises steady-state consumption: <span class="math inline">\(f&#39;(k_{GR})=n+g+\delta\)</span>, reached when <span class="math inline">\(s=\alpha\)</span>.</p></li>
+<li><p>The economy closes the gap to its balanced growth path at rate <span class="math inline">\((1-\alpha)(n+g+\delta)\)</span>.</p></li>
+</ul>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Review questions</div><div class="box-body">
+<ol>
+<li><p>Derive <span class="math inline">\(\dot k = sf(k)-(n+g+\delta)k\)</span> from <span class="math inline">\(\dot K=sY-\delta K\)</span>, <span class="math inline">\(\dot L/L=n\)</span> and <span class="math inline">\(\dot A/A=g\)</span>.</p></li>
+<li><p>Explain the three components of break-even investment.</p></li>
+<li><p>Let <span class="math inline">\(f(k)=k^{0.4}\)</span>, <span class="math inline">\(s=0.25\)</span>, <span class="math inline">\(n=0.01\)</span>, <span class="math inline">\(g=0.02\)</span> and <span class="math inline">\(\delta=0.04\)</span>. Find <span class="math inline">\(k^*\)</span>, <span class="math inline">\(y^*\)</span> and <span class="math inline">\(c^*\)</span>. Find the golden-rule capital stock and saving rate. Is the economy above or below the golden rule?</p></li>
+<li><p>Using a phase diagram, explain why the steady state of the Solow model is stable.</p></li>
+<li><p>Describe the effects of a permanent rise in population growth <span class="math inline">\(n\)</span> on <span class="math inline">\(k^*\)</span>, on the growth rate of output per worker in the short and long run, and on the level of output per worker.</p></li>
+<li><p>Explain the difference between a level effect and a growth effect. Which parameters of the Solow model have growth effects?</p></li>
+<li><p>A country saves 15 per cent of output and wants to double its long-run output per worker by saving more. With <span class="math inline">\(\alpha=1/3\)</span>, what saving rate would it need? Comment.</p></li>
+<li><p>Why does the Solow model predict conditional rather than absolute convergence?</p></li>
+</ol>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-01.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Dynamic Macroeconomics: Questions and Tools</span></a><a class="pn next" href="ch-03.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">The Overlapping Generations Model</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-intermediate-macroeconomics.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

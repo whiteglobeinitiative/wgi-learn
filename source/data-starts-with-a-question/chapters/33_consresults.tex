@@ -1,0 +1,407 @@
+\chapter{Consumption: the Total, the Checks and the Results}\label{ch:consresults}
+
+\begin{goalbox}
+Join the five parts on the roster, add them up, check the result and read it. The steps are the same as in Chapter \ref{ch:incresults}, so this will feel familiar. About 75 minutes. At the end, Project 2 is finished.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{food share} — the part of total consumption spent on food. Poorer households spend a larger share of their budget on food.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{Part F: put everything together}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 215--232}
+\begin{lstlisting}[style=stataN, firstnumber=215]
+di as text _n "--- F. total ---"
+
+use "$raw/HH_SEC_1A.dta", clear
+drop if missing(PSU) | missing(HHID)
+keep PSU HHID MEMBER urbrural domain16 ID_01_CODE ID_01_NAME
+rename ID_01_CODE division_code
+rename ID_01_NAME division_name
+di as text "   roster households           : " _N "   (expect 14,395)"
+
+merge 1:1 PSU HHID using "$raw/weight_final_2022.dta", ///
+      keepusing(hh_wgt pop_wgt stratum16) nogen
+
+merge 1:1 PSU HHID using "$work/A_food_daily.dta",      nogen
+merge 1:1 PSU HHID using "$work/B_food_weekly.dta",     nogen
+merge 1:1 PSU HHID using "$work/C_nonfood_monthly.dta", nogen
+merge 1:1 PSU HHID using "$work/D1_nonfood_annual.dta", nogen
+merge 1:1 PSU HHID using "$work/D2_nonfood_annual.dta", nogen
+merge 1:1 PSU HHID using "$work/E_durables.dta",        nogen
+\end{lstlisting}
+
+\shot{c07a_total}{99.2mm}{The roster and the weights: all 14,395 households match.}{STATA ANSWERS}
+
+\shot{c07b_total}{87.8mm}{The last four merges. Look at the “master only” numbers: 137 households bought no monthly non-food items, 166 nothing from Part D1, 436 nothing from Part D2, and 125 own no durables. (The first two merges, not shown, give 7 households with no daily food and 68 with no weekly food.)}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{use}\ \st{\textquotedbl{}\$raw/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}1A.dta\textquotedbl{}},\allowbreak{}\ \kw{clear}\newline \kw{keep}\ …\newline \kw{rename}\ … & \leavevmode The roster, exactly as in the income program.\\[2pt]
+\leavevmode \kw{merge}\ 1:1\ …\ weight\_\allowbreak{}final\_\allowbreak{}2022.dta\ … & \leavevmode The weights.\\[2pt]
+\leavevmode \kw{merge}\ 1:1\ …\ A\_\allowbreak{}food\_\allowbreak{}daily\ …\ E\_\allowbreak{}durables & \leavevmode The six saved files. Before running this, you should expect a few “master only” households in each: households that did not buy anything in that part.\\
+\end{xltabular}
+\endgroup
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 234--300}
+\begin{lstlisting}[style=stataN, firstnumber=234]
+* a household missing from a module simply did not consume from it -> zero
+ds, has(type numeric)
+mvencode `r(varlist)', mv(0) override
+
+* 1 = rural, 2 = urban. checked against domain16 parity below.
+label define urbrural_lbl 1 "Rural" 2 "Urban", replace
+label values urbrural urbrural_lbl
+gen byte domodd = mod(domain16, 2)
+di as text "   urbrural vs domain16 parity (rural should be odd):"
+tab urbrural domodd
+drop domodd
+
+*--- the two sub totals -------------------------------------------------------
+egen double food_consumption_annual = rowtotal(food_daily_annual ///
+     food_weekly_annual)
+
+egen double nonfood_consumption_annual = rowtotal(nonfood_monthly_annual ///
+     nonfood_annual_d1 nonfood_annual_d2)
+
+gen double hh_consumption_annual = food_consumption_annual + ///
+                                   nonfood_consumption_annual
+
+*--- the same split by how the food was obtained ------------------------------
+egen double food_purchased_annual = rowtotal(food_daily_purchased food_weekly_purchased)
+egen double food_ownprod_annual   = rowtotal(food_daily_ownprod   food_weekly_ownprod)
+egen double food_inkind_annual    = rowtotal(food_daily_inkind    food_weekly_inkind)
+
+*--- housing, and the variant with durables added in --------------------------
+gen double housing_rent_annual = rent_actual + rent_imputed
+gen double hh_consumption_annual_wdur = hh_consumption_annual + durable_purchase_annual
+
+* dividing by 12 is only for presentation. the measure is the 12-month total.
+gen double hh_consumption_monthly    = hh_consumption_annual / 12
+gen double food_monthly              = food_consumption_annual / 12
+gen double nonfood_monthly           = nonfood_consumption_annual / 12
+gen double hh_consumption_pc_annual  = hh_consumption_annual / MEMBER
+gen double hh_consumption_pc_monthly = hh_consumption_annual / (12 * MEMBER)
+
+gen double food_share    = 100 * food_consumption_annual    / hh_consumption_annual
+gen double nonfood_share = 100 * nonfood_consumption_annual / hh_consumption_annual
+
+gen byte flag_zero_consumption = hh_consumption_annual == 0
+gen byte flag_no_food          = food_consumption_annual == 0
+gen byte flag_no_rent          = housing_rent_annual == 0
+
+label var food_consumption_annual    "FOOD consumption, last 12 months (Tk)"
+label var nonfood_consumption_annual "NON-FOOD consumption, last 12 months (Tk)"
+label var hh_consumption_annual      "Household total consumption, last 12 months (Tk)"
+label var hh_consumption_monthly     "Household total consumption per month (Tk)"
+label var hh_consumption_pc_annual   "Per capita consumption, last 12 months (Tk)"
+label var hh_consumption_pc_monthly  "Per capita consumption per month (Tk)"
+label var housing_rent_annual        "House rent, actual + imputed (Tk/yr)"
+
+xtile cons_quintile = hh_consumption_pc_annual [pw=pop_wgt], nq(5)
+xtile cons_decile   = hh_consumption_pc_annual [pw=pop_wgt], nq(10)
+
+svyset PSU [pweight=hh_wgt], strata(stratum16) singleunit(centered)
+
+order PSU HHID MEMBER urbrural domain16 division_code division_name         ///
+      hh_wgt pop_wgt                                                        ///
+      hh_consumption_annual hh_consumption_monthly                          ///
+      food_consumption_annual nonfood_consumption_annual                    ///
+      hh_consumption_pc_annual hh_consumption_pc_monthly
+
+compress
+save "$out/hies2022_household_consumption_simple.dta", replace
+di as text "   saved: $out/hies2022_household_consumption_simple.dta"
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{ds},\allowbreak{}\ has(type\ numeric)\newline \kw{mvencode}\ \textasciigrave{}r(\kw{varlist})\textquotesingle{},\allowbreak{}\ mv(0)\ override & \leavevmode Empty means “did not consume anything from this part”, so zero (Chapter \ref{ch:incresults}).\\[2pt]
+\leavevmode \kw{tab}\ urbrural\ domodd & \leavevmode The same rural–urban check as in Chapter \ref{ch:incresults}. It gives the same answer: 7,199 rural and 7,196 urban.\\[2pt]
+\leavevmode \kw{egen}\ double\ food\_\allowbreak{}consumption\_\allowbreak{}annual\ =\ \kw{rowtotal}(food\_\allowbreak{}daily\_\allowbreak{}annual\ food\_\allowbreak{}weekly\_\allowbreak{}annual) & \leavevmode \textbf{Food = Part A + Part B.}\\[2pt]
+\leavevmode \kw{egen}\ double\ nonfood\_\allowbreak{}consumption\_\allowbreak{}annual\ =\ \kw{rowtotal}(nonfood\_\allowbreak{}monthly\_\allowbreak{}annual\ nonfood\_\allowbreak{}annual\_\allowbreak{}d1\ nonfood\_\allowbreak{}annual\_\allowbreak{}d2) & \leavevmode \textbf{Non-food = Part C + Part D1 + Part D2.}\\[2pt]
+\leavevmode \kw{gen}\ double\ hh\_\allowbreak{}consumption\_\allowbreak{}annual\ =\ food\_\allowbreak{}…\ +\ nonfood\_\allowbreak{}… & \leavevmode \textbf{Consumption = food + non-food.}\\[2pt]
+\leavevmode \kw{egen}\ double\ food\_\allowbreak{}purchased\_\allowbreak{}annual\ =\ … & \leavevmode Food by source, added across Parts A and B.\\[2pt]
+\leavevmode \kw{gen}\ double\ housing\_\allowbreak{}rent\_\allowbreak{}annual\ =\ rent\_\allowbreak{}actual\ +\ rent\_\allowbreak{}imputed & \leavevmode Housing, reported on its own.\\[2pt]
+\leavevmode \kw{gen}\ double\ hh\_\allowbreak{}consumption\_\allowbreak{}annual\_\allowbreak{}wdur\ =\ …\ +\ durable\_\allowbreak{}purchase\_\allowbreak{}annual & \leavevmode A version \textbf{with} durables, kept for anyone who wants it.\\[2pt]
+\leavevmode \kw{gen}\ double\ food\_\allowbreak{}share\ =\ 100\ *\ food\_\allowbreak{}…\ /\allowbreak{}\ hh\_\allowbreak{}consumption\_\allowbreak{}annual & \leavevmode The food share of each household, in percent.\\[2pt]
+\leavevmode \kw{gen}\ byte\ flag\_\allowbreak{}zero\_\allowbreak{}consumption\ …\ flag\_\allowbreak{}no\_\allowbreak{}food\ …\ flag\_\allowbreak{}no\_\allowbreak{}rent & \leavevmode Flags for unusual households.\\[2pt]
+\leavevmode \kw{xtile}\ cons\_\allowbreak{}quintile\ =\ hh\_\allowbreak{}consumption\_\allowbreak{}pc\_\allowbreak{}annual\ [pw=pop\_\allowbreak{}wgt],\allowbreak{}\ nq(5) & \leavevmode Five equal groups of people, ranked by consumption per person. The joint project in Chapter \ref{ch:saving} uses these groups.\\[2pt]
+\leavevmode \kw{svyset}\ …\newline \kw{order}\ …\newline \kw{compress}\newline \kw{save}\ … & \leavevmode Exactly as in the income program.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{Part G: the checks}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 307--326}
+\begin{lstlisting}[style=stataN, firstnumber=307]
+di as text _n "--- G1 households ---"
+di as text "   rows : " _N "   (expect 14,395)"
+duplicates report PSU HHID
+
+di as text _n "--- G2 nothing missing ---"
+foreach v of varlist food_consumption_annual nonfood_consumption_annual ///
+        hh_consumption_annual {
+    qui count if missing(`v')
+    di as text "   missing `v' : " r(N)
+}
+
+di as text _n "--- G3 weights ---"
+qui count if missing(hh_wgt)
+di as text "   households with no hh_wgt : " r(N)
+
+di as text _n "--- G4 flags ---"
+foreach v of varlist flag_zero_consumption flag_no_food flag_no_rent {
+    qui count if `v' == 1
+    di as text "   `v' : " r(N)
+}
+\end{lstlisting}
+
+\shot{c08a_checks}{105.8mm}{No duplicate households and no missing values.}{STATA ANSWERS}
+
+\shot{c08b_checks}{99.2mm}{Every household has a weight. Four households report no consumption, 7 no food, and 2,295 no rent at all.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{duplicates}\ \kw{report}\ PSU\ HHID & \leavevmode Another way to check the key. Every one of the 14,395 households appears exactly once (\code{copies\ =\ 1}, \code{surplus\ =\ 0}).\\[2pt]
+\leavevmode \kw{foreach}\ v\ \kw{of}\ \kw{varlist}\ …\ \{\ \kw{qui}\ \kw{count}\ \kw{if}\ \kw{missing}(\textasciigrave{}v\textquotesingle{})\ …\ \} & \leavevmode No missing values in food, non-food or the total.\\[2pt]
+\leavevmode \kw{foreach}\ v\ \kw{of}\ \kw{varlist}\ flag\_\allowbreak{}…\ \{\ …\ \} & \leavevmode 4 households with zero consumption, 7 with no food at all (exactly the 7 households with no Part A records), and 2,295 with no rent, actual or imputed. The questionnaire allows a household to live “rent free” (Section 6A, Q28), which is one way this can happen.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{The results}
+
+\needspace{6\baselineskip}\subsection{The national average}
+
+\needspace{5\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 333--335}
+\begin{lstlisting}[style=stataN, firstnumber=333]
+di as text _n "--- G5b weighted, with standard errors ---"
+svy: mean hh_consumption_monthly food_monthly nonfood_monthly ///
+          hh_consumption_pc_monthly
+\end{lstlisting}
+
+\shot{c09_svy}{103.2mm}{Weighted national means of consumption, with standard errors and confidence intervals.}{STATA ANSWERS}
+
+\begin{interpretbox}
+\textbf{“The average household consumed Tk 30,806 a month (95\% confidence interval: Tk 29,406 to Tk 32,206): Tk 13,988 on food and Tk 16,818 on non-food.”} Per person, that is \textbf{Tk 7,733 a month}. The interval is about ±5\% of the mean, against ±9\% for income.
+\end{interpretbox}
+
+Why is the consumption interval (about ±Tk 1,400) so much narrower than the income one (about ±Tk 2,700)? Because consumption varies less from household to household. A family with a bad harvest or a lost job still eats; it borrows, sells something, or gets help. That steadiness is one reason many researchers prefer consumption as a measure of how well off people are.
+
+\needspace{6\baselineskip}\subsection{Rural and urban}
+
+\needspace{4\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 337--338}
+\begin{lstlisting}[style=stataN, firstnumber=337]
+di as text _n "--- G5c by urban/rural ---"
+svy: mean hh_consumption_monthly food_monthly nonfood_monthly, over(urbrural)
+\end{lstlisting}
+
+\shot{c10_urban}{113.5mm}{Urban households consume about 1.5 times as much as rural households, mostly because of higher non-food spending.}{STATA ANSWERS}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y r r@{}}
+\toprule
+\leavevmode\tablehead{Per household per month} & \leavevmode\tablehead{Rural} & \leavevmode\tablehead{Urban}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Per household per month} & \leavevmode\tablehead{Rural} & \leavevmode\tablehead{Urban}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Total consumption & \leavevmode 26,299 & \leavevmode 40,384\\
+\leavevmode Food & \leavevmode 13,108 & \leavevmode 15,860\\
+\leavevmode Non-food & \leavevmode 13,192 & \leavevmode 24,524\\
+\end{xltabular}
+\endgroup
+
+\begin{interpretbox}
+\textbf{“Urban households spent about 1.5 times as much as rural households. Their food spending was only 21\% higher, but their non-food spending was 86\% higher: rent, transport, education and services cost much more in towns.”} The total alone would have hidden that; the split shows where the gap really is.
+\end{interpretbox}
+
+The weighted median household consumes \textbf{Tk 24,105 a month}, and the median person \textbf{Tk 5,686}. The gap between mean and median is much smaller than for income: consumption is spread more evenly.
+
+\needspace{6\baselineskip}\subsection{What the money is spent on}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 351--379}
+\begin{lstlisting}[style=stataN, firstnumber=351]
+*--- G6 composition -----------------------------------------------------------
+di as text _n "--- G6 composition (weighted mean, Tk/year) ---"
+preserve
+    gen byte one = 1
+    collapse (mean) fooddaily = food_daily_annual        ///
+                    foodweek  = food_weekly_annual       ///
+                    nfmonth   = nonfood_monthly_annual   ///
+                    nfd1      = nonfood_annual_d1        ///
+                    nfd2      = nonfood_annual_d2        ///
+                    food      = food_consumption_annual  ///
+                    nonfood   = nonfood_consumption_annual ///
+                    rent      = housing_rent_annual      ///
+                    durable   = durable_purchase_annual  ///
+                    total     = hh_consumption_annual [pw=hh_wgt], by(one)
+    export delimited using "$out/summary_composition.csv", replace
+
+    di as text "   " %-30s "component" %14s "Tk/year" %10s "share"
+    foreach v of varlist fooddaily foodweek nfmonth nfd1 nfd2 {
+        di as text "   " %-30s "`v'" %14.0fc `v'[1] %9.1f 100*`v'[1]/total[1] "%"
+    }
+    di as text "   {hline 54}"
+    di as text "   " %-30s "FOOD"     %14.0fc food[1]    %9.1f 100*food[1]/total[1] "%"
+    di as text "   " %-30s "NON-FOOD" %14.0fc nonfood[1] %9.1f 100*nonfood[1]/total[1] "%"
+    di as text "   " %-30s "TOTAL"    %14.0fc total[1]
+    di as text "   {hline 54}"
+    di as text "   " %-30s "of which house rent" %14.0fc rent[1]
+    di as text "   " %-30s "durables bought (excluded)" %14.0fc durable[1]
+    di as result "   mean monthly household consumption: " %9.0fc total[1]/12
+restore
+\end{lstlisting}
+
+\shot{c11b_comp}{124.8mm}{Average yearly consumption by part. Food is 45.4\% of the total, non-food 54.6\%.}{STATA ANSWERS}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y l l@{}}
+\toprule
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{Tk per year} & \leavevmode\tablehead{Share}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{Tk per year} & \leavevmode\tablehead{Share}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Food eaten daily (9A) & \leavevmode 146,577 & \leavevmode 39.7\%\\
+\leavevmode Food recorded weekly (9B) & \leavevmode 21,282 & \leavevmode 5.8\%\\
+\leavevmode Monthly non-food (9C) & \leavevmode 83,212 & \leavevmode 22.5\%\\
+\leavevmode Yearly non-food (9D1) & \leavevmode 71,359 & \leavevmode 19.3\%\\
+\leavevmode Yearly non-food (9D2) & \leavevmode 47,242 & \leavevmode 12.8\%\\
+\leavevmode \textbf{Total} & \leavevmode \textbf{369,672} & \leavevmode \textbf{100\%}\\
+\leavevmode of which house rent (actual + imputed) & \leavevmode 26,094 & \leavevmode \\
+\leavevmode durables bought (not included) & \leavevmode 16,679 & \leavevmode \\
+\end{xltabular}
+\endgroup
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 381--394}
+\begin{lstlisting}[style=stataN, firstnumber=381]
+*--- G7 food by how it was obtained ------------------------------------------
+di as text _n "--- G7 food by source (weighted mean, Tk/year) ---"
+preserve
+    gen byte one = 1
+    collapse (mean) purchased = food_purchased_annual ///
+                    ownprod   = food_ownprod_annual   ///
+                    inkind    = food_inkind_annual    ///
+                    tobacco   = food_tobacco_betel    ///
+                    food      = food_consumption_annual [pw=hh_wgt], by(one)
+    foreach v of varlist purchased ownprod inkind {
+        di as text "   " %-30s "`v'" %14.0fc `v'[1] %9.1f 100*`v'[1]/food[1] "%"
+    }
+    di as text "   " %-30s "(memo) tobacco and betel" %14.0fc tobacco[1]
+restore
+\end{lstlisting}
+
+\shot{c12_source}{115.8mm}{Food by how it was obtained: 87\% bought, 8.6\% home-grown, 4.4\% received.}{STATA ANSWERS}
+
+\needspace{6\baselineskip}\subsection{Against the official figures}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_CONSUMPTION.DO, LINES 396--423}
+\begin{lstlisting}[style=stataN, firstnumber=396]
+*--- G8 against the published BBS numbers ------------------------------------
+di as text _n "--- G8 vs BBS (HIES 2022 report, p.12) ---"
+foreach x in hh_consumption_monthly food_monthly nonfood_monthly {
+    sum `x' [aw=hh_wgt], meanonly
+    local `x'_n = r(mean)
+    sum `x' [aw=hh_wgt] if urbrural == 1, meanonly
+    local `x'_r = r(mean)
+    sum `x' [aw=hh_wgt] if urbrural == 2, meanonly
+    local `x'_u = r(mean)
+}
+
+di as text "   " %-26s "" %12s "this run" %12s "BBS" %10s "diff %"
+di as text "   " %-26s "total, national" %12.0fc `hh_consumption_monthly_n' %12.0fc 30603 %9.1f 100*(`hh_consumption_monthly_n'-30603)/30603
+di as text "   " %-26s "total, rural"    %12.0fc `hh_consumption_monthly_r' %12.0fc 26207 %9.1f 100*(`hh_consumption_monthly_r'-26207)/26207
+di as text "   " %-26s "total, urban"    %12.0fc `hh_consumption_monthly_u' %12.0fc 39971 %9.1f 100*(`hh_consumption_monthly_u'-39971)/39971
+di as text "   " %-26s "food, national"  %12.0fc `food_monthly_n'  %12.0fc 14003 %9.1f 100*(`food_monthly_n'-14003)/14003
+di as text "   " %-26s "food, rural"     %12.0fc `food_monthly_r'  %12.0fc 13125 %9.1f 100*(`food_monthly_r'-13125)/13125
+di as text "   " %-26s "food, urban"     %12.0fc `food_monthly_u'  %12.0fc 15875 %9.1f 100*(`food_monthly_u'-15875)/15875
+di as text "   " %-26s "non-food, national" %12.0fc `nonfood_monthly_n' %12.0fc 16600 %9.1f 100*(`nonfood_monthly_n'-16600)/16600
+di as text "   " %-26s "non-food, rural"    %12.0fc `nonfood_monthly_r' %12.0fc 13082 %9.1f 100*(`nonfood_monthly_r'-13082)/13082
+di as text "   " %-26s "non-food, urban"    %12.0fc `nonfood_monthly_u' %12.0fc 24097 %9.1f 100*(`nonfood_monthly_u'-24097)/24097
+
+sum food_share [aw=hh_wgt], meanonly
+di as text _n "   mean food share (household level) : " %5.1f r(mean) "%"
+sum food_consumption_annual [aw=hh_wgt], meanonly
+local f = r(mean)
+sum hh_consumption_annual [aw=hh_wgt], meanonly
+di as text "   food share of the aggregate       : " %5.1f 100*`f'/r(mean) "%   (BBS 45.8%)"
+\end{lstlisting}
+
+\shot{c13_bbs}{189.0mm}{This estimate against the figures published by BBS. Every difference is within 2\%.}{STATA ANSWERS}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y r r r@{}}
+\toprule
+\leavevmode\tablehead{Per household per month} & \leavevmode\tablehead{This estimate} & \leavevmode\tablehead{BBS} & \leavevmode\tablehead{Difference}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Per household per month} & \leavevmode\tablehead{This estimate} & \leavevmode\tablehead{BBS} & \leavevmode\tablehead{Difference}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Total, national & \leavevmode 30,806 & \leavevmode 30,603 & \leavevmode +0.7\%\\
+\leavevmode Total, rural & \leavevmode 26,299 & \leavevmode 26,207 & \leavevmode +0.4\%\\
+\leavevmode Total, urban & \leavevmode 40,384 & \leavevmode 39,971 & \leavevmode +1.0\%\\
+\leavevmode Food, national & \leavevmode 13,988 & \leavevmode 14,003 & \leavevmode −0.1\%\\
+\leavevmode Non-food, national & \leavevmode 16,818 & \leavevmode 16,600 & \leavevmode +1.3\%\\
+\leavevmode Food share & \leavevmode 45.4\% & \leavevmode 45.8\% & \leavevmode \\
+\end{xltabular}
+\endgroup
+
+The consumption estimate matches the official figures almost exactly. That tells you two things: the program follows the same method as BBS, and a careful beginner working from the raw files and the questionnaire can reproduce official statistics.
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{foreach}\ x\ \kw{in}\ hh\_\allowbreak{}consumption\_\allowbreak{}monthly\ food\_\allowbreak{}monthly\ nonfood\_\allowbreak{}monthly\ \{\ …\ \} & \leavevmode A loop over three names. Note \code{foreach\ x\ in}, not \code{of\ varlist}: \code{in} loops over any list of words.\\[2pt]
+\leavevmode \kw{local}\ \textasciigrave{}x\textquotesingle{}\_\allowbreak{}n\ =\ r(\kw{mean}) & \leavevmode A clever line: it makes locals named after the variable, such as \code{hh\_\allowbreak{}consumption\_\allowbreak{}monthly\_\allowbreak{}n}, \code{…\_\allowbreak{}r} and \code{…\_\allowbreak{}u}, for national, rural and urban.\\[2pt]
+\leavevmode \kw{di}\ …\ \%12.0fc\ …\ 100*(…-\allowbreak{}30603)/\allowbreak{}30603 & \leavevmode Prints this estimate, the BBS figure typed in from the report, and the difference in percent. \code{\%12.0fc} means 12 characters wide, no decimals, with commas.\\[2pt]
+\leavevmode \kw{sum}\ food\_\allowbreak{}share\ [aw=hh\_\allowbreak{}wgt],\allowbreak{}\ meanonly & \leavevmode The average of each household’s own food share is 51.3\%. That is higher than 45.4\%, the food share of the national total, because poorer households, which spend a larger share on food, each count once, just like rich ones.\\
+\end{xltabular}
+\endgroup
+
+The rest of Part G (lines 425–491) prints results by quintile and decile and exports the final dataset and three summary tables as CSV files. By consumption quintile, the food share falls from \textbf{60.7\%} for the poorest fifth to \textbf{40.9\%} for the richest fifth.
+
+\begin{interpretbox}
+\textbf{“The share of the budget spent on food falls from 61\% for the poorest fifth of the population to 41\% for the richest fifth, a difference of 20 percentage points.”} The richer the household, the smaller the part of its budget that goes on food. Economists call this Engel’s law, and here you have found it in Bangladesh’s own data. Notice “percentage points”: the food share is 20 \textbf{points} lower, which is about a third lower (Chapter \ref{ch:interpret}).
+\end{interpretbox}
+
+\begin{turnbox}
+\begin{enumerate}
+\item Use \code{svy:\ mean\ hh\_\allowbreak{}consumption\_\allowbreak{}monthly,\allowbreak{}\ over(division\_\allowbreak{}code)} to find the division with the highest and the lowest consumption.
+\item Calculate the food share \textbf{without} tobacco and betel: \code{(food\_\allowbreak{}consumption\_\allowbreak{}annual\ -\allowbreak{}\ food\_\allowbreak{}tobacco\_\allowbreak{}betel)\ /\allowbreak{}\ hh\_\allowbreak{}consumption\_\allowbreak{}annual}. How much does it change?
+\item Add durables to consumption using \code{hh\_\allowbreak{}consumption\_\allowbreak{}annual\_\allowbreak{}wdur}. What is the new national monthly average?
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item The checks show no duplicates and no missing values.
+\item You can state the national mean consumption with its confidence interval, and the food share.
+\item You can explain why this estimate matches BBS so closely.
+\item \textbf{Project 2 is finished.}
+\end{itemize}
+\end{checkbox}
+

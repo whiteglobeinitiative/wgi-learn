@@ -1,0 +1,52 @@
+{
+  "slug": "data-starts-with-a-question",
+  "title": "Data Starts with a Question",
+  "subtitle": "Learning Stata by Reading Survey Questionnaires",
+  "tagline": "From the questionnaire to household income and expenditure, with the HIES 2022 microdata of Bangladesh",
+  "author": "Atikur Rahman and Gazi Quamrul Hasan",
+  "edition": "First edition, 2026",
+  "shelf": "Programming & Skills",
+  "pdf": "Data-Starts-with-a-Question.pdf",
+  "description": "Every number in a survey dataset was once an answer to a question that someone asked a real household. This book teaches Stata from the very first command, and the habit that matters most: read the questionnaire before you touch the data. The first eighteen chapters teach the program on small datasets you can see in full; the rest carries out two complete projects on the Household Income and Expenditure Survey 2022 of Bangladesh, estimating the yearly income and consumption of every household, with real screenshots, real output and exercises with answers.",
+  "code_lang": "stata",
+  "front": [
+    {"file": "chapters/00_preface.tex", "page": "preface", "title": "Preface"},
+    {"file": "chapters/00_howto.tex", "page": "how-to-use", "title": "How to Use This Book"}
+  ],
+  "parts": [
+    {"title": "Learning Stata", "chapters": ["chapters/01_intro.tex", "chapters/02_screen.tex", "chapters/03_dofiles.tex", "chapters/04_look.tex", "chapters/05_summ.tex", "chapters/06_if.tex", "chapters/07_missing.tex", "chapters/08_gen.tex", "chapters/09_egen.tex", "chapters/10_groups.tex", "chapters/11_collapse.tex", "chapters/12_merge.tex", "chapters/13_save.tex", "chapters/14_macros.tex", "chapters/15_clean.tex", "chapters/16_graphs.tex", "chapters/17_relate.tex", "chapters/18_interpret.tex"]},
+    {"title": "From Questionnaire to Data", "chapters": ["chapters/19_questionnaire.tex", "chapters/20_hiesfiles.tex", "chapters/21_bridge.tex", "chapters/22_weights.tex"]},
+    {"title": "Household Income", "chapters": ["chapters/23_incsetup.tex", "chapters/24_wages.tex", "chapters/25_farm.tex", "chapters/26_business.tex", "chapters/27_transfers.tex", "chapters/28_incresults.tex"]},
+    {"title": "Household Consumption", "chapters": ["chapters/29_consperiods.tex", "chapters/30_food.tex", "chapters/31_weekly.tex", "chapters/32_nonfood.tex", "chapters/33_consresults.tex"]},
+    {"title": "Putting It Together", "chapters": ["chapters/34_saving.tex", "chapters/35_report.tex", "chapters/36_errors.tex"]}
+  ],
+  "appendices": [
+    {"file": "chapters/A_commands.tex", "letter": "A"},
+    {"file": "chapters/B_glossary.tex", "letter": "B"},
+    {"file": "chapters/C_worksheet.tex", "letter": "C"},
+    {"file": "chapters/D_income.tex", "letter": "D"},
+    {"file": "chapters/E_consumption.tex", "letter": "E"},
+    {"file": "chapters/F_saving.tex", "letter": "F"},
+    {"file": "chapters/G_answers.tex", "letter": "G"}
+  ],
+  "boxes": {
+    "goalbox":      ["box-objectives", "What you will learn", false, true],
+    "wordbox":      ["box-definition", "New words", false, true],
+    "plainbox":     ["box-intuition", "In plain words", false, true],
+    "carefulbox":   ["box-careful", "Be careful", false, true],
+    "turnbox":      ["box-exercises", "Your turn", false, true],
+    "checkbox":     ["box-key", "Check before you move on", false, true],
+    "interpretbox": ["box-summary", "How to read this result", false, true],
+    "notebox":      ["box-note", "Note", false, true],
+    "formbox":      ["box-example", "From the questionnaire", false, true]
+  },
+  "code_styles": {
+    "output": {"kind": "output", "label": "Stata’s output"},
+    "tree":   {"kind": "output", "label": "Folders"},
+    "stata":  {"kind": "code", "lang": "stata"},
+    "stataN": {"kind": "code", "lang": "stata"}
+  },
+  "step_labels": {"typethis": "Type this", "statasays": "Stata answers", "whyline": "Why that line"},
+  "figure_macro": {"name": "shot", "nargs": 4, "file": 1, "caption": 3, "kind": 4, "dir": "figures", "label": "fig:{file}"},
+  "pandoc_macros": "\\newcommand{\\code}[1]{\\texttt{#1}}\n\\newcommand{\\kw}[1]{\\textbf{#1}}\n\\newcommand{\\cm}[1]{\\emph{#1}}\n\\newcommand{\\st}[1]{#1}\n\\newcommand{\\mc}[1]{#1}\n\\newcommand{\\menu}[1]{\\textbf{#1}}\n\\newcommand{\\tablehead}[1]{\\textbf{#1}}\n\\newcommand{\\steplabel}[2]{\\textbf{#2}}\n\\newcommand{\\wgiglobemark}{}\n\\newcommand{\\partnote}[1]{}\n\\newcommand{\\figkind}[1]{}\n\\newcommand{\\textquotedbl}{\"}"
+}

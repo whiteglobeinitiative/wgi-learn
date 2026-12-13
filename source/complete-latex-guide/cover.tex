@@ -1,0 +1,76 @@
+% ============================ FRONT COVER ============================
+% WGI mark: "WGI" wordmark, globe above the i, orbit swoosh
+\newcommand{\wgimark}[2]{% #1 = scale, #2 = text colour
+\begin{tikzpicture}[scale=#1,every node/.style={transform shape}]
+  \node[anchor=base west,inner sep=0pt,font=\wgiblack\fontsize{40}{40}\selectfont,text=#2] (w) at (0,0) {WGI};
+  % globe above the dotless i
+  \coordinate (g) at ($(w.base east)+(-0.33,1.42)$);
+  \fill[wgiteal] (g) circle (0.25);
+  \draw[white,line width=0.5pt] (g) circle (0.25);
+  \draw[white,line width=0.45pt] (g) ellipse (0.11 and 0.25);
+  \draw[white,line width=0.45pt] ($(g)+(-0.25,0)$) -- ($(g)+(0.25,0)$);
+  \draw[white,line width=0.4pt] ($(g)+(-0.21,0.13)$) -- ($(g)+(0.21,0.13)$);
+  \draw[white,line width=0.4pt] ($(g)+(-0.21,-0.13)$) -- ($(g)+(0.21,-0.13)$);
+  % orbit swoosh
+  \coordinate (oc) at ($(w.center)+(0.15,0.05)$);
+  \draw[wgiteal,line width=1.6pt,line cap=round,rotate around={10:(oc)}]
+     (oc) ++(196:2.25 and 0.7) arc[start angle=196,end angle=352,x radius=2.25,y radius=0.7];
+\end{tikzpicture}}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  % background
+  \fill[wgideep] (current page.south west) rectangle (current page.north east);
+  \shade[top color=wgideep,bottom color=wgideep,middle color=wginavy] ([yshift=-70mm]current page.north west) rectangle ([yshift=-250mm]current page.north east);
+  \node[anchor=south east,align=right,font=\ttfamily\small,text=white!9!wgideep,inner sep=0pt]
+    at ([xshift=-12mm,yshift=40mm]current page.south east) {%
+    \textbackslash begin\{equation\}\\
+    \ \ \textbackslash max\_\{c\_t\} \textbackslash sum\_\{t=0\}\^{}\{\textbackslash infty\} \textbackslash beta\^{}t u(c\_t)\\
+    \textbackslash end\{equation\}\\[2mm]
+    \textbackslash bibliography\{references\}\\
+    \textbackslash end\{document\}};
+  % giant backslash
+  \node[font=\ttfamily\bfseries,text=wgiteal!22!wgideep,scale=30,anchor=center]
+    at ([xshift=48mm,yshift=-150mm]current page.north west) {\textbackslash};
+  % top band: WGI identity
+  \node[anchor=north west,inner sep=0pt] at ([xshift=22mm,yshift=-22mm]current page.north west) {\wgimark{0.62}{white}};
+  \node[anchor=north east,align=right,font=\sffamily\small,text=white!80,inner sep=0pt]
+    at ([xshift=-22mm,yshift=-26mm]current page.north east)
+    {\textbf{\color{white}White Globe Initiative}\\[1mm]\color{wgiteal!70!white}Education Without Borders};
+  \draw[wgiteal,line width=1.2pt] ([xshift=22mm,yshift=-52mm]current page.north west) -- ([xshift=-22mm,yshift=-52mm]current page.north east);
+  \node[anchor=north west,font=\sffamily\scriptsize\bfseries,text=wgiteal!70!white,inner sep=0pt]
+    at ([xshift=22mm,yshift=-56mm]current page.north west) {WHITE GLOBE INITIATIVE BOOKS};
+
+  % title block
+  \node[anchor=north west,align=left,inner sep=0pt,text width=170mm]
+    at ([xshift=22mm,yshift=-92mm]current page.north west) {%
+     {\ttfamily\fontsize{30}{34}\selectfont\color{wgiteal}\textbackslash begin\{\color{white}book\color{wgiteal}\}}\\[7mm]
+     {\sffamily\bfseries\fontsize{50}{54}\selectfont\color{white}From
+       {\ttfamily\color{wgigold}\textbackslash begin}\\[2mm]
+       to {\ttfamily\color{wgigold}\textbackslash end}}\\[9mm]
+     {\sffamily\fontsize{21}{26}\selectfont\color{white!92}The Complete \LaTeX\ Guide}\\[4mm]
+     {\normalfont\itshape\fontsize{13}{17}\selectfont\color{white!70}%
+       A self-study textbook: from your first document to equations,\\
+       tables, citations, journal papers, AI-assisted writing and your CV}
+  };
+  % LaTeX badge
+  \node[anchor=south east,fill=white,rounded corners=3pt,inner xsep=9mm,inner ysep=5mm,
+        font=\fontsize{34}{34}\selectfont,text=wginavy]
+     (badge) at ([xshift=-22mm,yshift=72mm]current page.south east) {\LaTeX};
+  \node[anchor=north east,font=\sffamily\scriptsize,text=white!70,inner sep=0pt]
+     at ([yshift=-2.5mm]badge.south east) {pdf\LaTeX\ \textperiodcentered\ \XeLaTeX\ \textperiodcentered\ Lua\LaTeX};
+  % author
+  \node[anchor=south west,align=left,inner sep=0pt] at ([xshift=22mm,yshift=52mm]current page.south west) {%
+     {\sffamily\scriptsize\color{wgiteal!70!white}WRITTEN AND TYPESET BY}\\[1.5mm]
+     {\sffamily\bfseries\Large\color{white}Atikur Rahman}};
+  % bottom band
+  \fill[wgiteal] ([yshift=26mm]current page.south west) rectangle ([yshift=24.5mm]current page.south east);
+  \fill[wginavy] (current page.south west) rectangle ([yshift=24.5mm]current page.south east);
+  \node[anchor=west,font=\sffamily\small,text=white,inner sep=0pt]
+    at ([xshift=22mm,yshift=12mm]current page.south west)
+    {\textbf{White Globe Initiative} \textcolor{wgiteal}{\,|\,} Education without borders};
+  \node[anchor=east,font=\ttfamily\small,text=wgiteal!80!white,inner sep=0pt]
+    at ([xshift=-22mm,yshift=12mm]current page.south east) {\textbackslash end\{book\}};
+\end{tikzpicture}
+\end{titlepage}

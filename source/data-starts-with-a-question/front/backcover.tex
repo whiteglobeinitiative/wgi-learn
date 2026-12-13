@@ -1,0 +1,36 @@
+%==============================================================================
+%  Back cover (WGI series style)
+%==============================================================================
+\clearpage\ifodd\value{page}\thispagestyle{empty}\hbox{}\newpage\fi
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \wgicoverart[58mm][78mm]
+  \wgicoverband
+  \node[anchor=north west,text width=146mm,align=justify,text=white,
+        font=\normalsize\linespread{1.25}\selectfont]
+    at ([xshift=19mm,yshift=-22mm]current page.north west)
+    {{\wgidisplay\fontsize{22}{26}\selectfont\color{white}\booktitleflat\par}\vspace{1mm}
+     {\wgidisplay\itshape\large\color{wgiteal!55!white}\booksubtitleflat\par}\vspace{6mm}
+     Every number in a survey dataset was once an answer to a question that someone asked a
+     real household. Is that 3,000 taka per week or per year? Was it bought, or grown at home?
+     Who answered? This book teaches Stata from the very first command, and teaches the habit
+     that matters most: read the questionnaire before you touch the data.\par\vspace{2mm}
+     The first eighteen chapters teach the program on small datasets you can see in full. The
+     rest of the book carries out two complete projects on the Household Income and Expenditure
+     Survey 2022 of Bangladesh, estimating the yearly income and the yearly consumption of every
+     household, and shows how to check, read and report the results.\par\vspace{4mm}
+     {\wgidisplay\scshape\color{wgiteal}\addfontfeature{LetterSpace=8}inside the book}\par\vspace{1mm}
+     \begin{itemize}[leftmargin=5mm,itemsep=0pt,label={\color{wgiteal}\raisebox{0.25ex}{\rule{1.3mm}{1.3mm}}}]
+       \item do-files, logs and one tidy folder for every project
+       \item summarising, cleaning, reshaping and merging data
+       \item graphs, correlation, regression, and how to read any result
+       \item reading questionnaires: identifiers, skips, recall periods, weights
+       \item household income and consumption from HIES 2022, line by line
+       \item real screenshots, real output, and exercises with answers
+     \end{itemize}};
+  % Stata logo in white on the navy field
+  \node[anchor=south east,inner sep=0] at ([xshift=-17mm,yshift=44mm]current page.south east)
+    {\includegraphics[height=7mm]{assets/stata-logo-white}};
+  \node[anchor=south east,align=right,text=wginavy,font=\wgidisplay] at ([xshift=-17mm,yshift=9.5mm]current page.south east)
+    {{\itshape Education Without Borders}\\[0.6mm]{\small\color{wgislate}whiteglobeinitiative.org}};
+\end{tikzpicture}

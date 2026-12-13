@@ -1,0 +1,105 @@
+\chapter{Block C: The Family Business}\label{ch:business}
+
+\begin{goalbox}
+The shortest block. One file, and the questionnaire has already done most of the arithmetic. Your job is to check it, and to take only the household’s share of the profit. About 40 minutes.
+\end{goalbox}
+
+\begin{formbox}[Section 5, the questions this block uses]
+Q6 household’s share of the enterprise · Q7 share of profit owned by the household (percent) · Q13 gross revenue, last 12 months · Q14 to Q19 costs: wages, rent, raw materials, fuel and electricity, goods bought for resale, other · \textbf{Q20 net revenue = 13 − (14 + 15 + 16 + 17 + 18 + 19)} · Q21 spending on capital goods · Q22 sales of assets · Q23 what the business would sell for today.
+\end{formbox}
+
+\needspace{7\baselineskip}\section{Check the form’s own sum}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 248--258}
+\begin{lstlisting}[style=stataN, firstnumber=248]
+di as text _n "--- C. enterprise ---"
+
+use "$raw/HH_SEC_05.dta", clear
+drop if missing(PSU) | missing(HHID)
+mvencode s5q13 s5q14 s5q15 s5q16 s5q17 s5q18 s5q19 s5q20, mv(0) override
+
+* the form itself prints  net = 13 - (14+15+16+17+18+19).  check s5q20 matches.
+egen double ent_costs = rowtotal(s5q14 s5q15 s5q16 s5q17 s5q18 s5q19)
+gen byte okent = abs((s5q13 - ent_costs) - s5q20) < 1
+sum okent, meanonly
+di as text "   s5q20 = 13-(14..19) in " %5.2f r(mean)*100 "% of enterprises"
+\end{lstlisting}
+
+\needspace{3\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+   s5q20 = 13-(14..19) in 99.93% of enterprises
+\end{lstlisting}
+
+Section 5 asks revenue (Q13), six kinds of cost (Q14 to Q19) and then net revenue (Q20), and the form prints the formula. The same method as for crops tests it: the formula holds, to within one taka, in \textbf{99.93\%} of businesses. The very few exceptions are typing slips, too few to matter, so Q20 is used as it is.
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{mvencode}\ s5q13\ …\ s5q20,\allowbreak{}\ mv(0)\ override & \leavevmode Fills empty revenue and cost values with zero.\\[2pt]
+\leavevmode \kw{egen}\ double\ ent\_\allowbreak{}costs\ =\ \kw{rowtotal}(s5q14\ …\ s5q19) & \leavevmode Total costs.\\[2pt]
+\leavevmode \kw{gen}\ byte\ okent\ =\ \kw{abs}((s5q13\ -\allowbreak{}\ ent\_\allowbreak{}costs)\ -\allowbreak{}\ s5q20)\ \textless{}\ 1 & \leavevmode 1 when revenue minus costs equals the reported net revenue, to within one taka.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{The household’s share of the profit}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 260--276}
+\begin{lstlisting}[style=stataN, firstnumber=260]
+* household's share of the profit. q07 first, q06 as backup, else 100.
+* out-of-range zeros exist, so test inrange not missing.
+gen double share = s5q07
+replace    share = s5q06 if !inrange(share, 1, 100)
+replace    share = 100   if !inrange(share, 1, 100)
+
+gen double enterprise_income_annual = s5q20 * share / 100
+
+qui count if s5q20 < 0
+di as text "   enterprises with a loss     : " r(N) "   (kept, not zeroed)"
+
+* left out: s5q21 capital goods, s5q22 asset sales, s5q23 what the business
+* would sell for (that is a valuation, not income)
+collapse (sum) enterprise_income_annual (count) n_enterprises = s5q00, by(PSU HHID)
+label var enterprise_income_annual "COMPONENT C: enterprise income (Tk/yr)"
+save "$work/C_enterprise.dta", replace
+di as text "   households with enterprise  : " _N
+\end{lstlisting}
+
+\needspace{4\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+   enterprises with a loss     : 62   (kept, not zeroed)
+   households with enterprise  : 3785
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{gen}\ double\ share\ =\ s5q07 & \leavevmode Not every business belongs fully to the household. Q7 gives the household’s share of the profit, in percent.\\[2pt]
+\leavevmode \kw{replace}\ share\ =\ s5q06\ \kw{if}\ !\kw{inrange}(share,\allowbreak{}\ 1,\allowbreak{}\ 100) & \leavevmode If Q7 is not a sensible percentage, use Q6, a related question, instead. The test is \code{!inrange(share,\allowbreak{}\ 1,\allowbreak{}\ 100)} (“not between 1 and 100”) rather than \code{missing(share)}, because the bad values include zeros and numbers above 100, not just empty values. \code{inrange} catches all of them.\\[2pt]
+\leavevmode \kw{replace}\ share\ =\ 100\ \kw{if}\ !\kw{inrange}(share,\allowbreak{}\ 1,\allowbreak{}\ 100) & \leavevmode If neither question gives a usable share, assume the household owns the whole business. For a household business this is by far the most common case, and dropping the business would understate income much more.\\[2pt]
+\leavevmode \kw{gen}\ double\ enterprise\_\allowbreak{}income\_\allowbreak{}annual\ =\ s5q20\ *\ share\ /\allowbreak{}\ 100 & \leavevmode Net revenue × the household’s share. Q20 is already for 12 months.\\[2pt]
+\leavevmode \kw{qui}\ \kw{count}\ \kw{if}\ s5q20\ \textless{}\ 0 & \leavevmode 62 businesses made a loss. Unlike the 753 farms in Chapter \ref{ch:farm}, these losses are \textbf{kept}: here the form records both revenue and costs, so a negative number is a real measurement, not a gap.\\[2pt]
+\leavevmode \cm{*\ left\ out:\ s5q21\ …\ s5q23} & \leavevmode Buying equipment (Q21), selling assets (Q22) and the value of the business (Q23) are about wealth, not the year’s earnings.\\[2pt]
+\leavevmode \kw{collapse}\ …\ (\kw{count})\ n\_\allowbreak{}enterprises\ =\ s5q00,\allowbreak{}\ \kw{by}(PSU\ HHID) & \leavevmode One row per household, with the number of businesses. 3,785 households run a business.\\
+\end{xltabular}
+\endgroup
+
+Notice the order of the two \code{replace} lines. The first tries Q6. The second catches whatever the first could not fix. Fallbacks like this must go from the best source to the last resort, and each line tests the same condition again.
+
+\begin{checkbox}
+\begin{itemize}
+\item The net revenue identity holds in 99.93\% of businesses.
+\item 3,785 households have business income.
+\item You can explain why business losses are kept but 753 farms were set to zero.
+\end{itemize}
+\end{checkbox}
+

@@ -1,0 +1,311 @@
+% =====================================================================
+\chapter{Dynamic Macroeconomics: Questions and Tools}\label{ch:intro}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item distinguish the study of long-run growth from the study of short-run fluctuations;
+  \item explain why modern macroeconomic models are built on the decisions of households and firms;
+  \item state the properties of a neoclassical production function and work with the Cobb--Douglas form;
+  \item compute growth rates and use logarithmic approximations;
+  \item discount future values and set up a simple intertemporal optimisation problem;
+  \item find the steady state of a difference equation and judge its stability with a phase diagram.
+\end{itemize}
+\end{objectives}
+
+Macroeconomics studies the economy as a whole: total output, employment, consumption, investment, inflation
+and interest rates. This chapter sets out the questions the book addresses and assembles the tools we use to
+answer them. Readers who are comfortable with growth rates, discounting and difference equations may read it
+quickly and return to it when needed.
+
+% ---------------------------------------------------------------------
+\section{Growth and fluctuations}
+% ---------------------------------------------------------------------
+
+The output of an economy changes over time for two broad reasons. Over decades, output per person rises
+because economies accumulate capital, educate their workers and improve their technology. This is
+\textbf{economic growth}\index{economic growth}. Around this rising trend, output moves up and down from year
+to year: there are expansions, in which output, employment and investment grow quickly, and recessions, in
+which they fall. These movements are \textbf{business cycles}\index{business cycles}, or economic
+fluctuations.
+
+The two phenomena raise different questions. For growth the central question is why living standards differ
+so much across countries and over time. Around 1960 Singapore was a low-income country; today it is among the
+richest economies in the world. Bangladesh has moved from the low-income group into the lower-middle-income
+group within a generation. Other economies, such as Malaysia and Argentina, grew out of poverty but have found
+it hard to reach high-income status, a pattern often called the \emph{middle-income trap}. For fluctuations
+the questions are what causes recessions, why they persist, and what fiscal and monetary policy can do about
+them.
+
+Part~II of this book studies growth, and Part~IV studies fluctuations. Part~III examines the two decisions
+that link them: how much households consume and save, and how much firms invest.
+
+\subsection{The national income identity}
+Throughout the book we use the expenditure identity for a closed economy,
+\begin{equation}\label{eq:intro-nia}
+  Y_t = C_t + I_t + G_t ,
+\end{equation}
+where $Y_t$ is output (real GDP), $C_t$ household consumption, $I_t$ investment and $G_t$ government
+purchases, all in period $t$. Investment adds to the capital stock. If a fraction $\delta$ of capital wears
+out each period, the capital stock evolves as
+\begin{equation}\label{eq:intro-kacc}
+  K_{t+1} = (1-\delta)K_t + I_t .
+\end{equation}
+Equation \eqref{eq:intro-kacc} is the \textbf{capital accumulation equation}\index{capital accumulation};
+$\delta$ is the \emph{depreciation rate}, and $K_{t+1}-K_t = I_t-\delta K_t$ is net investment.
+
+% ---------------------------------------------------------------------
+\section{From aggregate relations to micro-foundations}
+% ---------------------------------------------------------------------
+
+Early macroeconomic models were built from relationships between aggregates: consumption as a function of
+income, investment as a function of the interest rate, money demand as a function of income and interest
+rates. These relationships were estimated from data and combined into models of the whole economy. Their
+weakness is that the relationships themselves may change when policy changes, because they summarise the
+behaviour of people who respond to the policy environment. Lucas (1976) made this point forcefully, and it is
+now known as the \emph{Lucas critique}\index{Lucas critique}.
+
+Modern macroeconomics responds by building models on \textbf{micro-foundations}\index{micro-foundations}.
+Instead of assuming how aggregates behave, we specify the objectives and constraints of the decision makers
+in the economy and derive their behaviour:
+
+\begin{itemize}
+  \item \textbf{households} choose consumption, saving and labour supply to maximise utility;
+  \item \textbf{firms} choose labour, capital and investment to maximise profits or the value of the firm;
+  \item the \textbf{government} chooses purchases, taxes and borrowing, subject to its budget constraint;
+  \item in an open economy, the \textbf{rest of the world} trades goods and assets with domestic agents.
+\end{itemize}
+
+The outcome for the economy as a whole is then found by requiring that markets clear. Because there are many
+households and firms, we usually assume that they are identical, so that we can study a single
+\emph{representative household} and a single \emph{representative firm}. This is a simplification, but it
+allows us to derive aggregate behaviour from explicit choices, and to ask how those choices would change if
+policy changed.
+
+\begin{intuition}
+A model with micro-foundations tells us not only \emph{what} happens to consumption or investment but
+\emph{why}. Because the reasons are explicit, we can ask how behaviour would change in circumstances that have
+never been observed, such as a new tax or a new monetary policy rule.
+\end{intuition}
+
+% ---------------------------------------------------------------------
+\section{The production function}
+% ---------------------------------------------------------------------
+
+Output is produced from capital $K$, labour $L$ and the state of technology. We write the
+\textbf{production function}\index{production function} as $Y=F(K,AL)$, where $A$ measures the effectiveness
+of labour, so that $AL$ is labour in \emph{effective units}.
+
+\begin{assumption}[Neoclassical production function]\index{production function!neoclassical}
+\begin{enumerate}
+  \item \emph{Constant returns to scale:} $F(cK,cAL)=cF(K,AL)$ forevery $c>0$.
+  \item \emph{Positive and diminishing marginal products:} $F_K>0$, $F_{KK}<0$, $F_L>0$, $F_{LL}<0$.
+  \item \emph{Inada conditions:} the marginal product of capital tends to infinity as capital tends to zero,
+        and to zero as capital tends to infinity.
+\end{enumerate}
+\end{assumption}
+
+Constant returns to scale means that doubling all inputs doubles output; it says nothing about what happens
+when a single input is increased. Increasing capital alone raises output by less and less, because of
+diminishing returns to capital. Keeping these two properties apart is essential for what follows.
+
+\subsection{The Cobb--Douglas function}
+The workhorse example is the \textbf{Cobb--Douglas} production function\index{Cobb--Douglas production function}
+\begin{equation}\label{eq:intro-cd}
+  Y = K^{\alpha}(AL)^{1-\alpha}, \qquad 0<\alpha<1 .
+\end{equation}
+It has constant returns to scale, since $(cK)^\alpha(cAL)^{1-\alpha} = c^{\alpha+1-\alpha}K^\alpha(AL)^{1-\alpha}
+= cY$. Its marginal products are
+\[
+  \frac{\partial Y}{\partial K} = \alpha\frac{Y}{K}, \qquad \frac{\partial Y}{\partial L} = (1-\alpha)\frac{Y}{L}.
+\]
+If factors are paid their marginal products, capital receives $K\cdot\alpha Y/K = \alpha Y$ and labour
+receives $(1-\alpha)Y$. The exponent $\alpha$ is therefore capital's share of income, and $1-\alpha$ is
+labour's share. In most economies $\alpha$ is about one third. The two payments exactly exhaust output, a
+consequence of constant returns known as \emph{Euler's theorem}.
+
+\subsection{The intensive form}
+Constant returns allow us to write output per unit of effective labour as a function of capital per unit of
+effective labour alone. Setting $c=1/(AL)$,
+\[
+  \frac{Y}{AL} = F\!\left(\frac{K}{AL},1\right).
+\]
+Defining $k=K/(AL)$, $y=Y/(AL)$ and $f(k)=F(k,1)$ gives the \textbf{intensive form}\index{intensive form}
+$y=f(k)$. For the Cobb--Douglas function, $f(k)=k^{\alpha}$. The intensive form satisfies $f(0)=0$,
+$f'(k)>0$ and $f''(k)<0$: output per effective worker rises with capital per effective worker, but at a
+decreasing rate.
+
+% ---------------------------------------------------------------------
+\section{Growth rates and logarithms}
+% ---------------------------------------------------------------------
+
+The growth rate of a variable $X$ between two periods is $g_X=(X_{t+1}-X_t)/X_t$. In continuous time, the
+growth rate is $\dot X/X$, where $\dot X=\dd X/\dd t$. Two facts about growth rates are used repeatedly.
+
+\begin{keyresult}
+\begin{enumerate}
+  \item The growth rate of a variable equals the rate of change of its natural logarithm:
+        $\dot X/X = \dd\ln X/\dd t$.
+  \item The growth rate of a product is the sum of the growth rates, and the growth rate of a ratio is the
+        difference: if $Z=XY$ then $g_Z=g_X+g_Y$; if $Z=X/Y$ then $g_Z=g_X-g_Y$. If $Z=X^a$ then $g_Z=ag_X$.
+\end{enumerate}
+\end{keyresult}
+
+For small changes, $\ln(1+x)\approx x$, so in discrete time $\ln X_{t+1}-\ln X_t\approx g_X$. For example, if
+output per worker is $y=k^\alpha$ and capital per worker grows at 3 per cent a year, output per worker grows
+at about $\alpha\times3$ per cent, or 1 per cent when $\alpha=1/3$.
+
+A variable that grows at a constant rate $g$ in continuous time satisfies $X(t)=X(0)e^{gt}$. The
+\emph{rule of 70} follows: the doubling time is $\ln 2/g\approx 0.7/g$, so an economy growing at 7 per cent a
+year doubles its income in about ten years.
+
+% ---------------------------------------------------------------------
+\section{Time, discounting and intertemporal choice}
+% ---------------------------------------------------------------------
+
+Households and firms compare values received at different dates. One taka invested today at real interest
+rate $r$ is worth $1+r$ taka next period, so one taka received next period is worth $1/(1+r)$ taka today.
+The \textbf{present value}\index{present value} of a stream of payments $X_0,X_1,X_2,\dots$ is
+\begin{equation}\label{eq:intro-pv}
+  PV = \sum_{t=0}^{\infty}\frac{X_t}{(1+r)^t}.
+\end{equation}
+Households also discount future \emph{utility}. A household that values a unit of utility next period at
+$\beta<1$ units today has \textbf{discount factor}\index{discount factor} $\beta$; the corresponding rate of
+time preference $\rho$ satisfies $\beta=1/(1+\rho)$. A more patient household has a higher $\beta$.
+
+\subsection{An intertemporal problem}
+Most models in this book share one structure: an agent chooses a sequence of actions to maximise a
+discounted sum of payoffs, subject to a constraint that links one period to the next. The standard way to
+solve such a problem is the Lagrange method, applied period by period.
+
+\begin{example}[A two-period saving problem]
+A household lives for two periods, earns income $y_1$ and $y_2$, and can save at real interest rate $r$. It
+maximises $\ln c_1+\beta\ln c_2$ subject to $c_1 + c_2/(1+r) = y_1 + y_2/(1+r)$. The Lagrangian is
+\[
+  \mathcal{L} = \ln c_1 + \beta\ln c_2 + \lambda\Big[y_1+\frac{y_2}{1+r}-c_1-\frac{c_2}{1+r}\Big].
+\]
+The first-order conditions are $1/c_1=\lambda$ and $\beta/c_2=\lambda/(1+r)$. Eliminating $\lambda$ gives
+\[
+  \frac{1}{c_1} = \beta(1+r)\frac{1}{c_2}, \qquad\text{that is,}\qquad c_2 = \beta(1+r)c_1 .
+\]
+This is an \emph{Euler equation}: it equates the utility cost of saving one more unit today with the
+discounted utility gain from consuming the proceeds tomorrow. Chapter~\ref{ch:cons} develops it fully.
+\end{example}
+
+The multiplier $\lambda$ has an economic meaning: it is the marginal value of one more unit of the resource
+in the constraint, here the marginal utility of lifetime wealth. In dynamic problems a separate multiplier
+attaches to each period's constraint, and it measures the \emph{shadow price} of the resource in that period.
+We meet such shadow prices for wealth in Chapter~\ref{ch:rbc} and for installed capital in
+Chapter~\ref{ch:inv}.
+
+% ---------------------------------------------------------------------
+\section{Difference equations, steady states and phase diagrams}
+% ---------------------------------------------------------------------
+
+Dynamic models produce equations that tell us how a variable evolves. A \textbf{first-order difference
+equation}\index{difference equation} relates a variable to its own previous value,
+\begin{equation}\label{eq:intro-de}
+  x_{t+1} = \phi(x_t).
+\end{equation}
+Given an initial value $x_0$, the equation determines the whole path $x_1,x_2,\dots$. In continuous time the
+analogue is a differential equation $\dot x=\phi(x)$.
+
+\begin{definition}[Steady state]\index{steady state}
+A \textbf{steady state} of \eqref{eq:intro-de} is a value $x^*$ that, once reached, is never left:
+$x^*=\phi(x^*)$. The steady state is \emph{stable} if paths that start near $x^*$ converge to it, and
+\emph{unstable} if they move away from it.
+\end{definition}
+
+For a linear equation $x_{t+1}=a x_t + b$ with $a\neq1$, the steady state is $x^*=b/(1-a)$ and the solution is
+\[
+  x_t = x^* + (x_0-x^*)a^t .
+\]
+The deviation from the steady state is multiplied by $a$ each period, so the steady state is stable if
+$|a|<1$ and unstable if $|a|>1$. For a nonlinear equation the same test applies locally, with $a$ replaced by
+the slope $\phi'(x^*)$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,xmin=0,xmax=12.5,ymin=0,ymax=12.5,xlabel={$x_t$},ylabel={$x_{t+1}$}]
+  \addplot[guide,domain=0:12] {x} node[pos=0.98,above left,font=\small] {$45^\circ$};
+  \addplot[curveA,domain=0.01:12] {3.2*x^0.5} node[pos=0.98,below right,font=\small] {$\phi(x_t)$};
+  \draw[wgiteal,thick,-{Stealth[length=2mm]}] (axis cs:1,0) -- (axis cs:1,3.2);
+  \draw[wgiteal,thick,-{Stealth[length=2mm]}] (axis cs:1,3.2) -- (axis cs:3.2,3.2);
+  \draw[wgiteal,thick,-{Stealth[length=2mm]}] (axis cs:3.2,3.2) -- (axis cs:3.2,5.724);
+  \draw[wgiteal,thick,-{Stealth[length=2mm]}] (axis cs:3.2,5.724) -- (axis cs:5.724,5.724);
+  \draw[wgiteal,thick,-{Stealth[length=2mm]}] (axis cs:5.724,5.724) -- (axis cs:5.724,7.656);
+  \draw[wgiteal,thick,-{Stealth[length=2mm]}] (axis cs:5.724,7.656) -- (axis cs:7.656,7.656);
+  \draw[wgiteal,thick,-{Stealth[length=2mm]}] (axis cs:7.656,7.656) -- (axis cs:7.656,8.854);
+  \draw[guide] (axis cs:10.24,0) -- (axis cs:10.24,10.24);
+  \fill[wginavy] (axis cs:10.24,10.24) circle (1.6pt);
+  \node[font=\small,below] at (axis cs:1,0) {$x_0$};
+  \node[font=\small,below] at (axis cs:10.24,0) {$x^*$};
+\end{axis}
+\end{tikzpicture}
+\caption{A phase diagram for $x_{t+1}=\phi(x_t)$. The path starting at $x_0$ moves up to the curve and across
+to the $45^\circ$ line in each period, converging to the steady state where the two lines cross.}
+\label{fig:intro-cobweb}
+\end{figure}
+
+A \textbf{phase diagram}\index{phase diagram} shows such dynamics graphically. Figure~\ref{fig:intro-cobweb}
+plots $x_{t+1}$ against $x_t$. Steady states lie where the curve $\phi(x_t)$ crosses the $45^\circ$ line.
+Starting from $x_0$, we read $x_1$ off the curve, carry it across to the $45^\circ$ line to find it on the
+horizontal axis, and repeat. Where the curve lies above the $45^\circ$ line, $x$ rises; where it lies below,
+$x$ falls. If the curve crosses the $45^\circ$ line from above, as in the figure, the steady state is stable.
+We use exactly this reasoning for the overlapping generations model in Chapter~\ref{ch:olg}, and its
+two-dimensional extension for the investment model in Chapter~\ref{ch:inv}.
+
+% ---------------------------------------------------------------------
+\section{Expectations}
+% ---------------------------------------------------------------------
+
+Because decisions look forward, models must say how agents form expectations of the future. Two hypotheses
+are common. Under \emph{adaptive expectations}, agents revise their forecast of a variable by a fraction of
+their last forecast error, so they look only at the past. Under \textbf{rational
+expectations}\index{rational expectations}, agents' forecasts are the mathematical expectations implied by the
+model itself, given all information available when the forecast is made. We write $E_t[X_{t+1}]$ for the
+expectation of $X_{t+1}$ formed in period $t$. Rational expectations do not require agents to forecast
+perfectly; they require that agents make no systematic mistakes. The real business cycle and New Keynesian
+models of Part~IV both assume rational expectations.
+
+% ---------------------------------------------------------------------
+\section{The plan of the book}
+% ---------------------------------------------------------------------
+
+The models in this book form a sequence. The Solow model (Chapter~\ref{ch:solow}) takes the saving rate as
+given and shows how capital accumulation drives growth. The overlapping generations model
+(Chapter~\ref{ch:olg}) derives saving from household optimisation. Chapters~\ref{ch:cons} and \ref{ch:inv}
+study consumption and investment decisions in detail. The real business cycle model (Chapter~\ref{ch:rbc})
+combines optimising households, firms and a government in a dynamic general equilibrium model with
+productivity shocks. Finally, the New Keynesian model (Chapter~\ref{ch:nk}) adds monopolistic competition and
+sticky prices, which give monetary policy real effects.
+
+\begin{summarybox}
+\begin{itemize}
+  \item Macroeconomics studies long-run growth and short-run fluctuations of the aggregate economy.
+  \item Modern models derive aggregate behaviour from the optimising decisions of households and firms.
+  \item A neoclassical production function has constant returns to scale and diminishing returns to each
+        input; in intensive form, $y=f(k)$. For Cobb--Douglas, $f(k)=k^\alpha$ and $\alpha$ is capital's share.
+  \item Growth rates are rates of change of logarithms; products add and ratios subtract growth rates.
+  \item Future values are discounted; intertemporal choice leads to Euler equations.
+  \item A difference equation $x_{t+1}=\phi(x_t)$ has steady states where $x^*=\phi(x^*)$; the steady state is
+        locally stable if $|\phi'(x^*)|<1$.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item Distinguish economic growth from business cycles. Give one question that each part of
+        macroeconomics tries to answer.
+  \item Show that $Y=K^{\alpha}(AL)^{1-\alpha}$ has constant returns to scale but diminishing returns to
+        capital. Derive its intensive form.
+  \item Output per worker grows at 4 per cent a year and population at 1.5 per cent. At what rate does total
+        output grow? How long does output per worker take to double?
+  \item Find the present value of 100 taka received every year forever, starting next year, when $r=5\%$.
+  \item Solve $x_{t+1}=0.5x_t+3$ from $x_0=2$. Find the steady state and show that it is stable.
+  \item For $x_{t+1}=3.2\sqrt{x_t}$, find the positive steady state and show graphically that it is stable.
+  \item What is the Lucas critique, and how do micro-founded models respond to it?
+\end{enumerate}
+\end{exercises}

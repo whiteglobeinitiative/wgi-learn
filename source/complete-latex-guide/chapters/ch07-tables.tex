@@ -1,0 +1,262 @@
+\chapter{Tables}\label{ch:tables}
+
+Tables are where many \LaTeX\ beginners give up, because the code looks dense. In fact the logic is simple: columns are separated by \texttt{\&}, rows end with \texttt{\textbackslash\textbackslash}, and a few packages turn the result into a publication-quality table. This chapter builds up to a full regression table of the kind journals expect.
+
+\section{The \texttt{tabular} environment}
+
+\begin{lxcode}
+\begin{tabular}{l c r}
+  Left  & Centre & Right \\
+  apple & banana & cherry \\
+  1     & 22     & 333 \\
+\end{tabular}
+\end{lxcode}
+
+The argument \texttt{\{l c r\}} is the \textbf{column specification}: one letter per column.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\ttfamily}l l@{}}
+\toprule
+\textrm{\textbf{Spec}} & \textbf{Meaning} \\
+\midrule
+l, c, r & left, centred, right-aligned column \\
+p\{4cm\} & paragraph column of fixed width; text wraps \\
+| & vertical line between columns (avoid; see below) \\
+@\{\} & remove the padding at that edge \\
+X & stretchable column (with \pkg{tabularx}) \\
+S & column aligned on the decimal point (with \pkg{siunitx}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Professional rules with \pkg{booktabs}}
+
+Compare a ``spreadsheet-style'' table with a \pkg{booktabs} table:
+
+\begin{codeside}
+\begin{tabular}{|l|r|r|}
+\hline
+Country & GDP & Growth \\ \hline
+Bangladesh & 451 & 5.8 \\ \hline
+India & 3{,}550 & 7.2 \\ \hline
+\end{tabular}
+
+\bigskip
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Country & GDP & Growth \\
+\midrule
+Bangladesh & 451 & 5.8 \\
+India & 3{,}550 & 7.2 \\
+\bottomrule
+\end{tabular}
+\end{codeside}
+
+\begin{keyidea}
+The three rules of good tables (from the \pkg{booktabs} documentation): never use vertical lines; never use double lines; use horizontal rules only at the top (\cmd{toprule}), below the header (\cmd{midrule}) and at the bottom (\cmd{bottomrule}). Use \cmd{cmidrule\{2-3\}} for a partial rule under a group of columns.
+\end{keyidea}
+
+\section{The \texttt{table} float, captions and labels}
+
+A \env{tabular} is the grid itself. To give it a number, a caption and let \LaTeX\ place it well, wrap it in a \env{table} \textbf{float}:
+
+\begin{lstlisting}
+\begin{table}[htbp]
+  \centering
+  \caption{GDP and growth, 2024}   % caption ABOVE tables (convention)
+  \label{tab:gdp}                   % label AFTER caption
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Country & GDP (US\$ bn) & Growth (\%) \\
+    \midrule
+    Bangladesh & 451   & 5.8 \\
+    India      & 3,550 & 7.2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+As \cref{tab:gdp} shows, ...
+\end{lstlisting}
+
+Floats are explained in \cref{sec:floats}. The two golden rules for now: put \cmd{label} \emph{after} \cmd{caption} (otherwise the reference points to the wrong number), and put the caption \emph{above} a table and \emph{below} a figure.
+
+\section{Spanning columns and rows}
+
+\cmd{multicolumn\{n\}\{spec\}\{text\}} merges $n$ columns; \cmd{multirow\{n\}\{*\}\{text\}} (package \pkg{multirow}) merges $n$ rows:
+
+\begin{lxcode}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Poverty rate (\%)} \\
+\cmidrule(l){3-4}
+Division & Area & 2016 & 2022 \\
+\midrule
+\multirow{2}{*}{Dhaka}  & Urban & 10.4 & 6.8 \\
+                        & Rural & 19.2 & 14.0 \\
+\addlinespace
+\multirow{2}{*}{Rangpur}& Urban & 32.4 & 22.1 \\
+                        & Rural & 49.4 & 25.2 \\
+\bottomrule
+\end{tabular}
+\end{lxcode}
+
+(The numbers are illustrative.) \cmd{addlinespace} adds a little vertical space between groups, which reads better than a line.
+
+\section{Aligning numbers with \pkg{siunitx}}
+
+Numbers in a column should line up on the decimal point. The \texttt{S} column type of \pkg{siunitx} does this automatically:
+
+\begin{lxcode}
+\begin{tabular}{@{}l S[table-format=4.2] S[table-format=-1.3]@{}}
+\toprule
+{Variable} & {Mean} & {Coefficient} \\
+\midrule
+Income     & 1523.40 &  0.245 \\
+Household size & 4.27 & -0.031 \\
+Age of head    & 46.10 &  0.002 \\
+\bottomrule
+\end{tabular}
+\end{lxcode}
+
+Text in an \texttt{S} column (like the header) must be wrapped in braces. \texttt{table-format=4.2} means ``up to 4 digits before the decimal point and 2 after''; a leading \texttt{-} reserves space for a minus sign.
+
+\section{Wide and long tables}
+
+\begin{itemize}
+  \item \textbf{Fixed total width:} \pkg{tabularx} with \texttt{X} columns: \cmd{begin\{tabularx\}\{\textbackslash linewidth\}\{@\{\}l X X@\{\}\}}. Many tables in this book are built this way.
+  \item \textbf{Slightly too wide:} reduce the font (\cmd{small}, \cmd{footnotesize}) or the column padding (\cmd{setlength\{\textbackslash tabcolsep\}\{4pt\}}). As a last resort, \cmd{resizebox\{\textbackslash linewidth\}\{!\}\{\dots\}} from \pkg{graphicx}, which shrinks everything, including the font.
+  \item \textbf{Landscape:} wrap the table in \env{sidewaystable} (package \pkg{rotating}) or use \pkg{pdflscape}.
+  \item \textbf{Longer than a page:} use \env{longtable} (package \pkg{longtable}), which breaks across pages and can repeat the header.
+\end{itemize}
+
+\section{A complete regression table}\label{sec:regtable}
+
+Here is the kind of table economics journals expect: coefficients with standard errors below in parentheses, significance stars, a group of control rows, and notes.
+
+\begin{codefile}{regression-table.tex}
+\begin{table}[htbp]
+\centering
+\caption{Remittances and household consumption}
+\label{tab:reg}
+\small
+\begin{tabular}{@{}l *{3}{c}@{}}
+\toprule
+ & \multicolumn{3}{c}{Dependent variable: log consumption} \\
+\cmidrule(l){2-4}
+ & (1) & (2) & (3) \\
+ & OLS & OLS & IV \\
+\midrule
+Remittance receipt & 0.184*** & 0.121*** & 0.157** \\
+                   & (0.021)  & (0.019)  & (0.064) \\
+\addlinespace
+Log land holding   &          & 0.087*** & 0.085*** \\
+                   &          & (0.012)  & (0.012) \\
+\addlinespace
+Household size     &          & -0.031***& -0.030*** \\
+                   &          & (0.004)  & (0.004) \\
+\midrule
+District FE        & No  & Yes & Yes \\
+Observations       & 14,400 & 14,400 & 14,400 \\
+$R^2$              & 0.052  & 0.318  & 0.311 \\
+\bottomrule
+\multicolumn{4}{@{}p{0.85\linewidth}@{}}{\footnotesize\emph{Notes:}
+Robust standard errors clustered by district in parentheses.
+*** $p<0.01$, ** $p<0.05$, * $p<0.1$. Illustrative data.}
+\end{tabular}
+\end{table}
+\end{codefile}
+
+The result is \cref{tab:reg}:
+
+\begin{table}[htbp]
+\centering
+\caption{Remittances and household consumption}
+\label{tab:reg}
+\small
+\begin{tabular}{@{}l *{3}{c}@{}}
+\toprule
+ & \multicolumn{3}{c}{Dependent variable: log consumption} \\
+\cmidrule(l){2-4}
+ & (1) & (2) & (3) \\
+ & OLS & OLS & IV \\
+\midrule
+Remittance receipt & 0.184*** & 0.121*** & 0.157** \\
+                   & (0.021)  & (0.019)  & (0.064) \\
+\addlinespace
+Log land holding   &          & 0.087*** & 0.085*** \\
+                   &          & (0.012)  & (0.012) \\
+\addlinespace
+Household size     &          & -0.031***& -0.030*** \\
+                   &          & (0.004)  & (0.004) \\
+\midrule
+District FE        & No  & Yes & Yes \\
+Observations       & 14,400 & 14,400 & 14,400 \\
+$R^2$              & 0.052  & 0.318  & 0.311 \\
+\bottomrule
+\multicolumn{4}{@{}p{0.85\linewidth}@{}}{\footnotesize\emph{Notes:}
+Robust standard errors clustered by district in parentheses.
+*** $p<0.01$, ** $p<0.05$, * $p<0.1$. Illustrative data.}
+\end{tabular}
+\end{table}
+
+\noindent The construction \texttt{*\{3\}\{c\}} in the column specification is shorthand for \texttt{ccc}.
+
+\section{Do not type regression tables by hand}
+
+Typing hundreds of numbers is slow and invites mistakes. Let your statistics software write the \LaTeX\ for you, then \cmd{input} the file:
+
+\begin{lstlisting}[style=plaincode]
+* Stata (install once: ssc install estout)
+eststo clear
+eststo: reg lncons remit, robust
+eststo: reg lncons remit lnland hhsize i.district, vce(cluster district)
+esttab using "tables/reg1.tex", replace booktabs se star(* 0.10 ** 0.05 *** 0.01) ///
+       label nonotes mtitles("OLS" "OLS") keep(remit lnland hhsize)
+
+# R:      modelsummary(models, output = "tables/reg1.tex")   or  stargazer(...)
+# Python: from stargazer.stargazer import Stargazer;  Stargazer([m1, m2]).render_latex()
+\end{lstlisting}
+
+\begin{lstlisting}
+\begin{table}[htbp]
+  \centering
+  \caption{Main results}\label{tab:main}
+  \input{tables/reg1.tex}     % re-run Stata and the table updates itself
+\end{table}
+\end{lstlisting}
+
+\begin{note}
+For small hand-made tables, the web tool \textbf{Tables Generator} (\url{https://www.tablesgenerator.com/latex_tables}) lets you paste cells from Excel and copy out \LaTeX\ code (tick the ``booktabs'' option). AI assistants can also convert a pasted table or even a screenshot of a table to \LaTeX; \cref{ch:ai} shows how, and how to check the result.
+\end{note}
+
+\section{Colours in tables}
+
+With \texttt{\textbackslash usepackage[table]\{xcolor\}} you can shade rows or cells, sparingly:
+
+\begin{lxcode}
+\rowcolors{2}{wgiteallight}{white}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\rowcolor{white} Item & Value \\
+\midrule
+Food & 52.1 \\
+Housing & 18.4 \\
+Education & 6.3 \\
+Health & 7.9 \\
+\bottomrule
+\end{tabular}
+\end{lxcode}
+
+\begin{summarybox}
+\begin{itemize}
+  \item \texttt{\&} separates columns, \texttt{\textbackslash\textbackslash} ends rows; the spec (\texttt{l c r p\{\} X S}) defines columns.
+  \item Use \pkg{booktabs}: \cmd{toprule}, \cmd{midrule}, \cmd{bottomrule}, \cmd{cmidrule}; no vertical lines.
+  \item Wrap in \env{table} for caption, label and placement; label after caption.
+  \item \cmd{multicolumn}, \cmd{multirow}, \pkg{siunitx}, \pkg{tabularx} and \env{longtable} solve the harder cases.
+  \item Export regression tables from Stata/R/Python and \cmd{input} them.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}
+Recreate \cref{tab:reg} with your own variable names, but this time add a fourth column and a row ``Mean of dependent variable''. Then align the coefficients with \pkg{siunitx} \texttt{S} columns (hint: stars and parentheses need \texttt{table-space-text-post} or braces). If you use Stata, produce the same table with \texttt{esttab} and \cmd{input} it.
+\end{tryit}

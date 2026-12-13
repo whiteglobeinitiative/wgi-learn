@@ -1,0 +1,218 @@
+\chapter{Formatting Text}\label{ch:text}
+
+With the skeleton in place, we can fill it with well-formatted text: emphasis, font styles and sizes, lists, quotations, footnotes and the small typographic details (dashes, quotation marks, non-breaking spaces) that separate a professional document from an amateur one.
+
+\section{Sectioning}
+
+\begin{lstlisting}
+\section{Data}
+\subsection{Survey design}
+\subsubsection{Sampling frame}
+Text follows here.
+\paragraph{A run-in heading.} Text continues on the same line.
+\end{lstlisting}
+
+\LaTeX\ numbers these automatically (1, 1.1, 1.1.1) and styles them according to the document class. The headings in this book are an example: they are ordinary \cmd{section} commands, restyled once in the preamble.
+
+The full hierarchy is:
+\begin{center}
+\small
+\begin{tabular}{@{}>{\ttfamily}l l l@{}}
+\toprule
+\textrm{\textbf{Command}} & \textbf{Level} & \textbf{Available in} \\
+\midrule
+\textbackslash part & $-1$ & book, report (and article) \\
+\textbackslash chapter & 0 & book, report only \\
+\textbackslash section & 1 & all \\
+\textbackslash subsection & 2 & all \\
+\textbackslash subsubsection & 3 & all \\
+\textbackslash paragraph & 4 & all \\
+\textbackslash subparagraph & 5 & all \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Add a star to remove the number (and keep the heading out of the table of contents): \cmd{section*\{Acknowledgements\}}.
+
+\section{Emphasis and font styles}
+
+\begin{lxcode}
+Use \emph{emphasis} for stress; inside italic text, \textit{\emph{emphasis} turns upright}.
+\textbf{Bold}, \textit{italic}, \textsl{slanted}, \textsc{Small Caps},
+\texttt{typewriter}, \textsf{sans-serif}, \textrm{roman},
+\underline{underlined}, and \textbf{\textit{bold italic}}.
+\end{lxcode}
+
+\begin{keyidea}
+Prefer \cmd{emph} to \cmd{textit} for emphasis: it describes \emph{meaning}, and it automatically switches back to upright when the surrounding text is already italic. Avoid \cmd{underline} for emphasis; it is a typewriter habit.
+\end{keyidea}
+
+There are also \textbf{declarations}, which change the style until the end of the current group \texttt{\{\dots\}} or environment: \cmd{bfseries}, \cmd{itshape}, \cmd{ttfamily}, \cmd{sffamily}, \cmd{scshape}.
+
+\begin{lxcode}
+Normal text. {\bfseries This whole sentence is bold.} Normal again.
+\end{lxcode}
+
+\section{Font sizes}
+
+Sizes are relative to the class's base size (\texttt{10pt}, \texttt{11pt} or \texttt{12pt}):
+
+\begin{lxcode}
+{\tiny tiny} {\scriptsize scriptsize} {\footnotesize footnotesize}
+{\small small} {\normalsize normalsize} {\large large}
+{\Large Large} {\LARGE LARGE} {\huge huge} {\Huge Huge}
+\end{lxcode}
+
+\section{Lists}
+
+Three list environments cover nearly every need. Each item starts with \cmd{item}.
+
+\begin{lxcode}
+\begin{itemize}
+  \item Unordered lists use bullets.
+  \item They can be nested:
+  \begin{itemize}
+     \item second level
+  \end{itemize}
+\end{itemize}
+\begin{enumerate}
+  \item Numbered lists count for you.
+  \item Insert an item and the rest renumber.
+\end{enumerate}
+\begin{description}
+  \item[GDP] Gross domestic product.
+  \item[CPI] Consumer price index.
+\end{description}
+\end{lxcode}
+
+With the \pkg{enumitem} package you can change labels and spacing:
+
+\begin{lxcode}
+\begin{enumerate}[label=(\alph*), itemsep=0pt]
+  \item first hypothesis
+  \item second hypothesis
+\end{enumerate}
+\begin{enumerate}[label=\textbf{H\arabic*.}, leftmargin=*]
+  \item Remittances raise consumption.
+  \item The effect is larger in rural areas.
+\end{enumerate}
+\end{lxcode}
+
+\section{Quotation marks, dashes and dots}
+
+\LaTeX\ does not turn straight quotes into curly ones for you. Type the opening and closing marks explicitly:
+
+\begin{lxcode}
+``Double quotes'' use two backticks and two apostrophes;
+`single quotes' use one of each. Never "this".
+
+Hyphen: well-known. En dash: pages 10--15, 1990--2020.
+Em dash: the result---surprisingly---was negative.
+Minus sign (math): $-5$. Ellipsis: wait\ldots{} or wait\dots
+\end{lxcode}
+
+\begin{center}
+\small
+\begin{tabular}{@{}l>{\ttfamily}l l@{}}
+\toprule
+\textbf{Mark} & \textrm{\textbf{Type}} & \textbf{Used for} \\
+\midrule
+hyphen - & - & compound words: \emph{cost-benefit} \\
+en dash -- & -{}- & ranges: \emph{2010--2020}, \emph{pp.\ 5--9} \\
+em dash --- & -{}-{}- & a break in a sentence \\
+minus $-$ & \$-\$ & numbers and mathematics \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Spaces that matter}
+
+\begin{itemize}
+  \item \textbf{Non-breaking space} \texttt{\textasciitilde}: keeps two things on the same line. Use it before references and citations, and between initials: \texttt{Table\textasciitilde\textbackslash ref\{tab:1\}}, \texttt{D.\textasciitilde E.\textasciitilde Knuth}.
+  \item \textbf{After an abbreviation} that ends with a period, \LaTeX\ thinks the sentence has ended and adds extra space. Write \texttt{e.g.\textbackslash\ this} or \texttt{Dr.\textasciitilde Rahman}.
+  \item \textbf{Fixed spaces}: \cmd{,} (thin), \cmd{quad}, \cmd{qquad}, \cmd{hspace\{1cm\}}, \cmd{vspace\{5mm\}}.
+\end{itemize}
+
+\begin{lxcode}
+See Table~3 and Dr.~Nandi's notes, e.g.\ the 2nd lecture.
+Amount: 5\,000~Tk.\quad A\qquad B\hspace{2cm}C
+\end{lxcode}
+
+\section{Alignment}
+
+\begin{lxcode}
+\begin{flushleft}  Left-aligned (ragged right). \end{flushleft}
+\begin{center}     Centred.                     \end{center}
+\begin{flushright} Right-aligned.               \end{flushright}
+\end{lxcode}
+
+Inside other environments (such as figures) use the declarations \cmd{centering}, \cmd{raggedright} and \cmd{raggedleft} instead.
+
+\section{Quotations}
+
+\begin{lxcode}
+As Keynes wrote,
+\begin{quote}
+The difficulty lies not so much in developing new ideas as in escaping from old ones.
+\end{quote}
+\end{lxcode}
+
+Use \env{quote} for short quotations and \env{quotation} for multi-paragraph ones (it indents the first line of each paragraph).
+
+\section{Footnotes}
+
+\begin{lxcode}
+The survey covers 14\,400 households.\footnote{Bangladesh Bureau of
+Statistics, Household Income and Expenditure Survey 2022.}
+\end{lxcode}
+
+\begin{note}
+Place the footnote command immediately after the punctuation, with no space before it, as in the example. In \texttt{book} and \texttt{report} classes footnote numbers restart in every chapter.
+\end{note}
+
+\section{Line spacing and paragraph style}
+
+Universities often require 1.5 or double spacing for theses:
+
+\begin{lstlisting}
+\usepackage{setspace}
+\onehalfspacing      % or \doublespacing, or \setstretch{1.3}
+\end{lstlisting}
+
+To use block paragraphs (no indent, space between paragraphs) load \pkg{parskip}: \cmd{usepackage\{parskip\}}. To suppress the indent of one paragraph, start it with \cmd{noindent}.
+
+\section{Verbatim text and code}
+
+To print text exactly as typed, including backslashes, use \cmd{verb} inline or the \env{verbatim} environment:
+
+\begin{lxcode}
+Type \verb|\section{Data}| to start a section.
+\begin{verbatim}
+reg consumption remittance i.district, robust
+\end{verbatim}
+\end{lxcode}
+
+For syntax-highlighted code (Stata, R, Python), use the \pkg{listings} package, as this book does, or \pkg{minted} (which needs the \texttt{-shell-escape} option and Python's Pygments).
+
+\section{Colour}
+
+\begin{lxcode}
+\textcolor{blue}{Blue text}, \textcolor{red!70!black}{dark red},
+\colorbox{yellow!40}{highlighted}, \fcolorbox{teal}{white}{framed}.
+\end{lxcode}
+
+Colours come from \pkg{xcolor}; define your own with \cmd{definecolor\{wgiblue\}\{HTML\}\{12355B\}}. \Cref{ch:layout} goes further.
+
+\begin{summarybox}
+\begin{itemize}
+  \item Structure with \cmd{section}, \cmd{subsection}\dots; a star removes numbering.
+  \item Use \cmd{emph} for emphasis; \cmd{textbf} etc.\ for styles; size commands are relative.
+  \item \env{itemize}, \env{enumerate}, \env{description} for lists; \pkg{enumitem} customises them.
+  \item Quotes are typed \texttt{``\dots''}; dashes are \texttt{-}, \texttt{-{}-}, \texttt{-{}-{}-}.
+  \item Use \texttt{\textasciitilde} for non-breaking spaces, especially before references.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}
+Write a one-page ``research note'' on any topic with: a title block, an abstract, three numbered sections, a bulleted list nested inside a numbered list, a footnote, a quotation, a page range with an en dash, and one sentence with an em dash. Then add \cmd{usepackage\{setspace\}} with \cmd{onehalfspacing} and compare.
+\end{tryit}

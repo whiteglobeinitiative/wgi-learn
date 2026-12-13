@@ -1,0 +1,135 @@
+\chapter*{How to Use This Book}\markboth{How to Use This Book}{How to Use This Book}\addcontentsline{toc}{chapter}{How to Use This Book}
+
+This is a book to work through with Stata open beside it, not one to read in bed. Read a little, type a little, look at what comes back, then read on.
+
+\needspace{7\baselineskip}\section*{The chapters}
+
+There are 36 chapters. Most take 20 to 60 minutes. They build on each other, so work through them in order the first time.
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}r Y Y@{}}
+\toprule
+\leavevmode\tablehead{Chapters} & \leavevmode\tablehead{What you learn} & \leavevmode\tablehead{What you have at the end}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Chapters} & \leavevmode\tablehead{What you learn} & \leavevmode\tablehead{What you have at the end}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode 1–3 & \leavevmode What the book builds; the Stata screen; do-files and your main folder & \leavevmode Your first do-file, saved and run\\
+\leavevmode 4–14 & \leavevmode The core commands, practised on a small dataset of 74 cars & \leavevmode You can look at, summarise, change, reshape and join data\\
+\leavevmode 15 & \leavevmode Cleaning a messy survey file, from its questionnaire & \leavevmode A clean dataset built from two raw files\\
+\leavevmode 16–18 & \leavevmode Graphs, relationships and regression, and how to read any result & \leavevmode You can describe data and explain what a number means\\
+\leavevmode 19–22 & \leavevmode Reading any questionnaire; matching questions to variables; keys and weights & \leavevmode You can find the answer to any question in any file\\
+\leavevmode 23–28 & \leavevmode Project 1: household income in HIES 2022 & \leavevmode A full income program and its results\\
+\leavevmode 29–33 & \leavevmode Project 2: household consumption in HIES 2022 & \leavevmode A full consumption program and its results\\
+\leavevmode 34–36 & \leavevmode Joining the two projects, reporting, and fixing errors & \leavevmode A finished piece of research\\
+\end{xltabular}
+\endgroup
+
+If you only want to learn Stata, Chapters 1 to 18 are complete on their own. If you already know Stata and want the survey skills, start at Chapter 19.
+
+\needspace{7\baselineskip}\section*{Every chapter looks the same}
+
+After two or three chapters you will know where to look for what you need.
+
+\begin{goalbox}
+One short paragraph at the start that tells you what the chapter teaches and how long it takes.
+\end{goalbox}
+
+\begin{wordbox}
+Every new technical word in the chapter, explained in one line, \textbf{before} you meet it.
+\end{wordbox}
+
+Then comes the work itself, always in the same three parts:
+
+\needspace{3\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+display "Hello, Stata"
+\end{lstlisting}
+
+The code to type. The colours are the colours of Stata’s own Do-file Editor: commands in dark blue, comments in green, text in quotes in dark red. Please \textbf{type} the code yourself instead of copying it. It is slower, and that is the point: your fingers learn the commands along with your head.
+
+\needspace{4\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. display "Hello, Stata"
+Hello, Stata
+\end{lstlisting}
+
+What Stata prints. Sometimes this is a real screenshot of the Results window, sometimes the same text copied from a log file. Either way it came from a real run. If your screen shows something else, your setup differs from ours somewhere, and it is worth stopping to find out where.
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{display}\ \st{\textquotedbl{}Hello,\allowbreak{}\ Stata\textquotedbl{}} & \leavevmode A table that explains every line: what it does, and why it has to be there.\\
+\end{xltabular}
+\endgroup
+
+Along the way you will meet these boxes:
+
+\begin{plainbox}
+An idea explained again in everyday language, often by comparing it to something you already know.
+\end{plainbox}
+
+\begin{carefulbox}
+A mistake that almost every beginner makes. We made most of them ourselves, some more than once.
+\end{carefulbox}
+
+\begin{interpretbox}
+How to read a result and say in one plain sentence what it means. A number nobody can explain is not much use to anyone.
+\end{interpretbox}
+
+\begin{formbox}
+A question as it is printed in a survey questionnaire, so you can see exactly what the household was asked.
+\end{formbox}
+
+\begin{turnbox}
+Small tasks for you to try. The answers are in Appendix \ref{ch:answers}, but please try first.
+\end{turnbox}
+
+\begin{checkbox}
+A short checklist at the end of every chapter. If every item is true, you are ready for the next one.
+\end{checkbox}
+
+\needspace{7\baselineskip}\section*{The data you will use}
+
+\textbf{Chapters 4 to 18} use small datasets that you can see in full. Most examples use \code{auto}, a practice dataset of 74 cars that comes free inside Stata. Chapter 15 uses the \emph{Mini Household Survey}, a small invented survey of 30 households with its own one-page questionnaire. Its two data files are in the \code{Practice} folder of the book’s files.
+
+\textbf{Chapters 19 to 36} use the real HIES 2022 data: 14,395 households and more than thirty data files. You must get these from the Bangladesh Bureau of Statistics; they are not included with this book.
+
+\needspace{7\baselineskip}\section*{Set up one main folder, once}
+
+Every file in this book lives inside \textbf{one main folder} that you choose. You can call it anything and put it anywhere. In this book we call it \code{C:/\allowbreak{}MyResearch}. Inside it, make this structure:
+
+\needspace{9\baselineskip}\begin{lstlisting}[style=tree]
+C:/MyResearch                  <- your main folder: any name, anywhere
+|-- Practice                   <- Chapters 3 to 18
+|-- RawData
+|   `-- HIES-2022              <- the HIES 2022 files, exactly as BBS gave them
+`-- STATA
+    |-- Income                 <- Project 1 (Chapters 23 to 28)
+    |-- Consumption            <- Project 2 (Chapters 29 to 33)
+    `-- Capstone               <- Chapter 34
+\end{lstlisting}
+
+Every do-file in this book starts with one line that tells Stata where this main folder is:
+
+\needspace{3\baselineskip}\begin{lstlisting}[style=stata]
+cd "C:/MyResearch"
+\end{lstlisting}
+
+After that line, every other path in the do-file is written \textbf{from} the main folder, for example \code{\textquotedbl{}RawData/\allowbreak{}HIES-\allowbreak{}2022/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}1A.dta\textquotedbl{}}. So if your main folder is somewhere else, you change \textbf{that one line and nothing else}. On a Mac it might read \code{cd\ \textquotedbl{}/\allowbreak{}Users/\allowbreak{}yourname/\allowbreak{}MyResearch\textquotedbl{}}; on a second Windows drive, \code{cd\ \textquotedbl{}D:/\allowbreak{}Thesis/\allowbreak{}MyResearch\textquotedbl{}}. Chapter 3 explains how this works, and Chapter 20 shows where the HIES files go.
+
+\needspace{7\baselineskip}\section*{What you need}
+
+\begin{itemize}
+\item Stata, version 14 or later, any edition (BE/IC, SE or MP).
+\item The book’s files: the do-files and the two Mini Household Survey files, from the publisher.
+\item For Chapters 19 onward, the HIES 2022 data files and the HIES 2022 questionnaire (English or Bangla).
+\item A notebook, or a blank document, to write down what you learn.
+\end{itemize}
+
+You do not need any statistics beyond averages and percentages; the rest is explained when you need it. You do not need to know any other software.
+

@@ -87,14 +87,16 @@
 % ---------------------------------------------------------------------
 \def\wgi@title{Title}\def\wgi@subtitle{}\def\wgi@tagline{}
 \def\wgi@authors{Author}\def\wgi@prepared{}\def\wgi@edition{First edition}
-\def\wgi@year{\the\year}\def\wgi@series{WGI Textbooks in Economics}
+\def\wgi@year{\the\year}\def\wgi@series{White Globe Initiative Books}
+\def\wgi@coverline{White Globe Initiative Books}
+\def\wgi@motto{Education Without Borders}
 \def\wgi@blurb{}\def\wgi@highlights{}\def\wgi@place{Dhaka}
 \def\wgi@logo{assets/wgi-logo}
 \pgfkeys{/wgi/.cd,
   title/.store in=\wgi@title, subtitle/.store in=\wgi@subtitle,
   tagline/.store in=\wgi@tagline, authors/.store in=\wgi@authors,
   prepared/.store in=\wgi@prepared, edition/.store in=\wgi@edition,
-  year/.store in=\wgi@year, series/.store in=\wgi@series,
+  year/.store in=\wgi@year, series/.store in=\wgi@series, coverline/.store in=\wgi@coverline, motto/.store in=\wgi@motto,
   blurb/.store in=\wgi@blurb, highlights/.store in=\wgi@highlights,
   place/.store in=\wgi@place, logo/.store in=\wgi@logo}
 \newcommand{\wgisetup}[1]{\pgfkeys{/wgi/.cd,#1}}
@@ -350,7 +352,7 @@ delim_1 ",\\ "
        {\itshape\small\color{wgislate}White Globe Initiative}};
     % series line
     \node[anchor=north west,text=wgiteal,font=\wgidisplay\scshape] at ([xshift=17mm,yshift=-17mm]current page.north west)
-      {\addfontfeature{LetterSpace=14}\MakeLowercase{\wgi@series}};
+      {\addfontfeature{LetterSpace=14}\MakeLowercase{\wgi@coverline}};
     \draw[wgiteal,line width=0.8pt] ([xshift=17mm,yshift=-25mm]current page.north west) -- ++(22mm,0);
     % title block
     \node[anchor=north west,text=white,align=left,font=\wgidisplay\fontsize{58}{60}\selectfont]
@@ -391,11 +393,13 @@ delim_1 ",\\ "
 
 \newcommand{\wgiseriespage}{%
   \thispagestyle{empty}\vspace*{\fill}
-  {\small\raggedright
-  {\wgidisplay\scshape\color{wginavy}\addfontfeature{LetterSpace=8}\MakeLowercase{\wgi@series}\par}\vspace{2mm}
-  White Globe Initiative publishes affordable textbooks for students of economics and related disciplines.
-  Each title develops its subject from first principles, with worked examples, policy applications and
-  review questions, and is written with the needs of students in developing economies in mind.\par}
+  {\raggedright
+  {\wgidisplay\scshape\color{wginavy}\addfontfeature{LetterSpace=8}\MakeLowercase{\wgi@series}\par}\vspace{3mm}
+  {\wgidisplay\itshape\Large\color{wgitealdark}\wgi@motto\par}\vspace{3mm}
+  {\color{wgiteal}\rule{22mm}{0.6pt}\par}\vspace{3mm}
+  {\small White Globe Initiative believes that good education should reach everyone, wherever they live and
+  whatever their means. Our books are written so that any student, in any country, can learn a subject
+  thoroughly and with confidence.\par}}
   \vspace*{30mm}\clearpage}
 
 \newcommand{\wgititlepage}{%

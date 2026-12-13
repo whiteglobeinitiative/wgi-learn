@@ -1,0 +1,231 @@
+\chapter{Block D: Rent, Remittances, Gifts and the Safety Net}\label{ch:transfers}
+
+\begin{goalbox}
+Three files, and the one place in the project where two different questions cover the same money, so you must choose. About one hour.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{remittance} — money sent home by a family member working elsewhere in Bangladesh or abroad.
+\item \textbf{safety net} — government or NGO support programmes such as old age allowance, VGD or school stipends.
+\item \textbf{fallback} — a second source used only when the first is empty.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{D1: Section 8B, fourteen yearly amounts}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 285--297}
+\begin{lstlisting}[style=stataN, firstnumber=285]
+*--- D1 section 8B. every item already says "past 12 months", so just add -----
+use "$raw/HH_SEC_8B.dta", clear
+drop if missing(PSU) | missing(HHID)
+
+egen double property_income       = rowtotal(S8BQ01 S8BQ02)
+egen double remit_8b              = rowtotal(S8BQ08 S8BQ09)
+egen double other_transfer_income = rowtotal(S8BQ03A S8BQ03B S8BQ03C S8BQ04 ///
+                                    S8BQ05 S8BQ06 S8BQ07 S8BQ11 S8BQ12 S8BQ13)
+* S8BQ10 is a code for where the money went, not an amount. not used.
+
+collapse (sum) property_income remit_8b other_transfer_income, by(PSU HHID)
+save "$work/D1_sec8b.dta", replace
+di as text "   8B households               : " _N " of 14,395"
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{use}\ \st{\textquotedbl{}\$raw/\allowbreak{}HH\_\allowbreak{}SEC\_\allowbreak{}8B.dta\textquotedbl{}},\allowbreak{}\ \kw{clear} & \leavevmode One row per household, fourteen amounts, all “received during the past 12 months”. Already yearly, so this block is pure addition.\\[2pt]
+\leavevmode \kw{egen}\ double\ property\_\allowbreak{}income\ =\ \kw{rowtotal}(S8BQ01\ S8BQ02) & \leavevmode Q1 rent from land and Q2 rent from other property.\\[2pt]
+\leavevmode \kw{egen}\ double\ remit\_\allowbreak{}8b\ =\ \kw{rowtotal}(S8BQ08\ S8BQ09) & \leavevmode Q8 remittances from inside Bangladesh and Q9 from abroad.\\[2pt]
+\leavevmode \kw{egen}\ double\ other\_\allowbreak{}transfer\_\allowbreak{}income\ =\ \kw{rowtotal}(S8BQ03A\ …\ S8BQ13) & \leavevmode Insurance, profit and dividends, lottery, charity and gifts in cash and in kind, gratuity and retirement benefits, interest, and other receipts.\\[2pt]
+\leavevmode \cm{*\ S8BQ10\ is\ a\ code\ …} & \leavevmode Q10 asks \textbf{where} the money was spent. Its answers are codes (1 Construction, 2 Business…), not taka. Adding a code to an amount would give a number that looks fine and means nothing.\\[2pt]
+\leavevmode \kw{collapse}\ …\newline \kw{save}\ … & \leavevmode One row per household; 14,265 of the 14,395 households appear in 8B.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{D2: Section 8C, migrants, and a division by two}
+
+\needspace{9\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 299--307}
+\begin{lstlisting}[style=stataN, firstnumber=299]
+*--- D2 section 8C. amounts cover 2 years, so divide by 2 ---------------------
+* S8CQ17A/B/C are goods codes, not taka. never add them.
+use "$raw/HH_SEC_8C.dta", clear
+drop if missing(PSU) | missing(HHID)
+egen double remit_2yr = rowtotal(S8CQ15 S8CQ18)
+gen double remit_8c_annual = remit_2yr / 2
+collapse (sum) remit_8c_annual (count) n_migrants = S8CQ00, by(PSU HHID)
+save "$work/D2_sec8c.dta", replace
+di as text "   8C households with migrant  : " _N
+\end{lstlisting}
+
+\needspace{3\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+   8C households with migrant  : 2026
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{egen}\ double\ remit\_\allowbreak{}2yr\ =\ \kw{rowtotal}(S8CQ15\ S8CQ18) & \leavevmode Q15 the money sent and Q18 the value of goods sent by each migrant.\\[2pt]
+\leavevmode \kw{gen}\ double\ remit\_\allowbreak{}8c\_\allowbreak{}annual\ =\ remit\_\allowbreak{}2yr\ /\allowbreak{}\ 2 & \leavevmode Section 8C asks about the \textbf{last two years}. Everything else is yearly, so we halve it. This assumes the money came evenly over the two years; the data cannot tell us better.\\[2pt]
+\leavevmode \cm{*\ S8CQ17A/\allowbreak{}B/\allowbreak{}C\ are\ goods\ codes} & \leavevmode Q17 lists \textbf{what kind} of goods were sent, as codes. They are not amounts.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{D3: the safety net, and a number that settles a question}
+
+\begin{formbox}[Section 1C, safety-net programmes]
+Q5 cash received in the \textbf{last payment} · Q9 entitlement for the \textbf{last payment} · Q10 amount received in cash or kind \textbf{in the last 12 months}.
+\end{formbox}
+
+Q9 and Q10 both look like amounts of support. Which is the yearly figure? Instead of guessing, the program compares them.
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 309--327}
+\begin{lstlisting}[style=stataN, firstnumber=309]
+*--- D3 section 1C safety net. Q10 is the 12-month figure ---------------------
+* Q5 is one payment, Q9 is one entitlement, Q10 is the year. use Q10.
+use "$raw/HH_SEC_1C.dta", clear
+drop if missing(PSU) | missing(HHID)
+egen double ssn_q10 = rowtotal(S1CQ10A S1CQ101D S1CQ102D)
+egen double ssn_q9  = rowtotal(S1CQ09A S1CQ091D S1CQ092D)
+
+sum ssn_q10 if ssn_q10 > 0 & ssn_q9 > 0, meanonly
+local m10 = r(mean)
+local nb  = r(N)
+sum ssn_q9  if ssn_q10 > 0 & ssn_q9 > 0, meanonly
+local m9 = r(mean)
+di as text "   records with both Q9 and Q10: `nb'"
+di as text "   mean Q10 " %8.0f `m10' "  vs mean Q9 " %8.0f `m9' ///
+           "  ratio " %4.2f `m10'/`m9'
+
+collapse (sum) safetynet_income = ssn_q10 (count) n_ssn_records = S1CQ00, by(PSU HHID)
+save "$work/D3_sec1c.dta", replace
+di as text "   households on a programme   : " _N
+\end{lstlisting}
+
+\shot{i05_ssn}{119.7mm}{For the 6,586 records that report both, Q10 is on average 4.33 times Q9.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{egen}\ double\ ssn\_\allowbreak{}q10\ =\ \kw{rowtotal}(S1CQ10A\ S1CQ101D\ S1CQ102D) & \leavevmode Q10: cash plus the value of up to two in-kind goods (rice, wheat, oil…). In-kind support is income just like cash.\\[2pt]
+\leavevmode \kw{egen}\ double\ ssn\_\allowbreak{}q9\ =\ \kw{rowtotal}(S1CQ09A\ S1CQ091D\ S1CQ092D) & \leavevmode Q9: the same for the last payment.\\[2pt]
+\leavevmode \kw{sum}\ ssn\_\allowbreak{}q10\ \kw{if}\ ssn\_\allowbreak{}q10\ \textgreater{}\ 0\ \&\ ssn\_\allowbreak{}q9\ \textgreater{}\ 0,\allowbreak{}\ meanonly & \leavevmode The mean of Q10 among records that answered both.\\[2pt]
+\leavevmode \kw{local}\ m10\ =\ r(\kw{mean}) & \leavevmode Saved at once, before the next \code{sum} replaces \code{r(mean)} (Chapter \ref{ch:macros}).\\[2pt]
+\leavevmode \kw{di}\ …\ \st{\textquotedbl{}ratio\ \textquotedbl{}}\ \%4.2f\ \textasciigrave{}m10\textquotesingle{}/\allowbreak{}\textasciigrave{}m9\textquotesingle{} & \leavevmode Q10 is \textbf{4.33 times} Q9. If Q10 were just another single payment, the ratio would be near 1. A ratio of about 4 fits a benefit paid a few times a year. So Q10 is the 12-month total, and it is the one used.\\[2pt]
+\leavevmode \kw{collapse}\ (\kw{sum})\ safetynet\_\allowbreak{}income\ =\ ssn\_\allowbreak{}q10\ … & \leavevmode One row per household.\\
+\end{xltabular}
+\endgroup
+
+\begin{plainbox}
+Look at the shape of this argument. The questionnaire is unclear → find a number in the data that tells the two meanings apart → print it → decide. You can use this on any survey.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{Two questions about the same remittances}
+
+8B asks for remittances received in the last 12 months (one line per household). 8C asks each migrant how much he sent over two years. Both are real, but adding them would count the same money twice.
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 329--351}
+\begin{lstlisting}[style=stataN, firstnumber=329]
+*--- put D together, and settle the two remittance sources -------------------
+use "$raw/HH_SEC_1A.dta", clear
+drop if missing(PSU) | missing(HHID)
+keep PSU HHID
+
+merge 1:1 PSU HHID using "$work/D1_sec8b.dta", nogen
+merge 1:1 PSU HHID using "$work/D2_sec8c.dta", nogen
+merge 1:1 PSU HHID using "$work/D3_sec1c.dta", nogen
+mvencode _all, mv(0) override
+
+* 8B where it is reported, 8C only where 8B is blank. adding both would double
+* count the 1,056 households in both; dropping 8C would lose the 945 that are
+* only there.
+gen double remittance_income = remit_8b
+replace    remittance_income = remit_8c_annual if remit_8b == 0 & remit_8c_annual > 0
+
+gen byte flag_remit_source = 0
+replace  flag_remit_source = 1 if remit_8b >  0 & remit_8c_annual == 0
+replace  flag_remit_source = 2 if remit_8b == 0 & remit_8c_annual >  0
+replace  flag_remit_source = 3 if remit_8b >  0 & remit_8c_annual >  0
+label define remitsrc 0 "No remittance" 1 "8B only" 2 "8C fallback" 3 "Both (8B used)", replace
+label values flag_remit_source remitsrc
+tab flag_remit_source
+\end{lstlisting}
+
+\shot{i06b_remit}{131.4mm}{The remittance rule applied. 1,056 households report remittances in both sections and 945 only in 8C.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{merge}\ 1:1\ …\ D1,\allowbreak{}\ D2,\allowbreak{}\ D3\newline \kw{mvencode}\ \_\allowbreak{}all,\allowbreak{}\ mv(0)\ override & \leavevmode Start from the roster and attach the three pieces; empty means none (Chapter \ref{ch:merge}).\\[2pt]
+\leavevmode \kw{gen}\ double\ remittance\_\allowbreak{}income\ =\ remit\_\allowbreak{}8b & \leavevmode The rule, part 1: use 8B, the household’s own 12-month answer.\\[2pt]
+\leavevmode \kw{replace}\ remittance\_\allowbreak{}income\ =\ remit\_\allowbreak{}8c\_\allowbreak{}annual\ \kw{if}\ remit\_\allowbreak{}8b\ ==\ 0\ \&\ remit\_\allowbreak{}8c\_\allowbreak{}annual\ \textgreater{}\ 0 & \leavevmode Part 2: only if 8B is zero and 8C has something, use 8C instead (the \textbf{fallback}).\\[2pt]
+\leavevmode \kw{gen}\ byte\ flag\_\allowbreak{}remit\_\allowbreak{}source\ =\ 0\newline \kw{replace}\ …\ =\ 1\ /\allowbreak{}\ 2\ /\allowbreak{}\ 3 & \leavevmode Records which rule applied to each household.\\[2pt]
+\leavevmode \kw{label}\ \kw{define}\ remitsrc\ …\newline \kw{label}\ \kw{values}\ … & \leavevmode Words for the four codes, so the table is readable (Chapter \ref{ch:macros}).\\[2pt]
+\leavevmode \kw{tab}\ flag\_\allowbreak{}remit\_\allowbreak{}source & \leavevmode The table that defends the rule.\\
+\end{xltabular}
+\endgroup
+
+Read the table as an argument:
+
+\begin{itemize}
+\item \textbf{1,056} households appear in both sections. Adding both would double their remittances.
+\item \textbf{945} households appear only in 8C. Ignoring 8C would set their remittances to zero, which is false.
+\item So: use 8B first, fall back to 8C, and label every household with the rule that was used.
+\end{itemize}
+
+\needspace{7\baselineskip}\section{Add Block D up}
+
+\needspace{8\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 353--359}
+\begin{lstlisting}[style=stataN, firstnumber=353]
+* left out: 8A entirely (asset values and sale proceeds are wealth, not income)
+*           8D1/8D2 micro-credit (loans are a liability)
+egen double property_transfer_income_annual = rowtotal(property_income ///
+     remittance_income other_transfer_income safetynet_income)
+
+label var property_transfer_income_annual "COMPONENT D: property and transfers (Tk/yr)"
+save "$work/D_transfers.dta", replace
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \cm{*\ left\ out:\ 8A\ …\ 8D1/\allowbreak{}8D2} & \leavevmode Section 8A asks about the value of land and assets and money from selling them: that is wealth, and selling an asset turns wealth into cash without creating income. Section 8D is about loans, which must be paid back, so they are not income either.\\[2pt]
+\leavevmode \kw{egen}\ double\ property\_\allowbreak{}transfer\_\allowbreak{}income\_\allowbreak{}annual\ =\ \kw{rowtotal}(…) & \leavevmode Property income + remittances + other transfers + safety net.\\
+\end{xltabular}
+\endgroup
+
+\begin{checkbox}
+\begin{itemize}
+\item \code{8C\ households\ with\ migrant\ :\ 2026}.
+\item \code{mean\ Q10\ 9912\ vs\ mean\ Q9\ 2289\ ratio\ 4.33}.
+\item The remittance table adds up to 14,395.
+\item You can explain why both 8B and 8C are needed, and why they are not simply added.
+\end{itemize}
+\end{checkbox}
+

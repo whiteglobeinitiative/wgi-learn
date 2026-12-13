@@ -1,0 +1,213 @@
+\chapter{Answers to “Your Turn”}\label{ch:answers}
+
+Every answer below was checked by running it in Stata on the same data.
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:screen}}
+
+\begin{enumerate}
+\item \code{display\ 25000\ *\ 12} gives \textbf{300000}: Tk 300,000 a year.
+\item Stata says \code{command\ DISPLAY\ is\ unrecognized}, error number \textbf{199}. Commands must be in small letters.
+\item The command appears again in the Command window, ready to run or to change.
+\item \code{display\ 18000\ *\ 12\ /\allowbreak{}\ 5} gives \textbf{43200}: Tk 43,200 a year for each member.
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:dofiles}}
+
+\begin{enumerate}
+\item The same output appears without any typing: that is the whole point of a do-file.
+\item The log contains the line \code{Number\ of\ cars:\ 74}.
+\item Only that one line runs, and only its output appears.
+\item Stata prints \code{unable\ to\ change\ to\ C:/\allowbreak{}NoSuchFolder} and stops the do-file with error r(170). Nothing after the \code{cd} line runs, so a wrong main folder is caught at once.
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:look}}
+
+\begin{enumerate}
+\item \code{trunk}, “Trunk space (cu. ft.)”: cubic feet.
+\item \code{list\ make\ weight\ in\ 20/\allowbreak{}25} shows the Dodge Colt (2,120), Dodge Diplomat (3,600), Dodge Magnum (3,600), Dodge St. Regis (3,740), Ford Fiesta (1,800) and Ford Mustang (2,650).
+\item \code{codebook\ mpg} shows values from \textbf{12 to 41}, with \textbf{21} different values and no missing values.
+\item \code{list} alone prints every variable for every car; with a survey file it would run for a very long time.
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:summ}}
+
+\begin{enumerate}
+\item \code{summarize\ mpg}: 74 cars, mean \textbf{21.3} miles per gallon.
+\item For weight the mean (3,019) and the median (3,190) are close, and the median is even a little higher. Weight has no long tail of extreme values; price does.
+\item \code{tabstat\ mpg,\allowbreak{}\ by(rep78)\ statistics(n\ mean\ p50)}: the 11 cars rated 5 go furthest, with a mean of \textbf{27.4} and a median of \textbf{30} miles per gallon; the other groups have means between 19 and 22.
+\item Each row now adds up to 100\%. The first row says: “All the cars with the worst repair record (1) are domestic.” The last row says: “Of the cars with the best record (5), 82\% are foreign.”
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:if}}
+
+\begin{enumerate}
+\item \code{count\ if\ foreign\ ==\ 1\ \&\ price\ \textless{}\ 5000} gives \textbf{8}.
+\item Both \code{summarize\ mpg\ if\ rep78\ ==\ 4\ \textbar{}\ rep78\ ==\ 5} and \code{summarize\ mpg\ if\ inlist(rep78,\allowbreak{}\ 4,\allowbreak{}\ 5)} give 29 cars with a mean of \textbf{23.8}.
+\item The first also counts the five cars with a missing repair record, because Stata treats missing as larger than any number.
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:missing}}
+
+\begin{enumerate}
+\item \code{count\ if\ missing(rep78)\ \&\ foreign\ ==\ 1} gives \textbf{1}.
+\item The mean falls from 3.41 to 3.18, because five cars now have a 0. For a repair \textbf{rating}, 0 is a bad description: those cars have no record, not a record of zero. This shows that \code{mvencode\ …\ mv(0)} is right only when zero is the truth.
+\item The first time it works (\code{5\ missing\ values\ recoded}), because \code{rep78} contains no zeros. When the variable already contains a 0, Stata prints \code{already\ 0\ in\ 1\ observation} and \code{no\ action\ taken}: it refuses, because a real 0 and a filled-in 0 could no longer be told apart. \code{override} tells Stata to fill anyway.
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:gen}}
+
+\begin{enumerate}
+\item The cheapest car per pound is the \textbf{Dodge Diplomat}, at about \$1.11 per pound.
+\item Stata reports \textbf{19 real changes made}.
+\item \code{variable\ price\ already\ defined}, error \textbf{110}. Use \code{replace} to change an existing variable.
+\item \code{recode\ mpg\ (12/\allowbreak{}19\ =\ 1\ \textquotedbl{}12-\allowbreak{}19\textquotedbl{})\ (20/\allowbreak{}29\ =\ 2\ \textquotedbl{}20-\allowbreak{}29\textquotedbl{})\ (30/\allowbreak{}max\ =\ 3\ \textquotedbl{}30+\textquotedbl{}),\allowbreak{}\ generate(mpg\_\allowbreak{}group)} gives \textbf{35} cars in 12–19, \textbf{32} in 20–29 and \textbf{7} with 30 or more. The cross-table \code{tabulate\ mpg\ mpg\_\allowbreak{}group} shows every original value in exactly one group. (\code{max} means “up to the largest value”.)
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:egen}}
+
+\begin{enumerate}
+\item For the AMC Concord: 186 + 40 + 11 = \textbf{237}.
+\item 69 cars have no missing values and \textbf{5} have one (the five with a missing \code{rep78}).
+\item With \code{+}, one missing value makes the whole sum missing. \code{rowtotal} treats the missing value as zero and adds the rest.
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:groups}}
+
+\begin{enumerate}
+\item \code{bysort\ rep78:\ generate\ n\_\allowbreak{}rep\ =\ \_\allowbreak{}N} gives \textbf{30} for every car with \code{rep78\ ==\ 3}.
+\item The cheapest domestic car is the \textbf{Merc. Zephyr} (\$3,291); the cheapest foreign car is the \textbf{Toyota Corolla} (\$3,748).
+\item \code{bysort\ foreign:\ egen\ double\ med\_\allowbreak{}mpg\ =\ median(mpg)} puts 19 on every domestic car and 24.5 on every foreign car. \code{count\ if\ foreign\ ==\ 1\ \&\ mpg\ \textless{}\ med\_\allowbreak{}mpg} gives \textbf{11}: half of the 22 foreign cars, as you would expect below a median.
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:collapse}}
+
+\begin{enumerate}
+\item Mean \code{mpg} by repair record: 21.0 (1), 19.1 (2), 19.4 (3), 21.7 (4), 27.4 (5). The best-rated cars use the least fuel.
+\item You get \textbf{six} rows. The last one has a dot for \code{rep78}: \code{collapse} keeps the cars with a missing repair record as a group of their own (5 cars, mean 21.4). So the counts add up to 74.
+\item \code{variable\ make\ not\ found}: \code{collapse} kept only the variables you named. That is why \code{preserve} exists.
+\item Household 102 gets \textbf{Tk 8,500}, the average of \textbf{two} months (8,000 and 9,000). \code{collapse\ (mean)} uses only the non-missing values, so the missing month 2 is left out rather than counted as zero. (Households 101 and 103 get 12,500 and 20,500.)
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:merge}}
+
+\begin{enumerate}
+\item \code{\_\allowbreak{}merge\ ==\ 2} would be a household in \code{A\_\allowbreak{}wage.dta} that is not in the roster. It should never happen, because Block A was built from households in the survey. If you saw it, your key would be wrong or the roster would have been changed somewhere.
+\item Because each block file has already been collapsed to one row per household, both files have one row per household. Declaring \code{1:1} makes Stata check that.
+\item A harmless explanation would be that most households have no wage job. But we know that 9,130 households do, so only 5,265 should be “master only”; 14,000 is far too many. The alarming explanation is a wrong key: for example merging on \code{HHID} alone, or one file storing \code{PSU} as text.
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:macros}}
+
+\begin{enumerate}
+\item The code below gives \textbf{31} cars:
+\end{enumerate}
+
+\needspace{5\baselineskip}\begin{lstlisting}[style=stata]
+summarize mpg, meanonly
+local m = r(mean)
+count if mpg > `m'
+\end{lstlisting}
+
+\begin{enumerate}
+\item \code{display\ r(N)} shows 22 after \code{count\ if\ foreign\ ==\ 1}, but \textbf{74} after \code{summarize\ price}, because \code{summarize} replaced the stored result. Always save a stored result in a local straight away.
+\item One way to write the loop:
+\end{enumerate}
+
+\needspace{5\baselineskip}\begin{lstlisting}[style=stata]
+foreach v of varlist foreign rep78 cheap {
+    tabulate `v'
+}
+\end{lstlisting}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:clean}}
+
+\begin{enumerate}
+\item \code{codebook\ earn\_\allowbreak{}m2} reports \code{missing\ .:\ 0/\allowbreak{}30} and \code{missing\ .*:\ 1/\allowbreak{}30}: no plain missing values are left (the five skipped households now have 0), and \textbf{one} extended missing value, the \code{.r} of household 106.
+\item \code{tabulate\ phone}: \textbf{28} of the 30 households (93.3\%) own a mobile phone.
+\item For: the average is a reasonable guess and keeps the household in any analysis of age. Against: it is a number nobody reported; it makes the ages look less varied than they are; and the true age could be anything. With one missing age out of 30, leaving it missing is the honest choice.
+\item Household 106’s monthly earnings would fall from Tk 40,500 to Tk 13,500 (40,500 ÷ 3), and the average for all 30 households from Tk 16,844 to Tk 15,944: \textbf{Tk 900 lower}. Treating “refused” as zero makes a household look poorer than it said it was.
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:graphs}}
+
+\begin{enumerate}
+\item The highest bar is for \code{rep78\ ==\ 5} (27.4 miles per gallon). Note that \code{graph\ bar} leaves out the five cars with a missing value.
+\item and 3. Add \code{title(\textquotedbl{}Fuel\ use\ by\ repair\ record\textquotedbl{})} to the command, then \code{graph\ export\ \textquotedbl{}Practice/\allowbreak{}mpg\_\allowbreak{}by\_\allowbreak{}rep78.png\textquotedbl{},\allowbreak{}\ replace}.
+\item \code{histogram\ mpg} is also skewed to the right, but less than price: the mean (21.3) is only a little above the median (20).
+\item The dots fall from left to right, tightly around the line: a \textbf{strong negative} relationship. Heavier cars go fewer miles on a gallon.
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:relate}}
+
+\begin{enumerate}
+\item \code{correlate\ mpg\ weight\ length}: the strongest relationship is between \textbf{weight and length} (+0.95): longer cars are heavier. Mpg is strongly negatively related to both (−0.81 with weight, −0.80 with length).
+\item \code{ttest\ mpg,\allowbreak{}\ by(foreign)}: foreign cars average 24.8 miles per gallon, domestic cars 19.8. “Foreign cars went on average 4.9 miles further on a gallon (95\% CI 2.2 to 7.7 miles; p = 0.0005).” The difference is statistically significant, and large enough to matter.
+\item \code{regress\ mpg\ weight}: the coefficient is −0.0060 per pound, so each extra \textbf{1,000 pounds} is associated with about \textbf{6.0 fewer} miles per gallon (95\% CI 5.0 to 7.0). Weight explains \textbf{65\%} of the differences in mpg (R-squared 0.65).
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:interpret}}
+
+\begin{enumerate}
+\item For example: “Mean household income in Bangladesh was Tk 30,040 a month in 2022 (weighted, 12 months before the survey); half of all households earned less than Tk 17,546.”
+\item A rise of \textbf{10 percentage points}, which is a rise of \textbf{12.5 percent} (10 ÷ 80).
+\item For example: “In this small practice survey, rural households reported higher average earnings than urban households (Tk 20,206 against Tk 12,449 a month), but the medians were much closer (Tk 15,667 and Tk 13,000). With only 30 households, a few high earners move the averages a lot, so this difference should not be taken as a finding about rural and urban areas in general.”
+\item For example: “Each additional year of schooling of the household head is associated with about 6\% higher household income.” Other explanations: households with more educated heads may also have more land, live in cities, or have better-connected families.
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:questionnaire}}
+
+\begin{enumerate}
+\item The sections are: 1 Household roster (A1, A2, B, C), 2 Education, 3 Health, 4 Economic activities and wage employment, 5 Non-agricultural enterprises, 6 Housing, and shocks and coping, 7 Agriculture (A to E), 8 Other assets and income (A to D), 9 Consumption (A, B, C, D1, D2, E), 10 Food security. The part headings say who each is about, for example “all persons 5 years and older”.
+\item Marital status (asked of people aged 10 and older) sends “2 Unmarried” past the next question, the age at first marriage. So in the data that age is empty for every unmarried person, by design. It is “not applicable”, not zero and not unknown.
+\item Divide the two-year amount by 2 to get a yearly figure. (Chapter \ref{ch:transfers} does exactly this, and also has to decide how to combine it with 8B.)
+\item The four in the list are in Section 7A (Q6), Section 7B (column 4), Section 5 (Q20) and Section 9C (the Total column). One more: Section 2, Part B, Q8 asks what the household spent on each child’s schooling in sixteen columns (admission fees, tuition, books, transport and so on) and then a \textbf{Total expenses} column, which should equal the sum of the other sixteen.
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:hiesfiles}}
+
+\begin{enumerate}
+\item 21,772 rows. One row is one job (one economic activity of one person).
+\item 28 variables, all with names like \code{s4aq02}. You need the questionnaire to know what they mean.
+\item 68,823 rows: far more than 14,395, because one household has one row per crop listed.
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:bridge}}
+
+\begin{enumerate}
+\item For example, 8B Q1 (rent from land): asked of every household, last 12 months, in taka, received (gross), no overlap within 8B, no identity. 8B Q9 (remittances from abroad): the same, but it \textbf{overlaps} with Section 8C (Chapter \ref{ch:transfers}). 8B Q10: not an amount at all but a code.
+\item Q6 only. Q7 and Q8 split Q6 into sold and eaten, so adding all three counts the milk three times.
+\item Column 6 = column 4 + column 5. Test it with \code{gen\ byte\ ok\ =\ abs(S9CQ03\ -\allowbreak{}\ (S9CQ01\ +\ S9CQ02))\ \textless{}\ 0.5} and \code{summarize\ ok}. It holds in 100\% of rows (Chapter \ref{ch:nonfood}).
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:weights}}
+
+\begin{enumerate}
+\item \code{HHID} alone repeats in different PSUs, so it cannot identify a household.
+\item \code{pop\_\allowbreak{}wgt} = \code{hh\_\allowbreak{}wgt} × household size. Its mean (11,593) is about 4.3 times the mean of \code{hh\_\allowbreak{}wgt} (2,722), because the average household has about 4.26 members.
+\item Income per person describes \textbf{people}, so each household should count in proportion to how many people it has. \code{pop\_\allowbreak{}wgt} does exactly that.
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:incresults}}
+
+\begin{enumerate}
+\item Richest: \textbf{Dhaka} (Tk 40,286 a month). Poorest: \textbf{Rangpur} (Tk 17,884).
+\item Only 5,462 households receive safety-net support, but they receive on average \textbf{Tk 12,570 a year}, almost three times the national average of Tk 4,599. The national average describes the whole country; the average among recipients describes what the support means to a household that gets it.
+\item For example: “The average household in Bangladesh earned about Tk 30,000 a month in 2022, but the household in the middle earned only about Tk 17,500. Wages and salaries were the largest source of income. The estimate is 7\% below the official figure, mainly because it does not count the rent value of owner-occupied homes.”
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:consresults}}
+
+\begin{enumerate}
+\item Highest: \textbf{Dhaka} (Tk 38,508 a month). Lowest: \textbf{Rangpur} (Tk 21,799).
+\item Without tobacco and betel the food share falls from \textbf{45.4\% to 42.8\%}.
+\item With durables, average consumption is \textbf{Tk 32,196} a month instead of Tk 30,806.
+\end{enumerate}
+
+\needspace{6\baselineskip}\subsection{Chapter \ref{ch:saving}}
+
+\begin{enumerate}
+\item Average imputed rent is \textbf{Tk 1,374 a month}. Adding it to income gives \textbf{Tk 31,414} a month, only \textbf{3.1\%} below the BBS figure of Tk 32,422 (instead of 7.3\%). Average income is then also larger than average consumption.
+\item Ranked by income, the picture turns upside down: the poorest fifth reports Tk 3,774 of income but Tk 22,311 of consumption, and the richest fifth saves about Tk 32,000 a month. Ranking by a noisy measure pushes households with an unusually low value of that measure into the bottom group, which is why the ranking changes the story so much.
+\item A negative bar hangs below the zero line. \code{graph\ bar} draws it correctly; add \code{yline(0)} to mark zero clearly.
+\end{enumerate}
+

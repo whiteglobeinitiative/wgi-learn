@@ -1,0 +1,200 @@
+\chapter{Citations, Bibliographies and Cross-References}\label{ch:cite}
+
+Managing references by hand is one of the most tedious parts of academic writing in a word processor. In \LaTeX\ you store every reference once, in a database file, and \LaTeX\ produces the in-text citations and the reference list in whatever style you need. This chapter also covers internal cross-references: ``see \cref{sec:regtable}'', ``as in \cref{fig:growth}''.
+
+\section{The idea: a reference database}
+
+\begin{center}
+\begin{tikzpicture}[node distance=10mm,
+  f/.style={draw=wginavy,fill=wginavylight,rounded corners=3pt,font=\sffamily\small,align=center,minimum height=11mm,text width=28mm},
+  arr/.style={-Stealth,thick,wgiteal}]
+  \node[f] (bib) {\file{references.bib}\\\footnotesize all your sources};
+  \node[f,below=6mm of bib] (tex) {\file{paper.tex}\\\footnotesize \texttt{\textbackslash citet\{solow1956\}}};
+  \node[f,right=16mm of $(bib)!0.5!(tex)$,fill=wgiteallight,draw=wgiteal] (bt) {BibTeX or Biber\\\footnotesize picks the cited ones};
+  \node[f,right=of bt] (pdf) {PDF\\\footnotesize ``Solow (1956)''\\ + reference list};
+  \draw[arr] (bib) -- (bt); \draw[arr] (tex) -- (bt); \draw[arr] (bt) -- (pdf);
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item You keep a \file{.bib} file with one entry per source.
+  \item In the text you cite with a \textbf{key}, e.g.\ \cmd{citet\{solow1956\}}.
+  \item A helper program (\textbf{BibTeX} or \textbf{Biber}) collects the cited entries and formats them in the chosen style.
+\end{enumerate}
+
+\section{The \texttt{.bib} file}
+
+\begin{codefile}{references.bib}
+@article{solow1956,
+  author  = {Solow, Robert M.},
+  title   = {A Contribution to the Theory of Economic Growth},
+  journal = {The Quarterly Journal of Economics},
+  volume  = {70},
+  number  = {1},
+  pages   = {65--94},
+  year    = {1956},
+  doi     = {10.2307/1884513}
+}
+
+@book{lamport1994,
+  author    = {Lamport, Leslie},
+  title     = {{\LaTeX}: A Document Preparation System},
+  edition   = {2nd},
+  publisher = {Addison-Wesley},
+  year      = {1994}
+}
+
+@techreport{bbs2023,
+  author      = {{Bangladesh Bureau of Statistics}},
+  title       = {Household Income and Expenditure Survey 2022: Final Report},
+  institution = {BBS},
+  address     = {Dhaka},
+  year        = {2023}
+}
+\end{codefile}
+
+Each entry has a \textbf{type} (\texttt{@article}, \texttt{@book}, \texttt{@incollection}, \texttt{@techreport}, \texttt{@phdthesis}, \texttt{@misc}, \texttt{@online}\dots), a \textbf{key} that you choose (\texttt{solow1956}), and \textbf{fields}.
+
+\begin{pitfall}[Three classic \texttt{.bib} mistakes]
+(1)~Authors are separated by \texttt{and}, never by commas: \texttt{author = \{Banerjee, Abhijit and Duflo, Esther\}}. (2)~An organisation as author needs double braces, \texttt{\{\{Bangladesh Bureau of Statistics\}\}}, or it will be cited as ``Statistics, B. B. o.''. (3)~Styles may lower-case titles; protect capitals with braces: \texttt{\{Bangladesh\}}, \texttt{\{GDP\}}.
+\end{pitfall}
+
+\section{Where to get \texttt{.bib} entries}
+
+Never type entries by hand if you can avoid it:
+\begin{itemize}
+  \item \textbf{Google Scholar:} click the quotation-mark icon under a result $\rightarrow$ \menu{BibTeX}. (Check it; Scholar's entries are often incomplete.)
+  \item \textbf{doi2bib} (\url{https://www.doi2bib.org}): paste a DOI, get a clean entry.
+  \item \textbf{Journal websites:} the ``Cite'' or ``Export citation'' button usually offers BibTeX.
+  \item \textbf{Zotero} (free) with the \textbf{Better BibTeX} add-on: collect references in your browser and export a \file{.bib} file that updates automatically. Mendeley and JabRef also export \file{.bib}.
+  \item \textbf{AI assistants} can format a messy reference into a \file{.bib} entry, but they sometimes invent volumes, pages or DOIs. Always verify against the DOI (\cref{ch:ai}).
+\end{itemize}
+
+\section{Option 1: \pkg{natbib} with BibTeX}
+
+\pkg{natbib} is the traditional choice in economics and many journal templates:
+
+\begin{lstlisting}
+\usepackage[round]{natbib}          % author-year in round brackets
+\bibliographystyle{plainnat}         % or: aer, apalike, chicago, econometrica...
+...
+\begin{document}
+...
+\bibliography{references}            % file name without .bib
+\end{document}
+\end{lstlisting}
+
+The citation commands (this book loads \pkg{natbib}, so the output is real):
+
+\begin{lxcode}
+\citet{solow1956} shows that ...            \\
+... as shown before \citep{solow1956}.      \\
+\citep[p.~70]{solow1956}                    \\
+\citep[see][ch.~3]{lamport1994}             \\
+\citep{solow1956,yang2008}                  \\
+\citeauthor{yang2008} finds in \citeyear{yang2008} that ...
+\end{lxcode}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\ttfamily}l l@{}}
+\toprule
+\textrm{\textbf{Command}} & \textbf{Use} \\
+\midrule
+\textbackslash citet & textual: the author is part of your sentence \\
+\textbackslash citep & parenthetical: the citation is in brackets \\
+\textbackslash citet*, \textbackslash citep* & list all authors instead of ``et al.'' \\
+\textbackslash citeauthor, \textbackslash citeyear & only the name, only the year \\
+\textbackslash nocite\{key\} & include in the list without citing; \texttt{\textbackslash nocite\{*\}} includes everything \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For numbered citations (``[1]'', common in science and engineering) use \texttt{\textbackslash usepackage[numbers,square]\{natbib\}} with \texttt{\textbackslash bibliographystyle\{plainnat\}} or \texttt{unsrtnat}.
+
+\section{Option 2: \pkg{biblatex} with Biber}
+
+\pkg{biblatex} is the modern system: it handles Unicode names (useful with \XeLaTeX), many entry types, and styles are configured with options rather than separate \file{.bst} files.
+
+\begin{lstlisting}
+\usepackage[style=authoryear, backend=biber, maxcitenames=2]{biblatex}
+\addbibresource{references.bib}      % WITH the .bib extension
+...
+\textcite{solow1956} shows ... \parencite{yang2008}.
+...
+\printbibliography
+\end{lstlisting}
+
+Styles include \texttt{authoryear}, \texttt{numeric}, \texttt{apa}, \texttt{chicago-authordate}, \texttt{ieee} and many more.
+
+\begin{keyidea}
+Use whatever your \textbf{journal template} uses; most use \pkg{natbib}/BibTeX. For a thesis or your own documents, \pkg{biblatex}/Biber is more flexible. Never load both at once.
+\end{keyidea}
+
+\begin{note}
+\pkg{natbib} needs the program \textbf{bibtex}; \pkg{biblatex} needs \textbf{biber}. Overleaf and LetX detect this automatically. In TeXstudio set \menu{Options} $\rightarrow$ \menu{Build} $\rightarrow$ \menu{Default Bibliography Tool}; \texttt{latexmk} detects it on its own.
+\end{note}
+
+\section{Cross-references}
+
+Anything numbered can be labelled and referenced: chapters, sections, equations, figures, tables, footnotes, items in an \env{enumerate}.
+
+\begin{lstlisting}
+\section{Data}\label{sec:data}
+...
+As described in Section~\ref{sec:data} on page~\pageref{sec:data} ...
+\end{lstlisting}
+
+\subsection{Smarter references with \pkg{cleveref}}
+
+Typing ``Table'', ``Figure'' and ``Equation'' before every \cmd{ref} is tedious and error-prone. \pkg{cleveref} adds the word for you:
+
+\begin{lxcode}
+See \cref{tab:reg}, \cref{fig:growth}, \cref{sec:floats} and \cref{eq:demand}.
+At the start of a sentence: \Cref{tab:reg} shows the main results.
+Several at once: \cref{fig:growth,fig:two}.
+\end{lxcode}
+
+Load it after \pkg{hyperref}: \cmd{usepackage[capitalise,nameinlink]\{cleveref\}}.
+
+\subsection{Hyperlinks}
+With \pkg{hyperref} every reference and citation becomes a clickable link in the PDF, and the table of contents becomes PDF bookmarks. External links:
+
+\begin{lxcode}
+\url{https://whiteglobeinitiative.org} or
+\href{https://github.com/whiteglobeinitiative}{our GitHub}.
+\end{lxcode}
+
+Colour links instead of boxing them: \cmd{hypersetup\{colorlinks=true, linkcolor=blue, citecolor=teal, urlcolor=blue\}}.
+
+\section{Troubleshooting citations}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Symptom} & \textbf{Cause and fix} \\
+\midrule
+\textbf{(?)} or \textbf{[?]} in the text & Not compiled enough, or BibTeX/Biber did not run. Recompile; check the key spelling. \\
+Empty reference list & No \cmd{bibliography}/\cmd{printbibliography}, wrong file name, or nothing cited. \\
+\texttt{Citation `x' undefined} & The key is not in the \file{.bib} file (case-sensitive), or the entry has a syntax error. \\
+\texttt{I found no \textbackslash bibdata command} & BibTeX ran but \cmd{bibliography\{\}} is missing. \\
+Wrong tool & You used \pkg{biblatex} but ran BibTeX (or vice versa). \\
+Names or capitals wrong & See the \file{.bib} pitfalls above: \texttt{and}, double braces, protected capitals. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{summarybox}
+\begin{itemize}
+  \item Keep sources in a \file{.bib} file; cite with keys.
+  \item \pkg{natbib} + BibTeX: \cmd{citet}, \cmd{citep}, \cmd{bibliographystyle}, \cmd{bibliography}.
+  \item \pkg{biblatex} + Biber: \cmd{textcite}, \cmd{parencite}, \cmd{addbibresource}, \cmd{printbibliography}.
+  \item Get entries from Google Scholar, DOIs, Zotero; verify AI-generated entries.
+  \item \cmd{label} + \cmd{ref}/\cmd{cref}; \pkg{hyperref} makes everything clickable.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}
+Create \file{references.bib} with five sources from your field, fetched through Google Scholar or doi2bib. Write a paragraph that uses \cmd{citet}, \cmd{citep}, a page number, and two sources in one citation. Compile with \pkg{natbib} and \texttt{plainnat}, then switch the style to \texttt{apalike} and see everything reformat. Finally, convert the document to \pkg{biblatex}.
+\end{tryit}

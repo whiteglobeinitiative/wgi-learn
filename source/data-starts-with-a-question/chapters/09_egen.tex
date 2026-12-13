@@ -1,0 +1,96 @@
+\chapter{Adding Across Variables: \code{egen} with \code{rowtotal}}\label{ch:egen}
+
+\begin{goalbox}
+When you add several variables together and some are missing, \code{+} gives a missing total. \code{egen\ …\ rowtotal()} adds them and treats missing as zero. Both projects use it to build every total. About 25 minutes.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \code{egen} — “extended generate”. It makes a new variable using a named function instead of a formula.
+\item \code{rowtotal()} — an \code{egen} function that adds several variables across each row, treating missing values as zero.
+\item \code{/\allowbreak{}/\allowbreak{}/\allowbreak{}} — tells Stata that a command continues on the next line.
+\end{itemize}
+\end{wordbox}
+
+The practice data already has a good example: car 3, the AMC Spirit, has no repair record (\code{rep78} is missing). The code below adds two variables in two different ways so you can see what happens to that car.
+
+\needspace{6\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+egen double size = rowtotal(length trunk)
+list make length trunk size in 1/4
+generate size2 = length + rep78
+egen double size3 = rowtotal(length rep78)
+list make length rep78 size2 size3 in 1/4
+\end{lstlisting}
+
+\shot{r10_egen}{77.2mm}{Row 3 shows the difference. With \code{+}, a missing \code{rep78} makes the whole sum missing. With \code{rowtotal}, the missing value counts as zero.}{STATA ANSWERS}
+
+(Adding a car’s length to its repair record makes no sense, of course. We only want to see how the two methods treat a missing value.)
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{egen}\ double\ size\ =\ \kw{rowtotal}(length\ trunk) & \leavevmode Adds \code{length} and \code{trunk} for each row. Note \code{egen}, not \code{gen}. \code{egen} expects a function name, here \code{rowtotal}, instead of a formula.\\[2pt]
+\leavevmode \kw{generate}\ size2\ =\ length\ +\ rep78 & \leavevmode Ordinary addition. For car 3, \code{rep78} is missing, so \code{size2} is missing too. Stata warns you: \code{(5\ missing\ values\ generated)}.\\[2pt]
+\leavevmode \kw{egen}\ double\ size3\ =\ \kw{rowtotal}(length\ rep78) & \leavevmode The same sum with \code{rowtotal}. For car 3 the answer is 168 (just the length), because the missing value is treated as zero.\\
+\end{xltabular}
+\endgroup
+
+Here is how the income project uses it (Chapter \ref{ch:wages}):
+
+\needspace{4\baselineskip}\begin{lstlisting}[style=stata]
+egen double wage_salary_income_annual = rowtotal(wage_cash_annual ///
+     wage_inkind_annual salary_cash_annual salary_inkind_annual)
+\end{lstlisting}
+
+That line adds four ways of being paid into one total. In the real program the gaps have already been filled with zero a few lines earlier, so \code{rowtotal} is a second layer of safety: even if a missing value slipped through, the total would still be right.
+
+\begin{plainbox}
+\code{+} adds along a row using a formula, and one missing value spoils the answer. \code{egen\ …\ rowtotal()} adds along a row and counts a missing value as nothing.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{Long commands: \code{/\allowbreak{}/\allowbreak{}/\allowbreak{}}}
+
+Look again at the income example above. The command is too long for one line, so it ends with \code{/\allowbreak{}/\allowbreak{}/\allowbreak{}} and carries on below. Stata reads the two lines as one command. Long lists of variables are much easier to read this way.
+
+\begin{carefulbox}
+Put a space before \code{/\allowbreak{}/\allowbreak{}/\allowbreak{}}. Anything written after \code{/\allowbreak{}/\allowbreak{}/\allowbreak{}} on the same line is treated as a comment, so you can even leave a short note there. The command then carries on at the start of the next line.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Other \code{egen} functions you may meet}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y@{}}
+\toprule
+\leavevmode\tablehead{Command} & \leavevmode\tablehead{What it makes}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Command} & \leavevmode\tablehead{What it makes}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{egen\ x\ =\ rowtotal(a\ b\ c)} & \leavevmode sum across the row, missing counted as zero\\
+\leavevmode \code{egen\ x\ =\ rowmiss(a\ b\ c)} & \leavevmode how many of a, b, c are missing in this row\\
+\leavevmode \code{egen\ x\ =\ total(a),\allowbreak{}\ by(id)} & \leavevmode the total of a within each group, written on every row of the group\\
+\leavevmode \code{egen\ x\ =\ max(a),\allowbreak{}\ by(id)} & \leavevmode the largest a within each group, written on every row of the group\\
+\end{xltabular}
+\endgroup
+
+\begin{turnbox}
+\begin{enumerate}
+\item Make \code{dimensions} as the \code{rowtotal} of \code{length}, \code{turn} and \code{trunk}. Check row 1 by hand with \code{display}.
+\item Use \code{egen\ m\ =\ rowmiss(price\ rep78)} and tabulate \code{m}. How many rows have one missing value?
+\item In one sentence, why do \code{gen\ t\ =\ price\ +\ rep78} and \code{egen\ t\ =\ rowtotal(price\ rep78)} give different answers for some cars?
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can add several variables with missing values treated as zero.
+\item You know that \code{egen} takes a function, not a formula.
+\item You can break a long command over two lines with \code{/\allowbreak{}/\allowbreak{}/\allowbreak{}}.
+\end{itemize}
+\end{checkbox}
+

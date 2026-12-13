@@ -1,0 +1,131 @@
+\chapter{Setting Up the Income Project}\label{ch:incsetup}
+
+\begin{goalbox}
+Open the income do-file, understand how it is organised, and run the lines at the top that prepare everything. From this chapter on, every line of real code is explained when you meet it. About 30 minutes.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{block} — one part of the program that builds one piece of income (A, B, C or D).
+\item \textbf{judgement call} — a decision where two sensible answers exist and the analyst must choose one. Good programs write the choice down.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{Open the program}
+
+The whole income program is one do-file, \code{HIES2022\_\allowbreak{}INCOME.do}, about 600 lines, in your \code{STATA/\allowbreak{}Income} folder (Chapter \ref{ch:hiesfiles}). Open it in the Do-file Editor with File → Open, or type \code{doedit\ \textquotedbl{}STATA/\allowbreak{}Income/\allowbreak{}HIES2022\_\allowbreak{}INCOME.do\textquotedbl{}} once Stata is standing in your main folder.
+
+\shot{u07_editor_income}{1000.0mm}{The income program in Stata’s Do-file Editor. The line numbers on the left are the line numbers used throughout this part of the book.}{}
+
+You do not need to understand it all now. Scroll through it and notice that it is divided by big comment boxes into parts:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l r Y l@{}}
+\toprule
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{Lines} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Chapter}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Part} & \leavevmode\tablehead{Lines} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Chapter}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Top & \leavevmode 1–37 & \leavevmode description, settings, folders, log & \leavevmode \ref{ch:incsetup}\\
+\leavevmode A & \leavevmode 40–98 & \leavevmode wages and salaries & \leavevmode \ref{ch:wages}\\
+\leavevmode B & \leavevmode 101–241 & \leavevmode farming, after costs & \leavevmode \ref{ch:farm}\\
+\leavevmode C & \leavevmode 244–276 & \leavevmode household business & \leavevmode \ref{ch:business}\\
+\leavevmode D & \leavevmode 279–359 & \leavevmode rent, remittances, gifts, safety net & \leavevmode \ref{ch:transfers}\\
+\leavevmode E & \leavevmode 362–428 & \leavevmode put everything together, total income & \leavevmode \ref{ch:incresults}\\
+\leavevmode F & \leavevmode 431–596 & \leavevmode checks, results and export & \leavevmode \ref{ch:incresults}\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{The top of the program}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_INCOME.DO, LINES 1--37}
+\begin{lstlisting}[style=stataN, firstnumber=1]
+*==============================================================================*
+*      HIES 2022  —  HOUSEHOLD YEARLY INCOME                                   *
+*      income = wage/salary + net agriculture + enterprise + transfers         *
+*      everything on a 12-month basis, everything merged onto the 14,395       *
+*      household roster in HH_SEC_1A                                           *
+*==============================================================================*
+
+clear all
+set more off
+set varabbrev off
+
+*--- change the directory ---------------------------------------------------
+* the ONE line to edit: your main folder (the one holding RawData and STATA)
+cd "C:/MyResearch"
+global raw  "RawData/HIES-2022"       // the HIES 2022 files (only read)
+global proj "STATA/Income"            // this project's own files
+
+global work "$proj/work"
+global out  "$proj/output"
+capture mkdir "$work"
+capture mkdir "$out"
+
+capture log close _all
+log using "$out/hies2022_income_simple.log", replace text
+
+di as text _n "{hline 70}"
+di as result "HIES 2022 household yearly income — simple version"
+di as text "Run: `c(current_date)' `c(current_time)'"
+di as text "{hline 70}"
+
+* no switches in this version. the four judgement calls are hardcoded to the
+* signed-off headline, and each alternative is just another named variable:
+*     D1 crop   = net of in-kind rent/wages, seed, feed, waste
+*     D2 floor  = yes, only for households with costs but no output
+*     D3 meat   = keep meat and live animals both
+*     D4 salary = gross
+* part F prints all four alternatives side by side.
+\end{lstlisting}
+
+You already know most of this from Chapters \ref{ch:dofiles}, \ref{ch:macros} and \ref{ch:hiesfiles}.
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \cm{*====…\ (lines\ 1–6)} & \leavevmode A comment box describing the program: what income means here, and that everything is yearly and attached to the 14,395-household roster. Read it first whenever you open the file.\\[2pt]
+\leavevmode \kw{clear}\ all\newline \kw{set}\ more\ off\newline \kw{set}\ varabbrev\ off & \leavevmode The three safety lines from Chapter \ref{ch:dofiles}.\\[2pt]
+\leavevmode \kw{cd}\ \st{\textquotedbl{}C:/\allowbreak{}MyResearch\textquotedbl{}}\newline \kw{global}\ raw\ …\newline \kw{global}\ proj\ … & \leavevmode The folder lines from Chapter \ref{ch:hiesfiles}. \textbf{Change only the \code{cd} line}, to the path of your own main folder. Everything else is written from there.\\[2pt]
+\leavevmode \kw{capture}\ \kw{log}\ \kw{close}\ \_\allowbreak{}all\newline \kw{log}\ \kw{using}\ \st{\textquotedbl{}\$out/\allowbreak{}…log\textquotedbl{}},\allowbreak{}\ \kw{replace}\ text & \leavevmode Starts a log, so every run leaves a written record of what it printed.\\[2pt]
+\leavevmode \kw{di}\ as\ text\ \_\allowbreak{}n\ \st{\textquotedbl{}\{hline\ 70\}\textquotedbl{}} & \leavevmode \code{di} is short for \code{display}. \code{as\ text} and \code{as\ result} choose Stata’s text colours. \code{\_\allowbreak{}n} starts a new line. \code{\{hline\ 70\}} draws a line 70 characters long. These lines print a heading in the log.\\[2pt]
+\leavevmode \kw{di}\ as\ text\ \st{\textquotedbl{}Run:\ \textasciigrave{}c(current\_\allowbreak{}date)\textquotesingle{}\ \textasciigrave{}c(current\_\allowbreak{}time)\textquotesingle{}\textquotedbl{}} & \leavevmode \code{c(current\_\allowbreak{}date)} and \code{c(current\_\allowbreak{}time)} are values Stata always knows. Printing them records \textbf{when} the program ran.\\[2pt]
+\leavevmode \cm{*\ no\ switches…\ (lines\ 31–37)} & \leavevmode A list of the four judgement calls in the income estimate. Each is explained in its own step, and Chapter \ref{ch:incresults} shows how much each one changes the final number.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{The four judgement calls}
+
+Every income estimate rests on choices, whether the author admits it or not. This program makes four, and names them at the top:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l Y Y Y@{}}
+\toprule
+\leavevmode\tablehead{Code} & \leavevmode\tablehead{The question} & \leavevmode\tablehead{The choice made} & \leavevmode\tablehead{Explained in}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Code} & \leavevmode\tablehead{The question} & \leavevmode\tablehead{The choice made} & \leavevmode\tablehead{Explained in}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode D1 & \leavevmode Which parts of the harvest count as income? & \leavevmode Eaten, sold, stocked and “other”; not the landlord’s share, in-kind wages, seed, feed or waste & \leavevmode Chapter \ref{ch:farm}\\
+\leavevmode D2 & \leavevmode What about farms with costs but no recorded output? & \leavevmode Treat as zero, not as a loss & \leavevmode Chapter \ref{ch:farm}\\
+\leavevmode D3 & \leavevmode Meat from animals: count it once or twice? & \leavevmode Keep both the animal sale and the meat product & \leavevmode Chapter \ref{ch:farm}\\
+\leavevmode D4 & \leavevmode Salaries before or after deductions? & \leavevmode Before (gross) & \leavevmode Chapter \ref{ch:wages}\\
+\end{xltabular}
+\endgroup
+
+\begin{plainbox}
+The pattern of every block is the same, and you will see it four times: \textbf{open a raw file → keep the rows that belong → turn every answer into taka per year → fill structural gaps with zero → add up → check → collapse to one row per household → save.}
+\end{plainbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You have opened the income do-file in the Do-file Editor.
+\item You know that the \code{cd} line is the only line to change if your main folder is somewhere else.
+\item You can name the four judgement calls.
+\end{itemize}
+\end{checkbox}
+

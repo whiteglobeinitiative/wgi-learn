@@ -1,0 +1,156 @@
+\chapter{Quick Reference}\label{app:quickref}
+
+\section{A starter preamble}
+
+\begin{codefile}{starter.tex  (pdfLaTeX)}
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow,siunitx}
+\usepackage{xcolor}
+\usepackage{setspace}           % \onehalfspacing
+\usepackage{enumitem}
+\usepackage[round]{natbib}      % \citet, \citep
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=teal,urlcolor=blue]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\title{Title}
+\author{Name\thanks{Affiliation, email.}}
+\date{\today}
+
+\begin{document}
+\maketitle
+\begin{abstract} ... \end{abstract}
+\section{Introduction}
+...
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
+\end{codefile}
+
+For \XeLaTeX\ or Lua\LaTeX, replace the \pkg{fontenc} and \pkg{lmodern} lines with:
+\begin{lstlisting}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}   % or any installed font
+\end{lstlisting}
+
+\section{Commands at a glance}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily}p{62mm} X@{}}
+\toprule
+\textrm{\textbf{Code}} & \textbf{Effect} \\
+\midrule
+\multicolumn{2}{@{}l}{\sffamily\bfseries\color{wgiteal} Structure} \\
+\textbackslash section\{\}, \textbackslash subsection\{\}, \textbackslash section*\{\} & headings; * = unnumbered \\
+\textbackslash chapter\{\}, \textbackslash part\{\} & in book/report \\
+\textbackslash tableofcontents, \textbackslash listoffigures & generated lists \\
+\textbackslash appendix & start appendices \\
+\textbackslash input\{f\}, \textbackslash include\{f\} & include other files \\
+\multicolumn{2}{@{}l}{\sffamily\bfseries\color{wgiteal} Text} \\
+\textbackslash emph\{\}, \textbackslash textbf\{\}, \textbackslash textit\{\}, \textbackslash texttt\{\} & emphasis and styles \\
+\textbackslash small, \textbackslash large, \textbackslash Large & sizes \\
+\textbackslash footnote\{\} & footnote \\
+``\dots'' \quad -{}- \quad -{}-{}- \quad \textasciitilde & quotes, en dash, em dash, non-breaking space \\
+\textbackslash\textbackslash, \textbackslash newpage, \textbackslash clearpage & line break, page breaks \\
+\textbackslash vspace\{\}, \textbackslash hspace\{\}, \textbackslash quad & spacing \\
+\multicolumn{2}{@{}l}{\sffamily\bfseries\color{wgiteal} Environments} \\
+itemize, enumerate, description & lists (\textbackslash item) \\
+center, flushleft, flushright & alignment \\
+quote, verbatim, abstract & quotations, raw text, abstract \\
+figure, table & floats (\textbackslash caption, \textbackslash label) \\
+tabular\{lcr\} & table grid (\& and \textbackslash\textbackslash) \\
+equation, align, gather, cases & mathematics \\
+\multicolumn{2}{@{}l}{\sffamily\bfseries\color{wgiteal} References} \\
+\textbackslash label\{x\}, \textbackslash ref\{x\}, \textbackslash eqref\{x\}, \textbackslash cref\{x\} & cross-references \\
+\textbackslash citet\{k\}, \textbackslash citep\{k\} & natbib citations \\
+\textbackslash textcite\{k\}, \textbackslash parencite\{k\} & biblatex citations \\
+\textbackslash url\{\}, \textbackslash href\{url\}\{text\} & links \\
+\multicolumn{2}{@{}l}{\sffamily\bfseries\color{wgiteal} Graphics} \\
+\textbackslash includegraphics[width=\textbackslash linewidth]\{f\} & insert image \\
+\textbackslash centering & centre inside a float \\
+\multicolumn{2}{@{}l}{\sffamily\bfseries\color{wgiteal} Definitions} \\
+\textbackslash newcommand\{\textbackslash x\}[n]\{\dots\#1\dots\} & new command \\
+\textbackslash renewcommand, \textbackslash newenvironment & redefine; new environment \\
+\textbackslash definecolor\{name\}\{HTML\}\{12355B\} & new colour \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\chapter{Mathematical Symbols}\label{app:symbols}
+
+\newcommand{\symrow}[2]{$#1$ & \texttt{\detokenize{#1}}}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\textbf{\sffamily\color{wginavy}Greek letters}\\[2mm]
+\begin{tabular}{@{}cl cl cl cl@{}}
+\toprule
+\symrow{\alpha}{} & \symrow{\beta}{} & \symrow{\gamma}{} & \symrow{\delta}{} \\
+\symrow{\epsilon}{} & \symrow{\varepsilon}{} & \symrow{\zeta}{} & \symrow{\eta}{} \\
+\symrow{\theta}{} & \symrow{\vartheta}{} & \symrow{\iota}{} & \symrow{\kappa}{} \\
+\symrow{\lambda}{} & \symrow{\mu}{} & \symrow{\nu}{} & \symrow{\xi}{} \\
+\symrow{\pi}{} & \symrow{\rho}{} & \symrow{\sigma}{} & \symrow{\tau}{} \\
+\symrow{\upsilon}{} & \symrow{\phi}{} & \symrow{\varphi}{} & \symrow{\chi}{} \\
+\symrow{\psi}{} & \symrow{\omega}{} & \symrow{\Gamma}{} & \symrow{\Delta}{} \\
+\symrow{\Theta}{} & \symrow{\Lambda}{} & \symrow{\Xi}{} & \symrow{\Pi}{} \\
+\symrow{\Sigma}{} & \symrow{\Phi}{} & \symrow{\Psi}{} & \symrow{\Omega}{} \\
+\bottomrule
+\end{tabular}
+
+\bigskip
+\textbf{\sffamily\color{wginavy}Binary operators and relations}\\[2mm]
+\begin{tabular}{@{}cl cl cl cl@{}}
+\toprule
+\symrow{\pm}{} & \symrow{\mp}{} & \symrow{\times}{} & \symrow{\div}{} \\
+\symrow{\cdot}{} & \symrow{\circ}{} & \symrow{\otimes}{} & \symrow{\oplus}{} \\
+\symrow{\leq}{} & \symrow{\geq}{} & \symrow{\neq}{} & \symrow{\approx}{} \\
+\symrow{\equiv}{} & \symrow{\sim}{} & \symrow{\simeq}{} & \symrow{\propto}{} \\
+\symrow{\ll}{} & \symrow{\gg}{} & \symrow{\prec}{} & \symrow{\succ}{} \\
+\symrow{\preceq}{} & \symrow{\succeq}{} & \symrow{\succsim}{} & \symrow{\perp}{} \\
+\bottomrule
+\end{tabular}
+
+\bigskip
+\textbf{\sffamily\color{wginavy}Sets, logic and arrows}\\[2mm]
+\begin{tabular}{@{}cl cl cl cl@{}}
+\toprule
+\symrow{\in}{} & \symrow{\notin}{} & \symrow{\subset}{} & \symrow{\subseteq}{} \\
+\symrow{\cup}{} & \symrow{\cap}{} & \symrow{\emptyset}{} & \symrow{\setminus}{} \\
+\symrow{\forall}{} & \symrow{\exists}{} & \symrow{\neg}{} & \symrow{\therefore}{} \\
+\symrow{\land}{} & \symrow{\lor}{} & \symrow{\Rightarrow}{} & \symrow{\Leftrightarrow}{} \\
+\symrow{\rightarrow}{} & \symrow{\leftarrow}{} & \symrow{\mapsto}{} & \symrow{\uparrow}{} \\
+\symrow{\to}{} & \symrow{\implies}{} & \symrow{\iff}{} & \symrow{\downarrow}{} \\
+\bottomrule
+\end{tabular}
+
+\bigskip
+\textbf{\sffamily\color{wginavy}Calculus, operators and miscellaneous}\\[2mm]
+\begin{tabular}{@{}cl cl cl cl@{}}
+\toprule
+\symrow{\partial}{} & \symrow{\nabla}{} & \symrow{\infty}{} & \symrow{\prime}{} \\
+\symrow{\sum}{} & \symrow{\prod}{} & \symrow{\int}{} & \symrow{\oint}{} \\
+\symrow{\sqrt{x}}{} & \symrow{\frac{a}{b}}{} & \symrow{\hat{x}}{} & \symrow{\bar{x}}{} \\
+\symrow{\tilde{x}}{} & \symrow{\dot{x}}{} & \symrow{\ddot{x}}{} & \symrow{x^{\ast}}{} \\
+\symrow{\mathbb{R}}{} & \symrow{\mathbb{E}}{} & \symrow{\mathcal{L}}{} & \symrow{\mathbf{x}}{} \\
+\symrow{\ldots}{} & \symrow{\cdots}{} & \symrow{\vdots}{} & \symrow{\ddots}{} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\chapter{Further Reading and Resources}\label{app:resources}
+
+\begin{itemize}
+  \item \textbf{This book's companion materials}: \url{https://github.com/whiteglobeinitiative/LaTeX-Training} (slides, practice sheets and source files of the WGI training course).
+  \item \textbf{Free introductions}: \emph{The Not So Short Introduction to \LaTeXe} \citep{oetiker2023}; Overleaf's ``Learn \LaTeX\ in 30 minutes'' and documentation pages.
+  \item \textbf{References}: \emph{The \LaTeX\ Companion} \citep{mittelbach2023}; \citet{lamport1994}; for mathematics, \citet{gratzer2016}; the original \citet{knuth1984}.
+  \item \textbf{Package manuals}: \pkg{booktabs} \citep{fear2020}, TikZ and PGF \citep{tantau2023}, and every package on \url{https://ctan.org}.
+  \item \textbf{Help}: \url{https://tex.stackexchange.com}; Detexify (\url{https://detexify.kirelabs.org}) for symbols; Tables Generator (\url{https://www.tablesgenerator.com}).
+  \item \textbf{Editors}: Overleaf (\url{https://www.overleaf.com}), LetX (\url{https://letx.app}), TeXstudio (\url{https://www.texstudio.org}), VS Code with LaTeX Workshop.
+  \item \textbf{Distributions}: TeX Live and MacTeX (\url{https://tug.org}), MiKTeX (\url{https://miktex.org}).
+\end{itemize}

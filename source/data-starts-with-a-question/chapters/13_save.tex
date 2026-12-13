@@ -1,0 +1,76 @@
+\chapter{Saving Files, and the One-Dataset Rule}\label{ch:save}
+
+\begin{goalbox}
+Stata holds one dataset at a time. Once you stop fighting that, the way to build a big analysis follows from it: build it in pieces, save each piece, and join them at the end. About 25 minutes.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \code{save} — writes the data in memory to a \code{.dta} file.
+\item \code{use} — opens a \code{.dta} file.
+\item \textbf{intermediate file} — a file you save on the way to the final answer, so you can check each piece.
+\end{itemize}
+\end{wordbox}
+
+\needspace{6\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+save "Practice/cars.dta", replace
+clear
+count
+use "Practice/cars.dta", clear
+count
+\end{lstlisting}
+
+\shot{r14_save}{77.2mm}{Save, clear memory (0 rows), open the file again (74 rows).}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{save}\ \st{\textquotedbl{}Practice/\allowbreak{}cars.dta\textquotedbl{}},\allowbreak{}\ \kw{replace} & \leavevmode Writes the data to disk in Stata’s own format, with all labels. \code{replace} overwrites the file if it already exists. Without it, Stata refuses to overwrite, which is safe when typing by hand but annoying in a do-file you run many times.\\[2pt]
+\leavevmode \kw{clear} & \leavevmode Empties memory. \code{count} now says 0.\\[2pt]
+\leavevmode \kw{use}\ \st{\textquotedbl{}Practice/\allowbreak{}cars.dta\textquotedbl{}},\allowbreak{}\ \kw{clear} & \leavevmode Opens the saved file. \code{count} says 74 again.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{Why the projects save intermediate files}
+
+The income project is built from five files:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y Y@{}}
+\toprule
+\leavevmode\tablehead{File} & \leavevmode\tablehead{Made from} & \leavevmode\tablehead{One row per}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{File} & \leavevmode\tablehead{Made from} & \leavevmode\tablehead{One row per}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{A\_\allowbreak{}wage.dta} & \leavevmode HH\_SEC\_4A & \leavevmode household with a wage job (9,130)\\
+\leavevmode \code{B\_\allowbreak{}agriculture.dta} & \leavevmode 7B, 7C1–7C4, 7D, 7E & \leavevmode household in the roster (14,395)\\
+\leavevmode \code{C\_\allowbreak{}enterprise.dta} & \leavevmode HH\_SEC\_05 & \leavevmode household with a business (3,785)\\
+\leavevmode \code{D\_\allowbreak{}transfers.dta} & \leavevmode 8B, 8C, 1C & \leavevmode household in the roster (14,395)\\
+\leavevmode final file & \leavevmode the roster plus the four above & \leavevmode every household (14,395)\\
+\end{xltabular}
+\endgroup
+
+The consumption project does the same with six files: food daily, food weekly, non-food monthly, non-food annual (two files) and durables.
+
+Each block is made the same way: open a raw file, calculate, \code{collapse} to one row per household, \code{save}. The last stage opens the roster and merges the blocks in.
+
+Sooner or later a final number will look wrong. When it does, these files let you find the problem in minutes: open \code{A\_\allowbreak{}wage.dta}, \code{summarize}, check that the wages look sensible, then move to the next file. Without them you would have to rerun six hundred lines and guess.
+
+\begin{carefulbox}
+\code{preserve} is not \code{save}. \code{preserve} keeps a temporary copy only while the do-file runs; it is for wrapping a \code{collapse}. \code{save} writes a real file you can open tomorrow.
+\end{carefulbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can save data and open it again.
+\item You can explain why the projects are built in saved pieces.
+\item You know the difference between \code{preserve} and \code{save}.
+\end{itemize}
+\end{checkbox}
+

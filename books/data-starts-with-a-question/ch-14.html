@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Helpful Tools: Macros, Stored Results, Labels, Loops and Help — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-14">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 14</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 14</div><h1>Helpful Tools: Macros, Stored Results, Labels, Loops and Help</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p>Six small tools for shorter, safer do-files. You could get by without any of them, but each one rules out a mistake that beginners make again and again. After this chapter you know every command the projects use, except graphs. About 45 minutes.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><strong>global macro</strong> — a name that stores a piece of text, used later as <code>$name</code>.</p></li>
+<li><p><strong>local macro</strong> — like a global, but it only exists inside the do-file that made it. Used as <code>name</code>.</p></li>
+<li><p><strong>stored result</strong> — a number a command leaves behind, such as <code>r(mean)</code> or <code>r(N)</code>.</p></li>
+<li><p><strong>display format</strong> — instructions for how a number is printed, such as <code>%9.2f</code>.</p></li>
+<li><p><code>foreach</code> — a loop that repeats commands for each item in a list.</p></li>
+<li><p><code>capture</code> — runs a command and carries on even if it fails.</p></li>
+</ul>
+</div></div>
+<h2 data-number="14.1" id="macros-and-stored-results"><span class="header-section-number">14.1</span> Macros and stored results</h2>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">global</span> main <span class="tk-str">"C:/MyResearch"</span>
+<span class="tk-kw">display</span> <span class="tk-str">"$main"</span>
+<span class="tk-kw">summarize</span> price, meanonly
+<span class="tk-kw">display</span> r(<span class="tk-kw">mean</span>)
+<span class="tk-kw">local</span> avg = r(<span class="tk-kw">mean</span>)
+<span class="tk-kw">display</span> <span class="tk-str">"Average price: "</span> %9.2f <span class="tk-str">`avg'</span>
+<span class="tk-kw">count</span> <span class="tk-kw">if</span> price &gt; <span class="tk-str">`avg'</span>
+<span class="tk-kw">foreach</span> v of varlist price mpg weight {
+    <span class="tk-kw">quietly</span> <span class="tk-kw">summarize</span> <span class="tk-str">`v'</span>
+    <span class="tk-kw">display</span> <span class="tk-str">"`v'"</span> _col(12) <span class="tk-str">"mean = "</span> %9.1f r(<span class="tk-kw">mean</span>)
+}</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-r15_macros"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/r15_macros.png" alt="A global macro, a stored result, a local macro, a display format and a loop, all in one short example." loading="lazy"></div><figcaption><span class="fig-num">Figure 14.1.</span> A global macro, a stored result, a local macro, a display format and a loop, all in one short example.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>global</code></strong><code> main "C:/MyResearch"</code></td>
+<td style="text-align: left;">Stores the text <code>C:/MyResearch</code> under the name <code>main</code>. Nothing is checked at this point: a global is just a piece of text with a name.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> "$main"</code></td>
+<td style="text-align: left;">The <code>$</code> sign means “paste the stored text here”. Stata swaps <code>$main</code> for the text before it runs the line.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>summarize</code></strong><code> price, meanonly</code></td>
+<td style="text-align: left;">Calculates the mean but prints nothing. Use <code>meanonly</code> when you need the number for the program, not for your eyes.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> r(</code><strong><code>mean</code></strong><code>)</code></td>
+<td style="text-align: left;"><code>summarize</code> leaves its results in memory. <code>r(mean)</code> is the mean it just calculated. <code>count</code> leaves <code>r(N)</code>; many commands leave something.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>local</code></strong><code> avg = r(</code><strong><code>mean</code></strong><code>)</code></td>
+<td style="text-align: left;">Saves the number in a local macro called <code>avg</code>, so we can use it later. You need to, because the next command that produces results will <strong>replace</strong> <code>r(mean)</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> "Average price: " %9.2f avg</code></td>
+<td style="text-align: left;">A local is used with a backtick before it and an apostrophe after it: <code>avg</code>. The two characters are different keys on the keyboard (the backtick is usually at the top left, below Esc). <code>%9.2f</code> means: 9 characters wide, 2 decimal places.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>count</code></strong><code> </code><strong><code>if</code></strong><code> price &gt; avg</code></td>
+<td style="text-align: left;">Uses the saved mean in a condition: 22 cars cost more than the average.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>foreach</code></strong><code> v </code><strong><code>of</code></strong><code> </code><strong><code>varlist</code></strong><code> price mpg weight {</code></td>
+<td style="text-align: left;">A <strong>loop</strong>. Everything between the braces is repeated three times, and each time <code>v</code> holds the next name in the list.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>quietly</code></strong><code> </code><strong><code>summarize</code></strong><code> v</code></td>
+<td style="text-align: left;"><code>quietly</code> runs the command without printing anything.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> "v" _col(12) …</code></td>
+<td style="text-align: left;">Prints the name, jumps to column 12, and prints the mean with one decimal place.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> }</code></td>
+<td style="text-align: left;">Ends the loop. The closing brace must be alone on its line.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why globals matter: the income project refers to its folders more than fifty times. Typed out in full each time, a change of folder would mean more than fifty edits and fifty chances to miss one. With globals, each folder is named once, at the top, and every other line uses the short name. These are lines 14 to 19 of the income program:</p>
+<p><strong>HIES2022_INCOME.DO, LINES 14–19</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">cd</span> <span class="tk-str">"C:/MyResearch"</span>
+<span class="tk-kw">global</span> raw  <span class="tk-str">"RawData/HIES-2022"</span>       <span class="tk-com">// the HIES 2022 files (only read)</span>
+<span class="tk-kw">global</span> proj <span class="tk-str">"STATA/Income"</span>            <span class="tk-com">// this project's own files</span>
+
+<span class="tk-kw">global</span> work <span class="tk-str">"$proj/work"</span>
+<span class="tk-kw">global</span> out  <span class="tk-str">"$proj/output"</span></code></pre></div>
+<p>After the <code>cd</code> line, <code>$raw</code> means <code>RawData/HIES-2022</code> inside your main folder, and <code>"$raw/HH_SEC_1A.dta"</code> becomes <code>"RawData/HIES-2022/HH_SEC_1A.dta"</code>. Change that one <code>cd</code> line and all fifty paths follow it.</p>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p><strong>Stored results are replaced by the next command that produces results.</strong> <code>summarize price</code> followed at once by <code>count if price &gt; r(mean)</code> works. But put <code>summarize mpg</code> between them and <code>r(mean)</code> is now the mean of <code>mpg</code>, and the count is silently wrong. In a long do-file it is easy to add a line in between later, so always save the number in a local straight away, as in the example.</p>
+</div></div>
+<h2 data-number="14.2" id="labels-and-capture"><span class="header-section-number">14.2</span> Labels and <code>capture</code></h2>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">generate</span> <span class="tk-kw">byte</span> cheap = price &lt; 5000
+<span class="tk-kw">label</span> variable cheap <span class="tk-str">"Price below 5,000 dollars"</span>
+<span class="tk-kw">label</span> define yesno 0 <span class="tk-str">"No"</span> 1 <span class="tk-str">"Yes"</span>
+<span class="tk-kw">label</span> values cheap yesno
+<span class="tk-kw">tabulate</span> cheap
+<span class="tk-kw">capture</span> <span class="tk-kw">use</span> <span class="tk-str">"no_such_file.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">display</span> <span class="tk-str">"the return code was "</span> _rc</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-r16_labels"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/r16_labels.png" alt="A variable label, a value label, and capture catching an error so the do-file can continue." loading="lazy"></div><figcaption><span class="fig-num">Figure 14.2.</span> A variable label, a value label, and <code>capture</code> catching an error so the do-file can continue.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>generate</code></strong><code> byte cheap = price &lt; 5000</code></td>
+<td style="text-align: left;">A 0/1 flag made directly from a condition (<a href="ch-08.html">Chapter 8</a>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>label</code></strong><code> </code><strong><code>variable</code></strong><code> cheap "…"</code></td>
+<td style="text-align: left;">Gives the variable a readable description. <code>describe</code> and the Variables window will show it.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>label</code></strong><code> </code><strong><code>define</code></strong><code> yesno 0 "No" 1 "Yes"</code></td>
+<td style="text-align: left;">Creates a list of words for codes and calls it <code>yesno</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>label</code></strong><code> </code><strong><code>values</code></strong><code> cheap yesno</code></td>
+<td style="text-align: left;">Attaches that list to <code>cheap</code>. Now <code>tabulate</code> shows No and Yes instead of 0 and 1, just as <code>foreign</code> shows Domestic and Foreign.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>capture</code></strong><code> </code><strong><code>use</code></strong><code> "no_such_file.dta", </code><strong><code>clear</code></strong></td>
+<td style="text-align: left;">This file does not exist, so <code>use</code> fails. Normally that would stop the do-file. <code>capture</code> swallows the error.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> "the return code was " _rc</code></td>
+<td style="text-align: left;"><code>_rc</code> holds the error number of the last command. 0 means success; 601 means “file not found”.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p>Use <code>capture</code> only for things that are <strong>allowed</strong> to fail, such as closing a log that is not open or making a folder that already exists. Never put <code>capture</code> in front of real work like <code>merge</code>: it would hide the error and let the program carry on and produce nonsense.</p>
+</div></div>
+<h2 data-number="14.3" id="getting-help"><span class="header-section-number">14.3</span> Getting help</h2>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">help</span> <span class="tk-kw">summarize</span></code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-u05_viewer"><div class="fig-static"><img src="fig/u05_viewer.png" alt="The help page for summarize, opened in Stata’s Viewer. Every command has one. Blue words are links to other help pages." loading="lazy"></div><figcaption><span class="fig-num">Figure 14.3.</span> The help page for <code>summarize</code>, opened in Stata’s Viewer. Every command has one. Blue words are links to other help pages.</figcaption></figure>
+<p>Every Stata command has a help page like this. The <strong>Syntax</strong> part shows how to write the command. Words in square brackets are optional. The underlined letters show the shortest allowed abbreviation (<code>su</code> for <code>summarize</code>). Below the syntax, the options are listed and explained, and at the bottom of every help page there are examples you can copy. If you do not know the name of a command, type <code>search</code> followed by a word, for example <code>search median</code>.</p>
+<div class="box box-exercises"><div class="box-title">Your turn</div><div class="box-body">
+<ol>
+<li><p>Save the mean of <code>mpg</code> in a local called <code>m</code>, then count the cars with <code>mpg</code> above it.</p></li>
+<li><p>Type <code>count if foreign == 1</code> and then <code>display r(N)</code>. Now put <code>summarize price</code> between those two commands. What does <code>display r(N)</code> show now, and why?</p></li>
+<li><p>Write a <code>foreach</code> loop that tabulates <code>foreign</code>, <code>rep78</code> and <code>cheap</code>.</p></li>
+</ol>
+</div></div>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p>You can define a global and use it in a file path.</p></li>
+<li><p>You can save a stored result in a local and use it later.</p></li>
+<li><p>You can label a variable and its codes.</p></li>
+<li><p>You know when <code>capture</code> is safe and when it is dangerous.</p></li>
+<li><p>You know how to open a help page.</p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-13.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Saving Files, and the One-Dataset Rule</span></a><a class="pn next" href="ch-15.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Cleaning a Messy Survey File</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

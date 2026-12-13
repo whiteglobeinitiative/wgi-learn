@@ -1,0 +1,53 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\definecolor{wginavy}{HTML}{12355B}
+\definecolor{wgiteal}{HTML}{1B9AAA}
+\setbeamercolor{structure}{fg=wginavy}
+\setbeamercolor{palette primary}{bg=wginavy,fg=white}
+\setbeamercolor{palette secondary}{bg=wgiteal,fg=white}
+\setbeamercolor{palette tertiary}{bg=wginavy!80!black,fg=white}
+\setbeamercolor{title}{bg=wginavy,fg=white}
+\setbeamercolor{frametitle}{bg=wginavy,fg=white}
+\setbeamertemplate{navigation symbols}{}
+\usepackage{booktabs}
+
+\title{Remittances and Consumption}
+\subtitle{Evidence from Bangladesh}
+\author{Atikur Rahman}
+\institute{White Globe Initiative}
+\date{December 2026}
+
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Motivation}
+  \begin{itemize}
+    \item<1-> Remittances are a major source of household income
+    \item<2-> Do they smooth consumption after shocks?
+    \item<3-> We use household survey data with district fixed effects
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Model and results}
+  \begin{columns}
+    \column{0.5\textwidth}
+    \[ \ln c_{id} = \alpha + \beta R_{id} + X_{id}'\gamma + \mu_d + \varepsilon_{id} \]
+    \begin{block}{Main finding}
+      Receiving remittances raises consumption by about 12\%.
+    \end{block}
+    \column{0.45\textwidth}
+    \centering
+    \begin{tabular}{lcc}
+      \toprule
+       & (1) & (2) \\
+      \midrule
+      Remit. & 0.184 & 0.121 \\
+             & (0.021) & (0.019) \\
+      FE & No & Yes \\
+      \bottomrule
+    \end{tabular}
+  \end{columns}
+\end{frame}
+\end{document}

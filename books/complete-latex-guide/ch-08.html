@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Figures and Graphics — From \begin to \end | WGI Learn</title>
+</head>
+<body class="reader" data-book="complete-latex-guide" data-page="ch-08">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">From \begin to \end</a> &rsaquo; <span>Chapter 8</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="complete-latex-guide"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">From \begin to \end</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Getting Started</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Why LaTeX?</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Setting Up Your Workspace</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">The Engines: pdfLaTeX, XeLaTeX and LuaLaTeX</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Anatomy of a LaTeX Document</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">Formatting Text</span></a></li>
+<li class="side-part">Part II &middot; Core Skills</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Mathematics</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Tables</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Figures and Graphics</span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Citations, Bibliographies and Cross-References</span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Long Documents: Theses and Books</span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Page Layout, Colour, Boxes and Your Own Commands</span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Presentations with Beamer</span></a></li>
+<li class="side-part">Part III &middot; Working Like a Professional</li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Journal Templates and Moving from Word</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Getting LaTeX Code from AI, and Making It Work</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Troubleshooting: Reading Errors Like a Professional</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Creating Your CV and Resume in LaTeX</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Quick Reference</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Mathematical Symbols</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">Further Reading and Resources</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="From-begin-to-end-The-Complete-LaTeX-Guide.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">From \begin to \end &middot; Chapter 8</div><h1>Figures and Graphics</h1></header>
+    <article class="chapter">
+
+<p>This chapter covers two ways of putting pictures in your document: <strong>including image files</strong> (charts exported from Stata, R, Python or Excel; photographs; scanned pages) and <strong>drawing directly in LaTeX</strong> with TikZ and pgfplots. Along the way we finally explain <em>floats</em>, the mechanism that decides where figures and tables land.</p>
+<h2 data-number="8.1" id="including-an-image"><span class="header-section-number">8.1</span> Including an image</h2>
+<p>Load <strong>graphicx</strong> in the preamble, then:</p>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\includegraphics</span><span class="tk-brace">[</span>width=0.6<span class="tk-cmd">\linewidth</span><span class="tk-brace">]</span><span class="tk-brace">{</span>figures/growth.png<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/d4719ab76e7a.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cincludegraphics%5Bwidth%3D0.6%5Clinewidth%5D%7Bfigures/growth.png%7D">Try it in the Virtual Lab &rarr;</a>
+<p>Useful options for <code>\includegraphics</code>:</p>
+<ul>
+<li><p><code>width=0.8\linewidth</code> or <code>width=7cm</code>: scale to a width (height follows).</p></li>
+<li><p><code>height=5cm</code>, <code>scale=0.5</code>, <code>angle=90</code>.</p></li>
+<li><p><code>trim=1cm 0 1cm 0, clip</code>: cut margins off (left, bottom, right, top).</p></li>
+<li><p><code>page=3</code>: take page 3 of a multi-page PDF.</p></li>
+</ul>
+<h3 data-number="8.1.1" id="which-file-formats"><span class="header-section-number">8.1.1</span> Which file formats?</h3>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Format</strong></th>
+<th style="text-align: left;"><strong>When to use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>PDF</strong> (vector)</td>
+<td style="text-align: left;">Charts and diagrams from Stata (<code>graph export x.pdf</code>), R (<code>ggsave("x.pdf")</code>), Python (<code>plt.savefig("x.pdf")</code>). Sharp at any zoom. The best choice.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>PNG</strong></td>
+<td style="text-align: left;">Screenshots, raster charts, images with sharp edges. Export at 300 dpi.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>JPG</strong></td>
+<td style="text-align: left;">Photographs only.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>EPS</strong></td>
+<td style="text-align: left;">Old vector format; converted automatically to PDF by modern engines.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>SVG</strong></td>
+<td style="text-align: left;">Not supported directly; convert to PDF first (Inkscape) or use the <strong>svg</strong> package.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="box box-careful"><div class="box-title">Common pitfall</div><div class="box-body">
+<p>Keep file names simple: no spaces, no special characters, lower case (<code>fig_growth.pdf</code>, not <code>Figure 1 (final).PDF</code>). And on Overleaf and LetX remember to <em>upload</em> the image into the project; the path is relative to your main <code>.tex</code> file.</p>
+</div></div>
+<h2 data-number="8.2" id="the-figure-float"><span class="header-section-number">8.2</span> The <code>figure</code> float</h2>
+<p>To give the image a caption, number and label, put it in a <code>figure</code> environment:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>figure<span class="tk-brace">}</span><span class="tk-brace">[</span>htbp<span class="tk-brace">]</span>
+  <span class="tk-cmd">\centering</span>
+  <span class="tk-cmd">\includegraphics</span><span class="tk-brace">[</span>width=0.75<span class="tk-cmd">\linewidth</span><span class="tk-brace">]</span><span class="tk-brace">{</span>figures/growth.png<span class="tk-brace">}</span>
+  <span class="tk-cmd">\caption</span><span class="tk-brace">{</span>Annual GDP growth, 2015--2024.<span class="tk-brace">}</span>
+  <span class="tk-cmd">\label</span><span class="tk-brace">{</span>fig:growth<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>figure<span class="tk-brace">}</span>
+Growth recovered quickly after 2020 (<span class="tk-cmd">\cref</span><span class="tk-brace">{</span>fig:growth<span class="tk-brace">}</span>).</code></pre></div>
+<p>which produces <a href="ch-08.html#fig-fig-growth">figure 8.1</a>:</p>
+<figure class="wgi-figure is-image" id="fig-fig-growth"><div class="fig-static"><img src="fig/growth.png" alt="Annual GDP growth, 2015–2024 (illustrative data)." loading="lazy"></div><figcaption><span class="fig-num">Figure 8.1.</span> Annual GDP growth, 2015–2024 (illustrative data).</figcaption></figure>
+<h2 data-number="8.3" id="sec:floats"><span class="header-section-number">8.3</span> Floats and placement</h2>
+<p>Figures and tables are <strong>floats</strong>: LaTeX moves them to where they fit best, so that pages are not left half-empty. The optional argument says where you <em>allow</em> the float to go:</p>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="roman"><strong>Letter</strong></span></th>
+<th style="text-align: left;"><strong>Permission</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">h</td>
+<td style="text-align: left;">here, approximately where it appears in the source</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">t</td>
+<td style="text-align: left;">top of a page</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">b</td>
+<td style="text-align: left;">bottom of a page</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">p</td>
+<td style="text-align: left;">on a separate page of floats</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">!</td>
+<td style="text-align: left;">relax LaTeX’s internal rules for this float</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">H</td>
+<td style="text-align: left;">exactly here, no floating (package <strong>float</strong>); use sparingly</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="box box-key"><div class="box-title">Key idea</div><div class="box-body">
+<p>Use <code>[htbp]</code> by default and refer to floats by number (“see <a href="ch-08.html#fig-fig-growth">figure 8.1</a>”), never by position (“the figure below”). Then it does not matter where LaTeX puts them. If figures drift too far, try <code>[!htbp]</code>, make them smaller, or use <code>\clearpage</code> or the <strong>placeins</strong> package’s <code>\FloatBarrier</code> at the end of a section.</p>
+</div></div>
+<h2 data-number="8.4" id="side-by-side-figures"><span class="header-section-number">8.4</span> Side-by-side figures</h2>
+<p>The <strong>subcaption</strong> package places sub-figures, each with its own sub-caption and label:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>figure<span class="tk-brace">}</span><span class="tk-brace">[</span>htbp<span class="tk-brace">]</span>
+  <span class="tk-cmd">\centering</span>
+  <span class="tk-cmd">\begin</span><span class="tk-brace">{</span>subfigure<span class="tk-brace">}</span><span class="tk-brace">[</span>b<span class="tk-brace">]</span><span class="tk-brace">{</span>0.48<span class="tk-cmd">\linewidth</span><span class="tk-brace">}</span>
+    <span class="tk-cmd">\centering</span>
+    <span class="tk-cmd">\includegraphics</span><span class="tk-brace">[</span>width=<span class="tk-cmd">\linewidth</span><span class="tk-brace">]</span><span class="tk-brace">{</span>figures/growth.png<span class="tk-brace">}</span>
+    <span class="tk-cmd">\caption</span><span class="tk-brace">{</span>GDP growth<span class="tk-brace">}</span><span class="tk-cmd">\label</span><span class="tk-brace">{</span>fig:a<span class="tk-brace">}</span>
+  <span class="tk-cmd">\end</span><span class="tk-brace">{</span>subfigure<span class="tk-brace">}</span><span class="tk-cmd">\hfill</span>
+  <span class="tk-cmd">\begin</span><span class="tk-brace">{</span>subfigure<span class="tk-brace">}</span><span class="tk-brace">[</span>b<span class="tk-brace">]</span><span class="tk-brace">{</span>0.40<span class="tk-cmd">\linewidth</span><span class="tk-brace">}</span>
+    <span class="tk-cmd">\centering</span>
+    <span class="tk-cmd">\includegraphics</span><span class="tk-brace">[</span>width=<span class="tk-cmd">\linewidth</span><span class="tk-brace">]</span><span class="tk-brace">{</span>figures/scatter.png<span class="tk-brace">}</span>
+    <span class="tk-cmd">\caption</span><span class="tk-brace">{</span>Remittances and consumption<span class="tk-brace">}</span><span class="tk-cmd">\label</span><span class="tk-brace">{</span>fig:b<span class="tk-brace">}</span>
+  <span class="tk-cmd">\end</span><span class="tk-brace">{</span>subfigure<span class="tk-brace">}</span>
+  <span class="tk-cmd">\caption</span><span class="tk-brace">{</span>Two panels.<span class="tk-brace">}</span><span class="tk-cmd">\label</span><span class="tk-brace">{</span>fig:two<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>figure<span class="tk-brace">}</span></code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-a"><div class="fig-static"><img src="fig/growth.png" alt="GDP growth" loading="lazy"><img src="fig/scatter.png" alt="GDP growth" loading="lazy"></div><figcaption><span class="fig-num">Figure 8.2.</span> GDP growth</figcaption></figure>
+<p>For text that flows around a small picture, see the <strong>wrapfig</strong> package. To insert whole pages of a PDF (for example, a signed declaration in a thesis), use <strong>pdfpages</strong>: <code>\includepdf[pages=-]{declaration.pdf}</code>.</p>
+<h2 data-number="8.5" id="drawing-with-tikz"><span class="header-section-number">8.5</span> Drawing with TikZ</h2>
+<p>TikZ draws pictures from code: diagrams, flowcharts, timelines and economic graphs. Every diagram in this book is TikZ. The basic vocabulary is <code>\draw</code> (lines), <code>\fill</code> (areas), and <code>\node</code> (text), using coordinates <code>(x,y)</code> in centimetres:</p>
+<div class="code-pair side"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>tikzpicture<span class="tk-brace">}</span>
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>-&gt;<span class="tk-brace">]</span> (0,0) -- (3,0) node<span class="tk-brace">[</span>right<span class="tk-brace">]</span><span class="tk-brace">{</span><span class="tk-math">$</span>x<span class="tk-math">$</span><span class="tk-brace">}</span>;
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>-&gt;<span class="tk-brace">]</span> (0,0) -- (0,2) node<span class="tk-brace">[</span>above<span class="tk-brace">]</span><span class="tk-brace">{</span><span class="tk-math">$</span>y<span class="tk-math">$</span><span class="tk-brace">}</span>;
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>thick,blue<span class="tk-brace">]</span> (0,0) -- (2.5,1.6);
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>red<span class="tk-brace">]</span> (1.5,1) circle (0.4);
+  <span class="tk-cmd">\fill</span><span class="tk-brace">[</span>teal<span class="tk-brace">]</span> (2.5,1.6) circle (2pt)
+     node<span class="tk-brace">[</span>above left<span class="tk-brace">]</span><span class="tk-brace">{</span>point<span class="tk-brace">}</span>;
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>tikzpicture<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/0623239fb2de.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cbegin%7Btikzpicture%7D%0A%20%20%5Cdraw%5B-%3E%5D%20%280%2C0%29%20--%20%283%2C0%29%20node%5Bright%5D%7B%24x%24%7D%3B%0A%20%20%5Cdraw%5B-%3E%5D%20%280%2C0%29%20--%20%280%2C2%29%20node%5Babove%5D%7B%24y%24%7D%3B%0A%20%20%5Cdraw%5Bthick%2Cblue%5D%20%280%2C0%29%20--%20%282.5%2C1.6%29%3B%0A%20%20%5Cdraw%5Bred%5D%20%281.5%2C1%29%20circle%20%280.4%29%3B%0A%20%20%5Cfill%5Bteal%5D%20%282.5%2C1.6%29%20circle%20%282pt%29%0A%20%20%20%20%20node%5Babove%20left%5D%7Bpoint%7D%3B%0A%5Cend%7Btikzpicture%7D">Try it in the Virtual Lab &rarr;</a>
+<h3 data-number="8.5.1" id="an-economics-diagram-supply-and-demand"><span class="header-section-number">8.5.1</span> An economics diagram: supply and demand</h3>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>tikzpicture<span class="tk-brace">}</span><span class="tk-brace">[</span>scale=0.9<span class="tk-brace">]</span>
+  <span class="tk-com">% axes</span>
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>-&gt;, thick<span class="tk-brace">]</span> (0,0) -- (6,0) node<span class="tk-brace">[</span>below right<span class="tk-brace">]</span> <span class="tk-brace">{</span><span class="tk-math">$</span>Q<span class="tk-math">$</span><span class="tk-brace">}</span>;
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>-&gt;, thick<span class="tk-brace">]</span> (0,0) -- (0,5) node<span class="tk-brace">[</span>above left<span class="tk-brace">]</span> <span class="tk-brace">{</span><span class="tk-math">$</span>P<span class="tk-math">$</span><span class="tk-brace">}</span>;
+  <span class="tk-com">% curves</span>
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>thick, wginavy<span class="tk-brace">]</span> (0.5,4.5) -- (5,0.8) node<span class="tk-brace">[</span>right<span class="tk-brace">]</span> <span class="tk-brace">{</span><span class="tk-math">$</span>D<span class="tk-math">$</span><span class="tk-brace">}</span>;
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>thick, wgiteal<span class="tk-brace">]</span> (0.5,0.8) -- (5,4.5) node<span class="tk-brace">[</span>right<span class="tk-brace">]</span> <span class="tk-brace">{</span><span class="tk-math">$</span>S<span class="tk-math">$</span><span class="tk-brace">}</span>;
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>thick, wgiteal, dashed<span class="tk-brace">]</span> (1.5,0.8) -- (5.8,4.3) node<span class="tk-brace">[</span>right<span class="tk-brace">]</span> <span class="tk-brace">{</span><span class="tk-math">$</span>S'<span class="tk-math">$</span><span class="tk-brace">}</span>;
+  <span class="tk-com">% equilibria</span>
+  <span class="tk-cmd">\fill</span> (2.75,2.65) circle (2pt) node<span class="tk-brace">[</span>above=3pt<span class="tk-brace">]</span> <span class="tk-brace">{</span><span class="tk-math">$</span>E_0<span class="tk-math">$</span><span class="tk-brace">}</span>;
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>dotted<span class="tk-brace">]</span> (2.75,2.65) -- (2.75,0) node<span class="tk-brace">[</span>below<span class="tk-brace">]</span> <span class="tk-brace">{</span><span class="tk-math">$</span>Q_0<span class="tk-math">$</span><span class="tk-brace">}</span>;
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>dotted<span class="tk-brace">]</span> (2.75,2.65) -- (0,2.65) node<span class="tk-brace">[</span>left<span class="tk-brace">]</span> <span class="tk-brace">{</span><span class="tk-math">$</span>P_0<span class="tk-math">$</span><span class="tk-brace">}</span>;
+  <span class="tk-cmd">\fill</span> (3.3,2.2) circle (2pt) node<span class="tk-brace">[</span>below right<span class="tk-brace">]</span> <span class="tk-brace">{</span><span class="tk-math">$</span>E_1<span class="tk-math">$</span><span class="tk-brace">}</span>;
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>dotted<span class="tk-brace">]</span> (3.3,2.2) -- (3.3,0) node<span class="tk-brace">[</span>below<span class="tk-brace">]</span> <span class="tk-brace">{</span><span class="tk-math">$</span>Q_1<span class="tk-math">$</span><span class="tk-brace">}</span>;
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>dotted<span class="tk-brace">]</span> (3.3,2.2) -- (0,2.2) node<span class="tk-brace">[</span>left<span class="tk-brace">]</span> <span class="tk-brace">{</span><span class="tk-math">$</span>P_1<span class="tk-math">$</span><span class="tk-brace">}</span>;
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>tikzpicture<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/9285398d879f.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cbegin%7Btikzpicture%7D%5Bscale%3D0.9%5D%0A%20%20%25%20axes%0A%20%20%5Cdraw%5B-%3E%2C%20thick%5D%20%280%2C0%29%20--%20%286%2C0%29%20node%5Bbelow%20right%5D%20%7B%24Q%24%7D%3B%0A%20%20%5Cdraw%5B-%3E%2C%20thick%5D%20%280%2C0%29%20--%20%280%2C5%29%20node%5Babove%20left%5D%20%7B%24P%24%7D%3B%0A%20%20%25%20curves%0A%20%20%5Cdraw%5Bthick%2C%20wginavy%5D%20%280.5%2C4.5%29%20--%20%285%2C0.8%29%20node%5Bright%5D%20%7B%24D%24%7D%3B%0A%20%20%5Cdraw%5Bthick%2C%20wgiteal%5D%20%280.5%2C0.8%29%20--%20%285%2C4.5%29%20node%5Bright%5D%20%7B%24S%24%7D%3B%0A%20%20%5Cdraw%5Bthick%2C%20wgiteal%2C%20dashed%5D%20%281.5%2C0.8%29%20--%20%285.8%2C4.3%29%20node%5Bright%5D%20%7B%24S%27%24%7D%3B%0A%20%20%25%20equilibria%0A%20%20%5Cfill%20%282.75%2C2.65%29%20circle%20%282pt%29%20node%5Babove%3D3pt%5D%20%7B%24E_0%24%7D%3B%0A%20%20%5Cdraw%5Bdotted%5D%20%282.75%2C2.65%29%20--%20%282.75%2C0%29%20node%5Bbelow%5D%20%7B%24Q_0%24%7D%3B%0A%20%20%5Cdraw%5Bdotted%5D%20%282.75%2C2.65%29%20--%20%280%2C2.65%29%20node%5Bleft%5D%20%7B%24P_0%24%7D%3B%0A%20%20%5Cfill%20%283.3%2C2.2%29%20circle%20%282pt%29%20node%5Bbelow%20right%5D%20%7B%24E_1%24%7D%3B%0A%20%20%5Cdraw%5Bdotted%5D%20%283.3%2C2.2%29%20--%20%283.3%2C0%29%20node%5Bbelow%5D%20%7B%24Q_1%24%7D%3B%0A%20%20%5Cdraw%5Bdotted%5D%20%283.3%2C2.2%29%20--%20%280%2C2.2%29%20node%5Bleft%5D%20%7B%24P_1%24%7D%3B%0A%5Cend%7Btikzpicture%7D">Try it in the Virtual Lab &rarr;</a>
+<h3 data-number="8.5.2" id="a-flowchart"><span class="header-section-number">8.5.2</span> A flowchart</h3>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>tikzpicture<span class="tk-brace">}</span><span class="tk-brace">[</span>node distance=8mm,
+   box/.style=<span class="tk-brace">{</span>draw, rounded corners, fill=wginavylight, minimum width=24mm,
+               minimum height=8mm, font=<span class="tk-cmd">\small</span><span class="tk-brace">}</span>,
+   arr/.style=<span class="tk-brace">{</span>-Stealth, thick<span class="tk-brace">}</span><span class="tk-brace">]</span>
+  <span class="tk-cmd">\node</span><span class="tk-brace">[</span>box<span class="tk-brace">]</span> (data) <span class="tk-brace">{</span>Raw survey<span class="tk-brace">}</span>;
+  <span class="tk-cmd">\node</span><span class="tk-brace">[</span>box, right=of data<span class="tk-brace">]</span> (clean) <span class="tk-brace">{</span>Clean in Stata<span class="tk-brace">}</span>;
+  <span class="tk-cmd">\node</span><span class="tk-brace">[</span>box, right=of clean<span class="tk-brace">]</span> (est) <span class="tk-brace">{</span>Estimate<span class="tk-brace">}</span>;
+  <span class="tk-cmd">\node</span><span class="tk-brace">[</span>box, below=of est<span class="tk-brace">]</span> (tab) <span class="tk-brace">{</span>Export .tex<span class="tk-brace">}</span>;
+  <span class="tk-cmd">\node</span><span class="tk-brace">[</span>box, left=of tab, fill=wgiteallight<span class="tk-brace">]</span> (paper) <span class="tk-brace">{</span>Paper<span class="tk-brace">}</span>;
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>arr<span class="tk-brace">]</span> (data) -- (clean);
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>arr<span class="tk-brace">]</span> (clean) -- (est);
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>arr<span class="tk-brace">]</span> (est) -- (tab);
+  <span class="tk-cmd">\draw</span><span class="tk-brace">[</span>arr<span class="tk-brace">]</span> (tab) -- (paper);
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>tikzpicture<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/0569e05ac987.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cbegin%7Btikzpicture%7D%5Bnode%20distance%3D8mm%2C%0A%20%20%20box/.style%3D%7Bdraw%2C%20rounded%20corners%2C%20fill%3Dwginavylight%2C%20minimum%20width%3D24mm%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20minimum%20height%3D8mm%2C%20font%3D%5Csmall%7D%2C%0A%20%20%20arr/.style%3D%7B-Stealth%2C%20thick%7D%5D%0A%20%20%5Cnode%5Bbox%5D%20%28data%29%20%7BRaw%20survey%7D%3B%0A%20%20%5Cnode%5Bbox%2C%20right%3Dof%20data%5D%20%28clean%29%20%7BClean%20in%20Stata%7D%3B%0A%20%20%5Cnode%5Bbox%2C%20right%3Dof%20clean%5D%20%28est%29%20%7BEstimate%7D%3B%0A%20%20%5Cnode%5Bbox%2C%20below%3Dof%20est%5D%20%28tab%29%20%7BExport%20.tex%7D%3B%0A%20%20%5Cnode%5Bbox%2C%20left%3Dof%20tab%2C%20fill%3Dwgiteallight%5D%20%28paper%29%20%7BPaper%7D%3B%0A%20%20%5Cdraw%5Barr%5D%20%28data%29%20--%20%28clean%29%3B%0A%20%20%5Cdraw%5Barr%5D%20%28clean%29%20--%20%28est%29%3B%0A%20%20%5Cdraw%5Barr%5D%20%28est%29%20--%20%28tab%29%3B%0A%20%20%5Cdraw%5Barr%5D%20%28tab%29%20--%20%28paper%29%3B%0A%5Cend%7Btikzpicture%7D">Try it in the Virtual Lab &rarr;</a>
+<div class="box box-note"><div class="box-title">Note</div><div class="box-body">
+<p>TikZ has a large manual (over 1,300 pages) but you will rarely need it: find an example close to what you want on <a href="https://texample.net" class="uri">https://texample.net</a> or <a href="https://tikz.dev" class="uri">https://tikz.dev</a>, or ask an AI assistant to draft the TikZ code and then adjust the coordinates yourself (<a href="ch-14.html">chapter 14</a>).</p>
+</div></div>
+<h2 data-number="8.6" id="plotting-data-and-functions-with-pgfplots"><span class="header-section-number">8.6</span> Plotting data and functions with pgfplots</h2>
+<p><strong>pgfplots</strong> builds on TikZ to draw axes, functions and data plots that match your document’s fonts exactly:</p>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>tikzpicture<span class="tk-brace">}</span>
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>axis<span class="tk-brace">}</span><span class="tk-brace">[</span>width=9cm, height=5.5cm, xlabel=<span class="tk-brace">{</span><span class="tk-math">$</span>k<span class="tk-math">$</span><span class="tk-brace">}</span>, ylabel=<span class="tk-brace">{</span><span class="tk-brace">}</span>,
+             axis lines=left, domain=0:10, samples=100,
+             legend pos=south east, legend style=<span class="tk-brace">{</span>draw=none,font=<span class="tk-cmd">\small</span><span class="tk-brace">}</span><span class="tk-brace">]</span>
+  <span class="tk-cmd">\addplot</span><span class="tk-brace">[</span>thick, wginavy<span class="tk-brace">]</span> <span class="tk-brace">{</span>0.3*x^0.5<span class="tk-brace">}</span>;
+  <span class="tk-cmd">\addlegendentry</span><span class="tk-brace">{</span><span class="tk-math">$</span>s k^<span class="tk-brace">{</span><span class="tk-cmd">\alpha</span><span class="tk-brace">}</span><span class="tk-math">$</span><span class="tk-brace">}</span>
+  <span class="tk-cmd">\addplot</span><span class="tk-brace">[</span>thick, wgiteal<span class="tk-brace">]</span> <span class="tk-brace">{</span>0.06*x<span class="tk-brace">}</span>;
+  <span class="tk-cmd">\addlegendentry</span><span class="tk-brace">{</span><span class="tk-math">$</span>(n+g+<span class="tk-cmd">\delta</span>)k<span class="tk-math">$</span><span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>axis<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>tikzpicture<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/3840c12a769f.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cbegin%7Btikzpicture%7D%0A%5Cbegin%7Baxis%7D%5Bwidth%3D9cm%2C%20height%3D5.5cm%2C%20xlabel%3D%7B%24k%24%7D%2C%20ylabel%3D%7B%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20axis%20lines%3Dleft%2C%20domain%3D0%3A10%2C%20samples%3D100%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20legend%20pos%3Dsouth%20east%2C%20legend%20style%3D%7Bdraw%3Dnone%2Cfont%3D%5Csmall%7D%5D%0A%20%20%5Caddplot%5Bthick%2C%20wginavy%5D%20%7B0.3%2Ax%5E0.5%7D%3B%0A%20%20%5Caddlegendentry%7B%24s%20k%5E%7B%5Calpha%7D%24%7D%0A%20%20%5Caddplot%5Bthick%2C%20wgiteal%5D%20%7B0.06%2Ax%7D%3B%0A%20%20%5Caddlegendentry%7B%24%28n%2Bg%2B%5Cdelta%29k%24%7D%0A%5Cend%7Baxis%7D%0A%5Cend%7Btikzpicture%7D">Try it in the Virtual Lab &rarr;</a>
+<p>The crossing point is the Solow steady state from <a href="ch-06.html">chapter 6</a>. You can also plot data from a CSV file with <code>\addplot table[x=year,y=gdp]{data.csv};</code>.</p>
+<div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
+<ul>
+<li><p><code>\includegraphics[width=…]{file}</code> from <strong>graphicx</strong>; prefer PDF for charts.</p></li>
+<li><p>Wrap images in <code>figure</code> with <code>\centering</code>, <code>\caption</code> (below) and <code>\label</code>.</p></li>
+<li><p>Floats move; use <code>[htbp]</code> and refer to them by number.</p></li>
+<li><p><strong>subcaption</strong> for panels; <strong>pdfpages</strong> for whole PDF pages.</p></li>
+<li><p>TikZ draws diagrams; <strong>pgfplots</strong> draws plots in your document’s own fonts.</p></li>
+</ul>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Try it yourself</div><div class="box-body">
+<p>(1) Export a chart from Stata, R, Python or Excel as PDF, include it in a figure with a caption and label, and refer to it. (2) Draw a production possibility frontier in TikZ (hint: <code>\draw (0,4) arc[start angle=90,end angle=0,radius=4];</code>) with a point inside and a point on the frontier. (3) Use pgfplots to plot <span class="math inline">\(y = \ln x\)</span> and <span class="math inline">\(y = \sqrt{x}\)</span> on the same axes.</p>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-07.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Tables</span></a><a class="pn next" href="ch-09.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Citations, Bibliographies and Cross-References</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-complete-latex-guide.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

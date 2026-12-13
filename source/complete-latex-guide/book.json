@@ -1,0 +1,144 @@
+{
+  "slug": "complete-latex-guide",
+  "title": "From \\begin to \\end",
+  "subtitle": "The Complete LaTeX Guide",
+  "tagline": "A self-study textbook: from your first document to equations, tables, citations, journal papers, AI-assisted writing and your CV",
+  "author": "Atikur Rahman",
+  "edition": "First edition, 2026",
+  "shelf": "Programming & Skills",
+  "pdf": "From-begin-to-end-The-Complete-LaTeX-Guide.pdf",
+  "description": "Written for a reader who has never typed a backslash command. By the last chapter you can write a thesis, a journal article with numbered equations and regression tables, a bibliography that formats itself, a set of slides and a clean one-page CV, and fix the errors that appear along the way. Every example in the web version shows the code and the output it produces, and opens in the Virtual Lab so you can try it.",
+  "code_lang": "latex",
+  "front": {
+    "file": "main.tex",
+    "start": "\\chapter*{Preface}",
+    "end": "\\mainmatter",
+    "page": "preface",
+    "title": "Preface"
+  },
+  "parts": [
+    {
+      "title": "Getting Started",
+      "chapters": [
+        "chapters/ch01-why.tex",
+        "chapters/ch02-setup.tex",
+        "chapters/ch03-engines.tex",
+        "chapters/ch04-anatomy.tex",
+        "chapters/ch05-text.tex"
+      ]
+    },
+    {
+      "title": "Core Skills",
+      "chapters": [
+        "chapters/ch06-math.tex",
+        "chapters/ch07-tables.tex",
+        "chapters/ch08-figures.tex",
+        "chapters/ch09-citations.tex",
+        "chapters/ch10-long.tex",
+        "chapters/ch11-layout.tex",
+        "chapters/ch12-beamer.tex"
+      ]
+    },
+    {
+      "title": "Working Like a Professional",
+      "chapters": [
+        "chapters/ch13-templates.tex",
+        "chapters/ch14-ai.tex",
+        "chapters/ch15-troubleshoot.tex",
+        "chapters/ch16-resume.tex"
+      ]
+    }
+  ],
+  "appendices": [
+    {
+      "file": "chapters/appendix.tex#0",
+      "letter": "A"
+    },
+    {
+      "file": "chapters/appendix.tex#1",
+      "letter": "B"
+    },
+    {
+      "file": "chapters/appendix.tex#2",
+      "letter": "C"
+    }
+  ],
+  "code_envs": {
+    "lxcode": {
+      "kind": "code+result",
+      "lang": "latex"
+    },
+    "codeside": {
+      "kind": "code+result",
+      "lang": "latex"
+    },
+    "codefile": {
+      "kind": "code",
+      "lang": "latex",
+      "arg": true
+    }
+  },
+  "side_envs": [
+    "codeside"
+  ],
+  "boxes": {
+    "keyidea": [
+      "box-key",
+      "Key idea",
+      false,
+      true
+    ],
+    "note": [
+      "box-note",
+      "Note",
+      false,
+      true
+    ],
+    "pitfall": [
+      "box-careful",
+      "Common pitfall",
+      false,
+      true
+    ],
+    "tryit": [
+      "box-exercises",
+      "Try it yourself",
+      false,
+      true
+    ],
+    "summarybox": [
+      "box-summary",
+      "Chapter summary",
+      false,
+      false
+    ],
+    "aibox": [
+      "box-ai",
+      "Prompt",
+      false,
+      true
+    ]
+  },
+  "rewrite": [
+    [
+      "\\\\newcommand\\{\\\\symrow\\}\\[2\\]\\{[^\\n]*\\n",
+      ""
+    ],
+    [
+      "\\\\symrow\\{\\\\([a-zA-Z]+)\\}\\{\\}",
+      "$\\\\\\1$ & \\\\texttt{\\\\textbackslash{}\\1}"
+    ],
+    [
+      "\\\\symrow\\{([^{}]*)\\}\\{\\}",
+      "$\\1$ & \\\\texttt{\\1}"
+    ]
+  ],
+  "pandoc_macros": "\\newcommand{\\cmd}[1]{\\texttt{\\textbackslash{}#1}}\n\\newcommand{\\env}[1]{\\texttt{#1}}\n\\newcommand{\\pkg}[1]{\\textbf{#1}}\n\\newcommand{\\file}[1]{\\texttt{#1}}\n\\newcommand{\\keys}[1]{\\texttt{#1}}\n\\newcommand{\\menu}[1]{\\textbf{#1}}\n\\newcommand{\\XeLaTeX}{XeLaTeX}\n\\newcommand{\\LuaLaTeX}{LuaLaTeX}\n\\newcommand{\\pdfLaTeX}{pdfLaTeX}\n\\newcommand{\\BibTeX}{BibTeX}\n\\newcommand{\\faFile}{}",
+  "snippet_files": [
+    "wgibook.sty",
+    "figures",
+    "examples"
+  ],
+  "snippet_preamble": "\\documentclass[11pt]{book}\n\\usepackage{wgibook}\n\\usepackage{siunitx}\n\\usepackage{natbib}\n\\usepackage{subcaption}\n\\newcommand{\\entry}[4]{\\textbf{#1} \\hfill #2\\\\ \\textit{#3} \\hfill \\textit{#4}\\par\\vspace{1pt}}\n\\makeatletter\\renewenvironment{figure}[1][]{\\par\\medskip\\def\\@captype{figure}\\centering}{\\par\\medskip}\\renewenvironment{table}[1][]{\\par\\medskip\\def\\@captype{table}\\centering}{\\par\\medskip}\\makeatother\n\\usepackage[active,tightpage]{preview}\n\\setlength\\PreviewBorder{8pt}\n\\pagestyle{empty}\n\\begin{document}\n\\begin{preview}\\begin{minipage}{150mm}\n@@BODY@@\n\\end{minipage}\\end{preview}\n\\end{document}\n",
+  "figure_preamble": "\\documentclass[11pt]{book}\n\\usepackage{wgibook}\n\\usepackage{subcaption}\n\\usepackage[active,tightpage]{preview}\n\\setlength\\PreviewBorder{6pt}\n\\begin{document}\n\\begin{preview}\n@@BODY@@\n\\end{preview}\n\\end{document}\n"
+}

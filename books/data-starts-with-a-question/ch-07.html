@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Missing Values — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-07">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 7</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 7</div><h1>Missing Values</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p>Missing values get their own step, because in survey data they are everywhere, and handling them badly is the most common way a wrong number ends up in a report. About 30 minutes.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><strong>missing value</strong> — an empty cell. Stata shows it as a dot (.).</p></li>
+<li><p><code>mvencode</code> — replaces missing values with a number you choose.</p></li>
+<li><p><strong>structural missing</strong> — empty because the question did not apply to this person or household.</p></li>
+<li><p><strong>non-response</strong> — empty because the question applied but was not answered.</p></li>
+</ul>
+</div></div>
+<h2 data-number="7.1" id="what-a-dot-does-to-arithmetic"><span class="header-section-number">7.1</span> What a dot does to arithmetic</h2>
+<p>A missing value spreads. Any sum that includes a missing value is itself missing.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>You write</strong></th>
+<th style="text-align: left;"><strong>If any input is missing, you get</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>generate total = a + b + c</code></td>
+<td style="text-align: left;">a missing total</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>summarize a</code></td>
+<td style="text-align: left;">the mean of the non-missing rows only</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>count if a &gt; 5</code></td>
+<td style="text-align: left;">the high rows <strong>and</strong> the missing rows</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first line is the dangerous one. Suppose you build household income as <code>wage + farm + business + transfers</code>. A household with wages but no farm was never asked the farm questions, so its farm income is missing. Then its total income is missing too, and the household quietly disappears from your results.</p>
+<h2 data-number="7.2" id="two-very-different-kinds-of-missing"><span class="header-section-number">7.2</span> Two very different kinds of missing</h2>
+<p>Before you fix a missing value, ask <strong>why</strong> it is missing.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Kind</strong></th>
+<th style="text-align: left;"><strong>Example</strong></th>
+<th style="text-align: left;"><strong>The true value is</strong></th>
+<th style="text-align: left;"><strong>Fill it with zero?</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Structural</td>
+<td style="text-align: left;">A household with no cattle was never asked what its cattle sold for.</td>
+<td style="text-align: left;">zero</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Non-response</td>
+<td style="text-align: left;">A salaried worker refused to say his salary.</td>
+<td style="text-align: left;">unknown, and not zero</td>
+<td style="text-align: left;"><strong>No</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Stata cannot tell these apart. Only the questionnaire can, by showing you which questions were skipped for whom. That is why <a href="ch-19.html">Chapters 19</a> to <a href="ch-21.html">21</a> teach you to read the questionnaire before any real code is written.</p>
+<div class="box box-intuition"><div class="box-title">In plain words</div><div class="box-body">
+<p>Empty because there was nothing to report: zero is correct. Empty because nobody answered: zero is a lie.</p>
+</div></div>
+<p>In the HIES income and consumption sections, almost all missing values are structural. The questionnaire sends people past questions that do not apply to them, and a household that did not buy an item simply has no row for it. So both projects fill missing values with zero. That is a choice, and a defensible one, and each time it is made the code says so in a comment.</p>
+<h2 data-number="7.3" id="where-are-the-gaps-misstable"><span class="header-section-number">7.3</span> Where are the gaps? <code>misstable</code></h2>
+<p>Before you fix anything, find out which variables have missing values and how many.</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">misstable</span> <span class="tk-kw">summarize</span></code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. misstable summarize
+                                                               Obs&lt;.
+                                                +------------------------------
+               |                                | Unique
+      Variable |     Obs=.     Obs&gt;.     Obs&lt;.  | values        Min         Max
+  -------------+--------------------------------+------------------------------
+         rep78 |         5                  69  |      5          1           5
+  -----------------------------------------------------------------------------</code></pre></div>
+<p><code>misstable summarize</code> lists only the variables that have at least one missing value. In the cars data that is just <code>rep78</code>, with 5. In a survey file with a few hundred variables, that one command replaces an hour of scrolling.</p>
+<h2 data-number="7.4" id="different-kinds-of-dot-extended-missing-values"><span class="header-section-number">7.4</span> Different kinds of dot: extended missing values</h2>
+<p>Stata has not one missing value but 27: the plain dot <code>.</code>, and <code>.a</code>, <code>.b</code>, … up to <code>.z</code>. They all count as missing (so <code>missing(x)</code> is true for all of them), but you can use the letters to remember <strong>why</strong> a value is missing. A common habit, which <a href="ch-15.html">Chapter 15</a> follows, is:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Code</strong></th>
+<th style="text-align: left;"><strong>Meaning</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>.</code></td>
+<td style="text-align: left;">not asked: the question did not apply (structural)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>.d</code></td>
+<td style="text-align: left;">the person did not know</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>.r</code></td>
+<td style="text-align: left;">the person refused to answer</td>
+</tr>
+</tbody>
+</table></div>
+<p>All of them are larger than any real number, and larger than the plain dot: <code>. &lt; .a &lt; .b &lt; … &lt; .z</code>. So the trap from <a href="ch-06.html">Chapter 6</a> still applies: protect every <code>&gt;</code> with <code>!missing()</code>.</p>
+<h2 data-number="7.5" id="mvencode-fill-missing-values-with-zero"><span class="header-section-number">7.5</span> <code>mvencode</code>: fill missing values with zero</h2>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">summarize</span> rep78
+<span class="tk-kw">generate</span> rep_filled = rep78
+mvencode rep_filled, mv(0) override
+<span class="tk-kw">tabulate</span> rep_filled</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-r08_missing"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/r08_missing.png" alt="summarize uses only the 69 non-missing values. After copying the variable, mvencode replaces the five missing values with 0." loading="lazy"></div><figcaption><span class="fig-num">Figure 7.1.</span> <code>summarize</code> uses only the 69 non-missing values. After copying the variable, <code>mvencode</code> replaces the five missing values with 0.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>summarize</code></strong><code> rep78</code></td>
+<td style="text-align: left;">Obs is 69, not 74. Five values are missing.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>generate</code></strong><code> rep_filled = rep78</code></td>
+<td style="text-align: left;">Makes a copy of <code>rep78</code>. We never change raw data directly: if the fill turns out to be wrong, the untouched original is still there. Stata’s message <code>(5 missing values generated)</code> tells you the copy has the same five gaps.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>mvencode</code></strong><code> rep_filled</code></td>
+<td style="text-align: left;">Replace missing values in this variable. You can list many variables at once; the income project fills eleven crop variables in one line.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> , mv(0)</code></td>
+<td style="text-align: left;">The value to put in: zero. Always zero in this book.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> override</code></td>
+<td style="text-align: left;"><code>mvencode</code> is careful. If the variable <strong>already contains</strong> the value you ask for (a real 0), it refuses, prints <code>already 0 in … observations</code> and <code>no action taken</code>, because afterwards you could no longer tell a real zero from a filled-in one. In HIES many money variables already contain real zeros, so the projects add <code>override</code> to say: we know, fill the gaps anyway. (Here <code>rep78</code> has no zeros, so it would also work without <code>override</code>.)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>tabulate</code></strong><code> rep_filled</code></td>
+<td style="text-align: left;">Now the five cars have a 0 and the total is 74.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p><strong>Zero is a claim, not a cleaning trick.</strong> Every time you write <code>mvencode …, mv(0)</code> you are saying “these households truly had none of this”. Write a comment above the line saying why you believe it. The projects in this book always do.</p>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Your turn</div><div class="box-body">
+<ol>
+<li><p>How many cars have a missing <code>rep78</code> <strong>and</strong> are foreign?</p></li>
+<li><p>Compare <code>summarize rep78</code> with <code>summarize rep_filled</code>. Why did the mean go down? For a repair rating, is 0 a good description of a car with no record?</p></li>
+<li><p>Make a copy (<code>generate rep_copy = rep78</code>) and run <code>mvencode rep_copy, mv(0)</code> <strong>without</strong> <code>override</code>. Does it work? Then make a second copy, <code>generate rep_copy2 = rep78</code>, put a real zero into it with <code>replace rep_copy2 = 0 in 1</code>, and run <code>mvencode rep_copy2, mv(0)</code> without <code>override</code>. What does Stata say now?</p></li>
+</ol>
+</div></div>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p>You can explain what a missing value does to <code>a + b + c</code>.</p></li>
+<li><p>You can tell a structural missing from a non-response in your own words.</p></li>
+<li><p>You can fill missing values with zero and say why you were allowed to.</p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-06.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Only Some Rows: the <code>if</code> Qualifier</span></a><a class="pn next" href="ch-08.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

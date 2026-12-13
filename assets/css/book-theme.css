@@ -146,3 +146,59 @@ body.reader, body.landing { background: var(--paper); color: var(--ink); }
   .chapter { font-size: calc(19px * var(--reader-scale)); }
 }
 .read-progress { display: none !important; }
+
+/* ---------- code listings (STATA and LaTeX books) ---------- */
+.codeblock { margin: 1em 0; border-radius: 12px; overflow: hidden; border: 1px solid #D5DCEB; background: #F7F9FC; font-family: Inter, sans-serif; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 8px 6px 16px; background: #EEF1F8; color: var(--navy); font-size: 12.5px; font-weight: 700; letter-spacing: .03em; }
+.code-copy { border: 1px solid #C9D1E6; background: #FFFFFF; color: var(--navy); border-radius: 999px; height: 28px; padding: 0 12px; font: inherit; font-weight: 600; font-size: 12px; cursor: pointer; }
+.code-copy:hover { border-color: var(--navy); }
+.codeblock pre { margin: 0; padding: 14px 18px; overflow-x: auto; font-family: "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace; font-size: 14px; line-height: 1.55; color: #1E2433; background: transparent; }
+.codeblock pre code { font: inherit; background: none; padding: 0; }
+.codeblock.is-output { background: #FFFFFF; border-color: var(--sand-line); }
+.codeblock.is-output .code-head { background: #F4EADA; color: #4A4337; }
+.codeblock.is-output pre { font-size: 13px; color: #2A2A2A; }
+.tk-cmd { color: #1F4FA8; }
+.tk-com { color: #7C8496; font-style: italic; }
+.tk-brace { color: #B4561C; }
+.tk-math { color: #A2470A; }
+.tk-kw { color: #1F4FA8; font-weight: 600; }
+.tk-str { color: #1C6B45; }
+.code-pair { margin: 1.1em 0 .4em; }
+.code-pair .codeblock { margin: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.code-result { border: 1px solid #BFE3E3; border-top: 2px dashed var(--teal); border-radius: 0 0 12px 12px; background: #FFFFFF; font-family: Inter, sans-serif; }
+.code-result .code-head { background: var(--teal-soft); color: var(--teal-dk); border-radius: 0; }
+.code-result img { display: block; max-width: 100%; height: auto; margin: 0 auto; padding: 10px 6px; box-sizing: border-box; }
+.code-pair.side { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.code-pair.side .codeblock { border-radius: 12px 0 0 12px; }
+.code-pair.side .code-result { border-radius: 0 12px 12px 0; border-top: 1px solid #BFE3E3; border-left: 2px dashed var(--teal); }
+.code-try { display: inline-block; margin: 0 0 1em; font-family: Inter, sans-serif; font-size: 14px; font-weight: 700; color: var(--teal-dk) !important; text-decoration: none !important; }
+.code-try:hover { text-decoration: underline !important; }
+.step-label { font-family: Inter, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-dk); margin: 1.4em 0 -.4em; }
+.chapter code { font-family: "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace; font-size: .82em; background: #EEF1F8; color: #1E2433; padding: .08em .35em; border-radius: 5px; }
+.chapter pre code { background: none; padding: 0; font-size: inherit; }
+.chapter td code { white-space: pre-wrap; }
+
+/* ---------- extra box types ---------- */
+.box-careful { background: #FFF8ED; border: 1px dashed #E0B46A; }
+.box-careful .box-title { color: #8A5A00 !important; }
+.box-note { background: #F5F8FC; border: 1px dashed #9FB0D6; }
+.box-note .box-title { color: var(--navy) !important; }
+.box-ai { background: #FFFFFF; border: 1px dashed var(--teal); }
+.box-ai .box-body { font-style: italic; }
+
+/* ---------- screenshots and other image figures ---------- */
+.wgi-figure.is-image .fig-static img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #E3E8F2; }
+.fig-kind { font-size: 11.5px; font-weight: 800; letter-spacing: .08em; color: #5A5E72; margin-bottom: 8px; }
+.landing .btn-buy { background: var(--teal-dk); border-color: var(--teal-dk); color: #FFFFFF; }
+.landing .btn-buy:hover { background: #156969; }
+@media (max-width: 860px) { .code-pair.side { grid-template-columns: 1fr; } .code-pair.side .codeblock { border-radius: 12px 12px 0 0; } .code-pair.side .code-result { border-radius: 0 0 12px 12px; border-left: 1px solid #BFE3E3; border-top: 2px dashed var(--teal); } }
+.toc-side li a { display: flex; gap: 8px; align-items: baseline; }
+.toc-side .side-title { flex: 1; min-width: 0; }
+.toc-side .side-title code, .toc-title code, .chapter-head h1 code, .pn-title code { font-family: "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace; font-size: .9em; background: none; padding: 0; }
+/* explanation tables with a column of code (STATA book) */
+.chapter table td, .chapter table th { vertical-align: top; }
+.chapter table.code-col-1 td:first-child { font-family: "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace; font-size: 13.5px; width: 40%; color: #1E2433; }
+.chapter table.code-col-1 td:first-child code, .chapter table.code-col-1 td:first-child strong { font: inherit; background: none; padding: 0; }
+.chapter table.code-col-1 td:first-child strong { color: #1F4FA8; font-weight: 600; }
+.chapter table.code-col-1 th { font-family: Inter, sans-serif; }
+.chapter table.code-col-1 td:first-child { width: 44%; }

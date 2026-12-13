@@ -1,0 +1,244 @@
+\chapter{Anatomy of a \LaTeX\ Document}\label{ch:anatomy}
+
+Every \LaTeX\ document, from a one-page note to a 400-page thesis, has the same skeleton. Once you can recognise its parts you can read anyone's \file{.tex} file, including templates and code that an AI assistant gives you. This chapter takes the skeleton apart piece by piece.
+
+\section{The skeleton}
+
+\begin{codefile}{first-paper.tex}
+% ---------- PREAMBLE: settings for the whole document ----------
+\documentclass[12pt,a4paper]{article}   % 1. the document class
+
+\usepackage{amsmath}      % 2. packages add features
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\title{The Optimal Health-Investment Share}   % 3. metadata
+\author{Atikur Rahman\\ White Globe Initiative}
+\date{\today}
+
+% ---------- BODY: the content that is printed ----------
+\begin{document}
+\maketitle                               % 4. print the title block
+
+\begin{abstract}
+We study how households divide income between health and other goods.
+\end{abstract}
+
+\section{Introduction}                   % 5. structure
+Health spending in Bangladesh has risen steadily...
+
+\section{Model}
+Utility is $U = \ln c + \gamma \ln h$.
+
+\end{document}
+% anything after \end{document} is ignored
+\end{codefile}
+
+The file has two regions:
+
+\begin{center}
+\begin{tikzpicture}[
+   blk/.style={draw=wginavy,rounded corners=3pt,text width=60mm,align=left,font=\sffamily\small,inner sep=6pt},
+   lab/.style={font=\sffamily\small\bfseries,text=wgiteal!70!black,align=left}]
+  \node[blk,fill=wginavylight] (p) {\ttfamily\footnotesize\textbackslash documentclass\{\dots\}\\ \textbackslash usepackage\{\dots\}\\ \textbackslash title\{\dots\} \dots};
+  \node[blk,fill=wgiteallight,below=2mm of p] (b) {\ttfamily\footnotesize\textbackslash begin\{document\}\\ \ \ text, sections, equations\dots\\ \textbackslash end\{document\}};
+  \node[lab,right=5mm of p] {PREAMBLE\\[-1pt]\mdseries\footnotesize settings; nothing is printed};
+  \node[lab,right=5mm of b] {BODY\\[-1pt]\mdseries\footnotesize everything that appears on the page};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+  \item The \textbf{preamble} is everything before \cmd{begin\{document\}}. Here you choose the document class, load packages, and define settings. Nothing in the preamble is printed.
+  \item The \textbf{body} is everything between \cmd{begin\{document\}} and \cmd{end\{document\}}. This is your content.
+\end{itemize}
+
+\section{Commands}
+
+A \textbf{command} begins with a backslash and is followed by letters: \cmd{today}, \cmd{maketitle}, \cmd{section}. Commands can take \textbf{arguments}:
+
+\begin{itemize}
+  \item \textbf{Mandatory arguments} go in curly braces: \cmd{section\{Introduction\}}.
+  \item \textbf{Optional arguments} go in square brackets, \emph{before} the mandatory ones: \cmd{documentclass[12pt]\{article\}}, \cmd{section[Intro]\{A Very Long Introduction Title\}}.
+\end{itemize}
+
+\begin{lxcode}
+Today is \today. The \LaTeX\ logo is a command, and so is \TeX.
+\textbf{Bold} and \textit{italic} take one argument each.
+\end{lxcode}
+
+\begin{pitfall}[Commands eat the space after them]
+A command made of letters swallows the spaces that follow it. \texttt{\textbackslash LaTeX is great} prints ``\LaTeX is great''. Write \texttt{\textbackslash LaTeX\textbackslash\ is great} (backslash-space) or \texttt{\textbackslash LaTeX\{\} is great}.
+\end{pitfall}
+
+\section{Environments}
+
+An \textbf{environment} applies to a whole block of content. It starts with \cmd{begin\{name\}} and ends with \cmd{end\{name\}}:
+
+\begin{lxcode}
+\begin{center}
+This text is centred.
+\end{center}
+\begin{itemize}
+  \item Environments can be nested.
+  \item Every \verb|\begin| needs a matching \verb|\end|.
+\end{itemize}
+\end{lxcode}
+
+The whole document body is itself an environment, \env{document}. That is where this book takes its name: everything happens from \cmd{begin} to \cmd{end}.
+
+\section{Document classes}
+
+The first line, \cmd{documentclass}, decides the overall type and look of the document.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Class} & \textbf{Use it for} \\
+\midrule
+\texttt{article} & Papers, assignments, reports without chapters. The most common class. \\
+\texttt{report} & Longer reports and short theses; adds \cmd{chapter}. \\
+\texttt{book} & Books: chapters, front/back matter, two-sided layout (this book). \\
+\texttt{beamer} & Presentation slides (\cref{ch:beamer}). \\
+\texttt{letter} & Formal letters. \\
+\texttt{memoir}, \texttt{scrartcl}, \texttt{scrbook} & Highly customisable alternatives to the standard classes. \\
+Journal classes & \texttt{elsarticle} (Elsevier), \texttt{svjour3} (Springer), \texttt{IEEEtran}, \texttt{revtex4-2}\dots (\cref{ch:templates}). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Common class options, given in square brackets:
+\begin{itemize}
+  \item Font size: \texttt{10pt} (default), \texttt{11pt}, \texttt{12pt}.
+  \item Paper: \texttt{a4paper}, \texttt{letterpaper}.
+  \item Layout: \texttt{twocolumn}, \texttt{twoside}, \texttt{landscape}.
+  \item \texttt{titlepage} (title on its own page), \texttt{draft} (marks overfull lines; images shown as boxes).
+\end{itemize}
+
+\section{Packages}
+
+\textbf{Packages} extend \LaTeX. You load them in the preamble with \cmd{usepackage\{name\}}, optionally with options: \cmd{usepackage[margin=2.5cm]\{geometry\}}. Several can be loaded at once: \cmd{usepackage\{amsmath,amssymb,graphicx\}}.
+
+There are more than 6,000 packages on CTAN (the Comprehensive \TeX\ Archive Network, \url{https://ctan.org}). You will use a small, stable set again and again:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l X@{}}
+\toprule
+\textrm{\textbf{Package}} & \textbf{What it gives you} \\
+\midrule
+amsmath, amssymb & Advanced mathematics and symbols (\cref{ch:math}) \\
+graphicx & Including images (\cref{ch:figures}) \\
+booktabs & Professional table rules (\cref{ch:tables}) \\
+geometry & Page size and margins (\cref{ch:layout}) \\
+hyperref & Clickable links and PDF bookmarks \\
+natbib / biblatex & Citations and bibliographies (\cref{ch:cite}) \\
+xcolor & Colours \\
+setspace & Line spacing (double spacing for drafts) \\
+enumitem & Customising lists \\
+fontspec & Fonts under \XeLaTeX/Lua\LaTeX\ (\cref{ch:engines}) \\
+tikz, pgfplots & Drawing diagrams and plots \\
+cleveref & Smart references: ``Figure 3'' written automatically \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{note}
+Load \pkg{hyperref} near the \emph{end} of the preamble; it redefines many commands. The only common exception is \pkg{cleveref}, which must come \emph{after} \pkg{hyperref}.
+\end{note}
+
+\section{Special characters}
+
+Ten characters have special meanings in \LaTeX. To print them, you must \emph{escape} them:
+
+\begin{center}
+\small
+\begin{tabular}{@{}cl>{\ttfamily}l@{}}
+\toprule
+\textbf{Char} & \textbf{Meaning in \LaTeX} & \textrm{\textbf{To print it}} \\
+\midrule
+\texttt{\textbackslash} & starts a command & \textbackslash textbackslash \\
+\texttt{\{ \}} & group / argument & \textbackslash\{ \ \textbackslash\} \\
+\texttt{\%} & comment & \textbackslash\% \\
+\texttt{\$} & math mode & \textbackslash\$ \\
+\texttt{\&} & table column separator & \textbackslash\& \\
+\texttt{\#} & macro parameter & \textbackslash\# \\
+\texttt{\_} & subscript (math) & \textbackslash\_ \\
+\texttt{\^{}} & superscript (math) & \textbackslash\^{}\{\} \\
+\texttt{\textasciitilde} & non-breaking space & \textbackslash textasciitilde \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lxcode}
+Profit rose by 15\% to \$2.3 million at R\&D firm \#1 (file: data\_2024.csv).
+\end{lxcode}
+
+\begin{pitfall}
+The single most frequent beginner error is an unescaped \texttt{\%}, \texttt{\&} or \texttt{\_} pasted from somewhere else. ``\texttt{Misplaced alignment tab character \&}'' and ``\texttt{Missing \$ inserted}'' almost always mean exactly this.
+\end{pitfall}
+
+\section{Comments}
+Everything after a \texttt{\%} on a line is ignored. Use comments to explain your code, to switch things off temporarily, or to leave notes for co-authors:
+
+\begin{lstlisting}
+% TODO: update with 2024 HIES figures
+The poverty rate fell to 18.7\%.   % source: BBS (2023)
+% \usepackage{setspace}            % switched off for now
+\end{lstlisting}
+
+To comment out many lines at once: \keys{Ctrl}+\keys{/} in Overleaf, LetX and VS Code, or \keys{Ctrl}+\keys{T} in TeXstudio.
+
+\section{Spaces, line breaks and paragraphs}
+
+\LaTeX\ treats your typing loosely, which surprises beginners:
+
+\begin{lxcode}
+Many    spaces    count as      one space.
+A single line break
+also counts as a space.
+
+A blank line starts a new paragraph.\\
+Two backslashes force a line break without a new paragraph.
+\end{lxcode}
+
+\begin{keyidea}
+Paragraphs are separated by a \textbf{blank line}, not by \texttt{\textbackslash\textbackslash}. Use \texttt{\textbackslash\textbackslash} only inside tables, addresses or poetry. Using it to separate paragraphs causes ``\texttt{Underfull \textbackslash hbox}'' warnings and uneven spacing.
+\end{keyidea}
+
+\section{Title, author and date}
+
+In the preamble you declare the metadata; in the body \cmd{maketitle} prints it:
+
+\begin{codefile}{title-block.tex}
+\title{Remittances and Consumption Smoothing\\
+       \large Evidence from Rural Bangladesh}
+\author{Atikur Rahman\thanks{White Globe Initiative. Email: ...}
+   \and Co-Author Name\thanks{University of Dhaka.}}
+\date{December 2026}    % or \date{} for no date, \date{\today}
+\end{codefile}
+
+\cmd{and} separates authors; \cmd{thanks} creates a footnote with affiliation or acknowledgements.
+
+\section{Abstract and keywords}
+\begin{lstlisting}
+\begin{abstract}
+Using HIES 2022 data, we show that remittance-receiving households ...
+\end{abstract}
+\noindent\textbf{Keywords:} remittances; consumption; Bangladesh\\
+\noindent\textbf{JEL codes:} F24, D12, O15
+\end{lstlisting}
+
+\begin{summarybox}
+\begin{itemize}
+  \item A document = \textbf{preamble} (class, packages, settings) + \textbf{body} (between \cmd{begin\{document\}} and \cmd{end\{document\}}).
+  \item Commands start with \texttt{\textbackslash}; mandatory arguments in \texttt{\{\}}, optional in \texttt{[]}.
+  \item Environments run from \cmd{begin\{x\}} to \cmd{end\{x\}} and must be matched.
+  \item Escape the ten special characters; \texttt{\%} starts a comment.
+  \item A blank line makes a new paragraph.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}
+Type \file{first-paper.tex} by hand (do not copy-paste). Compile it. Then: (1)~change the class option to \texttt{11pt} and the class to \texttt{report}; (2)~add yourself and a friend as authors with \cmd{and} and \cmd{thanks}; (3)~add a sentence containing 25\%, \$100 and R\&D; (4)~deliberately delete the backslash before \texttt{\%} and read the result. What happened to the rest of the line?
+\end{tryit}

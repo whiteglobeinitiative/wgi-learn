@@ -1,0 +1,75 @@
+\chapter{Reporting What You Found}\label{ch:report}
+
+\begin{goalbox}
+A number is only useful when someone else can understand it and trust it. This chapter shows how to turn your Stata output into a short, honest report: what to include, how to describe your method, and which files to keep. About 30 minutes, no new commands.
+\end{goalbox}
+
+\needspace{7\baselineskip}\section{What every result needs}
+
+For every number you report, give:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y@{}}
+\toprule
+\leavevmode\tablehead{Include} & \leavevmode\tablehead{Example}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Include} & \leavevmode\tablehead{Example}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode What it is, in plain words & \leavevmode average household income per month\\
+\leavevmode The unit and the period & \leavevmode taka per month, for the 12 months before the interview\\
+\leavevmode Who it covers & \leavevmode all households in Bangladesh, weighted\\
+\leavevmode The number, with its uncertainty & \leavevmode Tk 30,040 (95\% CI: 27,360 to 32,720)\\
+\leavevmode A second view of the same thing & \leavevmode the median is Tk 17,546\\
+\leavevmode The source & \leavevmode HIES 2022, own calculation from the raw data\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{A model paragraph}
+
+Here is how the results of this book could be written up for a reader who will never see the code:
+
+\begin{quote}\itshape Using the raw HIES 2022 data, we estimate that the average Bangladeshi household earned Tk 30,040 a month in the 12 months before the survey (95\% confidence interval Tk 27,360–32,720), and consumed Tk 30,806 a month (Tk 29,406–32,206). Income is very unequal: the median household earned only Tk 17,546. Wages and salaries were the largest source of income (44\%), followed by household business (24\%) and farming (15\%). Food made up 45\% of consumption, falling from 61\% for the poorest fifth of the population to 41\% for the richest. Our consumption estimate is within 1\% of the official BBS figure; our income estimate is 7\% lower, mainly because it does not include imputed rent for owner-occupied housing.\end{quote}
+
+Notice what it does: it gives the mean \textbf{and} the median, it gives the uncertainty, it compares with the official figures, and it explains the one important difference.
+
+\needspace{7\baselineskip}\section{Describe your method briefly}
+
+In a report, you do not show the code, but you describe the decisions. For the income estimate, a short methods paragraph would mention:
+
+\begin{itemize}
+\item income = wages + net farm income + business income + transfers, all for 12 months;
+\item which jobs were counted as wages (day labourers and employees only);
+\item that farm income is net of costs, and how losses were treated;
+\item the remittance rule (8B first, 8C as fallback);
+\item that imputed rent is not included;
+\item that all figures are weighted, with standard errors that allow for the survey design.
+\end{itemize}
+
+\needspace{7\baselineskip}\section{Files to keep}
+
+When you finish a piece of work, keep these files together. With them, anyone (including you, a year later) can repeat the whole analysis:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y@{}}
+\toprule
+\leavevmode\tablehead{File} & \leavevmode\tablehead{Why}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{File} & \leavevmode\tablehead{Why}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode The do-files & \leavevmode what you did\\
+\leavevmode The log files & \leavevmode what Stata said when you did it\\
+\leavevmode The final \code{.dta} files & \leavevmode the results, ready to use again\\
+\leavevmode The CSV summary tables and graphs & \leavevmode what went into the report\\
+\leavevmode A short note of the data version and date & \leavevmode which data you used\\
+\end{xltabular}
+\endgroup
+
+Never keep only the final numbers in a Word file. If you cannot show the do-file and log that produced a number, you cannot defend it.
+
+\begin{checkbox}
+\begin{itemize}
+\item You can write a paragraph that reports a result with its unit, period, uncertainty and source.
+\item You know which files to keep so that your work can be repeated.
+\end{itemize}
+\end{checkbox}
+

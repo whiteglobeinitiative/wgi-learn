@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Block D: Rent, Remittances, Gifts and the Safety Net — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-27">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 27</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 27</div><h1>Block D: Rent, Remittances, Gifts and the Safety Net</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p>Three files, and the one place in the project where two different questions cover the same money, so you must choose. About one hour.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><strong>remittance</strong> — money sent home by a family member working elsewhere in Bangladesh or abroad.</p></li>
+<li><p><strong>safety net</strong> — government or NGO support programmes such as old age allowance, VGD or school stipends.</p></li>
+<li><p><strong>fallback</strong> — a second source used only when the first is empty.</p></li>
+</ul>
+</div></div>
+<h2 data-number="27.1" id="d1-section-8b-fourteen-yearly-amounts"><span class="header-section-number">27.1</span> D1: Section 8B, fourteen yearly amounts</h2>
+<p><strong>HIES2022_INCOME.DO, LINES 285–297</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*--- D1 section 8B. every item already says "past 12 months", so just add -----</span>
+<span class="tk-kw">use</span> <span class="tk-str">"$raw/HH_SEC_8B.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">drop</span> <span class="tk-kw">if</span> <span class="tk-kw">missing</span>(PSU) | <span class="tk-kw">missing</span>(HHID)
+
+<span class="tk-kw">egen</span> <span class="tk-kw">double</span> property_income       = <span class="tk-kw">rowtotal</span>(S8BQ01 S8BQ02)
+<span class="tk-kw">egen</span> <span class="tk-kw">double</span> remit_8b              = <span class="tk-kw">rowtotal</span>(S8BQ08 S8BQ09)
+<span class="tk-kw">egen</span> <span class="tk-kw">double</span> other_transfer_income = <span class="tk-kw">rowtotal</span>(S8BQ03A S8BQ03B S8BQ03C S8BQ04 <span class="tk-com">///</span>
+                                    S8BQ05 S8BQ06 S8BQ07 S8BQ11 S8BQ12 S8BQ13)
+<span class="tk-com">* S8BQ10 is a code for where the money went, not an amount. not used.</span>
+
+<span class="tk-kw">collapse</span> (<span class="tk-kw">sum</span>) property_income remit_8b other_transfer_income, <span class="tk-kw">by</span>(PSU HHID)
+<span class="tk-kw">save</span> <span class="tk-str">"$work/D1_sec8b.dta"</span>, <span class="tk-kw">replace</span>
+<span class="tk-kw">di</span> as text <span class="tk-str">"   8B households               : "</span> _N <span class="tk-str">" of 14,395"</span></code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>use</code></strong><code> "$raw/HH_SEC_8B.dta", </code><strong><code>clear</code></strong></td>
+<td style="text-align: left;">One row per household, fourteen amounts, all “received during the past 12 months”. Already yearly, so this block is pure addition.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>egen</code></strong><code> double property_income = </code><strong><code>rowtotal</code></strong><code>(S8BQ01 S8BQ02)</code></td>
+<td style="text-align: left;">Q1 rent from land and Q2 rent from other property.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>egen</code></strong><code> double remit_8b = </code><strong><code>rowtotal</code></strong><code>(S8BQ08 S8BQ09)</code></td>
+<td style="text-align: left;">Q8 remittances from inside Bangladesh and Q9 from abroad.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>egen</code></strong><code> double other_transfer_income = </code><strong><code>rowtotal</code></strong><code>(S8BQ03A … S8BQ13)</code></td>
+<td style="text-align: left;">Insurance, profit and dividends, lottery, charity and gifts in cash and in kind, gratuity and retirement benefits, interest, and other receipts.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><em><code>* S8BQ10 is a code …</code></em></td>
+<td style="text-align: left;">Q10 asks <strong>where</strong> the money was spent. Its answers are codes (1 Construction, 2 Business…), not taka. Adding a code to an amount would give a number that looks fine and means nothing.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>collapse</code></strong><code> …</code><strong><code>save</code></strong><code> …</code></td>
+<td style="text-align: left;">One row per household; 14,265 of the 14,395 households appear in 8B.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="27.2" id="d2-section-8c-migrants-and-a-division-by-two"><span class="header-section-number">27.2</span> D2: Section 8C, migrants, and a division by two</h2>
+<p><strong>HIES2022_INCOME.DO, LINES 299–307</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*--- D2 section 8C. amounts cover 2 years, so divide by 2 ---------------------</span>
+<span class="tk-com">* S8CQ17A/B/C are goods codes, not taka. never add them.</span>
+<span class="tk-kw">use</span> <span class="tk-str">"$raw/HH_SEC_8C.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">drop</span> <span class="tk-kw">if</span> <span class="tk-kw">missing</span>(PSU) | <span class="tk-kw">missing</span>(HHID)
+<span class="tk-kw">egen</span> <span class="tk-kw">double</span> remit_2yr = <span class="tk-kw">rowtotal</span>(S8CQ15 S8CQ18)
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> remit_8c_annual = remit_2yr / 2
+<span class="tk-kw">collapse</span> (<span class="tk-kw">sum</span>) remit_8c_annual (<span class="tk-kw">count</span>) n_migrants = S8CQ00, <span class="tk-kw">by</span>(PSU HHID)
+<span class="tk-kw">save</span> <span class="tk-str">"$work/D2_sec8c.dta"</span>, <span class="tk-kw">replace</span>
+<span class="tk-kw">di</span> as text <span class="tk-str">"   8C households with migrant  : "</span> _N</code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>8C households with migrant  : 2026</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>egen</code></strong><code> double remit_2yr = </code><strong><code>rowtotal</code></strong><code>(S8CQ15 S8CQ18)</code></td>
+<td style="text-align: left;">Q15 the money sent and Q18 the value of goods sent by each migrant.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double remit_8c_annual = remit_2yr / 2</code></td>
+<td style="text-align: left;">Section 8C asks about the <strong>last two years</strong>. Everything else is yearly, so we halve it. This assumes the money came evenly over the two years; the data cannot tell us better.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><em><code>* S8CQ17A/B/C are goods codes</code></em></td>
+<td style="text-align: left;">Q17 lists <strong>what kind</strong> of goods were sent, as codes. They are not amounts.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="27.3" id="d3-the-safety-net-and-a-number-that-settles-a-question"><span class="header-section-number">27.3</span> D3: the safety net, and a number that settles a question</h2>
+<div class="box box-example"><div class="box-title">Section 1C, safety-net programmes</div><div class="box-body">
+<p>Q5 cash received in the <strong>last payment</strong> · Q9 entitlement for the <strong>last payment</strong> · Q10 amount received in cash or kind <strong>in the last 12 months</strong>.</p>
+</div></div>
+<p>Q9 and Q10 both look like amounts of support. Which is the yearly figure? Instead of guessing, the program compares them.</p>
+<p><strong>HIES2022_INCOME.DO, LINES 309–327</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*--- D3 section 1C safety net. Q10 is the 12-month figure ---------------------</span>
+<span class="tk-com">* Q5 is one payment, Q9 is one entitlement, Q10 is the year. use Q10.</span>
+<span class="tk-kw">use</span> <span class="tk-str">"$raw/HH_SEC_1C.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">drop</span> <span class="tk-kw">if</span> <span class="tk-kw">missing</span>(PSU) | <span class="tk-kw">missing</span>(HHID)
+<span class="tk-kw">egen</span> <span class="tk-kw">double</span> ssn_q10 = <span class="tk-kw">rowtotal</span>(S1CQ10A S1CQ101D S1CQ102D)
+<span class="tk-kw">egen</span> <span class="tk-kw">double</span> ssn_q9  = <span class="tk-kw">rowtotal</span>(S1CQ09A S1CQ091D S1CQ092D)
+
+<span class="tk-kw">sum</span> ssn_q10 <span class="tk-kw">if</span> ssn_q10 &gt; 0 &amp; ssn_q9 &gt; 0, meanonly
+<span class="tk-kw">local</span> m10 = r(<span class="tk-kw">mean</span>)
+<span class="tk-kw">local</span> nb  = r(N)
+<span class="tk-kw">sum</span> ssn_q9  <span class="tk-kw">if</span> ssn_q10 &gt; 0 &amp; ssn_q9 &gt; 0, meanonly
+<span class="tk-kw">local</span> m9 = r(<span class="tk-kw">mean</span>)
+<span class="tk-kw">di</span> as text <span class="tk-str">"   records with both Q9 and Q10: `nb'"</span>
+<span class="tk-kw">di</span> as text <span class="tk-str">"   mean Q10 "</span> %8.0f <span class="tk-str">`m10'</span> <span class="tk-str">"  vs mean Q9 "</span> %8.0f <span class="tk-str">`m9'</span> <span class="tk-com">///</span>
+           <span class="tk-str">"  ratio "</span> %4.2f <span class="tk-str">`m10'</span>/<span class="tk-str">`m9'</span>
+
+<span class="tk-kw">collapse</span> (<span class="tk-kw">sum</span>) safetynet_income = ssn_q10 (<span class="tk-kw">count</span>) n_ssn_records = S1CQ00, <span class="tk-kw">by</span>(PSU HHID)
+<span class="tk-kw">save</span> <span class="tk-str">"$work/D3_sec1c.dta"</span>, <span class="tk-kw">replace</span>
+<span class="tk-kw">di</span> as text <span class="tk-str">"   households on a programme   : "</span> _N</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-i05_ssn"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i05_ssn.png" alt="For the 6,586 records that report both, Q10 is on average 4.33 times Q9." loading="lazy"></div><figcaption><span class="fig-num">Figure 27.1.</span> For the 6,586 records that report both, Q10 is on average 4.33 times Q9.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>egen</code></strong><code> double ssn_q10 = </code><strong><code>rowtotal</code></strong><code>(S1CQ10A S1CQ101D S1CQ102D)</code></td>
+<td style="text-align: left;">Q10: cash plus the value of up to two in-kind goods (rice, wheat, oil…). In-kind support is income just like cash.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>egen</code></strong><code> double ssn_q9 = </code><strong><code>rowtotal</code></strong><code>(S1CQ09A S1CQ091D S1CQ092D)</code></td>
+<td style="text-align: left;">Q9: the same for the last payment.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>sum</strong> ssn_q10 <strong>if</strong> ssn_q10 &gt; 0 &amp; ssn_q9 &gt; 0, meanonly</td>
+<td style="text-align: left;">The mean of Q10 among records that answered both.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>local</code></strong><code> m10 = r(</code><strong><code>mean</code></strong><code>)</code></td>
+<td style="text-align: left;">Saved at once, before the next <code>sum</code> replaces <code>r(mean)</code> (<a href="ch-14.html">Chapter 14</a>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>di</code></strong><code> … "ratio " %4.2f m10/m9</code></td>
+<td style="text-align: left;">Q10 is <strong>4.33 times</strong> Q9. If Q10 were just another single payment, the ratio would be near 1. A ratio of about 4 fits a benefit paid a few times a year. So Q10 is the 12-month total, and it is the one used.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>collapse</code></strong><code> (</code><strong><code>sum</code></strong><code>) safetynet_income = ssn_q10 …</code></td>
+<td style="text-align: left;">One row per household.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-intuition"><div class="box-title">In plain words</div><div class="box-body">
+<p>Look at the shape of this argument. The questionnaire is unclear → find a number in the data that tells the two meanings apart → print it → decide. You can use this on any survey.</p>
+</div></div>
+<h2 data-number="27.4" id="two-questions-about-the-same-remittances"><span class="header-section-number">27.4</span> Two questions about the same remittances</h2>
+<p>8B asks for remittances received in the last 12 months (one line per household). 8C asks each migrant how much he sent over two years. Both are real, but adding them would count the same money twice.</p>
+<p><strong>HIES2022_INCOME.DO, LINES 329–351</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*--- put D together, and settle the two remittance sources -------------------</span>
+<span class="tk-kw">use</span> <span class="tk-str">"$raw/HH_SEC_1A.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">drop</span> <span class="tk-kw">if</span> <span class="tk-kw">missing</span>(PSU) | <span class="tk-kw">missing</span>(HHID)
+<span class="tk-kw">keep</span> PSU HHID
+
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$work/D1_sec8b.dta"</span>, <span class="tk-kw">nogen</span>
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$work/D2_sec8c.dta"</span>, <span class="tk-kw">nogen</span>
+<span class="tk-kw">merge</span> 1:1 PSU HHID <span class="tk-kw">using</span> <span class="tk-str">"$work/D3_sec1c.dta"</span>, <span class="tk-kw">nogen</span>
+mvencode _all, mv(0) override
+
+<span class="tk-com">* 8B where it is reported, 8C only where 8B is blank. adding both would double</span>
+<span class="tk-com">* count the 1,056 households in both; dropping 8C would lose the 945 that are</span>
+<span class="tk-com">* only there.</span>
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> remittance_income = remit_8b
+<span class="tk-kw">replace</span>    remittance_income = remit_8c_annual <span class="tk-kw">if</span> remit_8b == 0 &amp; remit_8c_annual &gt; 0
+
+<span class="tk-kw">gen</span> <span class="tk-kw">byte</span> flag_remit_source = 0
+<span class="tk-kw">replace</span>  flag_remit_source = 1 <span class="tk-kw">if</span> remit_8b &gt;  0 &amp; remit_8c_annual == 0
+<span class="tk-kw">replace</span>  flag_remit_source = 2 <span class="tk-kw">if</span> remit_8b == 0 &amp; remit_8c_annual &gt;  0
+<span class="tk-kw">replace</span>  flag_remit_source = 3 <span class="tk-kw">if</span> remit_8b &gt;  0 &amp; remit_8c_annual &gt;  0
+<span class="tk-kw">label</span> define remitsrc 0 <span class="tk-str">"No remittance"</span> 1 <span class="tk-str">"8B only"</span> 2 <span class="tk-str">"8C fallback"</span> 3 <span class="tk-str">"Both (8B used)"</span>, <span class="tk-kw">replace</span>
+<span class="tk-kw">label</span> values flag_remit_source remitsrc
+<span class="tk-kw">tab</span> flag_remit_source</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-i06b_remit"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i06b_remit.png" alt="The remittance rule applied. 1,056 households report remittances in both sections and 945 only in 8C." loading="lazy"></div><figcaption><span class="fig-num">Figure 27.2.</span> The remittance rule applied. 1,056 households report remittances in both sections and 945 only in 8C.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>merge</code></strong><code> 1:1 … D1, D2, D3</code><strong><code>mvencode</code></strong><code> _all, mv(0) override</code></td>
+<td style="text-align: left;">Start from the roster and attach the three pieces; empty means none (<a href="ch-12.html">Chapter 12</a>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double remittance_income = remit_8b</code></td>
+<td style="text-align: left;">The rule, part 1: use 8B, the household’s own 12-month answer.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>replace</strong> remittance_income = remit_8c_annual <strong>if</strong> remit_8b == 0 &amp; remit_8c_annual &gt; 0</td>
+<td style="text-align: left;">Part 2: only if 8B is zero and 8C has something, use 8C instead (the <strong>fallback</strong>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> byte flag_remit_source = 0</code><strong><code>replace</code></strong><code> … = 1 / 2 / 3</code></td>
+<td style="text-align: left;">Records which rule applied to each household.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>label</code></strong><code> </code><strong><code>define</code></strong><code> remitsrc …</code><strong><code>label</code></strong><code> </code><strong><code>values</code></strong><code> …</code></td>
+<td style="text-align: left;">Words for the four codes, so the table is readable (<a href="ch-14.html">Chapter 14</a>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>tab</code></strong><code> flag_remit_source</code></td>
+<td style="text-align: left;">The table that defends the rule.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read the table as an argument:</p>
+<ul>
+<li><p><strong>1,056</strong> households appear in both sections. Adding both would double their remittances.</p></li>
+<li><p><strong>945</strong> households appear only in 8C. Ignoring 8C would set their remittances to zero, which is false.</p></li>
+<li><p>So: use 8B first, fall back to 8C, and label every household with the rule that was used.</p></li>
+</ul>
+<h2 data-number="27.5" id="add-block-d-up"><span class="header-section-number">27.5</span> Add Block D up</h2>
+<p><strong>HIES2022_INCOME.DO, LINES 353–359</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">* left out: 8A entirely (asset values and sale proceeds are wealth, not income)</span>
+<span class="tk-com">*           8D1/8D2 micro-credit (loans are a liability)</span>
+<span class="tk-kw">egen</span> <span class="tk-kw">double</span> property_transfer_income_annual = <span class="tk-kw">rowtotal</span>(property_income <span class="tk-com">///</span>
+     remittance_income other_transfer_income safetynet_income)
+
+<span class="tk-kw">label</span> var property_transfer_income_annual <span class="tk-str">"COMPONENT D: property and transfers (Tk/yr)"</span>
+<span class="tk-kw">save</span> <span class="tk-str">"$work/D_transfers.dta"</span>, <span class="tk-kw">replace</span></code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><em><code>* left out: 8A … 8D1/8D2</code></em></td>
+<td style="text-align: left;">Section 8A asks about the value of land and assets and money from selling them: that is wealth, and selling an asset turns wealth into cash without creating income. Section 8D is about loans, which must be paid back, so they are not income either.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>egen</code></strong><code> double property_transfer_income_annual = </code><strong><code>rowtotal</code></strong><code>(…)</code></td>
+<td style="text-align: left;">Property income + remittances + other transfers + safety net.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p><code>8C households with migrant : 2026</code>.</p></li>
+<li><p><code>mean Q10 9912 vs mean Q9 2289 ratio 4.33</code>.</p></li>
+<li><p>The remittance table adds up to 14,395.</p></li>
+<li><p>You can explain why both 8B and 8C are needed, and why they are not simply added.</p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-26.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Block C: The Family Business</span></a><a class="pn next" href="ch-28.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Income: the Total, the Checks and the Results</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

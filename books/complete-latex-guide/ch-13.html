@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Journal Templates and Moving from Word — From \begin to \end | WGI Learn</title>
+</head>
+<body class="reader" data-book="complete-latex-guide" data-page="ch-13">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">From \begin to \end</a> &rsaquo; <span>Chapter 13</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="complete-latex-guide"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">From \begin to \end</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Getting Started</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Why LaTeX?</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Setting Up Your Workspace</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">The Engines: pdfLaTeX, XeLaTeX and LuaLaTeX</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Anatomy of a LaTeX Document</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">Formatting Text</span></a></li>
+<li class="side-part">Part II &middot; Core Skills</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Mathematics</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Tables</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Figures and Graphics</span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Citations, Bibliographies and Cross-References</span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Long Documents: Theses and Books</span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Page Layout, Colour, Boxes and Your Own Commands</span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Presentations with Beamer</span></a></li>
+<li class="side-part">Part III &middot; Working Like a Professional</li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Journal Templates and Moving from Word</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Getting LaTeX Code from AI, and Making It Work</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Troubleshooting: Reading Errors Like a Professional</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Creating Your CV and Resume in LaTeX</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Quick Reference</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Mathematical Symbols</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">Further Reading and Resources</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="From-begin-to-end-The-Complete-LaTeX-Guide.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">From \begin to \end &middot; Chapter 13</div><h1>Journal Templates and Moving from Word</h1></header>
+    <article class="chapter">
+
+<p>You rarely start a journal article, a grant proposal or a thesis from a blank page. Publishers and universities provide <strong>templates</strong>: a document class plus an example file that already follows their rules. This chapter shows where to find templates, how to adapt one safely, and how to move an existing Word draft into LaTeX.</p>
+<h2 data-number="13.1" id="where-templates-live"><span class="header-section-number">13.1</span> Where templates live</h2>
+<ul>
+<li><p><strong>The journal’s “Guide for Authors”</strong> page. Search “<em>journal name</em> LaTeX template”. Elsevier (<code>elsarticle</code>), Springer Nature (<code>sn-jnl</code>), Taylor &amp; Francis (<code>interact</code>), Wiley, IEEE (<code>IEEEtran</code>), ACM (<code>acmart</code>), the American Physical Society (<code>revtex</code>) and many economics journals publish them.</p></li>
+<li><p><strong>Overleaf’s template gallery</strong> (<a href="https://www.overleaf.com/latex/templates" class="uri">https://www.overleaf.com/latex/templates</a>): thousands of journal, thesis, CV, poster and slide templates; one click opens a copy.</p></li>
+<li><p><strong>LetX’s template library</strong>: over a thousand compile-tested templates, all on the free plan (<a href="ch-02.html">chapter 2</a>).</p></li>
+<li><p><strong>Your university</strong>: graduate schools often have an official thesis class.</p></li>
+<li><p><strong>CTAN</strong> (<a href="https://ctan.org" class="uri">https://ctan.org</a>) for classes such as <code>elsarticle</code> or <code>revtex</code>.</p></li>
+</ul>
+<div class="box box-note"><div class="box-title">Note</div><div class="box-body">
+<p>Many economics journals (for example those of the American Economic Association) do not require a class for the first submission: a clean <code>article</code> with <strong>natbib</strong>, double spacing and tables at the end is enough. Read the guide before investing time in a template.</p>
+</div></div>
+<h2 data-number="13.2" id="anatomy-of-a-template"><span class="header-section-number">13.2</span> Anatomy of a template</h2>
+<p>A typical template download contains:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>elsarticle-template/
+  elsarticle.cls          &lt;- the document class: DO NOT EDIT
+  elsarticle-harv.bst     &lt;- bibliography style (author-year)
+  elsarticle-num.bst      &lt;- bibliography style (numbered)
+  elsarticle-template.tex &lt;- the example document: YOU EDIT THIS
+  mybibfile.bib           &lt;- example references</code></pre></div>
+<div class="codeblock lang-latex"><div class="code-head"><span>elsarticle-template.tex  (abridged)</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\documentclass</span><span class="tk-brace">[</span>preprint,12pt,authoryear<span class="tk-brace">]</span><span class="tk-brace">{</span>elsarticle<span class="tk-brace">}</span>
+<span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>amsmath,amssymb<span class="tk-brace">}</span>
+<span class="tk-cmd">\journal</span><span class="tk-brace">{</span>Journal of Development Economics<span class="tk-brace">}</span>
+
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span>
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>frontmatter<span class="tk-brace">}</span>
+<span class="tk-cmd">\title</span><span class="tk-brace">{</span>Remittances and Consumption Smoothing<span class="tk-brace">}</span>
+<span class="tk-cmd">\author</span><span class="tk-brace">[</span>wgi<span class="tk-brace">]</span><span class="tk-brace">{</span>Atikur Rahman<span class="tk-cmd">\corref</span><span class="tk-brace">{</span>cor1<span class="tk-brace">}</span><span class="tk-brace">}</span>
+<span class="tk-cmd">\ead</span><span class="tk-brace">{</span>author@example.org<span class="tk-brace">}</span>
+<span class="tk-cmd">\cortext</span><span class="tk-brace">[</span>cor1<span class="tk-brace">]</span><span class="tk-brace">{</span>Corresponding author.<span class="tk-brace">}</span>
+<span class="tk-cmd">\affiliation</span><span class="tk-brace">[</span>wgi<span class="tk-brace">]</span><span class="tk-brace">{</span>organization=<span class="tk-brace">{</span>White Globe Initiative<span class="tk-brace">}</span>, city=<span class="tk-brace">{</span>Dhaka<span class="tk-brace">}</span>, country=<span class="tk-brace">{</span>Bangladesh<span class="tk-brace">}</span><span class="tk-brace">}</span>
+
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>abstract<span class="tk-brace">}</span>
+...
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>abstract<span class="tk-brace">}</span>
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>keyword<span class="tk-brace">}</span>
+remittances <span class="tk-cmd">\sep</span> consumption <span class="tk-cmd">\sep</span> Bangladesh
+<span class="tk-cmd">\JEL</span> F24 <span class="tk-cmd">\sep</span> O15
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>keyword<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>frontmatter<span class="tk-brace">}</span>
+
+<span class="tk-cmd">\section</span><span class="tk-brace">{</span>Introduction<span class="tk-brace">}</span>
+...
+<span class="tk-cmd">\bibliographystyle</span><span class="tk-brace">{</span>elsarticle-harv<span class="tk-brace">}</span>
+<span class="tk-cmd">\bibliography</span><span class="tk-brace">{</span>references<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span></code></pre></div>
+<h2 data-number="13.3" id="adapting-a-template-safely"><span class="header-section-number">13.3</span> Adapting a template safely</h2>
+<ol>
+<li><p><strong>Compile the template unchanged first.</strong> If it does not compile as downloaded, the problem is not yours (check the engine: some templates need XeLaTeX).</p></li>
+<li><p><strong>Never edit the <code>.cls</code> or <code>.bst</code> files.</strong> The journal will use its own copies, so your changes would disappear.</p></li>
+<li><p><strong>Replace content, not structure.</strong> Keep the template’s commands for title, authors, affiliations, abstract and keywords; replace only the text inside them.</p></li>
+<li><p><strong>Add packages cautiously.</strong> Load only what you need, and check the guide; some journals forbid packages that change margins or fonts (<strong>geometry</strong>, <strong>times</strong>).</p></li>
+<li><p><strong>Recompile after every change</strong>, so that when something breaks you know exactly what caused it.</p></li>
+</ol>
+<div class="box box-careful"><div class="box-title">Common pitfall</div><div class="box-body">
+<p>Do not copy a 40-line preamble from your previous paper into a template. Old <strong>geometry</strong> settings, fonts and spacing commands fight with the class and lead to rejected submissions or strange errors. Move over only your own <code>\newcommand</code> definitions.</p>
+</div></div>
+<h2 data-number="13.4" id="moving-a-word-draft-to-latex"><span class="header-section-number">13.4</span> Moving a Word draft to LaTeX</h2>
+<h3 data-number="13.4.1" id="option-1-pandoc-automatic"><span class="header-section-number">13.4.1</span> Option 1: Pandoc (automatic)</h3>
+<p><strong>Pandoc</strong> (<a href="https://pandoc.org" class="uri">https://pandoc.org</a>) is a free command-line converter:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>pandoc draft.docx -o draft.tex --standalone --extract-media=figures</code></pre></div>
+<p>It converts headings, emphasis, lists, footnotes, simple tables, images and Word equations reasonably well. You then copy the <em>body</em> of <code>draft.tex</code> into your template and clean it up: replace Pandoc’s table code with <strong>booktabs</strong> tables, add labels, and turn the plain-text reference list into <code>\citet</code>/<code>\citep</code> commands with a <code>.bib</code> file.</p>
+<h3 data-number="13.4.2" id="option-2-by-hand-section-by-section"><span class="header-section-number">13.4.2</span> Option 2: by hand, section by section</h3>
+<p>For a paper, the most reliable route is often:</p>
+<ol>
+<li><p>Paste plain text, one section at a time, into the template.</p></li>
+<li><p>Escape special characters (<code>%</code>, <code>&amp;</code>, <code>$</code>, <code>_</code>, <code>#</code>).</p></li>
+<li><p>Retype equations in LaTeX (or let an AI convert them; see <a href="ch-14.html">chapter 14</a>).</p></li>
+<li><p>Regenerate tables from your statistics software (<a href="ch-07.html">chapter 7</a>); re-export figures as PDF.</p></li>
+<li><p>Build the <code>.bib</code> file from DOIs and replace the in-text citations.</p></li>
+</ol>
+<h3 data-number="13.4.3" id="option-3-ai-assisted-conversion"><span class="header-section-number">13.4.3</span> Option 3: AI-assisted conversion</h3>
+<p>Paste one section of the Word text into an AI assistant and ask for LaTeX body text “using <code>\section</code>, <code>\emph</code>, <code>equation</code> and <code>\citep</code>, with special characters escaped”. This is fast for prose and equations. <a href="ch-14.html">Chapter 14</a> explains the prompts and the checks you must do afterwards.</p>
+<div class="box box-key"><div class="box-title">Key idea</div><div class="box-body">
+<p>Whatever route you choose, the work that matters is the same: correct structure (headings, labels), correct maths, tables from source data, and real references in a <code>.bib</code> file. Automatic conversion saves typing, not checking.</p>
+</div></div>
+<h2 data-number="13.5" id="before-you-submit"><span class="header-section-number">13.5</span> Before you submit</h2>
+<ul>
+<li><p>The file compiles without errors on a clean run (delete auxiliary files first).</p></li>
+<li><p>No <code>??</code> or <code>(?)</code> anywhere; the log has no undefined references or citations.</p></li>
+<li><p>Fonts are embedded (they are by default with pdfLaTeX and XeLaTeX).</p></li>
+<li><p>The journal’s requirements on line numbers, double spacing, anonymisation and figure placement are met.</p></li>
+<li><p>Upload the <em>source</em> files if asked: <code>.tex</code>, <code>.bib</code> (or the generated <code>.bbl</code>), figures, and any non-standard <code>.cls</code>/<code>.sty</code> files. Some systems (and arXiv) want the <code>.bbl</code> rather than the <code>.bib</code>.</p></li>
+</ul>
+<div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
+<ul>
+<li><p>Find templates on the journal’s site, Overleaf, LetX, your university, or CTAN.</p></li>
+<li><p>Compile unchanged first; never edit <code>.cls</code>/<code>.bst</code>; replace content, not structure.</p></li>
+<li><p>Convert Word drafts with Pandoc, by hand, or with AI, then clean up and check.</p></li>
+</ul>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Try it yourself</div><div class="box-body">
+<p>Download the official LaTeX template of a journal in your field. Compile it unchanged. Then move the title, abstract, one section with an equation, one table and three citations from your own work into it. List every warning in the log and fix them.</p>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-12.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Presentations with Beamer</span></a><a class="pn next" href="ch-14.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Getting LaTeX Code from AI, and Making It Work</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-complete-latex-guide.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

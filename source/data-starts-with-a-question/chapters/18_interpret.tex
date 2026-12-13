@@ -1,0 +1,150 @@
+\chapter{How to Interpret Any Result}\label{ch:interpret}
+
+\begin{goalbox}
+Stata gives you numbers, and your readers want sentences. This chapter is a short guide to turning any result into a sentence that a reader can trust: what the number is, how typical it is, how sure you can be, what to compare it with, and what it leaves out. It uses examples you have already seen, and a few from the HIES results you will produce later. Come back to it whenever you write up a result. About 40 minutes, no typing.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{unit of analysis} — who or what a number describes: a household, a person, a car.
+\item \textbf{percentage point} — the difference between two percentages. From 40\% to 45\% is a rise of 5 percentage points (but of 12.5 percent).
+\item \textbf{statistically significant} — unlikely to be only the luck of the sample.
+\item \textbf{benchmark} — a trusted number to compare yours with, such as an official statistic.
+\item \textbf{caveat} — an honest warning about what a number does not cover.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{Ask seven questions of every number}
+
+Before you write a sentence about a result, answer these seven questions. They work for a mean, a percentage, a regression coefficient, anything.
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}r Y Y@{}}
+\toprule
+\leavevmode\tablehead{No.} & \leavevmode\tablehead{Ask} & \leavevmode\tablehead{Example of a good answer}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{No.} & \leavevmode\tablehead{Ask} & \leavevmode\tablehead{Example of a good answer}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode 1 & \leavevmode \textbf{What} exactly is it, in what unit and over what period? & \leavevmode mean household income, taka per month, 12 months before the interview\\
+\leavevmode 2 & \leavevmode \textbf{Who} does it describe? & \leavevmode households in Bangladesh (weighted), not the 14,395 in the sample\\
+\leavevmode 3 & \leavevmode Is it \textbf{typical}? & \leavevmode the mean is Tk 30,040, but the median is only Tk 17,546\\
+\leavevmode 4 & \leavevmode How \textbf{sure} are we? & \leavevmode 95\% confidence interval Tk 27,360 to Tk 32,720\\
+\leavevmode 5 & \leavevmode Compared with \textbf{what}? & \leavevmode 7.3\% below the official BBS figure\\
+\leavevmode 6 & \leavevmode Is a difference \textbf{real}, and does it \textbf{matter}? & \leavevmode urban households earn 84\% more; far beyond chance\\
+\leavevmode 7 & \leavevmode What does it \textbf{leave out}? & \leavevmode the rent value of owner-occupied homes\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{1. What exactly is the number?}
+
+Most wrong statements about data come from a number that is right, described wrongly. “Income is Tk 30,040” is not a sentence anyone can use. Tk 30,040 \textbf{per household}, \textbf{per month}, \textbf{averaged over the 12 months} before the survey, \textbf{before tax}: now it means something. The unit (taka), the period (month), and the unit of analysis (household) must all be in the sentence, or obvious from the table heading.
+
+\begin{carefulbox}
+\textbf{Household or person?} The average household income divided by the average household size is \textbf{not} the same as the average income per person. When the question is about people (for example poverty, or income per head), calculate the per-person value for each household first and use the \textbf{population} weight (Chapter \ref{ch:weights}).
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{2. Is it typical? Mean and median}
+
+The mean adds everything up and shares it out equally. The median is the middle household. When a few very large values exist, and in income they always do, the mean lies above the median and describes nobody in particular.
+
+\begin{interpretbox}
+\textbf{Weak:} “The average household earns Tk 30,040 a month.” \textbf{Better:} “The average household earns Tk 30,040 a month, but half of all households earn less than Tk 17,546.” The second sentence tells the reader both where the money is (the mean) and where the people are (the median).
+\end{interpretbox}
+
+\needspace{7\baselineskip}\section{3. Percent or percentage points?}
+
+When you compare two percentages, say which kind of change you mean. In HIES 2022, food takes 61\% of the spending of the poorest fifth of the population and 41\% for the richest fifth (Chapter \ref{ch:consresults}).
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y@{}}
+\toprule
+\leavevmode\tablehead{Correct} & \leavevmode\tablehead{Wrong}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Correct} & \leavevmode\tablehead{Wrong}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode The food share is \textbf{20 percentage points} lower for the richest fifth. & \leavevmode The food share is 20\% lower.\\
+\leavevmode The richest fifth’s food share is about \textbf{a third lower} (20 ÷ 61). & \leavevmode \\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{4. Who does it describe? Sample or population}
+
+An unweighted mean describes the \textbf{sample}: the households the survey happened to visit. A weighted mean describes the \textbf{population} the sample stands for. In HIES the unweighted mean monthly income is Tk 28,362; the weighted mean is Tk 30,040 (Chapter \ref{ch:weights}). Only the second is a statement about Bangladesh. Say in every table whether it is weighted.
+
+\needspace{7\baselineskip}\section{5. How sure are we?}
+
+Every estimate from a sample has a margin of error. The \textbf{confidence interval} is the honest way to show it.
+
+\begin{interpretbox}
+\textbf{“Mean monthly household income was Tk 30,040 (95\% CI: Tk 27,360 to Tk 32,720).”} Read it as: our best single estimate is Tk 30,040, and the true national average very probably lies between Tk 27,360 and Tk 32,720. If a policy depends on the difference between Tk 29,000 and Tk 31,000, this survey cannot settle it.
+\end{interpretbox}
+
+A narrow interval means a precise estimate; a wide one means you should be careful. In the Mini Household Survey (Chapter \ref{ch:clean}), with only 30 households, the intervals would be very wide. In HIES, with 14,395, they are narrow for the whole country but can still be wide for a small group, such as urban households in one division.
+
+\needspace{7\baselineskip}\section{6. Is a difference real, and does it matter?}
+
+These are two separate questions, and people often answer only the first.
+
+\begin{itemize}
+\item \textbf{Is it real?} Could the difference be the luck of the sample? Look at the p-value and, better, at the confidence interval of the difference. If the interval includes zero, the data cannot tell the groups apart (the foreign and domestic car prices in Chapter \ref{ch:relate}).
+\item \textbf{Does it matter?} A difference can be statistically significant and still tiny. With a very large sample, a gap of Tk 50 a month can be “significant”; nobody’s life changes by Tk 50 a month. Always report the \textbf{size} of a difference in real units.
+\end{itemize}
+
+\begin{interpretbox}
+\textbf{“Urban households earned Tk 43,537 a month and rural households Tk 23,689, a gap of about Tk 19,800, or 84\%.”} Both parts are there: the size of the gap in taka, and in percent. (The gap is far too large to be the luck of the sample.)
+\end{interpretbox}
+
+\needspace{7\baselineskip}\section{7. Compared with what?}
+
+A number on its own is hard to judge. Compare it with something the reader knows: an official figure, an earlier survey, another group, a price. In Chapter \ref{ch:incresults} your income estimate turns out 7.3\% below the official BBS figure, and in Chapter \ref{ch:consresults} your consumption estimate is within 1\% of it. Those comparisons tell the reader how far to trust your method, and the explanation of the gap tells them what your number means.
+
+\needspace{7\baselineskip}\section{8. Association or cause?}
+
+Almost everything you estimate from a household survey is an \textbf{association}: two things that go together. “Households with a migrant member have higher consumption” does not mean that sending a migrant raises consumption; those households may have been better off to begin with. Use words that fit what you have shown:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y@{}}
+\toprule
+\leavevmode\tablehead{Use for an association} & \leavevmode\tablehead{Use only when you have shown a cause}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Use for an association} & \leavevmode\tablehead{Use only when you have shown a cause}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode is associated with, is linked to, tends to have & \leavevmode causes, raises, reduces, leads to\\
+\leavevmode households with X have on average… & \leavevmode if a household does X, it will…\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{9. What does it leave out?}
+
+Every number is built on decisions, and a careful reader deserves to know the big ones. For HIES income: imputed rent is not included; only part of the harvest is valued; farm losses are kept. For consumption: the durable goods of Section 9E are left out; imputed rent is included. Put these in one or two sentences, or in a note under the table. Some writers worry that this makes the work look weak. In practice it does the opposite: a reader who knows what is left out can actually use your number.
+
+\needspace{7\baselineskip}\section{A sentence template}
+
+Most results fit this shape:
+
+\begin{quote}\itshape [Who] [had / did what] [how much, in what unit, over what period], [compared with what] ([how sure]). [The main caveat.]\end{quote}
+
+\begin{interpretbox}
+\textbf{“In 2022 the average Bangladeshi household consumed Tk 30,806 a month (95\% CI Tk 29,406 to Tk 32,206), within 1\% of the official BBS estimate. Food took 45\% of the total. The figure leaves out durable goods bought during the year (Section 9E), such as TVs and fridges.”}
+\end{interpretbox}
+
+\begin{turnbox}
+\begin{enumerate}
+\item Rewrite this sentence so that it answers questions 1, 3 and 4: “HIES income is 30,040.”
+\item The share of households with a mobile phone rises from 80\% to 90\%. Write the change in percentage points and in percent.
+\item In the Mini Household Survey, rural households earned more than urban ones. Using what you know from this chapter, write two sentences that report this honestly.
+\item A regression finds that each additional year of schooling of the household head is associated with 6\% higher household income. Write one sentence that reports it without claiming a cause, and name one other thing that could explain the pattern.
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You never report a number without its unit, its period and who it describes.
+\item You give the median alongside the mean for income and spending.
+\item You know the difference between percent and percentage points.
+\item You give a confidence interval, and you know what it means.
+\item You report the size of a difference, not only whether it is significant.
+\item You write “is associated with” unless you have shown a cause, and you state your main caveats.
+\end{itemize}
+\end{checkbox}
+

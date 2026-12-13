@@ -99,6 +99,7 @@ a{color:#212D61}a:hover{color:#151D42}
 </div>
 </x-dc></template>
 <script>window.WGI_SITE = true;</script>
+<script src="assets/js/catalog.js"></script>
 <script src="assets/js/dc-lite.js"></script>
 <script>
 DC.def('Dashboard', (function () {
@@ -108,24 +109,30 @@ class Component extends DCLogic {
     const SITE = typeof window !== 'undefined' && !!window.WGI_SITE;
     const load = function (k) { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } };
     const prog = load('wgi-progress'), start = load('wgi-start');
-    const PF_CH = ['preface', 'ch-01', 'ch-02', 'ch-03', 'ch-04', 'ch-05', 'ch-06', 'ch-07', 'ch-08', 'ch-09', 'ch-10', 'ch-11', 'ch-12', 'ch-13', 'ch-14', 'appendix-a', 'further-reading'];
-    const NAMES = { preface: 'Preface', 'appendix-a': 'Appendix A', 'further-reading': 'Further reading' };
-    const pageName = function (p) { return NAMES[p] || ('Chapter ' + parseInt(p.slice(3), 10)); };
-    const pf = prog['public-finance'] || { done: [], visited: [], last: null };
-    const done = (pf.done || []).filter(function (p) { return PF_CH.indexOf(p) >= 0; }).length;
-    const pct = Math.round(100 * done / PF_CH.length);
-    const started = !!pf.last || (pf.visited || []).length > 0;
-    const pfHref = SITE ? 'books/public-finance/' + (pf.last ? pf.last + '.html' : 'index.html') : 'books/public-finance/index.html';
-    const books = [
-      { title: 'Public Finance', status: started ? (done + ' of ' + PF_CH.length + ' sections done') : 'Not started', pct: pct, color: '#212D61', href: pfHref },
-      { title: 'Intermediate Macroeconomics II', status: 'PDF edition', pct: 0, color: '#6E2F34', href: SITE ? 'books/eco477-macro/ECO477-Intermediate-Macroeconomics-II.pdf' : 'bookshelf.html' }
+    // on the site the catalogue comes from the built books; the design shows the same four books
+    const CAT = (SITE && window.WGI_CATALOG && window.WGI_CATALOG.books) || [
+      { slug: 'public-finance', title: 'Public Finance', color: '#212D61', chapters: ['preface', 'ch-01', 'ch-02', 'ch-03', 'ch-04', 'ch-05', 'ch-06', 'ch-07', 'ch-08', 'ch-09', 'ch-10', 'ch-11', 'ch-12', 'ch-13', 'ch-14', 'appendix-a', 'further-reading'], names: {} },
+      { slug: 'intermediate-macroeconomics', title: 'Intermediate Macroeconomics', color: '#6E2F34', chapters: ['preface', 'ch-01', 'ch-02', 'ch-03', 'ch-04', 'ch-05', 'ch-06', 'ch-07', 'appendix-a', 'further-reading'], names: {} },
+      { slug: 'data-starts-with-a-question', title: 'Data Starts with a Question', color: '#2F4A3E', chapters: new Array(45).fill('x'), names: {} },
+      { slug: 'complete-latex-guide', title: 'From \\begin to \\end', color: '#0F2340', chapters: new Array(20).fill('x'), names: {} }
     ];
+    const books = CAT.map(function (b) {
+      const p = prog[b.slug] || { done: [], visited: [], last: null };
+      const done = (p.done || []).filter(function (x) { return b.chapters.indexOf(x) >= 0; }).length;
+      const started = !!p.last || (p.visited || []).length > 0;
+      const href = SITE ? 'books/' + b.slug + '/' + (p.last ? p.last + '.html' : 'index.html') : 'books/public-finance/index.html';
+      return { slug: b.slug, title: b.title, color: b.color || '#212D61', pct: Math.round(100 * done / b.chapters.length), started: started,
+        status: started ? (done + ' of ' + b.chapters.length + ' sections done') : 'Not started', href: href, last: p.last, lastAt: p.at || 0,
+        lastName: p.last ? ((b.names && b.names[p.last]) || p.last) : '' };
+    });
+    const going = books.filter(function (b) { return b.started; }).sort(function (a, b) { return (b.lastAt || 0) - (a.lastAt || 0); });
+    const cur = going[0];
     const starts = Object.keys(start).filter(function (k) { return k === 'pf'; }).map(function (k) { return { book: 'Public Finance', where: start[k].title }; });
     return {
       books: books,
-      hasContinue: started, noContinue: !started,
-      contTitle: 'Public Finance' + (pf.last ? ' · ' + pageName(pf.last) : ''),
-      contPct: pct, contHref: pfHref,
+      hasContinue: !!cur, noContinue: !cur,
+      contTitle: cur ? cur.title + (cur.lastName ? ' · ' + cur.lastName : '') : '',
+      contPct: cur ? cur.pct : 0, contHref: cur ? cur.href : 'bookshelf.html',
       starts: starts, hasStarts: starts.length > 0, noStarts: starts.length === 0
     };
   }

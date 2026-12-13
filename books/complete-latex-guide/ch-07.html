@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Tables — From \begin to \end | WGI Learn</title>
+</head>
+<body class="reader" data-book="complete-latex-guide" data-page="ch-07">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">From \begin to \end</a> &rsaquo; <span>Chapter 7</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="complete-latex-guide"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">From \begin to \end</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Getting Started</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Why LaTeX?</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Setting Up Your Workspace</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">The Engines: pdfLaTeX, XeLaTeX and LuaLaTeX</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Anatomy of a LaTeX Document</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">Formatting Text</span></a></li>
+<li class="side-part">Part II &middot; Core Skills</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Mathematics</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Tables</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Figures and Graphics</span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Citations, Bibliographies and Cross-References</span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Long Documents: Theses and Books</span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Page Layout, Colour, Boxes and Your Own Commands</span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Presentations with Beamer</span></a></li>
+<li class="side-part">Part III &middot; Working Like a Professional</li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Journal Templates and Moving from Word</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Getting LaTeX Code from AI, and Making It Work</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Troubleshooting: Reading Errors Like a Professional</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Creating Your CV and Resume in LaTeX</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Quick Reference</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Mathematical Symbols</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">Further Reading and Resources</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="From-begin-to-end-The-Complete-LaTeX-Guide.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">From \begin to \end &middot; Chapter 7</div><h1>Tables</h1></header>
+    <article class="chapter">
+
+<p>Tables are where many LaTeX beginners give up, because the code looks dense. In fact the logic is simple: columns are separated by <code>&amp;</code>, rows end with <code>\\</code>, and a few packages turn the result into a publication-quality table. This chapter builds up to a full regression table of the kind journals expect.</p>
+<h2 data-number="7.1" id="the-tabular-environment"><span class="header-section-number">7.1</span> The <code>tabular</code> environment</h2>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span><span class="tk-brace">{</span>l c r<span class="tk-brace">}</span>
+  Left  &amp; Centre &amp; Right <span class="tk-cmd">\\</span>
+  apple &amp; banana &amp; cherry <span class="tk-cmd">\\</span>
+  1     &amp; 22     &amp; 333 <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/7a6d4ad80e58.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cbegin%7Btabular%7D%7Bl%20c%20r%7D%0A%20%20Left%20%20%26%20Centre%20%26%20Right%20%5C%5C%0A%20%20apple%20%26%20banana%20%26%20cherry%20%5C%5C%0A%20%201%20%20%20%20%20%26%2022%20%20%20%20%20%26%20333%20%5C%5C%0A%5Cend%7Btabular%7D">Try it in the Virtual Lab &rarr;</a>
+<p>The argument <code>{l c r}</code> is the <strong>column specification</strong>: one letter per column.</p>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="roman"><strong>Spec</strong></span></th>
+<th style="text-align: left;"><strong>Meaning</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">l, c, r</td>
+<td style="text-align: left;">left, centred, right-aligned column</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">p{4cm}</td>
+<td style="text-align: left;">paragraph column of fixed width; text wraps</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">|</td>
+<td style="text-align: left;">vertical line between columns (avoid; see below)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">@{}</td>
+<td style="text-align: left;">remove the padding at that edge</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">X</td>
+<td style="text-align: left;">stretchable column (with <strong>tabularx</strong>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">S</td>
+<td style="text-align: left;">column aligned on the decimal point (with <strong>siunitx</strong>)</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 data-number="7.2" id="professional-rules-with-booktabs"><span class="header-section-number">7.2</span> Professional rules with <strong>booktabs</strong></h2>
+<p>Compare a “spreadsheet-style” table with a <strong>booktabs</strong> table:</p>
+<div class="code-pair side"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span><span class="tk-brace">{</span>|l|r|r|<span class="tk-brace">}</span>
+<span class="tk-cmd">\hline</span>
+Country &amp; GDP &amp; Growth <span class="tk-cmd">\\</span> <span class="tk-cmd">\hline</span>
+Bangladesh &amp; 451 &amp; 5.8 <span class="tk-cmd">\\</span> <span class="tk-cmd">\hline</span>
+India &amp; 3<span class="tk-brace">{</span>,<span class="tk-brace">}</span>550 &amp; 7.2 <span class="tk-cmd">\\</span> <span class="tk-cmd">\hline</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span>
+
+<span class="tk-cmd">\bigskip</span>
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span><span class="tk-brace">{</span>@<span class="tk-brace">{</span><span class="tk-brace">}</span>lrr@<span class="tk-brace">{</span><span class="tk-brace">}</span><span class="tk-brace">}</span>
+<span class="tk-cmd">\toprule</span>
+Country &amp; GDP &amp; Growth <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\midrule</span>
+Bangladesh &amp; 451 &amp; 5.8 <span class="tk-cmd">\\</span>
+India &amp; 3<span class="tk-brace">{</span>,<span class="tk-brace">}</span>550 &amp; 7.2 <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\bottomrule</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/8fe373f8af6e.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cbegin%7Btabular%7D%7B%7Cl%7Cr%7Cr%7C%7D%0A%5Chline%0ACountry%20%26%20GDP%20%26%20Growth%20%5C%5C%20%5Chline%0ABangladesh%20%26%20451%20%26%205.8%20%5C%5C%20%5Chline%0AIndia%20%26%203%7B%2C%7D550%20%26%207.2%20%5C%5C%20%5Chline%0A%5Cend%7Btabular%7D%0A%0A%5Cbigskip%0A%5Cbegin%7Btabular%7D%7B%40%7B%7Dlrr%40%7B%7D%7D%0A%5Ctoprule%0ACountry%20%26%20GDP%20%26%20Growth%20%5C%5C%0A%5Cmidrule%0ABangladesh%20%26%20451%20%26%205.8%20%5C%5C%0AIndia%20%26%203%7B%2C%7D550%20%26%207.2%20%5C%5C%0A%5Cbottomrule%0A%5Cend%7Btabular%7D">Try it in the Virtual Lab &rarr;</a>
+<div class="box box-key"><div class="box-title">Key idea</div><div class="box-body">
+<p>The three rules of good tables (from the <strong>booktabs</strong> documentation): never use vertical lines; never use double lines; use horizontal rules only at the top (<code>\toprule</code>), below the header (<code>\midrule</code>) and at the bottom (<code>\bottomrule</code>). Use <code>\cmidrule{2-3}</code> for a partial rule under a group of columns.</p>
+</div></div>
+<h2 data-number="7.3" id="the-table-float-captions-and-labels"><span class="header-section-number">7.3</span> The <code>table</code> float, captions and labels</h2>
+<p>A <code>tabular</code> is the grid itself. To give it a number, a caption and let LaTeX place it well, wrap it in a <code>table</code> <strong>float</strong>:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>table<span class="tk-brace">}</span><span class="tk-brace">[</span>htbp<span class="tk-brace">]</span>
+  <span class="tk-cmd">\centering</span>
+  <span class="tk-cmd">\caption</span><span class="tk-brace">{</span>GDP and growth, 2024<span class="tk-brace">}</span>   <span class="tk-com">% caption ABOVE tables (convention)</span>
+  <span class="tk-cmd">\label</span><span class="tk-brace">{</span>tab:gdp<span class="tk-brace">}</span>                   <span class="tk-com">% label AFTER caption</span>
+  <span class="tk-cmd">\begin</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span><span class="tk-brace">{</span>@<span class="tk-brace">{</span><span class="tk-brace">}</span>lrr@<span class="tk-brace">{</span><span class="tk-brace">}</span><span class="tk-brace">}</span>
+    <span class="tk-cmd">\toprule</span>
+    Country &amp; GDP (US<span class="tk-cmd">\$</span> bn) &amp; Growth (<span class="tk-cmd">\%</span>) <span class="tk-cmd">\\</span>
+    <span class="tk-cmd">\midrule</span>
+    Bangladesh &amp; 451   &amp; 5.8 <span class="tk-cmd">\\</span>
+    India      &amp; 3,550 &amp; 7.2 <span class="tk-cmd">\\</span>
+    <span class="tk-cmd">\bottomrule</span>
+  <span class="tk-cmd">\end</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>table<span class="tk-brace">}</span>
+As <span class="tk-cmd">\cref</span><span class="tk-brace">{</span>tab:gdp<span class="tk-brace">}</span> shows, ...</code></pre></div>
+<p>Floats are explained in <a href="ch-08.html#sec-floats">section 8.3</a>. The two golden rules for now: put <code>\label</code> <em>after</em> <code>\caption</code> (otherwise the reference points to the wrong number), and put the caption <em>above</em> a table and <em>below</em> a figure.</p>
+<h2 data-number="7.4" id="spanning-columns-and-rows"><span class="header-section-number">7.4</span> Spanning columns and rows</h2>
+<p><code>\multicolumn{n}{spec}{text}</code> merges <span class="math inline">\(n\)</span> columns; <code>\multirow{n}{*}{text}</code> (package <strong>multirow</strong>) merges <span class="math inline">\(n\)</span> rows:</p>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span><span class="tk-brace">{</span>@<span class="tk-brace">{</span><span class="tk-brace">}</span>llcc@<span class="tk-brace">{</span><span class="tk-brace">}</span><span class="tk-brace">}</span>
+<span class="tk-cmd">\toprule</span>
+ &amp; &amp; <span class="tk-cmd">\multicolumn</span><span class="tk-brace">{</span>2<span class="tk-brace">}</span><span class="tk-brace">{</span>c<span class="tk-brace">}</span><span class="tk-brace">{</span>Poverty rate (<span class="tk-cmd">\%</span>)<span class="tk-brace">}</span> <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\cmidrule</span>(l)<span class="tk-brace">{</span>3-4<span class="tk-brace">}</span>
+Division &amp; Area &amp; 2016 &amp; 2022 <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\midrule</span>
+<span class="tk-cmd">\multirow</span><span class="tk-brace">{</span>2<span class="tk-brace">}</span><span class="tk-brace">{</span>*<span class="tk-brace">}</span><span class="tk-brace">{</span>Dhaka<span class="tk-brace">}</span>  &amp; Urban &amp; 10.4 &amp; 6.8 <span class="tk-cmd">\\</span>
+                        &amp; Rural &amp; 19.2 &amp; 14.0 <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\addlinespace</span>
+<span class="tk-cmd">\multirow</span><span class="tk-brace">{</span>2<span class="tk-brace">}</span><span class="tk-brace">{</span>*<span class="tk-brace">}</span><span class="tk-brace">{</span>Rangpur<span class="tk-brace">}</span>&amp; Urban &amp; 32.4 &amp; 22.1 <span class="tk-cmd">\\</span>
+                        &amp; Rural &amp; 49.4 &amp; 25.2 <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\bottomrule</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/1c5c18f485ad.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cbegin%7Btabular%7D%7B%40%7B%7Dllcc%40%7B%7D%7D%0A%5Ctoprule%0A%20%26%20%26%20%5Cmulticolumn%7B2%7D%7Bc%7D%7BPoverty%20rate%20%28%5C%25%29%7D%20%5C%5C%0A%5Ccmidrule%28l%29%7B3-4%7D%0ADivision%20%26%20Area%20%26%202016%20%26%202022%20%5C%5C%0A%5Cmidrule%0A%5Cmultirow%7B2%7D%7B%2A%7D%7BDhaka%7D%20%20%26%20Urban%20%26%2010.4%20%26%206.8%20%5C%5C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%26%20Rural%20%26%2019.2%20%26%2014.0%20%5C%5C%0A%5Caddlinespace%0A%5Cmultirow%7B2%7D%7B%2A%7D%7BRangpur%7D%26%20Urban%20%26%2032.4%20%26%2022.1%20%5C%5C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%26%20Rural%20%26%2049.4%20%26%2025.2%20%5C%5C%0A%5Cbottomrule%0A%5Cend%7Btabular%7D">Try it in the Virtual Lab &rarr;</a>
+<p>(The numbers are illustrative.) <code>\addlinespace</code> adds a little vertical space between groups, which reads better than a line.</p>
+<h2 data-number="7.5" id="aligning-numbers-with-siunitx"><span class="header-section-number">7.5</span> Aligning numbers with <strong>siunitx</strong></h2>
+<p>Numbers in a column should line up on the decimal point. The <code>S</code> column type of <strong>siunitx</strong> does this automatically:</p>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span><span class="tk-brace">{</span>@<span class="tk-brace">{</span><span class="tk-brace">}</span>l S<span class="tk-brace">[</span>table-format=4.2<span class="tk-brace">]</span> S<span class="tk-brace">[</span>table-format=-1.3<span class="tk-brace">]</span>@<span class="tk-brace">{</span><span class="tk-brace">}</span><span class="tk-brace">}</span>
+<span class="tk-cmd">\toprule</span>
+<span class="tk-brace">{</span>Variable<span class="tk-brace">}</span> &amp; <span class="tk-brace">{</span>Mean<span class="tk-brace">}</span> &amp; <span class="tk-brace">{</span>Coefficient<span class="tk-brace">}</span> <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\midrule</span>
+Income     &amp; 1523.40 &amp;  0.245 <span class="tk-cmd">\\</span>
+Household size &amp; 4.27 &amp; -0.031 <span class="tk-cmd">\\</span>
+Age of head    &amp; 46.10 &amp;  0.002 <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\bottomrule</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/2c8cef27fb8a.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cbegin%7Btabular%7D%7B%40%7B%7Dl%20S%5Btable-format%3D4.2%5D%20S%5Btable-format%3D-1.3%5D%40%7B%7D%7D%0A%5Ctoprule%0A%7BVariable%7D%20%26%20%7BMean%7D%20%26%20%7BCoefficient%7D%20%5C%5C%0A%5Cmidrule%0AIncome%20%20%20%20%20%26%201523.40%20%26%20%200.245%20%5C%5C%0AHousehold%20size%20%26%204.27%20%26%20-0.031%20%5C%5C%0AAge%20of%20head%20%20%20%20%26%2046.10%20%26%20%200.002%20%5C%5C%0A%5Cbottomrule%0A%5Cend%7Btabular%7D">Try it in the Virtual Lab &rarr;</a>
+<p>Text in an <code>S</code> column (like the header) must be wrapped in braces. <code>table-format=4.2</code> means “up to 4 digits before the decimal point and 2 after”; a leading <code>-</code> reserves space for a minus sign.</p>
+<h2 data-number="7.6" id="wide-and-long-tables"><span class="header-section-number">7.6</span> Wide and long tables</h2>
+<ul>
+<li><p><strong>Fixed total width:</strong> <strong>tabularx</strong> with <code>X</code> columns: <code>\begin{tabularx}{\linewidth}{@{}l X X@{}}</code>. Many tables in this book are built this way.</p></li>
+<li><p><strong>Slightly too wide:</strong> reduce the font (<code>\small</code>, <code>\footnotesize</code>) or the column padding (<code>\setlength{\tabcolsep}{4pt}</code>). As a last resort, <code>\resizebox{\linewidth}{!}{…}</code> from <strong>graphicx</strong>, which shrinks everything, including the font.</p></li>
+<li><p><strong>Landscape:</strong> wrap the table in <code>sidewaystable</code> (package <strong>rotating</strong>) or use <strong>pdflscape</strong>.</p></li>
+<li><p><strong>Longer than a page:</strong> use <code>longtable</code> (package <strong>longtable</strong>), which breaks across pages and can repeat the header.</p></li>
+</ul>
+<h2 data-number="7.7" id="sec:regtable"><span class="header-section-number">7.7</span> A complete regression table</h2>
+<p>Here is the kind of table economics journals expect: coefficients with standard errors below in parentheses, significance stars, a group of control rows, and notes.</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>regression-table.tex</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>table<span class="tk-brace">}</span><span class="tk-brace">[</span>htbp<span class="tk-brace">]</span>
+<span class="tk-cmd">\centering</span>
+<span class="tk-cmd">\caption</span><span class="tk-brace">{</span>Remittances and household consumption<span class="tk-brace">}</span>
+<span class="tk-cmd">\label</span><span class="tk-brace">{</span>tab:reg<span class="tk-brace">}</span>
+<span class="tk-cmd">\small</span>
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span><span class="tk-brace">{</span>@<span class="tk-brace">{</span><span class="tk-brace">}</span>l *<span class="tk-brace">{</span>3<span class="tk-brace">}</span><span class="tk-brace">{</span>c<span class="tk-brace">}</span>@<span class="tk-brace">{</span><span class="tk-brace">}</span><span class="tk-brace">}</span>
+<span class="tk-cmd">\toprule</span>
+ &amp; <span class="tk-cmd">\multicolumn</span><span class="tk-brace">{</span>3<span class="tk-brace">}</span><span class="tk-brace">{</span>c<span class="tk-brace">}</span><span class="tk-brace">{</span>Dependent variable: log consumption<span class="tk-brace">}</span> <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\cmidrule</span>(l)<span class="tk-brace">{</span>2-4<span class="tk-brace">}</span>
+ &amp; (1) &amp; (2) &amp; (3) <span class="tk-cmd">\\</span>
+ &amp; OLS &amp; OLS &amp; IV <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\midrule</span>
+Remittance receipt &amp; 0.184*** &amp; 0.121*** &amp; 0.157** <span class="tk-cmd">\\</span>
+                   &amp; (0.021)  &amp; (0.019)  &amp; (0.064) <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\addlinespace</span>
+Log land holding   &amp;          &amp; 0.087*** &amp; 0.085*** <span class="tk-cmd">\\</span>
+                   &amp;          &amp; (0.012)  &amp; (0.012) <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\addlinespace</span>
+Household size     &amp;          &amp; -0.031***&amp; -0.030*** <span class="tk-cmd">\\</span>
+                   &amp;          &amp; (0.004)  &amp; (0.004) <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\midrule</span>
+District FE        &amp; No  &amp; Yes &amp; Yes <span class="tk-cmd">\\</span>
+Observations       &amp; 14,400 &amp; 14,400 &amp; 14,400 <span class="tk-cmd">\\</span>
+<span class="tk-math">$</span>R^2<span class="tk-math">$</span>              &amp; 0.052  &amp; 0.318  &amp; 0.311 <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\bottomrule</span>
+<span class="tk-cmd">\multicolumn</span><span class="tk-brace">{</span>4<span class="tk-brace">}</span><span class="tk-brace">{</span>@<span class="tk-brace">{</span><span class="tk-brace">}</span>p<span class="tk-brace">{</span>0.85<span class="tk-cmd">\linewidth</span><span class="tk-brace">}</span>@<span class="tk-brace">{</span><span class="tk-brace">}</span><span class="tk-brace">}</span><span class="tk-brace">{</span><span class="tk-cmd">\footnotesize</span><span class="tk-cmd">\emph</span><span class="tk-brace">{</span>Notes:<span class="tk-brace">}</span>
+Robust standard errors clustered by district in parentheses.
+*** <span class="tk-math">$</span>p&lt;0.01<span class="tk-math">$</span>, ** <span class="tk-math">$</span>p&lt;0.05<span class="tk-math">$</span>, * <span class="tk-math">$</span>p&lt;0.1<span class="tk-math">$</span>. Illustrative data.<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>table<span class="tk-brace">}</span></code></pre></div>
+<p>The result is <a href="ch-07.html#tab-tab-reg">table 7.1</a>:</p>
+<p class="table-caption" id="tab-tab-reg"><span class="fig-num">Table 7.1.</span> Remittances and household consumption</p>
+<div class="tabular">
+<p><span>@l *<span>3</span><span>c</span>@</span> &amp;<br />
+(l)<span>2-4</span> &amp; (1) &amp; (2) &amp; (3)<br />
+&amp; OLS &amp; OLS &amp; IV<br />
+Remittance receipt &amp; 0.184*** &amp; 0.121*** &amp; 0.157**<br />
+&amp; (0.021) &amp; (0.019) &amp; (0.064)<br />
+Log land holding &amp; &amp; 0.087*** &amp; 0.085***<br />
+&amp; &amp; (0.012) &amp; (0.012)<br />
+Household size &amp; &amp; -0.031***&amp; -0.030***<br />
+&amp; &amp; (0.004) &amp; (0.004)<br />
+District FE &amp; No &amp; Yes &amp; Yes<br />
+Observations &amp; 14,400 &amp; 14,400 &amp; 14,400<br />
+<span class="math inline">\(R^2\)</span> &amp; 0.052 &amp; 0.318 &amp; 0.311<br />
+</p>
+</div>
+<p>The construction <code>*{3}{c}</code> in the column specification is shorthand for <code>ccc</code>.</p>
+<h2 data-number="7.8" id="do-not-type-regression-tables-by-hand"><span class="header-section-number">7.8</span> Do not type regression tables by hand</h2>
+<p>Typing hundreds of numbers is slow and invites mistakes. Let your statistics software write the LaTeX for you, then <code>\input</code> the file:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>* Stata (install once: ssc install estout)
+eststo clear
+eststo: reg lncons remit, robust
+eststo: reg lncons remit lnland hhsize i.district, vce(cluster district)
+esttab using "tables/reg1.tex", replace booktabs se star(* 0.10 ** 0.05 *** 0.01) ///
+       label nonotes mtitles("OLS" "OLS") keep(remit lnland hhsize)
+
+# R:      modelsummary(models, output = "tables/reg1.tex")   or  stargazer(...)
+# Python: from stargazer.stargazer import Stargazer;  Stargazer(<span class="tk-brace">[</span>m1, m2<span class="tk-brace">]</span>).render_latex()</code></pre></div>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>table<span class="tk-brace">}</span><span class="tk-brace">[</span>htbp<span class="tk-brace">]</span>
+  <span class="tk-cmd">\centering</span>
+  <span class="tk-cmd">\caption</span><span class="tk-brace">{</span>Main results<span class="tk-brace">}</span><span class="tk-cmd">\label</span><span class="tk-brace">{</span>tab:main<span class="tk-brace">}</span>
+  <span class="tk-cmd">\input</span><span class="tk-brace">{</span>tables/reg1.tex<span class="tk-brace">}</span>     <span class="tk-com">% re-run Stata and the table updates itself</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>table<span class="tk-brace">}</span></code></pre></div>
+<div class="box box-note"><div class="box-title">Note</div><div class="box-body">
+<p>For small hand-made tables, the web tool <strong>Tables Generator</strong> (<a href="https://www.tablesgenerator.com/latex_tables" class="uri">https://www.tablesgenerator.com/latex_tables</a>) lets you paste cells from Excel and copy out LaTeX code (tick the “booktabs” option). AI assistants can also convert a pasted table or even a screenshot of a table to LaTeX; <a href="ch-14.html">chapter 14</a> shows how, and how to check the result.</p>
+</div></div>
+<h2 data-number="7.9" id="colours-in-tables"><span class="header-section-number">7.9</span> Colours in tables</h2>
+<p>With <code>\usepackage[table]{xcolor}</code> you can shade rows or cells, sparingly:</p>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\rowcolors</span><span class="tk-brace">{</span>2<span class="tk-brace">}</span><span class="tk-brace">{</span>wgiteallight<span class="tk-brace">}</span><span class="tk-brace">{</span>white<span class="tk-brace">}</span>
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span><span class="tk-brace">{</span>@<span class="tk-brace">{</span><span class="tk-brace">}</span>lr@<span class="tk-brace">{</span><span class="tk-brace">}</span><span class="tk-brace">}</span>
+<span class="tk-cmd">\toprule</span>
+<span class="tk-cmd">\rowcolor</span><span class="tk-brace">{</span>white<span class="tk-brace">}</span> Item &amp; Value <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\midrule</span>
+Food &amp; 52.1 <span class="tk-cmd">\\</span>
+Housing &amp; 18.4 <span class="tk-cmd">\\</span>
+Education &amp; 6.3 <span class="tk-cmd">\\</span>
+Health &amp; 7.9 <span class="tk-cmd">\\</span>
+<span class="tk-cmd">\bottomrule</span>
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/85a9931f3801.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Crowcolors%7B2%7D%7Bwgiteallight%7D%7Bwhite%7D%0A%5Cbegin%7Btabular%7D%7B%40%7B%7Dlr%40%7B%7D%7D%0A%5Ctoprule%0A%5Crowcolor%7Bwhite%7D%20Item%20%26%20Value%20%5C%5C%0A%5Cmidrule%0AFood%20%26%2052.1%20%5C%5C%0AHousing%20%26%2018.4%20%5C%5C%0AEducation%20%26%206.3%20%5C%5C%0AHealth%20%26%207.9%20%5C%5C%0A%5Cbottomrule%0A%5Cend%7Btabular%7D">Try it in the Virtual Lab &rarr;</a>
+<div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
+<ul>
+<li><p><code>&amp;</code> separates columns, <code>\\</code> ends rows; the spec (<code>l c r p{} X S</code>) defines columns.</p></li>
+<li><p>Use <strong>booktabs</strong>: <code>\toprule</code>, <code>\midrule</code>, <code>\bottomrule</code>, <code>\cmidrule</code>; no vertical lines.</p></li>
+<li><p>Wrap in <code>table</code> for caption, label and placement; label after caption.</p></li>
+<li><p><code>\multicolumn</code>, <code>\multirow</code>, <strong>siunitx</strong>, <strong>tabularx</strong> and <code>longtable</code> solve the harder cases.</p></li>
+<li><p>Export regression tables from Stata/R/Python and <code>\input</code> them.</p></li>
+</ul>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Try it yourself</div><div class="box-body">
+<p>Recreate <a href="ch-07.html#tab-tab-reg">table 7.1</a> with your own variable names, but this time add a fourth column and a row “Mean of dependent variable”. Then align the coefficients with <strong>siunitx</strong> <code>S</code> columns (hint: stars and parentheses need <code>table-space-text-post</code> or braces). If you use Stata, produce the same table with <code>esttab</code> and <code>\input</code> it.</p>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-06.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Mathematics</span></a><a class="pn next" href="ch-08.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Figures and Graphics</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-complete-latex-guide.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

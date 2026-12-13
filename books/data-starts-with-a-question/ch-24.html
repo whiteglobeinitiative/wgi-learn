@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Block A: Wages and Salaries — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-24">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 24</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 24</div><h1>Block A: Wages and Salaries</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p>Turn 21,772 job records from Section 4 into yearly wage income for 9,130 households. Every command here is one you learned in <a href="ch-04.html">Chapters 4</a> to <a href="ch-14.html">14</a>. About one hour.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><strong>day labourer</strong> — paid by the day (Section 4, employment status code 1).</p></li>
+<li><p><strong>employee</strong> — paid a salary by an employer (code 4).</p></li>
+<li><p><strong>in-kind</strong> — payment in goods (for example rice or meals) instead of cash.</p></li>
+<li><p><strong>gross / net salary</strong> — before / after deductions such as tax and provident fund.</p></li>
+</ul>
+</div></div>
+<div class="box box-example"><div class="box-title">Section 4, the questions this block uses</div><div class="box-body">
+<p><strong>Part A:</strong> Q2 months worked in the last 12 months · Q3 days per month on average · Q6 agriculture or non-agriculture · Q7 employment status if agriculture · Q8 employment status if non-agriculture (1 Day labour, 2 Self employed, 3 Employer, 4 Employee). <strong>Part B:</strong> Q9 paid on a daily basis? (1 Yes, 2 No) · Q10 daily cash wage (average) · Q11 received payment in kind? · Q13 in-kind value per day · Q15 gross monthly remuneration · Q16 net take-home monthly remuneration · Q17 value of in-kind or other benefits over the past 12 months.</p>
+</div></div>
+<h2 data-number="24.1" id="open-the-file-and-keep-the-right-jobs"><span class="header-section-number">24.1</span> Open the file and keep the right jobs</h2>
+<p><strong>HIES2022_INCOME.DO, LINES 44–57</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">di</span> as text _n <span class="tk-str">"--- A. wage and salary ---"</span>
+
+<span class="tk-kw">use</span> <span class="tk-str">"$raw/HH_SEC_4A.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">drop</span> <span class="tk-kw">if</span> <span class="tk-kw">missing</span>(PSU) | <span class="tk-kw">missing</span>(HHID)
+
+<span class="tk-com">* employment status: Q7 if agriculture, Q8 if not. same code list both columns.</span>
+<span class="tk-com">*   1 day labourer, 4 employee -&gt; Part B wage questions, counted here</span>
+<span class="tk-com">*   2 self employed, 3 employer -&gt; counted in section 5 or section 7 instead</span>
+<span class="tk-kw">gen</span> <span class="tk-kw">byte</span> status = s4aq07
+<span class="tk-kw">replace</span>  status = s4aq08 <span class="tk-kw">if</span> s4aq06 == 2
+<span class="tk-kw">qui</span> <span class="tk-kw">count</span>
+<span class="tk-kw">local</span> rows = r(N)
+<span class="tk-kw">keep</span> <span class="tk-kw">if</span> status == 1 | status == 4
+<span class="tk-kw">di</span> as text <span class="tk-str">"   activities: `rows'   kept (day labourer + employee): "</span> _N</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-i01_partA1"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i01_partA1.png" alt="What Stata prints for lines 44–57. Of 21,772 jobs, 12,674 are day-labour or employee jobs." loading="lazy"></div><figcaption><span class="fig-num">Figure 24.1.</span> What Stata prints for lines 44–57. Of 21,772 jobs, 12,674 are day-labour or employee jobs.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>di</code></strong><code> as text _n "— A. wage and salary —"</code></td>
+<td style="text-align: left;">Prints a heading, so the log is easy to read.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>use</code></strong><code> "$raw/HH_SEC_4A.dta", </code><strong><code>clear</code></strong></td>
+<td style="text-align: left;">Opens Section 4. One row is one job (<a href="ch-20.html">Chapter 20</a>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>drop</code></strong><code> </code><strong><code>if</code></strong><code> </code><strong><code>missing</code></strong><code>(PSU)  </code><strong><code>missing</code></strong><code>(HHID)</code></td>
+<td style="text-align: left;">A row without a household number cannot belong to any household, and would break the <code>1:1</code> merge later. Stata reports <code>(0 observations deleted)</code>, so the file is clean, but the line stays as a safety check.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> byte status = s4aq07</code></td>
+<td style="text-align: left;">The form asks employment status in two columns: Q7 for farm work and Q8 for non-farm work, with the same code list. This makes one variable, starting with Q7. <code>byte</code> because it holds a small code.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>replace</code></strong><code> status = s4aq08 </code><strong><code>if</code></strong><code> s4aq06 == 2</code></td>
+<td style="text-align: left;">Where Q6 says the work was non-agricultural (code 2), take the status from Q8 instead. This is the “set a default, then replace the exceptions” pattern from <a href="ch-08.html">Chapter 8</a>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>qui</code></strong><code> </code><strong><code>countlocal</code></strong><code> rows = r(N)</code></td>
+<td style="text-align: left;">Counts the rows quietly and saves the number, before anything is dropped, so the message below can show both numbers (<a href="ch-14.html">Chapter 14</a>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>keep</code></strong><code> </code><strong><code>if</code></strong><code> status == 1  status == 4</code></td>
+<td style="text-align: left;">Keeps day labourers (1) and employees (4). Only they are paid by someone else, and only they are asked Part B. Self-employed people (2) and employers (3) earn through a business or a farm, and their income is counted in Blocks B and C. Keeping them here would count them twice.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>di</code></strong><code> as text "   activities: rows   kept …: " _N</code></td>
+<td style="text-align: left;">Prints the count before and after: 21,772 jobs, 12,674 kept.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p><strong>This one line prevents the biggest double count in the project.</strong> A self-employed tailor’s earnings appear in Section 5 as business profit. If his Section 4 row were also counted as wages, he would get his income twice. <code>keep if status == 1  status == 4</code> is the border between Block A and Block C, and it is drawn by the questionnaire’s own codes.</p>
+</div></div>
+<h2 data-number="24.2" id="turn-each-answer-into-taka-per-year"><span class="header-section-number">24.2</span> Turn each answer into taka per year</h2>
+<p><strong>HIES2022_INCOME.DO, LINES 59–78</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">* days worked over the year = days per month x months worked</span>
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> dayyear = s4aq03 * s4aq02
+
+<span class="tk-com">* daily-rated workers. s4bq10c is the reported average daily wage.</span>
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> wage_cash_annual   = s4bq10c * dayyear <span class="tk-kw">if</span> s4bq09 == 1
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> wage_inkind_annual = s4bq13b * dayyear <span class="tk-kw">if</span> s4bq09 == 1 &amp; s4bq11 == 1
+
+<span class="tk-com">* salaried workers. x months actually worked, not x 12.</span>
+<span class="tk-com">* s4bq17 is already a 12-month total, so it is added as it is.</span>
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> salary_gross_annual  = s4bq15 * s4aq02 <span class="tk-kw">if</span> s4bq09 == 2
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> salary_net_annual    = s4bq16 * s4aq02 <span class="tk-kw">if</span> s4bq09 == 2
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> salary_inkind_annual = s4bq17          <span class="tk-kw">if</span> s4bq09 == 2
+
+mvencode wage_cash_annual wage_inkind_annual salary_gross_annual <span class="tk-com">///</span>
+         salary_net_annual salary_inkind_annual, mv(0) override
+
+<span class="tk-kw">gen</span> <span class="tk-kw">double</span> salary_cash_annual = salary_gross_annual
+
+<span class="tk-kw">egen</span> <span class="tk-kw">double</span> wage_salary_income_annual = <span class="tk-kw">rowtotal</span>(wage_cash_annual <span class="tk-com">///</span>
+     wage_inkind_annual salary_cash_annual salary_inkind_annual)</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-i02_partA2"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i02_partA2.png" alt="Lines 59–78 running. The notes after mvencode show how many empty values were filled in each variable." loading="lazy"></div><figcaption><span class="fig-num">Figure 24.2.</span> Lines 59–78 running. The notes after <code>mvencode</code> show how many empty values were filled in each variable.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double dayyear = s4aq03 * s4aq02</code></td>
+<td style="text-align: left;">Days per month (Q3) × months worked (Q2) = days worked in the year. Calculated once, so the two daily-wage lines below always agree.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double wage_cash_annual = s4bq10c * dayyear </code><strong><code>if</code></strong><code> s4bq09 == 1</code></td>
+<td style="text-align: left;">For workers paid by the day (Q9 = 1): daily cash wage × days worked. Taka per day × days = taka per year. The <code>if</code> leaves this empty for salaried workers instead of filling it with something wrong.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>gen</strong> double wage_inkind_annual = s4bq13b * dayyear <strong>if</strong> … &amp; s4bq11 == 1</td>
+<td style="text-align: left;">In-kind pay per day × days, but only where Q11 says the person was paid in kind. Without that condition we might multiply leftover numbers for people who got nothing in kind.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double salary_gross_annual = s4bq15 * s4aq02 </code><strong><code>if</code></strong><code> s4bq09 == 2</code></td>
+<td style="text-align: left;">For salaried workers (Q9 = 2): gross monthly salary × <strong>months actually worked</strong>, not × 12. Someone who worked seven months earned seven months’ salary. Multiplying by 12 here is an easy slip, and a common one.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double salary_net_annual = s4bq16 * s4aq02 </code><strong><code>if</code></strong><code> s4bq09 == 2</code></td>
+<td style="text-align: left;">The same with the net (take-home) salary. It is not used in the total, but it is kept so <a href="ch-28.html">Chapter 28</a> can show what difference the choice makes (judgement call D4).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double salary_inkind_annual = s4bq17 </code><strong><code>if</code></strong><code> s4bq09 == 2</code></td>
+<td style="text-align: left;">Q17 already asks for the <strong>last 12 months</strong>, so it is used as it is. Multiplying it would make it twelve times too big. This is why you ask about the period before you multiply (<a href="ch-21.html">Chapter 21</a>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>mvencode</code></strong><code> wage_cash_annual … , mv(0) override</code></td>
+<td style="text-align: left;">Every empty value here is structural: a day labourer has no salary because he was never asked about one. Zero is the truth (<a href="ch-07.html">Chapter 7</a>). Stata reports how many values it filled, for example 6,238 in <code>wage_cash_annual</code>: exactly the number of salaried jobs, which have no daily wage.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>gen</code></strong><code> double salary_cash_annual = salary_gross_annual</code></td>
+<td style="text-align: left;">Judgement call D4, written as its own line so a reader can find it: <strong>gross</strong> salary counts as income. Tax and provident fund are things the household pays out of its income.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>egen</code></strong><code> double wage_salary_income_annual = </code><strong><code>rowtotal</code></strong><code>(…)</code></td>
+<td style="text-align: left;">Adds the four kinds of pay: daily cash, daily in-kind, salary, and salary benefits. <code>rowtotal</code> so that nothing is lost if an empty value remains (<a href="ch-09.html">Chapter 9</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="24.3" id="check-then-one-row-per-household"><span class="header-section-number">24.3</span> Check, then one row per household</h2>
+<p><strong>HIES2022_INCOME.DO, LINES 80–98</strong></p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">* checks</span>
+<span class="tk-kw">qui</span> <span class="tk-kw">count</span> <span class="tk-kw">if</span> s4bq09 == 1
+<span class="tk-kw">di</span> as text <span class="tk-str">"   daily-rated                 : "</span> r(N)
+<span class="tk-kw">qui</span> <span class="tk-kw">count</span> <span class="tk-kw">if</span> s4bq09 == 1 &amp; <span class="tk-kw">missing</span>(s4bq10c)
+<span class="tk-kw">di</span> as text <span class="tk-str">"     s4bq10c missing           : "</span> r(N) <span class="tk-str">"   (expect 0)"</span>
+<span class="tk-kw">qui</span> <span class="tk-kw">count</span> <span class="tk-kw">if</span> s4bq09 == 2
+<span class="tk-kw">di</span> as text <span class="tk-str">"   salaried                    : "</span> r(N)
+<span class="tk-kw">qui</span> <span class="tk-kw">count</span> <span class="tk-kw">if</span> <span class="tk-kw">missing</span>(s4bq09)
+<span class="tk-kw">di</span> as text <span class="tk-str">"   s4bq09 missing              : "</span> r(N) <span class="tk-str">"   (expect 0)"</span>
+
+<span class="tk-com">* activities -&gt; persons -&gt; households in one collapse</span>
+<span class="tk-kw">collapse</span> (<span class="tk-kw">sum</span>) wage_cash_annual wage_inkind_annual salary_cash_annual    <span class="tk-com">///</span>
+               salary_gross_annual salary_net_annual salary_inkind_annual <span class="tk-com">///</span>
+               wage_salary_income_annual                                  <span class="tk-com">///</span>
+         (<span class="tk-kw">count</span>) n_wage_activities = status, <span class="tk-kw">by</span>(PSU HHID)
+
+<span class="tk-kw">label</span> var wage_salary_income_annual <span class="tk-str">"COMPONENT A: wage and salary income (Tk/yr)"</span>
+<span class="tk-kw">save</span> <span class="tk-str">"$work/A_wage.dta"</span>, <span class="tk-kw">replace</span>
+<span class="tk-kw">di</span> as text <span class="tk-str">"   households with wage income : "</span> _N</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-i03_partA3"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/i03_partA3.png" alt="Lines 80–98. Both “expect 0” checks print 0, and 12,674 jobs become 9,130 households." loading="lazy"></div><figcaption><span class="fig-num">Figure 24.3.</span> Lines 80–98. Both “expect 0” checks print 0, and 12,674 jobs become 9,130 households.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>qui</code></strong><code> </code><strong><code>count</code></strong><code> </code><strong><code>if</code></strong><code> s4bq09 == 1</code><strong><code>di</code></strong><code> as text "   daily-rated …: " r(N)</code></td>
+<td style="text-align: left;">Counts the daily-rated jobs (6,436) and prints the number.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>qui</strong> <strong>count</strong> <strong>if</strong> s4bq09 == 1 &amp; <strong>missing</strong>(s4bq10c)</td>
+<td style="text-align: left;">Daily-rated jobs with <strong>no</strong> daily wage. If there were any, those jobs would add nothing and we would never notice. The message says “(expect 0)”, and it is 0.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>qui</code></strong><code> </code><strong><code>count</code></strong><code> </code><strong><code>if</code></strong><code> </code><strong><code>missing</code></strong><code>(s4bq09)</code></td>
+<td style="text-align: left;">Jobs where we do not know how the person was paid. Also 0.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>collapse</code></strong><code> (</code><strong><code>sum</code></strong><code>) … (</code><strong><code>count</code></strong><code>) n_wage_activities = status, </code><strong><code>by</code></strong><code>(PSU HHID)</code></td>
+<td style="text-align: left;">Adds up all the money for each household, and counts its jobs as <code>n_wage_activities</code>. 12,674 jobs become 9,130 households (<a href="ch-11.html">Chapter 11</a>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>label</code></strong><code> </code><strong><code>var</code></strong><code> wage_salary_income_annual "COMPONENT A: …"</code></td>
+<td style="text-align: left;">Labels the result so anyone opening the file knows what it is (<a href="ch-14.html">Chapter 14</a>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>save</code></strong><code> "$work/A_wage.dta", </code><strong><code>replace</code></strong></td>
+<td style="text-align: left;">Saves Block A as an intermediate file (<a href="ch-13.html">Chapter 13</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice the habit in the check lines: the message says what number to <strong>expect</strong>. You write down your prediction first, then let Stata print the real count next to it. If the two disagree, you see it at a glance.</p>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p>Your Results window shows <code>activities: 21772   kept (day labourer + employee): 12674</code>.</p></li>
+<li><p>Both “(expect 0)” checks print 0.</p></li>
+<li><p>It shows <code>households with wage income : 9130</code>.</p></li>
+<li><p>You can explain why self-employed people and employers were dropped.</p></li>
+<li><p>You can explain why salary is multiplied by months worked and not by 12, and why Q17 is not multiplied at all.</p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-23.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Setting Up the Income Project</span></a><a class="pn next" href="ch-25.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Block B: Farming, After Costs</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+\chapter{Figures and Graphics}\label{ch:figures}
+
+This chapter covers two ways of putting pictures in your document: \textbf{including image files} (charts exported from Stata, R, Python or Excel; photographs; scanned pages) and \textbf{drawing directly in \LaTeX} with TikZ and pgfplots. Along the way we finally explain \emph{floats}, the mechanism that decides where figures and tables land.
+
+\section{Including an image}
+
+Load \pkg{graphicx} in the preamble, then:
+
+\begin{lxcode}
+\includegraphics[width=0.6\linewidth]{figures/growth.png}
+\end{lxcode}
+
+Useful options for \cmd{includegraphics}:
+\begin{itemize}
+  \item \texttt{width=0.8\textbackslash linewidth} or \texttt{width=7cm}: scale to a width (height follows).
+  \item \texttt{height=5cm}, \texttt{scale=0.5}, \texttt{angle=90}.
+  \item \texttt{trim=1cm 0 1cm 0, clip}: cut margins off (left, bottom, right, top).
+  \item \texttt{page=3}: take page 3 of a multi-page PDF.
+\end{itemize}
+
+\subsection{Which file formats?}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Format} & \textbf{When to use} \\
+\midrule
+\textbf{PDF} (vector) & Charts and diagrams from Stata (\texttt{graph export x.pdf}), R (\texttt{ggsave("x.pdf")}), Python (\texttt{plt.savefig("x.pdf")}). Sharp at any zoom. The best choice. \\
+\textbf{PNG} & Screenshots, raster charts, images with sharp edges. Export at 300 dpi. \\
+\textbf{JPG} & Photographs only. \\
+\textbf{EPS} & Old vector format; converted automatically to PDF by modern engines. \\
+\textbf{SVG} & Not supported directly; convert to PDF first (Inkscape) or use the \pkg{svg} package. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{pitfall}
+Keep file names simple: no spaces, no special characters, lower case (\file{fig\_growth.pdf}, not \file{Figure 1 (final).PDF}). And on Overleaf and LetX remember to \emph{upload} the image into the project; the path is relative to your main \file{.tex} file.
+\end{pitfall}
+
+\section{The \texttt{figure} float}
+
+To give the image a caption, number and label, put it in a \env{figure} environment:
+
+\begin{lstlisting}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/growth.png}
+  \caption{Annual GDP growth, 2015--2024.}
+  \label{fig:growth}
+\end{figure}
+Growth recovered quickly after 2020 (\cref{fig:growth}).
+\end{lstlisting}
+
+which produces \cref{fig:growth}:
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/growth.png}
+  \caption{Annual GDP growth, 2015--2024 (illustrative data).}
+  \label{fig:growth}
+\end{figure}
+
+\section{Floats and placement}\label{sec:floats}
+
+Figures and tables are \textbf{floats}: \LaTeX\ moves them to where they fit best, so that pages are not left half-empty. The optional argument says where you \emph{allow} the float to go:
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\ttfamily}c l@{}}
+\toprule
+\textrm{\textbf{Letter}} & \textbf{Permission} \\
+\midrule
+h & here, approximately where it appears in the source \\
+t & top of a page \\
+b & bottom of a page \\
+p & on a separate page of floats \\
+! & relax \LaTeX's internal rules for this float \\
+H & exactly here, no floating (package \pkg{float}); use sparingly \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keyidea}
+Use \texttt{[htbp]} by default and refer to floats by number (``see \cref{fig:growth}''), never by position (``the figure below''). Then it does not matter where \LaTeX\ puts them. If figures drift too far, try \texttt{[!htbp]}, make them smaller, or use \cmd{clearpage} or the \pkg{placeins} package's \cmd{FloatBarrier} at the end of a section.
+\end{keyidea}
+
+\section{Side-by-side figures}
+
+The \pkg{subcaption} package places sub-figures, each with its own sub-caption and label:
+
+\begin{lstlisting}
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/growth.png}
+    \caption{GDP growth}\label{fig:a}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.40\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/scatter.png}
+    \caption{Remittances and consumption}\label{fig:b}
+  \end{subfigure}
+  \caption{Two panels.}\label{fig:two}
+\end{figure}
+\end{lstlisting}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.52\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/growth.png}
+    \caption{GDP growth}\label{fig:a}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.40\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/scatter.png}
+    \caption{Remittances and consumption}\label{fig:b}
+  \end{subfigure}
+  \caption{Two panels with independent sub-captions. \Cref{fig:b} can be referenced on its own.}\label{fig:two}
+\end{figure}
+
+For text that flows around a small picture, see the \pkg{wrapfig} package. To insert whole pages of a PDF (for example, a signed declaration in a thesis), use \pkg{pdfpages}: \cmd{includepdf[pages=-]\{declaration.pdf\}}.
+
+\section{Drawing with TikZ}
+
+TikZ draws pictures from code: diagrams, flowcharts, timelines and economic graphs. Every diagram in this book is TikZ. The basic vocabulary is \cmd{draw} (lines), \cmd{fill} (areas), and \cmd{node} (text), using coordinates \texttt{(x,y)} in centimetres:
+
+\begin{codeside}
+\begin{tikzpicture}
+  \draw[->] (0,0) -- (3,0) node[right]{$x$};
+  \draw[->] (0,0) -- (0,2) node[above]{$y$};
+  \draw[thick,blue] (0,0) -- (2.5,1.6);
+  \draw[red] (1.5,1) circle (0.4);
+  \fill[teal] (2.5,1.6) circle (2pt)
+     node[above left]{point};
+\end{tikzpicture}
+\end{codeside}
+
+\subsection{An economics diagram: supply and demand}
+
+\begin{lxcode}
+\begin{tikzpicture}[scale=0.9]
+  % axes
+  \draw[->, thick] (0,0) -- (6,0) node[below right] {$Q$};
+  \draw[->, thick] (0,0) -- (0,5) node[above left] {$P$};
+  % curves
+  \draw[thick, wginavy] (0.5,4.5) -- (5,0.8) node[right] {$D$};
+  \draw[thick, wgiteal] (0.5,0.8) -- (5,4.5) node[right] {$S$};
+  \draw[thick, wgiteal, dashed] (1.5,0.8) -- (5.8,4.3) node[right] {$S'$};
+  % equilibria
+  \fill (2.75,2.65) circle (2pt) node[above=3pt] {$E_0$};
+  \draw[dotted] (2.75,2.65) -- (2.75,0) node[below] {$Q_0$};
+  \draw[dotted] (2.75,2.65) -- (0,2.65) node[left] {$P_0$};
+  \fill (3.3,2.2) circle (2pt) node[below right] {$E_1$};
+  \draw[dotted] (3.3,2.2) -- (3.3,0) node[below] {$Q_1$};
+  \draw[dotted] (3.3,2.2) -- (0,2.2) node[left] {$P_1$};
+\end{tikzpicture}
+\end{lxcode}
+
+\subsection{A flowchart}
+
+\begin{lxcode}
+\begin{tikzpicture}[node distance=8mm,
+   box/.style={draw, rounded corners, fill=wginavylight, minimum width=24mm,
+               minimum height=8mm, font=\small},
+   arr/.style={-Stealth, thick}]
+  \node[box] (data) {Raw survey};
+  \node[box, right=of data] (clean) {Clean in Stata};
+  \node[box, right=of clean] (est) {Estimate};
+  \node[box, below=of est] (tab) {Export .tex};
+  \node[box, left=of tab, fill=wgiteallight] (paper) {Paper};
+  \draw[arr] (data) -- (clean);
+  \draw[arr] (clean) -- (est);
+  \draw[arr] (est) -- (tab);
+  \draw[arr] (tab) -- (paper);
+\end{tikzpicture}
+\end{lxcode}
+
+\begin{note}
+TikZ has a large manual (over 1,300 pages) but you will rarely need it: find an example close to what you want on \url{https://texample.net} or \url{https://tikz.dev}, or ask an AI assistant to draft the TikZ code and then adjust the coordinates yourself (\cref{ch:ai}).
+\end{note}
+
+\section{Plotting data and functions with pgfplots}
+
+\pkg{pgfplots} builds on TikZ to draw axes, functions and data plots that match your document's fonts exactly:
+
+\begin{lxcode}
+\begin{tikzpicture}
+\begin{axis}[width=9cm, height=5.5cm, xlabel={$k$}, ylabel={},
+             axis lines=left, domain=0:10, samples=100,
+             legend pos=south east, legend style={draw=none,font=\small}]
+  \addplot[thick, wginavy] {0.3*x^0.5};
+  \addlegendentry{$s k^{\alpha}$}
+  \addplot[thick, wgiteal] {0.06*x};
+  \addlegendentry{$(n+g+\delta)k$}
+\end{axis}
+\end{tikzpicture}
+\end{lxcode}
+
+The crossing point is the Solow steady state from \cref{ch:math}. You can also plot data from a CSV file with \cmd{addplot table[x=year,y=gdp]\{data.csv\};}.
+
+\begin{summarybox}
+\begin{itemize}
+  \item \cmd{includegraphics[width=\dots]\{file\}} from \pkg{graphicx}; prefer PDF for charts.
+  \item Wrap images in \env{figure} with \cmd{centering}, \cmd{caption} (below) and \cmd{label}.
+  \item Floats move; use \texttt{[htbp]} and refer to them by number.
+  \item \pkg{subcaption} for panels; \pkg{pdfpages} for whole PDF pages.
+  \item TikZ draws diagrams; \pkg{pgfplots} draws plots in your document's own fonts.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}
+(1)~Export a chart from Stata, R, Python or Excel as PDF, include it in a figure with a caption and label, and refer to it. (2)~Draw a production possibility frontier in TikZ (hint: \texttt{\textbackslash draw (0,4) arc[start angle=90,end angle=0,radius=4];}) with a point inside and a point on the frontier. (3)~Use pgfplots to plot $y = \ln x$ and $y = \sqrt{x}$ on the same axes.
+\end{tryit}

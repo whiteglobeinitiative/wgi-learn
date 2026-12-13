@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Do-files, Log Files and Your Main Folder — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-03">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 3</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 3</div><h1>Do-files, Log Files and Your Main Folder</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p>Typing in the Command window is fine for quick questions, but real work must be written down in a file. This chapter moves you into do-files, where you will work for the rest of the book. It also sets up the one main folder that holds all your work, and shows you the single line that tells Stata where it is.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><strong>do-file</strong> — a plain text file that holds a list of Stata commands. Stata runs them from top to bottom.</p></li>
+<li><p><strong>Do-file Editor</strong> — the text editor inside Stata where you write do-files.</p></li>
+<li><p><strong>comment</strong> — a line (or part of a line) that Stata ignores. It is a note for readers.</p></li>
+<li><p><strong>log file</strong> — a text file that keeps a copy of everything Stata printed.</p></li>
+<li><p><strong>working folder</strong> — the folder Stata is “standing in”. File names without a full path are looked for here.</p></li>
+<li><p><code>cd</code> — “change directory”: tells Stata which folder to stand in.</p></li>
+<li><p><strong>relative path</strong> — a path written from the working folder, such as <code>Practice/practice.log</code>.</p></li>
+</ul>
+</div></div>
+<h2 data-number="3.1" id="why-the-command-window-is-not-enough"><span class="header-section-number">3.1</span> Why the Command window is not enough</h2>
+<p>Everything you type in the Command window works. Then you close Stata, and it is gone.</p>
+<p>Imagine that three weeks later your supervisor asks, “How did you get Tk 30,040?” You will want to show every step. If you typed the steps into the Command window, there is nothing to show. You have a number you cannot repeat, cannot check, and cannot fix.</p>
+<p>A do-file solves this. It is a text file with your commands in it. Press one key and Stata runs them all, in order, the same way every time. If you change one line and press the key again, the whole analysis is rebuilt.</p>
+<div class="box box-intuition"><div class="box-title">In plain words</div><div class="box-body">
+<p>Typing in the Command window is like doing a sum on the back of an envelope and then throwing the envelope away. The answer may be right, but nobody can ever check it. A do-file is the page in your notebook that you keep.</p>
+</div></div>
+<h2 data-number="3.2" id="make-your-main-folder"><span class="header-section-number">3.2</span> Make your main folder</h2>
+<p>Before you write a do-file, decide where your work will live. Keep <strong>everything</strong> for this book in one main folder. Make it now, in Windows Explorer (or Finder on a Mac):</p>
+<ol>
+<li><p>Make a folder anywhere you like. In this book it is <code>C:/MyResearch</code>, but <code>D:/Thesis/Stata</code> or <code>/Users/rahim/MyResearch</code> is just as good.</p></li>
+<li><p>Inside it, make a folder called <code>Practice</code>.</p></li>
+<li><p>Copy the two book files <code>minisurvey_team1.csv</code> and <code>minisurvey_team2.csv</code> into <code>Practice</code>. (You will need them in <a href="ch-15.html">Chapter 15</a>.)</p></li>
+</ol>
+<p>Later, in <a href="ch-20.html">Chapter 20</a>, you will add the folders for the survey projects, so that in the end it looks like this:</p>
+<div class="codeblock is-output"><div class="code-head"><span>Folders</span></div><pre><code>C:/MyResearch
+|-- Practice                   &lt;- everything in Chapters 3 to 18
+|-- RawData
+|   `-- HIES-2022              &lt;- the survey files (Chapter 20)
+`-- STATA
+    |-- Income
+    |-- Consumption
+    `-- Capstone</code></pre></div>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p><strong>Avoid spaces and unusual characters in folder names</strong> if you can. <code>C:/My Research Work/</code> works, but only if you remember the double quotes every single time. <code>C:/MyResearch</code> never causes trouble. Also avoid keeping your working folders inside a cloud-synced folder (OneDrive, Dropbox) while Stata is writing to them; the sync program can lock a file just as Stata tries to save it.</p>
+</div></div>
+<h2 data-number="3.3" id="open-the-do-file-editor-and-write-a-do-file"><span class="header-section-number">3.3</span> Open the Do-file Editor and write a do-file</h2>
+<p>In Stata press <strong>Ctrl+9</strong>, or click the small notepad-and-pencil button in the toolbar. A new window opens: the Do-file Editor. Type the lines below into it. (The numbers on the left are not part of the file. They are line numbers, which the editor shows too.)</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*------------------------------------------------------------------</span>
+<span class="tk-com">*  practice.do  --  my first do-file</span>
+<span class="tk-com">*  it opens the practice data and asks two simple questions</span>
+<span class="tk-com">*------------------------------------------------------------------</span>
+
+<span class="tk-kw">clear</span> all
+<span class="tk-kw">set</span> more off
+<span class="tk-kw">set</span> varabbrev off
+
+<span class="tk-kw">cd</span> <span class="tk-str">"C:/MyResearch"</span>          <span class="tk-com">// your main folder: the only line to change</span>
+
+<span class="tk-kw">capture</span> <span class="tk-kw">log</span> close _all
+<span class="tk-kw">log</span> <span class="tk-kw">using</span> <span class="tk-str">"Practice/practice.log"</span>, <span class="tk-kw">replace</span> text
+
+<span class="tk-com">*--- the actual work ----------------------------------------------</span>
+
+<span class="tk-kw">sysuse</span> auto, <span class="tk-kw">clear</span>
+
+<span class="tk-kw">display</span> <span class="tk-str">"Number of cars: "</span> _N
+<span class="tk-kw">summarize</span> price
+<span class="tk-kw">tabulate</span> foreign
+
+<span class="tk-kw">log</span> close</code></pre></div>
+<p>Change line 10 to the path of <strong>your</strong> main folder, keeping the double quotes and using forward slashes. Then save the file with <strong>Ctrl+S</strong>, name it <code>practice.do</code>, and put it in your <code>Practice</code> folder.</p>
+<figure class="wgi-figure is-image" id="fig-fig-u02_editor"><div class="fig-static"><img src="fig/u02_editor.png" alt="The Do-file Editor with practice.do. Notice the colours: comments are green, commands are blue, and text in quotes is dark red. The code boxes in this book use the same colours." loading="lazy"></div><figcaption><span class="fig-num">Figure 3.1.</span> The Do-file Editor with practice.do. Notice the colours: comments are green, commands are blue, and text in quotes is dark red. The code boxes in this book use the same colours.</figcaption></figure>
+<p>Now run the do-file: press <strong>Ctrl+D</strong>, or click the <strong>Execute (do)</strong> button, the last button on the editor’s toolbar.</p>
+<figure class="wgi-figure is-image" id="fig-fig-r02_practice"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/r02_practice.png" alt="The end of the Results window after running practice.do. The first lines have scrolled off the top; scroll up in your own window to see them. Every line of the do-file appears with a full stop in front, followed by what Stata printed." loading="lazy"></div><figcaption><span class="fig-num">Figure 3.2.</span> The end of the Results window after running practice.do. The first lines have scrolled off the top; scroll up in your own window to see them. Every line of the do-file appears with a full stop in front, followed by what Stata printed.</figcaption></figure>
+<h2 data-number="3.4" id="line-by-line"><span class="header-section-number">3.4</span> Line by line</h2>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><em><code>*———- (lines 1–4)</code></em></td>
+<td style="text-align: left;">A line that starts with <code>*</code> is a <strong>comment</strong>. Stata shows it in the Results window but does nothing with it. We use a box of comments at the top to say what the file does. The person who reads this later is usually you, three months from now, having forgotten everything.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>clear</code></strong><code> all</code></td>
+<td style="text-align: left;">Removes any data, value labels, stored results, programs and matrices left over from earlier work. Without it, your do-file might work today (because of something left in memory) and fail tomorrow. Start clean every time and you get the same result every time.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>set</code></strong><code> more off</code></td>
+<td style="text-align: left;">In older versions of Stata, when the screen filled up, Stata stopped and waited for a key press. From Stata 16 this is already switched off, but the line does no harm and makes your do-file behave the same in any version.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>set</code></strong><code> varabbrev off</code></td>
+<td style="text-align: left;">Stata normally lets you shorten a variable name, for example <code>pri</code> for <code>price</code>. That is risky: if you later add a variable called <code>prize</code>, <code>pri</code> no longer means what you think. This line switches shortening off, so every name must be typed in full. In a survey with hundreds of similar names this is essential.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>cd</code></strong><code> "C:/MyResearch"</code></td>
+<td style="text-align: left;"><strong>The one line you change.</strong> <code>cd</code> means “change directory”: from now on Stata stands inside your main folder. Everything after <code>//</code> on this line is a comment for the reader.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>capture</code></strong><code> </code><strong><code>log</code></strong><code> </code><strong><code>close</code></strong><code> _all</code></td>
+<td style="text-align: left;">Closes any log file that is still open from an earlier run. <code>capture</code> means “try this, and if it fails, carry on quietly”. On a fresh start there is no log to close, and Stata would otherwise stop with an error.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>log</code></strong><code> </code><strong><code>using</code></strong><code> "Practice/practice.log", </code><strong><code>replace</code></strong><code> text</code></td>
+<td style="text-align: left;">Starts a log file. From now on, everything printed in the Results window is also written into <code>practice.log</code>. The path has no <code>C:/</code> in front, so Stata reads it <strong>from the working folder</strong>: <code>C:/MyResearch/Practice/practice.log</code>. <code>replace</code> means overwrite the old log. <code>text</code> means plain text, so any program (even Notepad) can open it.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>sysuse</code></strong><code> auto, </code><strong><code>clear</code></strong></td>
+<td style="text-align: left;">Opens the practice dataset that comes with Stata. You will learn this command properly in <a href="ch-04.html">Chapter 4</a>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> "Number of cars: " _N</code></td>
+<td style="text-align: left;">Prints some text followed by <code>_N</code>, a special Stata word that always means “the number of rows in the data”. Here it is 74.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>summarize</code></strong><code> price</code></td>
+<td style="text-align: left;">Prints the average, smallest and largest price. <a href="ch-05.html">Chapter 5</a> explains it.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>tabulate</code></strong><code> foreign</code></td>
+<td style="text-align: left;">Counts how many cars are domestic and how many are foreign. <a href="ch-05.html">Chapter 5</a> explains it too.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>log</code></strong><code> </code><strong><code>close</code></strong></td>
+<td style="text-align: left;">Closes the log file. Everything is now saved in <code>practice.log</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The do-file and its log together answer the two questions anyone will ask about your result: <strong>what did you run</strong>, and <strong>what did it say</strong>.</p>
+<h2 data-number="3.5" id="how-the-one-cd-line-works"><span class="header-section-number">3.5</span> How the one <code>cd</code> line works</h2>
+<p>Every file on a computer has an address, called its <strong>path</strong>: <code>C:/MyResearch/Practice/practice.log</code>. You can give Stata the full address every time. But then your do-file only works on <strong>your</strong> computer, in <strong>your</strong> folder. Send it to a friend, or move your work to a new laptop, and every path is wrong.</p>
+<p>The better way is to tell Stata once where the main folder is, and then write every other path <strong>from</strong> there:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Written in the do-file</strong></th>
+<th style="text-align: left;"><strong>What Stata actually uses (after <code>cd "C:/MyResearch"</code>)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>"Practice/practice.log"</code></td>
+<td style="text-align: left;"><code>C:/MyResearch/Practice/practice.log</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>"Practice/cars.dta"</code></td>
+<td style="text-align: left;"><code>C:/MyResearch/Practice/cars.dta</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>"RawData/HIES-2022/HH_SEC_1A.dta"</code></td>
+<td style="text-align: left;"><code>C:/MyResearch/RawData/HIES-2022/HH_SEC_1A.dta</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>If your friend keeps the same folders inside <code>D:/Rahim/Stata</code>, she changes only the <code>cd</code> line to <code>cd "D:/Rahim/Stata"</code>, and the whole do-file works for her. Every do-file in this book, including the two big projects, is written this way.</p>
+<p>Two commands help you check where Stata is standing:</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>pwd
+<span class="tk-kw">cd</span> <span class="tk-str">"C:/MyResearch"</span>
+pwd</code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. pwd
+C:\MyResearch
+
+. cd "C:/MyResearch"
+C:\MyResearch
+
+. pwd
+C:\MyResearch</code></pre></div>
+<p><code>pwd</code> (“print working directory”) prints the folder Stata is in. You will also see it at the bottom left of the Stata window. If Stata ever says <code>file ... not found</code>, the first thing to do is type <code>pwd</code> and check that you are standing where you think.</p>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p><strong>Use forward slashes in paths.</strong> Windows shows paths with backslashes, like <code>C:\MyResearch\Practice</code>. In Stata, always type forward slashes: <code>"C:/MyResearch/Practice"</code>. A backslash can confuse Stata in some places (it is also the “escape” character for macros), and a forward slash always works, on Windows and on a Mac. And always put paths inside double quotes: a path with a space in it only works inside quotes.</p>
+</div></div>
+<h2 data-number="3.6" id="the-shape-of-every-do-file"><span class="header-section-number">3.6</span> The shape of every do-file</h2>
+<p>From now on, every do-file you write will have this shape. Both projects in this book start exactly like this.</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-com">*------------------------------------------------------------------</span>
+<span class="tk-com">*  what this file does, in one sentence</span>
+<span class="tk-com">*  who wrote it, and when</span>
+<span class="tk-com">*------------------------------------------------------------------</span>
+
+<span class="tk-kw">clear</span> all
+<span class="tk-kw">set</span> more off
+<span class="tk-kw">set</span> varabbrev off
+
+<span class="tk-kw">cd</span> <span class="tk-str">"C:/MyResearch"</span>          <span class="tk-com">// your main folder: the only line to change</span>
+
+<span class="tk-kw">capture</span> <span class="tk-kw">log</span> close _all
+<span class="tk-kw">log</span> <span class="tk-kw">using</span> <span class="tk-str">"Practice/name.log"</span>, <span class="tk-kw">replace</span> text
+
+<span class="tk-com">*--- the actual work ----------------------------------------------</span>
+
+<span class="tk-kw">log</span> close</code></pre></div>
+<p>A comment box, three safety lines, the folder line, the log, your work, and one line to finish.</p>
+<h2 data-number="3.7" id="three-ways-to-run-a-do-file"><span class="header-section-number">3.7</span> Three ways to run a do-file</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>How</strong></th>
+<th style="text-align: left;"><strong>What happens</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ctrl+D in the Do-file Editor</td>
+<td style="text-align: left;">Runs the whole file, or only the lines you have selected. The easiest way while you are working.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>do "Practice/practice.do"</code> in the Command window</td>
+<td style="text-align: left;">Runs the whole file and shows every line and its output.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>run "Practice/practice.do"</code> in the Command window</td>
+<td style="text-align: left;">Runs the whole file silently: no lines and no output are shown.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A trick you will use daily: select a few lines in the Do-file Editor with the mouse and press Ctrl+D. Only those lines run, so you can test a new piece of code without running everything again.</p>
+<h2 data-number="3.8" id="comments-three-ways"><span class="header-section-number">3.8</span> Comments: three ways</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Written as</strong></th>
+<th style="text-align: left;"><strong>Use it for</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>* a note</code></td>
+<td style="text-align: left;">a whole line of comment (the <code>*</code> must be the first character on the line, apart from spaces)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>summarize price  // a note</code></td>
+<td style="text-align: left;">a short note at the end of a command</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>/* a note */</code></td>
+<td style="text-align: left;">a comment in the middle of a line, or over several lines</td>
+</tr>
+</tbody>
+</table></div>
+<p>Write comments that say <strong>why</strong>, not what. <code>* multiply by 12</code> is useless; anyone can see the <code>* 12</code>. <code>* Q15 is per month, so multiply by 12</code> tells the next reader something they could not have guessed.</p>
+<div class="box box-exercises"><div class="box-title">Your turn</div><div class="box-body">
+<ol>
+<li><p>Save <code>practice.do</code>, close Stata completely, open it again, open <code>practice.do</code> (File → Open) and run it. You should get the same output without typing anything else.</p></li>
+<li><p>Open <code>practice.log</code> in Notepad. Find the line that shows the number of cars.</p></li>
+<li><p>In the editor, select only the line <code>summarize price</code> and press Ctrl+D. What happens?</p></li>
+<li><p>Change the <code>cd</code> line so that it points to a folder that does not exist, and run the do-file. What does Stata say? Change it back.</p></li>
+</ol>
+</div></div>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p>You have a main folder with a <code>Practice</code> folder inside it.</p></li>
+<li><p><code>practice.do</code> runs with Ctrl+D, and <code>practice.log</code> appears in <code>Practice</code>.</p></li>
+<li><p>You can explain what the <code>cd</code> line does and why every other path is written without <code>C:/</code>.</p></li>
+<li><p>You write paths with forward slashes, inside double quotes.</p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-02.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Opening Stata and Looking Around</span></a><a class="pn next" href="ch-04.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Opening Data and Looking at It</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

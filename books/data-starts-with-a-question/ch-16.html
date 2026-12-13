@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Graphs: Seeing Your Data — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-16">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 16</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 16</div><h1>Graphs: Seeing Your Data</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p>A good graph shows in one look what a table takes a paragraph to say. This chapter draws the four graphs you will use most (a bar chart, a histogram, a scatter plot and a box plot), shows how to label them, and how to save them as pictures for a report. About 45 minutes.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><code>graph bar</code> — draws a bar chart of a statistic (such as the mean) for each group.</p></li>
+<li><p><code>graph export</code> — saves the graph that is on screen as a picture file.</p></li>
+<li><p><strong>Graph window</strong> — the separate window where Stata shows a graph.</p></li>
+<li><p><code>histogram</code> — shows how the values of one variable are spread out.</p></li>
+<li><p><code>twoway scatter</code> — one dot per row, with one variable across and one up.</p></li>
+<li><p><code>graph box</code> — the median, the middle half and the extremes, for each group.</p></li>
+</ul>
+</div></div>
+<h2 data-number="16.1" id="comparing-groups-graph-bar"><span class="header-section-number">16.1</span> Comparing groups: <code>graph bar</code></h2>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">sysuse</span> auto, <span class="tk-kw">clear</span>
+<span class="tk-kw">graph</span> <span class="tk-kw">bar</span> (<span class="tk-kw">mean</span>) price, over(foreign) ytitle(<span class="tk-str">"Average price (US dollars)"</span>)
+<span class="tk-kw">graph</span> <span class="tk-kw">export</span> <span class="tk-str">"Practice/g_auto_bar.png"</span>, <span class="tk-kw">replace</span> width(1600)</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-u06_graph"><div class="fig-static"><img src="fig/u06_graph.png" alt="The Graph window. The navy colour of the bars is Stata’s standard first colour." loading="lazy"></div><figcaption><span class="fig-num">Figure 16.1.</span> The Graph window. The navy colour of the bars is Stata’s standard first colour.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>graph</code></strong><code> </code><strong><code>bar</code></strong></td>
+<td style="text-align: left;">Draw a bar chart.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> (</code><strong><code>mean</code></strong><code>) price</code></td>
+<td style="text-align: left;">What each bar shows: the mean of <code>price</code>. Like <code>collapse</code>, you can use <code>(sum)</code>, <code>(count)</code> and so on.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> , </code><strong><code>over</code></strong><code>(foreign)</code></td>
+<td style="text-align: left;">One bar for each value of <code>foreign</code>. The bar labels come from the value label.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> ytitle("…")</code></td>
+<td style="text-align: left;">The title of the vertical axis. Always label your axes with the unit.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>graph</code></strong><code> </code><strong><code>export</code></strong><code> "Practice/g_auto_bar.png"</code></td>
+<td style="text-align: left;">Saves the graph as a PNG picture in your <code>Practice</code> folder. You can put it into Word or PowerPoint.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>replace</code></strong><code> width(1600)</code></td>
+<td style="text-align: left;">Overwrite an old file of the same name, and make the picture 1,600 pixels wide so it stays sharp when printed.</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="wgi-figure is-image" id="fig-fig-g_auto_bar"><div class="fig-static"><img src="fig/g_auto_bar.png" alt="The same graph saved with graph export. This is the picture file you would put into a report." loading="lazy"></div><figcaption><span class="fig-num">Figure 16.2.</span> The same graph saved with <code>graph export</code>. This is the picture file you would put into a report.</figcaption></figure>
+<p>The graph also answers a question: foreign cars were, on average, a little more expensive than domestic ones ($6,385 against $6,072), which matches what <code>tabstat</code> told you in <a href="ch-05.html">Chapter 5</a>.</p>
+<p>You can add more bars by listing more variables. The joint project draws income and consumption side by side for five groups of households:</p>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">graph</span> <span class="tk-kw">bar</span> (<span class="tk-kw">mean</span>) income_monthly cons_monthly [pw=hh_wgt], over(cons_quintile)</code></pre></div>
+<p>The part in square brackets, <code>[pw=hh_wgt]</code>, is a survey weight. <a href="ch-22.html">Chapter 22</a> explains what that is.</p>
+<h2 data-number="16.2" id="how-values-are-spread-histogram"><span class="header-section-number">16.2</span> How values are spread: <code>histogram</code></h2>
+<p>A mean is one number. A histogram shows <strong>all</strong> the values at once: how many cars cost between $3,291 and $4,868, how many between $4,868 and $6,445, and so on (Stata chose these ranges; the output below says how).</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">histogram</span> price, frequency title(<span class="tk-str">"How car prices are spread"</span>)
+<span class="tk-kw">graph</span> <span class="tk-kw">export</span> <span class="tk-str">"Practice/g_hist_price.png"</span>, <span class="tk-kw">replace</span> width(1600)</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-g_hist_price"><div class="fig-static"><img src="fig/g_hist_price.png" alt="A histogram of price. Most cars cost under $6,000; a few expensive cars make a long tail to the right." loading="lazy"></div><figcaption><span class="fig-num">Figure 16.3.</span> A histogram of price. Most cars cost under $6,000; a few expensive cars make a long tail to the right.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>histogram</code></strong><code> price</code></td>
+<td style="text-align: left;">One bar for each range (“bin”) of prices. Stata chose 8 bins and printed its choice: <code>(bin=8, start=3291, width=1576.875)</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> , frequency</code></td>
+<td style="text-align: left;">Makes the height of each bar the number of cars. Without it the height is a “density”, which is harder to read.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> title("…")</code></td>
+<td style="text-align: left;">A title above the graph.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-summary"><div class="box-title">How to read this result</div><div class="box-body">
+<p>Look at where the bars pile up. The tallest bar is on the left, and a thin tail stretches to the right: most cars are cheap, and a few are very expensive. This is called a <strong>right-skewed</strong> distribution, and it is why the mean price ($6,165) is above the median ($5,007). Household income has the same shape, only much more so. Whenever you see a long right tail, report the median alongside the mean.</p>
+</div></div>
+<h2 data-number="16.3" id="two-measurements-together-twoway-scatter"><span class="header-section-number">16.3</span> Two measurements together: <code>twoway scatter</code></h2>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">twoway</span> (<span class="tk-kw">scatter</span> price weight) (lfit price weight), ytitle(<span class="tk-str">"Price (US dollars)"</span>) title(<span class="tk-str">"Heavier cars cost more"</span>)
+<span class="tk-kw">graph</span> <span class="tk-kw">export</span> <span class="tk-str">"Practice/g_scatter.png"</span>, <span class="tk-kw">replace</span> width(1600)</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-g_scatter"><div class="fig-static"><img src="fig/g_scatter.png" alt="Each dot is one car. The straight line is the best-fitting line through the dots." loading="lazy"></div><figcaption><span class="fig-num">Figure 16.4.</span> Each dot is one car. The straight line is the best-fitting line through the dots.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>twoway</code></strong></td>
+<td style="text-align: left;">The family of graphs with an x-axis and a y-axis. Each piece in brackets is drawn on the same axes.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> (</code><strong><code>scatter</code></strong><code> price weight)</code></td>
+<td style="text-align: left;">One dot per car: <code>price</code> up, <code>weight</code> across. The <strong>first</strong> variable goes up the side.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> (</code><strong><code>lfit</code></strong><code> price weight)</code></td>
+<td style="text-align: left;">A straight line fitted through the dots (“linear fit”). <a href="ch-17.html">Chapter 17</a> shows how to get its numbers with <code>regress</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-summary"><div class="box-title">How to read this result</div><div class="box-body">
+<p>The dots rise from left to right: heavier cars tend to cost more. But they are spread widely around the line, so weight explains only part of the price. Look for three things in any scatter plot: the <strong>direction</strong> (up or down), the <strong>strength</strong> (how tightly the dots follow the line), and any <strong>outliers</strong> far away from the rest.</p>
+</div></div>
+<h2 data-number="16.4" id="groups-side-by-side-graph-box"><span class="header-section-number">16.4</span> Groups side by side: <code>graph box</code></h2>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">graph</span> box price, over(foreign) ytitle(<span class="tk-str">"Price (US dollars)"</span>) title(<span class="tk-str">"Price by car type"</span>)
+<span class="tk-kw">graph</span> <span class="tk-kw">export</span> <span class="tk-str">"Practice/g_box.png"</span>, <span class="tk-kw">replace</span> width(1600)</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-g_box"><div class="fig-static"><img src="fig/g_box.png" alt="A box plot of price for domestic and foreign cars." loading="lazy"></div><figcaption><span class="fig-num">Figure 16.5.</span> A box plot of price for domestic and foreign cars.</figcaption></figure>
+<p>How to read a box plot:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Part</strong></th>
+<th style="text-align: left;"><strong>What it shows</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">the line inside the box</td>
+<td style="text-align: left;">the median</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">the box</td>
+<td style="text-align: left;">the middle half of the values (from the 25th to the 75th percentile)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">the whiskers</td>
+<td style="text-align: left;">the rest of the values, up to a reasonable distance</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">the dots</td>
+<td style="text-align: left;">outliers: values far from the rest</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-summary"><div class="box-title">How to read this result</div><div class="box-body">
+<p>The median domestic car is cheaper than the median foreign car (the line in the box is lower). But look at the dots: the four most expensive cars in the data are all domestic. That is why the <strong>mean</strong> price of domestic cars is almost as high as the mean of foreign cars, even though the typical domestic car is cheaper. In <a href="ch-05.html">Chapter 5</a> it took two tables to see this; here one picture does it.</p>
+</div></div>
+<h2 data-number="16.5" id="which-graph-for-which-question"><span class="header-section-number">16.5</span> Which graph for which question?</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Your question</strong></th>
+<th style="text-align: left;"><strong>The graph</strong></th>
+<th style="text-align: left;"><strong>The command</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">How do groups compare on an average?</td>
+<td style="text-align: left;">bar chart</td>
+<td style="text-align: left;"><code>graph bar (mean) y, over(group)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">How are the values of one variable spread?</td>
+<td style="text-align: left;">histogram</td>
+<td style="text-align: left;"><code>histogram y</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Do two measurements move together?</td>
+<td style="text-align: left;">scatter plot</td>
+<td style="text-align: left;"><code>twoway (scatter y x) (lfit y x)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">How do whole distributions differ between groups?</td>
+<td style="text-align: left;">box plot</td>
+<td style="text-align: left;"><code>graph box y, over(group)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">How has something changed over time?</td>
+<td style="text-align: left;">line graph</td>
+<td style="text-align: left;"><code>twoway line y time</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p>A graph must stand on its own. Someone should understand it without reading your text. Always label the axes with the <strong>unit</strong> (taka, dollars, percent), give it a title, and say where the data came from, for example with <code>note("Source: HIES 2022, weighted")</code>. The graph in <a href="ch-34.html">Chapter 34</a> does all of these.</p>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Your turn</div><div class="box-body">
+<ol>
+<li><p>Draw a bar chart of the mean <code>mpg</code> over <code>rep78</code>. Which group has the highest bar?</p></li>
+<li><p>Add a title with the option <code>title("Fuel use by repair record")</code>.</p></li>
+<li><p>Export it as <code>Practice/mpg_by_rep78.png</code>.</p></li>
+<li><p>Draw a histogram of <code>mpg</code>. Is it skewed to the right like price?</p></li>
+<li><p>Draw a scatter plot of <code>mpg</code> (up) against <code>weight</code> (across), with a fitted line. Describe the direction and the strength in one sentence.</p></li>
+</ol>
+</div></div>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p>You can draw a bar chart of a mean for each group.</p></li>
+<li><p>You can label the axis and add a title.</p></li>
+<li><p>You can save a graph as a picture with <code>graph export</code>.</p></li>
+<li><p>You can draw a histogram, a scatter plot and a box plot, and say what each one shows.</p></li>
+<li><p>You label every axis with its unit.</p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-15.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Cleaning a Messy Survey File</span></a><a class="pn next" href="ch-17.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Relationships: Correlation, Comparing Means and Regression</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

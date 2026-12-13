@@ -1,0 +1,322 @@
+\chapter{Making New Variables: \code{generate} and \code{replace}}\label{ch:gen}
+
+\begin{goalbox}
+\code{generate} makes a new variable and \code{replace} changes an existing one. Between them they build every income and consumption variable in this book. This chapter also shows the useful functions, how to group values with \code{recode}, how to rename and drop variables, and how to type a small dataset in by hand. About one hour.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \code{generate} — creates a new variable. It refuses if the name is already taken.
+\item \code{replace} — changes values of a variable that already exists.
+\item \code{double} — a storage type that keeps about 16 digits. Use it for money.
+\item \code{byte} — the smallest storage type, for small whole numbers such as 0/1 flags.
+\item \textbf{flag} — a 0/1 variable that marks rows with some feature (1 = yes, 0 = no).
+\item \textbf{function} — a name followed by brackets, like \code{ln(price)}, that turns one value into another.
+\item \code{recode} — changes groups of values into new values in one command.
+\item \code{rename}, \code{drop}, \code{keep} — change a variable’s name, remove variables or rows, or keep only some of them.
+\item \code{input} — typing a small dataset directly into Stata.
+\end{itemize}
+\end{wordbox}
+
+\needspace{6\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+generate double price_bdt = price * 110
+list make price price_bdt in 1/4
+generate byte expensive = 0
+replace expensive = 1 if price > 6000 & !missing(price)
+tabulate expensive
+\end{lstlisting}
+
+\shot{r09_gen}{80.0mm}{A new money variable made with \code{generate}, and a 0/1 flag made with \code{generate} followed by \code{replace}. Note the line \code{(23\ real\ changes\ made)}.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{generate}\ double\ price\_\allowbreak{}bdt\ =\ price\ *\ 110 & \leavevmode Makes a new variable: the price multiplied by 110 (roughly taka per dollar). The formula works row by row: row 1 uses row 1’s price, row 2 uses row 2’s. \code{double} makes Stata keep about 16 digits. The default type (\code{float}) keeps only about 7, which is not enough for money: Tk 123,456,789 stored as a float comes back as Tk 123,456,792. \textbf{In this book every money variable is a \code{double}.}\\[2pt]
+\leavevmode \kw{list}\ make\ price\ price\_\allowbreak{}bdt\ \kw{in}\ 1/\allowbreak{}4 & \leavevmode Check the result with your own eyes: 4,099 × 110 = 450,890. The heading \code{price\_\allowbreak{}\textasciitilde{}t} is just a shortened name because the column is narrow.\\[2pt]
+\leavevmode \kw{generate}\ byte\ expensive\ =\ 0 & \leavevmode Makes a flag that starts at 0 for every car. \code{byte} is the right type for a 0/1 flag.\\[2pt]
+\leavevmode \kw{replace}\ expensive\ =\ 1\ \kw{if}\ price\ \textgreater{}\ 6000\ \&\ !\kw{missing}(price) & \leavevmode Changes the flag to 1, but only for cars above \$6,000. Starting everyone at 0 and then changing some is safer than trying to get every case right in one formula.\\[2pt]
+\leavevmode (23\ \kw{real}\ changes\ made) & \leavevmode \textbf{Always read this line.} It tells you how many rows the command changed. If you expected about a third of 74, then 23 is right. If it says 0, your condition matched nothing: a bug. If it says 74, it matched everything: also a bug.\\[2pt]
+\leavevmode \kw{tabulate}\ expensive & \leavevmode 51 cars are 0 and 23 are 1. The flag works.\\
+\end{xltabular}
+\endgroup
+
+Keep this little pattern in mind. In Chapter \ref{ch:wages} it comes back as the central line of income Block A:
+
+\needspace{3\baselineskip}\begin{lstlisting}[style=stata]
+gen double wage_cash_annual = s4bq10c * dayyear if s4bq09 == 1
+\end{lstlisting}
+
+Daily wage multiplied by days worked, for workers paid by the day and nobody else. It is the car example again, only now the numbers are people’s earnings.
+
+\needspace{7\baselineskip}\section{Useful functions inside \code{generate}}
+
+\needspace{6\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+generate double log_price = ln(price)
+generate double price_k   = round(price / 1000, 0.1)
+generate str20  brand     = word(make, 1)
+list make brand price price_k log_price in 1/4
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. generate double log_price = ln(price)
+
+. generate double price_k   = round(price / 1000, 0.1)
+
+. generate str20  brand     = word(make, 1)
+
+. list make brand price price_k log_price in 1/4
+
+     +-----------------------------------------------------+
+     | make            brand   price   price_k   log_price |
+     |-----------------------------------------------------|
+  1. | AMC Concord       AMC   4,099       4.1   8.3184983 |
+  2. | AMC Pacer         AMC   4,749       4.7   8.4656893 |
+  3. | AMC Spirit        AMC   3,799       3.8   8.2424932 |
+  4. | Buick Century   Buick   4,816       4.8    8.479699 |
+     +-----------------------------------------------------+
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{ln}(price) & \leavevmode The natural logarithm. Income and prices are often analysed in logs, because a log turns “twice as much” into “plus 0.69”, whatever the starting level.\\[2pt]
+\leavevmode \kw{round}(price\ /\allowbreak{}\ 1000,\allowbreak{}\ 0.1) & \leavevmode Price in thousands, rounded to one decimal place: 4,099 becomes 4.1.\\[2pt]
+\leavevmode \kw{generate}\ str20\ brand\ =\ \kw{word}(make,\allowbreak{}\ 1) & \leavevmode A \textbf{text} variable (\code{str20}, up to 20 characters) holding the first word of \code{make}: the brand. \code{word(s,\allowbreak{}\ n)} gives the n-th word of a text.\\
+\end{xltabular}
+\endgroup
+
+The functions you will use most:
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y@{}}
+\toprule
+\leavevmode\tablehead{Function} & \leavevmode\tablehead{What it gives}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Function} & \leavevmode\tablehead{What it gives}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{abs(x)} & \leavevmode the size of x, ignoring the sign. Used for checks such as “is this difference small?”\\
+\leavevmode \code{round(x)}, \code{round(x,\allowbreak{}\ 0.1)} & \leavevmode x rounded to a whole number, or to one decimal place\\
+\leavevmode \code{ln(x)}, \code{sqrt(x)} & \leavevmode the natural log, the square root\\
+\leavevmode \code{missing(x)} & \leavevmode 1 if x is missing, 0 if not\\
+\leavevmode \code{inlist(x,\allowbreak{}1,\allowbreak{}4)} & \leavevmode 1 if x is one of the listed values\\
+\leavevmode \code{inrange(x,\allowbreak{}1,\allowbreak{}5)} & \leavevmode 1 if x lies between the two values\\
+\leavevmode \code{mod(x,\allowbreak{}2)} & \leavevmode the remainder after dividing by 2 (0 for even numbers, 1 for odd)\\
+\leavevmode \code{cond(a,\allowbreak{}\ b,\allowbreak{}\ c)} & \leavevmode b if a is true, c if it is false\\
+\leavevmode \code{lower(s)}, \code{upper(s)} & \leavevmode text in small or capital letters\\
+\leavevmode \code{strtrim(s)} & \leavevmode text without spaces at the start and the end\\
+\leavevmode \code{word(s,\allowbreak{}\ n)}, \code{substr(s,\allowbreak{}\ a,\allowbreak{}\ n)} & \leavevmode the n-th word; n characters starting at position a\\
+\leavevmode \code{strpos(s,\allowbreak{}\ \textquotedbl{}x\textquotedbl{})} & \leavevmode where \code{\textquotedbl{}x\textquotedbl{}} appears in s (0 if it does not)\\
+\leavevmode \code{subinstr(s,\allowbreak{}\ \textquotedbl{}a\textquotedbl{},\allowbreak{}\ \textquotedbl{}b\textquotedbl{},\allowbreak{}\ .)} & \leavevmode s with every \code{\textquotedbl{}a\textquotedbl{}} replaced by \code{\textquotedbl{}b\textquotedbl{}}\\
+\leavevmode \code{real(s)}, \code{string(x)} & \leavevmode text to number, number to text\\
+\end{xltabular}
+\endgroup
+
+A condition on the right side of \code{=} also makes a 0/1 variable. \code{generate\ byte\ expensive\ =\ price\ \textgreater{}\ 6000} gives 1 when the condition is true and 0 when it is false. The projects use this often to build checks. (Careful: a missing price is “greater than 6000”, so write \code{generate\ byte\ expensive\ =\ price\ \textgreater{}\ 6000\ if\ !missing(price)}.)
+
+\needspace{7\baselineskip}\section{Grouping values: \code{recode}}
+
+Often you want fewer categories than the data has: age groups instead of ages, “poor/average/good” instead of a rating from 1 to 5. \code{recode} does it in one command.
+
+\needspace{4\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+recode rep78 (1/2 = 1 "Poor") (3 = 2 "Average") (4/5 = 3 "Good"), generate(rep_group)
+tabulate rep78 rep_group, missing
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. recode rep78 (1/2 = 1 "Poor") (3 = 2 "Average") (4/5 = 3 "Good"), generate(re
+> p_group)
+(67 differences between rep78 and rep_group)
+
+. tabulate rep78 rep_group, missing
+
+    Repair |
+    Record |    RECODE of rep78 (Repair Record 1978)
+      1978 |      Poor    Average       Good          . |     Total
+-----------+--------------------------------------------+----------
+         1 |         2          0          0          0 |         2 
+         2 |         8          0          0          0 |         8 
+         3 |         0         30          0          0 |        30 
+         4 |         0          0         18          0 |        18 
+         5 |         0          0         11          0 |        11 
+         . |         0          0          0          5 |         5 
+-----------+--------------------------------------------+----------
+     Total |        10         30         29          5 |        74 
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{recode}\ rep78 & \leavevmode The variable whose values you want to group.\\[2pt]
+\leavevmode (1/\allowbreak{}2\ =\ 1\ \st{\textquotedbl{}Poor\textquotedbl{}}) & \leavevmode Values 1 to 2 become 1, and the new code 1 gets the label “Poor”. \code{1/\allowbreak{}2} means “from 1 to 2”.\\[2pt]
+\leavevmode (3\ =\ 2\ \st{\textquotedbl{}Average\textquotedbl{}})\ (4/\allowbreak{}5\ =\ 3\ \st{\textquotedbl{}Good\textquotedbl{}}) & \leavevmode The other groups. Values not mentioned (here, the missing ones) stay as they were.\\[2pt]
+\leavevmode ,\allowbreak{}\ \kw{generate}(rep\_\allowbreak{}group) & \leavevmode Put the result in a \textbf{new} variable and leave \code{rep78} untouched. Always do this: if you make a mistake, the original is still there.\\[2pt]
+\leavevmode \kw{tabulate}\ rep78\ rep\_\allowbreak{}group,\allowbreak{}\ \kw{missing} & \leavevmode The check. Every old value should fall into exactly one new group. Reading down the table: 1 and 2 are Poor, 3 is Average, 4 and 5 are Good, and the 5 missing stay missing.\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+Always check a \code{recode} with a cross-table of the old and the new variable, as above. It takes one line and catches the most common mistake: a range written the wrong way round, or a value you forgot, silently left as it was.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Renaming and removing: \code{rename}, \code{drop}, \code{keep}}
+
+\needspace{8\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+sysuse auto, clear
+rename rep78 repair
+drop headroom trunk
+keep make price mpg repair foreign
+describe, short
+keep if foreign == 1
+count
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. rename rep78 repair
+
+. drop headroom trunk
+
+. keep make price mpg repair foreign
+
+. describe, short
+
+Contains data from C:\Program Files\Stata16\ado\base/a/auto.dta
+  obs:            74                          1978 Automobile Data
+ vars:             5                          13 Apr 2018 17:45
+Sorted by: foreign
+     Note: Dataset has changed since last saved.
+
+. keep if foreign == 1
+(52 observations deleted)
+
+. count
+  22
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{rename}\ rep78\ repair & \leavevmode Gives a variable a new name. Its values and label stay the same.\\[2pt]
+\leavevmode \kw{drop}\ headroom\ trunk & \leavevmode Removes these \textbf{variables} (columns).\\[2pt]
+\leavevmode \kw{keep}\ make\ price\ mpg\ repair\ foreign & \leavevmode The opposite: keeps only these variables and removes all others. Use whichever list is shorter.\\[2pt]
+\leavevmode \kw{keep}\ \kw{if}\ foreign\ ==\ 1 & \leavevmode With \code{if}, \code{keep} and \code{drop} work on \textbf{rows}: keep only the foreign cars. Stata reports how many rows it deleted. Read that number; it is your check.\\
+\end{xltabular}
+\endgroup
+
+\begin{carefulbox}
+\code{drop} and \code{keep} cannot be undone except by opening the data again. That is fine inside a do-file, because the do-file opens the data again every time you run it. It is one more reason to work in do-files.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Typing a small dataset in: \code{input}}
+
+Sometimes you want a tiny dataset to test an idea. \code{input} lets you type it in.
+
+\needspace{9\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+clear
+input hhid str12 district members income
+101 "Dhaka"      4  25000
+102 "Rangpur"    6  12000
+103 "Khulna"     3  18500
+end
+list
+generate double income_pc = income / members
+list hhid district income_pc
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. clear
+
+. input hhid str12 district members income
+
+          hhid      district    members     income
+  1. 101 "Dhaka"      4  25000
+  2. 102 "Rangpur"    6  12000
+  3. 103 "Khulna"     3  18500
+  4. end
+
+. list
+
+     +------------------------------------+
+     | hhid   district   members   income |
+     |------------------------------------|
+  1. |  101      Dhaka         4    25000 |
+  2. |  102    Rangpur         6    12000 |
+  3. |  103     Khulna         3    18500 |
+     +------------------------------------+
+
+. generate double income_pc = income / members
+
+. list hhid district income_pc
+
+     +-----------------------------+
+     | hhid   district   income_pc |
+     |-----------------------------|
+  1. |  101      Dhaka        6250 |
+  2. |  102    Rangpur        2000 |
+  3. |  103     Khulna   6166.6667 |
+     +-----------------------------+
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{clear} & \leavevmode Empties memory first.\\[2pt]
+\leavevmode \kw{input}\ hhid\ str12\ district\ members\ income & \leavevmode Names the variables. \code{str12} before \code{district} says it holds text of up to 12 characters; the others are numbers.\\[2pt]
+\leavevmode 101\ \st{\textquotedbl{}Dhaka\textquotedbl{}}\ 4\ 25000 & \leavevmode One row per line, values in the same order as the names. Text goes in double quotes.\\[2pt]
+\leavevmode \kw{end} & \leavevmode Finishes the typing.\\[2pt]
+\leavevmode \kw{generate}\ double\ income\_\allowbreak{}pc\ =\ income\ /\allowbreak{}\ members & \leavevmode Income per person. Household 103 gets 6166.6667: \code{list} rounds it to about eight significant digits.\\
+\end{xltabular}
+\endgroup
+
+\begin{turnbox}
+\begin{enumerate}
+\item Make \code{price\_\allowbreak{}per\_\allowbreak{}pound} equal to price divided by weight, stored as \code{double}. Which car is cheapest per pound? (Hint: \code{sort\ price\_\allowbreak{}per\_\allowbreak{}pound} and then \code{list\ make\ price\_\allowbreak{}per\_\allowbreak{}pound\ in\ 1}.)
+\item Make a flag \code{economical} that is 1 when \code{mpg} is 25 or more. How many real changes does Stata report?
+\item Type \code{generate\ price\ =\ 5}. Read the error message. What is its number?
+\item Use \code{recode} to group \code{mpg} into three groups: 12–19, 20–29 and 30 or more. Check your groups with a cross-table. How many cars fall in each?
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can make a new variable from a formula.
+\item You use \code{double} for money and \code{byte} for flags.
+\item You read the “real changes made” line every time.
+\item You can group values with \code{recode}, and check the result with a cross-table.
+\item You can rename, drop and keep variables and rows.
+\end{itemize}
+\end{checkbox}
+

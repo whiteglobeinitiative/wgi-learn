@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Opening Stata and Looking Around — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-02">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 2</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 2</div><h1>Opening Stata and Looking Around</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p>Open Stata, learn what each part of the screen is for, and type your first commands. About 20 minutes, most of it looking.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><strong>command</strong> — one instruction for Stata, typed on one line.</p></li>
+<li><p><strong>Results window</strong> — the large area in the middle. Everything Stata says appears here.</p></li>
+<li><p><strong>Command window</strong> — the narrow box at the bottom where you type.</p></li>
+<li><p><strong>dataset</strong> — the table of data that Stata has open. Stata holds one dataset at a time.</p></li>
+</ul>
+</div></div>
+<h2 data-number="2.1" id="the-stata-screen"><span class="header-section-number">2.1</span> The Stata screen</h2>
+<p>Open Stata from the Start menu. This is what you see.</p>
+<figure class="wgi-figure is-image" id="fig-fig-u01_welcome_clean"><div class="fig-static"><img src="fig/u01_welcome_clean.png" alt="Stata right after it opens. The large white area is the Results window. Nothing is loaded yet, so the Variables window on the right says there are no items to show." loading="lazy"></div><figcaption><span class="fig-num">Figure 2.1.</span> Stata right after it opens. The large white area is the Results window. Nothing is loaded yet, so the Variables window on the right says there are no items to show.</figcaption></figure>
+<p>The screen has five main parts. <a href="ch-02.html#fig-fig-u03_main_annot">Figure 2.2</a> shows the same window after a small dataset has been opened, with each part numbered.</p>
+<figure class="wgi-figure is-image" id="fig-fig-u03_main_annot"><div class="fig-static"><img src="fig/u03_main_annot.png" alt="The five parts of the Stata window: (1) Results, (2) Command, (3) History, (4) Variables, (5) Properties." loading="lazy"></div><figcaption><span class="fig-num">Figure 2.2.</span> The five parts of the Stata window: (1) Results, (2) Command, (3) History, (4) Variables, (5) Properties.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><strong>Number</strong></th>
+<th style="text-align: left;"><strong>Part</strong></th>
+<th style="text-align: left;"><strong>What it is for</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Results</td>
+<td style="text-align: left;">Everything Stata prints. Your commands also appear here, each with a full stop in front.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Command</td>
+<td style="text-align: left;">Where you type a command. Press Enter and Stata runs it.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">History</td>
+<td style="text-align: left;">A list of every command you typed in this session. Click one to put it back in the Command box.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Variables</td>
+<td style="text-align: left;">The list of columns in the dataset that is open.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Properties</td>
+<td style="text-align: left;">Details about whichever column you click in the Variables window.</td>
+</tr>
+</tbody>
+</table></div>
+<p>You will use the menus at the top (File, Edit, Data…) very little in this book. Everything can be done by typing, and typing is better because it can be saved and repeated. You will see why in <a href="ch-03.html">Chapter 3</a>.</p>
+<h2 data-number="2.2" id="your-first-commands"><span class="header-section-number">2.2</span> Your first commands</h2>
+<p>Click inside the Command window at the bottom. Type the first line below and press <strong>Enter</strong>. Then type the second line and press Enter again.</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">display</span> <span class="tk-str">"Data starts with a Question"</span>
+<span class="tk-kw">display</span> 2 + 2</code></pre></div>
+<p>Stata answers in the Results window. Now try three more, one at a time, pressing Enter after each. The last one has a deliberate mistake in it.</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">display</span> 45000 / 12
+<span class="tk-kw">display</span> 17546 * 12
+Display 2 + 2</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-r01_display"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/r01_display.png" alt="What Stata prints for the five commands. The last one fails, because Display starts with a capital letter." loading="lazy"></div><figcaption><span class="fig-num">Figure 2.3.</span> What Stata prints for the five commands. The last one fails, because <code>Display</code> starts with a capital letter.</figcaption></figure>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> "Data starts with a Question"</code></td>
+<td style="text-align: left;"><code>display</code> tells Stata: calculate this, or print this on the screen. Put words inside double quotes (<code>" "</code>) and Stata prints them exactly as you typed them.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> 2 + 2</code></td>
+<td style="text-align: left;">Without quotes, Stata treats what follows as a sum, works it out, and prints the answer: <code>4</code>. Used like this, <code>display</code> is a pocket calculator. No data needs to be open, so you can check any sum here before you trust it inside your code.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> 45000 / 12</code></td>
+<td style="text-align: left;">Divides a yearly amount by 12 to get a monthly amount. You will do this kind of sum often in both projects.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> 17546 * 12</code></td>
+<td style="text-align: left;">Multiplies a monthly amount by 12 to get a yearly one. (Tk 17,546 is the monthly income of the middle household in HIES 2022. You will meet it again in <a href="ch-28.html">Chapter 28</a>.)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> Display 2 + 2</code></td>
+<td style="text-align: left;">This fails. Stata does not know any command called <code>Display</code> with a capital D.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Look at the Results window. Every command you typed appears there with a full stop and a space in front of it (<code>. display 2 + 2</code>). The full stop means “this line was typed by you”. The answer appears on the next line, without a full stop.</p>
+<p>The last command produced an error in <span style="color: staterror"><strong>red</strong></span>:<code>command Display is unrecognized</code>, followed by <code>r(199);</code>. The <code>r(199)</code> is an error number. Every kind of error in Stata has its own number, and <a href="ch-36.html">Chapter 36</a> lists the ones you are most likely to meet.</p>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p><strong>Capital letters matter in Stata.</strong> Commands are always in small letters: <code>display</code>, never <code>Display</code>. Variable names also care about capitals, and the HIES files are not consistent: some variables are written like <code>s4aq02</code> and others like <code>S9A2Q08</code>. You must type each one exactly as it is stored. <a href="ch-04.html">Chapter 4</a> shows you how to see the exact names.</p>
+</div></div>
+<h2 data-number="2.3" id="stata-as-a-calculator"><span class="header-section-number">2.3</span> Stata as a calculator</h2>
+<p><code>display</code> can do any arithmetic you need. Try these:</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">display</span> 2 + 3 * 4
+<span class="tk-kw">display</span> (2 + 3) * 4
+<span class="tk-kw">display</span> 2^10
+<span class="tk-kw">display</span> <span class="tk-kw">sqrt</span>(144)
+<span class="tk-kw">display</span> 10 / 3
+<span class="tk-kw">display</span> <span class="tk-kw">round</span>(10 / 3, 0.01)
+<span class="tk-kw">display</span> 7 / 0</code></pre></div>
+<div class="step-label">Stata answers</div>
+<div class="codeblock is-output"><div class="code-head"><span>Stata’s output</span></div><pre><code>. display 2 + 3 * 4
+14
+
+. display (2 + 3) * 4
+20
+
+. display 2^10
+1024
+
+. display sqrt(144)
+12
+
+. display 10 / 3
+3.3333333
+
+. display round(10 / 3, 0.01)
+3.33
+
+. display 7 / 0
+.</code></pre></div>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> 2 + 3 * 4</code></td>
+<td style="text-align: left;">Stata follows the usual order of arithmetic: multiplication and division before addition and subtraction. So this is 2 + 12 = 14.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> (2 + 3) * 4</code></td>
+<td style="text-align: left;">Brackets change the order: 5 × 4 = 20. When in doubt, use brackets. They cost nothing and make your meaning clear.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> 2^10</code></td>
+<td style="text-align: left;"><code>^</code> means “to the power of”: 2 multiplied by itself ten times.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> sqrt(144)</code></td>
+<td style="text-align: left;"><code>sqrt()</code> is a <strong>function</strong>: a name followed by brackets, which takes a value and gives back another. Stata has hundreds of functions; you will meet the useful ones as you need them.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> 10 / 3</code></td>
+<td style="text-align: left;">Stata shows about eight significant digits.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> </code><strong><code>round</code></strong><code>(10 / 3, 0.01)</code></td>
+<td style="text-align: left;"><code>round(x, 0.01)</code> rounds to the nearest hundredth. <code>round(x)</code> alone rounds to a whole number.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>display</code></strong><code> 7 / 0</code></td>
+<td style="text-align: left;">Dividing by zero does not crash Stata. It gives a <strong>missing value</strong>, shown as a dot. You will learn all about missing values in <a href="ch-07.html">Chapter 7</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Symbol</strong></th>
+<th style="text-align: left;"><strong>Meaning</strong></th>
+<th style="text-align: left;"><strong>Example</strong></th>
+<th style="text-align: right;"><strong>Answer</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>+</code> <code>-</code></td>
+<td style="text-align: left;">add, subtract</td>
+<td style="text-align: left;"><code>display 45000 - 5000</code></td>
+<td style="text-align: right;">40000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>*</code> <code>/</code></td>
+<td style="text-align: left;">multiply, divide</td>
+<td style="text-align: left;"><code>display 2500 * 12</code></td>
+<td style="text-align: right;">30000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>^</code></td>
+<td style="text-align: left;">power</td>
+<td style="text-align: left;"><code>display 10^3</code></td>
+<td style="text-align: right;">1000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>( )</code></td>
+<td style="text-align: left;">do this first</td>
+<td style="text-align: left;"><code>display (4 + 6) / 2</code></td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="2.4" id="what-stata-means-by-a-dataset"><span class="header-section-number">2.4</span> What Stata means by a dataset</h2>
+<p>Stata keeps one table of data in memory at a time. Think of a single spreadsheet sheet with no formulas and no colours.</p>
+<ul>
+<li><p>The <strong>rows</strong> are called <strong>observations</strong>. In our practice data one row is one car. In HIES, depending on the file, one row can be one household, one person, one job, one crop, or one food item eaten on one day.</p></li>
+<li><p>The <strong>columns</strong> are called <strong>variables</strong>. Each variable has a short name that you type, and usually a longer label that describes it.</p></li>
+</ul>
+<div class="box box-intuition"><div class="box-title">In plain words</div><div class="box-body">
+<p>Observation = row = one thing you measured. Variable = column = one fact you recorded about it. The word “variable” in Stata simply means a column.</p>
+</div></div>
+<p>Because Stata holds only one dataset at a time, opening a second dataset removes the first one from memory. That sounds awkward, and at first it is. <a href="ch-13.html">Chapter 13</a> shows how to turn it to your advantage, by saving each step as its own file and moving on to the next.</p>
+<div class="box box-exercises"><div class="box-title">Your turn</div><div class="box-body">
+<ol>
+<li><p>Use <code>display</code> to find the yearly income of a household that earns Tk 25,000 a month.</p></li>
+<li><p>Type <code>DISPLAY 5 + 5</code>. What does Stata say? What is the error number?</p></li>
+<li><p>Click on one of your earlier commands in the History window. What happens in the Command window?</p></li>
+<li><p>A household earns Tk 18,000 a month and has 5 members. Use one <code>display</code> command to find its <strong>yearly income per person</strong>.</p></li>
+</ol>
+</div></div>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p>Stata is open, and you can find the Results, Command, History, Variables and Properties windows.</p></li>
+<li><p><code>display 2 + 2</code> printed <code>4</code>.</p></li>
+<li><p>You know that commands are always typed in small letters.</p></li>
+<li><p>You can explain what an observation and a variable are.</p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-01.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Data Starts with a Question</span></a><a class="pn next" href="ch-03.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Do-files, Log Files and Your Main Folder</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+\chapter{Income Meets Consumption}\label{ch:saving}
+
+\begin{goalbox}
+Join the finished income file and the finished consumption file, household by household, and ask a new question: do households spend more or less than they earn? This short program uses nearly everything you have learned: \code{use} with a variable list, \code{merge}, \code{assert}, \code{generate}, labels, \code{svy}, \code{collapse}, \code{list} and a graph. About one hour.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \code{assert} — checks that a statement is true for every row, and stops the program with an error if it is not.
+\item \textbf{saving} (in this chapter) — income minus consumption. A household with negative saving spends more than it earns.
+\item \textbf{dissaver} — a household whose consumption is larger than its income.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{The program}
+
+This is the whole program. It is short enough to see in one screen.
+
+\shot{u09_editor_cap}{1000.0mm}{The joint program, \code{HIES2022\_\allowbreak{}SAVING.do}, in the Do-file Editor.}{}
+
+It lives in its own folder, \code{STATA/\allowbreak{}Capstone} inside your main folder, and reads the finished files of the two projects, so run both projects first.
+
+\needspace{7\baselineskip}\section{Open the income file and bring in consumption}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_SAVING.DO, LINES 1--30}
+\begin{lstlisting}[style=stataN, firstnumber=1]
+*==============================================================================*
+*      HIES 2022  —  INCOME MEETS CONSUMPTION                                  *
+*      saving = household income - household consumption                       *
+*      needs the finished files from the income and consumption projects       *
+*==============================================================================*
+
+clear all
+set more off
+set varabbrev off
+
+*--- change the directory: the ONE line to edit is the cd line -------------
+cd "C:/MyResearch"
+global income "STATA/Income/output"
+global cons   "STATA/Consumption/output"
+global out    "STATA/Capstone/output"
+capture mkdir "$out"
+
+capture log close _all
+log using "$out/hies2022_saving.log", replace text
+
+*--- 1. start from the income file, keeping only what we need ----------------
+use PSU HHID MEMBER urbrural stratum16 hh_wgt pop_wgt hh_income_annual ///
+    using "$income/hies2022_household_income_simple.dta", clear
+di as text "   households in the income file : " _N
+
+*--- 2. bring in consumption from the other project --------------------------
+merge 1:1 PSU HHID using "$cons/hies2022_household_consumption_simple.dta", ///
+      keepusing(hh_consumption_annual food_consumption_annual cons_quintile)
+assert _merge == 3
+drop _merge
+\end{lstlisting}
+
+\shot{s01_merge}{110.9mm}{All 14,395 households are found in both files, so \code{assert\ \_\allowbreak{}merge\ ==\ 3} passes silently.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{cd}\ \st{\textquotedbl{}C:/\allowbreak{}MyResearch\textquotedbl{}}\newline \kw{global}\ income\ \st{\textquotedbl{}STATA/\allowbreak{}Income/\allowbreak{}output\textquotedbl{}}\newline \kw{global}\ cons\ \st{\textquotedbl{}STATA/\allowbreak{}Consumption/\allowbreak{}output\textquotedbl{}}\newline \kw{global}\ out\ \st{\textquotedbl{}STATA/\allowbreak{}Capstone/\allowbreak{}output\textquotedbl{}} & \leavevmode The same \code{cd} line as always, the only line to change. This program reads from \textbf{two} other projects, so it has a global for each project’s output folder, and one for its own output.\\[2pt]
+\leavevmode \kw{use}\ PSU\ HHID\ …\ hh\_\allowbreak{}income\_\allowbreak{}annual\ \kw{using}\ \st{\textquotedbl{}\$income/\allowbreak{}…\textquotedbl{}},\allowbreak{}\ \kw{clear} & \leavevmode A new way to use \code{use}: a list of variables, then \code{using} and the file name. Only those variables are opened. The income file has more than 50 variables, and we need eight.\\[2pt]
+\leavevmode \kw{merge}\ 1:1\ PSU\ HHID\ \kw{using}\ \st{\textquotedbl{}\$cons/\allowbreak{}…\textquotedbl{}},\allowbreak{}\ keepusing(hh\_\allowbreak{}consumption\_\allowbreak{}annual\ food\_\allowbreak{}consumption\_\allowbreak{}annual\ cons\_\allowbreak{}quintile) & \leavevmode Brings in three variables from the consumption file. Both files were built on the same roster, so we expect every household to match.\\[2pt]
+\leavevmode \kw{assert}\ \_\allowbreak{}merge\ ==\ 3 & \leavevmode We expect every household to match, and \code{assert} makes Stata hold us to it. If even one household failed to match, the program would stop here with an error. It passes silently. Most checks in this book print a number and trust you to read it; \code{assert} is stricter, because it will not let the program carry on with a wrong number.\\[2pt]
+\leavevmode \kw{drop}\ \_\allowbreak{}merge & \leavevmode No longer needed.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{Saving for every household, and the national picture}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_SAVING.DO, LINES 32--48}
+\begin{lstlisting}[style=stataN, firstnumber=32]
+*--- 3. saving for every household -------------------------------------------
+gen double saving_annual  = hh_income_annual - hh_consumption_annual
+gen double income_monthly = hh_income_annual      / 12
+gen double cons_monthly   = hh_consumption_annual / 12
+gen double saving_monthly = saving_annual         / 12
+gen byte   dissaver       = saving_annual < 0
+
+label var income_monthly "Income per month (Tk)"
+label var cons_monthly   "Consumption per month (Tk)"
+label var saving_monthly "Saving per month (Tk)"
+label var dissaver       "Spends more than it earns (1 = yes)"
+label define q5 1 "Poorest 20%" 2 "Second" 3 "Middle" 4 "Fourth" 5 "Richest 20%"
+label values cons_quintile q5
+
+*--- 4. the national picture -------------------------------------------------
+svyset PSU [pweight=hh_wgt], strata(stratum16) singleunit(centered)
+svy: mean income_monthly cons_monthly saving_monthly dissaver
+\end{lstlisting}
+
+\shot{s02b_svy}{109.4mm}{On average, households report spending Tk 766 a month more than they earn, but the confidence interval includes zero. Two in three households report spending more than they earn.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{gen}\ double\ saving\_\allowbreak{}annual\ =\ hh\_\allowbreak{}income\_\allowbreak{}annual\ -\allowbreak{}\ hh\_\allowbreak{}consumption\_\allowbreak{}annual & \leavevmode Income minus consumption.\\[2pt]
+\leavevmode \kw{gen}\ double\ income\_\allowbreak{}monthly\ =\ hh\_\allowbreak{}income\_\allowbreak{}annual\ /\allowbreak{}\ 12\ (and\ the\ next\ two\ lines) & \leavevmode Monthly versions, easier to read.\\[2pt]
+\leavevmode \kw{gen}\ byte\ dissaver\ =\ saving\_\allowbreak{}annual\ \textless{}\ 0 & \leavevmode 1 if the household spends more than it earns.\\[2pt]
+\leavevmode \kw{label}\ \kw{var}\ …\newline \kw{label}\ \kw{define}\ q5\ …\newline \kw{label}\ \kw{values}\ cons\_\allowbreak{}quintile\ q5 & \leavevmode Readable labels. The quintiles get names: “Poorest 20\%” to “Richest 20\%”.\\[2pt]
+\leavevmode \kw{svy}:\ \kw{mean}\ income\_\allowbreak{}monthly\ cons\_\allowbreak{}monthly\ saving\_\allowbreak{}monthly\ dissaver & \leavevmode Weighted means. The mean of a 0/1 variable is a share: 0.673 means \textbf{67.3\%} of households report spending more than they earn.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{By consumption group}
+
+\needspace{10\baselineskip}\steplabel{statablue}{HIES2022\_SAVING.DO, LINES 50--59}
+\begin{lstlisting}[style=stataN, firstnumber=50]
+*--- 5. by consumption quintile ----------------------------------------------
+preserve
+    collapse (mean) income_monthly cons_monthly saving_monthly dissaver ///
+             [pw=hh_wgt], by(cons_quintile)
+    replace dissaver = 100 * dissaver
+    format income_monthly cons_monthly saving_monthly %9.0fc
+    format dissaver %5.1f
+    list, clean noobs
+    export delimited using "$out/saving_by_quintile.csv", replace
+restore
+\end{lstlisting}
+
+\shot{s03_quint}{109.4mm}{Income, consumption and saving by consumption quintile. The two poorest fifths report more income than consumption; the three richest fifths report less.}{STATA ANSWERS}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l r r r Y@{}}
+\toprule
+\leavevmode\tablehead{Group} & \leavevmode\tablehead{Income per month} & \leavevmode\tablehead{Consumption per month} & \leavevmode\tablehead{Saving per month} & \leavevmode\tablehead{Share spending more than they earn}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Group} & \leavevmode\tablehead{Income per month} & \leavevmode\tablehead{Consumption per month} & \leavevmode\tablehead{Saving per month} & \leavevmode\tablehead{Share spending more than they earn}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode Poorest 20\% & \leavevmode 15,964 & \leavevmode 13,885 & \leavevmode 2,080 & \leavevmode 57.8\%\\
+\leavevmode Second & \leavevmode 20,158 & \leavevmode 19,863 & \leavevmode 295 & \leavevmode 66.6\%\\
+\leavevmode Middle & \leavevmode 21,732 & \leavevmode 24,411 & \leavevmode −2,679 & \leavevmode 69.4\%\\
+\leavevmode Fourth & \leavevmode 29,772 & \leavevmode 31,744 & \leavevmode −1,972 & \leavevmode 71.0\%\\
+\leavevmode Richest 20\% & \leavevmode 55,987 & \leavevmode 57,021 & \leavevmode −1,035 & \leavevmode 69.7\%\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{collapse}\ (\kw{mean})\ …\ [pw=hh\_\allowbreak{}wgt],\allowbreak{}\ \kw{by}(cons\_\allowbreak{}quintile) & \leavevmode One row per quintile: weighted means (Chapter \ref{ch:collapse}). This is inside \code{preserve} and \code{restore}.\\[2pt]
+\leavevmode \kw{replace}\ dissaver\ =\ 100\ *\ dissaver & \leavevmode Turns the share into a percentage.\\[2pt]
+\leavevmode \kw{format}\ income\_\allowbreak{}monthly\ …\ \%9.0fc & \leavevmode Tells \code{list} to show whole numbers with commas.\\[2pt]
+\leavevmode \kw{list},\allowbreak{}\ clean\ noobs & \leavevmode Prints the five rows. \code{clean} removes the box lines, \code{noobs} removes the row numbers.\\[2pt]
+\leavevmode \kw{export}\ \kw{delimited}\ … & \leavevmode Saves the table for Excel.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{The graph}
+
+\needspace{9\baselineskip}\steplabel{statablue}{HIES2022\_SAVING.DO, LINES 61--68}
+\begin{lstlisting}[style=stataN, firstnumber=61]
+*--- 6. a picture of the same table ------------------------------------------
+graph bar (mean) income_monthly cons_monthly [pw=hh_wgt],        ///
+      over(cons_quintile)                                        ///
+      legend(order(1 "Income" 2 "Consumption"))                  ///
+      ytitle("Taka per month")                                   ///
+      title("Income and consumption by consumption quintile")    ///
+      note("Source: HIES 2022, weighted by household weight")
+graph export "$out/saving_by_quintile.png", replace width(1600)
+\end{lstlisting}
+
+\shot{g_saving_by_quintile}{292.8mm}{The graph saved by \code{graph\ export}: income (navy) and consumption (maroon) for each consumption quintile.}{}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{graph}\ \kw{bar}\ (\kw{mean})\ income\_\allowbreak{}monthly\ cons\_\allowbreak{}monthly\ [pw=hh\_\allowbreak{}wgt] & \leavevmode Two bars per group: mean income and mean consumption, weighted.\\[2pt]
+\leavevmode \kw{over}(cons\_\allowbreak{}quintile) & \leavevmode One pair of bars for each quintile, labelled with the words from \code{label\ define\ q5}.\\[2pt]
+\leavevmode legend(\kw{order}(1\ \st{\textquotedbl{}Income\textquotedbl{}}\ 2\ \st{\textquotedbl{}Consumption\textquotedbl{}})) & \leavevmode Short names in the legend instead of the long variable labels.\\[2pt]
+\leavevmode ytitle(…)\ title(…)\ \kw{note}(…) & \leavevmode The axis title with its unit, a title, and a source note. Every graph you publish should have all three.\\[2pt]
+\leavevmode \kw{graph}\ \kw{export}\ …\ width(1600) & \leavevmode Saves the picture for your report (Chapter \ref{ch:graphs}).\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{What does it mean?}
+
+It would be wrong to conclude that two-thirds of Bangladeshi households live beyond their means. Three things are going on, and a careful analyst mentions all three:
+
+\begin{enumerate}
+\item \textbf{Income is harder to measure than consumption.} People forget irregular earnings, and some do not wish to report them. Farm and business income swing from year to year. In almost every household survey in the world, measured income is lower than measured consumption for many households. That is one reason poverty is measured with consumption, not income.
+\item \textbf{The two measures are not built the same way.} Consumption includes imputed rent (about Tk 26,000 a year for the average household, together with actual rent); our income measure does not. Adding imputed rent to income would more than close the gap on average (try it below).
+\item \textbf{Ranking by consumption bends the picture.} A household that happened to spend little in the survey fortnight lands in the poorest fifth, even if its income is normal, so the poorest group seems to save. Ranking by income would bend it the other way.
+\end{enumerate}
+
+\begin{plainbox}
+To report a result well, you need the number and also what you know about how it was made. Here the honest conclusion is: “Measured consumption is slightly higher than measured income on average, and the difference is within the margin of error. The gap is larger in the middle groups and is partly caused by how each measure is built.”
+\end{plainbox}
+
+\begin{turnbox}
+\begin{enumerate}
+\item Imputed rent is in the consumption file as \code{rent\_\allowbreak{}imputed} (yearly). Merge it into the saving data with \code{keepusing(rent\_\allowbreak{}imputed)}, add it to income, and calculate the new weighted national mean income per month. How close is it now to the BBS figure of Tk 32,422?
+\item Rank households by \textbf{income} per person instead (\code{income\_\allowbreak{}quintile} from the income file) and repeat the table. What happens to the poorest group’s saving?
+\item Add a third bar to the graph for saving. What does a negative bar look like?
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can join two finished projects with \code{merge} and check the match with \code{assert}.
+\item You can explain what the graph shows.
+\item You can give three reasons why measured consumption can be higher than measured income.
+\end{itemize}
+\end{checkbox}
+

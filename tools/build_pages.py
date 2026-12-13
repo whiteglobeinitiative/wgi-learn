@@ -22,14 +22,40 @@ PAGES = [  # output file, design, page title, description
     ("console.html", "Console", "Code console · Virtual Lab | WGI Learn", "Try Python, R, STATA and LaTeX in the browser."),
     ("my-learning.html", "Dashboard", "My learning | WGI Learn", "Your books, your progress and where to start."),
     ("start.html", "Tests", "Find your starting point | WGI Learn", "A short check that tells you where in a book to begin."),
+    ("order.html", "Order", "Order a printed copy | WGI Learn", "Order printed copies of White Globe Initiative books."),
 ]
 LINKS = {
     "Main.dc.html": "index.html", "Bookshelf.dc.html": "bookshelf.html", "Grapher.dc.html": "lab.html",
     "Calc.dc.html": "calculator.html", "Console.dc.html": "console.html", "Dashboard.dc.html": "my-learning.html",
-    "Tests.dc.html": "start.html", "Course.dc.html": "books/public-finance/index.html",
+    "Tests.dc.html": "start.html", "Order.dc.html": "order.html", "Course.dc.html": "books/public-finance/index.html",
     "Reader.dc.html": "books/public-finance/ch-03.html",
 }
 BLOB = "/_blob/67e89eba8f97d5ca286b558db52ce6db"
+COVERS = {  # book covers uploaded to the design canvas -> the same images on the site
+    "/_blob/dab8df6fdad8fdab0d9ee8dee445e114": "books/public-finance/cover.jpg",
+    "/_blob/51f0e1f75b202f83a5d926b405966e9c": "books/intermediate-macroeconomics/cover.jpg",
+    "/_blob/183ac78834f7ea052cfad779100f4325": "books/data-starts-with-a-question/cover.jpg",
+    "/_blob/c890d43067ad5b5e8b0b0a867f911b9a": "books/complete-latex-guide/cover.jpg",
+}
+BOOK_ORDER = ["public-finance", "intermediate-macroeconomics", "data-starts-with-a-question", "complete-latex-guide"]
+COLORS = {"public-finance": "#212D61", "intermediate-macroeconomics": "#6E2F34", "data-starts-with-a-question": "#2F4A3E", "complete-latex-guide": "#0F2340"}
+
+
+def write_catalog():
+    """assets/js/catalog.js: every built book, its pages and their names (used for progress)."""
+    import json
+    books = []
+    for slug in BOOK_ORDER:
+        cfg = json.loads((ROOT / "source" / slug / "book.json").read_text(encoding="utf-8"))
+        meta = json.loads((ROOT / "books" / slug / "pages.json").read_text(encoding="utf-8"))
+        books.append({"slug": slug, "title": cfg["title"], "subtitle": cfg["subtitle"], "author": cfg["author"],
+                      "shelf": cfg["shelf"], "color": COLORS.get(slug, "#212D61"), "href": "books/%s/index.html" % slug,
+                      "cover": "books/%s/cover.jpg" % slug, "pdf": "books/%s/%s" % (slug, cfg["pdf"]),
+                      "chapters": meta["pages"], "names": meta["names"], "interactive": True, "blurb": cfg["description"]})
+    js = "/* WGI Learn — the books on the site. Written by tools/build_pages.py; do not edit by hand. */\nwindow.WGI_CATALOG = %s;\n" % json.dumps(
+        {"books": books}, ensure_ascii=False, indent=1)
+    (ROOT / "assets" / "js" / "catalog.js").write_text(js, encoding="utf-8")
+    print("wrote assets/js/catalog.js (%d books)" % len(books))
 
 
 def parts(name):
@@ -46,8 +72,8 @@ def parts(name):
 def fix(s):
     for k, v in LINKS.items():
         s = s.replace(k, v)
-    s = s.replace("/_blob/291335536ad8c1791a288b4c77ea8391", "books/public-finance/cover.jpg")
-    s = s.replace("/_blob/adcee5d7f3ef7de6ed6fc713f1e797a4", "books/eco477-macro/cover.jpg")
+    for blob, path in COVERS.items():
+        s = s.replace(blob, path)
     return s.replace(BLOB, "assets/img/wgi-logo.png")
 
 
@@ -77,6 +103,7 @@ def build(out, main, title, desc):
 <div id="app"><noscript>WGI Learn needs JavaScript turned on.</noscript></div>
 %s
 <script>window.WGI_SITE = true;</script>
+<script src="assets/js/catalog.js"></script>
 <script src="assets/js/dc-lite.js"></script>
 <script>
 %s
@@ -90,5 +117,6 @@ DC.mount(%r, document.getElementById('app'));
 
 
 if __name__ == "__main__":
+    write_catalog()
     for p in PAGES:
         build(*p)

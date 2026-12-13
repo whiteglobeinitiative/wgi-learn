@@ -1,0 +1,141 @@
+\chapter{Page Layout, Colour, Boxes and Your Own Commands}\label{ch:layout}
+
+So far we have accepted the look that the document class gives us. This chapter shows how to change it: margins and paper size, colours, coloured boxes like the ones in this book, heading styles, and, most importantly, how to define your own commands so that your documents stay consistent and easy to change.
+
+\section{Margins and paper size: \pkg{geometry}}
+
+\begin{lstlisting}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+% or individually:
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=3cm, right=2cm]{geometry}
+% thesis with binding: extra space on the inner edge
+\usepackage[a4paper, inner=3.5cm, outer=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+\end{lstlisting}
+
+Change the layout for a few pages with \cmd{newgeometry\{margin=1.5cm\}} and return with \cmd{restoregeometry}. For landscape pages, use \pkg{pdflscape}'s \env{landscape} environment.
+
+\section{Colours with \pkg{xcolor}}
+
+\begin{lxcode}
+\textcolor{red}{red}, \textcolor{blue!60}{60\% blue},
+\textcolor{blue!50!green}{half blue, half green},
+\textcolor{wginavy}{WGI navy}, \textcolor{wgiteal}{WGI teal}.
+\end{lxcode}
+
+Define colours once in the preamble, by name, using the exact brand values:
+
+\begin{lstlisting}
+\usepackage{xcolor}
+\definecolor{wginavy}{HTML}{12355B}
+\definecolor{wgiteal}{HTML}{1B9AAA}
+\definecolor{lightgrey}{RGB}{240,240,240}
+\end{lstlisting}
+
+\section{Boxes with \pkg{tcolorbox}}
+
+All the boxes in this book (\emph{Key Idea}, \emph{Note}, \emph{Common Pitfall}, the code boxes) are made with \pkg{tcolorbox}. Here is how you can build your own:
+
+\begin{lxcode}
+\begin{tcolorbox}[colback=wgiteallight, colframe=wgiteal,
+                  title=Definition: Opportunity cost, fonttitle=\bfseries]
+The value of the next best alternative forgone.
+\end{tcolorbox}
+\end{lxcode}
+
+To reuse a style, define a new environment once in the preamble:
+
+\begin{lstlisting}
+\usepackage[most]{tcolorbox}
+\newtcolorbox{example}[1][]{colback=yellow!5, colframe=orange!70!black,
+   fonttitle=\bfseries, title=Example, #1}
+\end{lstlisting}
+
+\begin{lxcode}
+\begin{tcolorbox}[enhanced, colback=wgigoldlight, frame hidden,
+     borderline={0.8pt}{0pt}{wgigold, dashed}, arc=4pt]
+A light box with a dashed border, the style used for the pitfalls in this book.
+\end{tcolorbox}
+\end{lxcode}
+
+\section{Styling headings: \pkg{titlesec}}
+
+\begin{lstlisting}
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{wginavy}}   % format
+  {\thesection}                       % label (the number)
+  {1em}                               % gap between number and title
+  {}                                  % code before the title
+\titlespacing*{\section}{0pt}{18pt}{8pt}   % left, space above, space below
+\end{lstlisting}
+
+\section{Defining your own commands}
+
+This is the habit that separates \LaTeX\ beginners from experienced users. If you type something more than twice, make it a command.
+
+\subsection{Commands without arguments}
+\begin{lxcode}
+\newcommand{\wgi}{White Globe Initiative}
+\newcommand{\R}{\mathbb{R}}
+The \wgi\ was founded to spread education. Let $f:\R\to\R$.
+\end{lxcode}
+
+\subsection{Commands with arguments}
+\cmd{newcommand\{\textbackslash name\}[n]\{definition\}} where \texttt{\#1}, \texttt{\#2}\dots\ stand for the arguments:
+
+\begin{lxcode}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\E}[1]{\mathbb{E}\left[ #1 \right]}
+\newcommand{\pderiv}[2]{\frac{\partial #1}{\partial #2}}
+$\abs{x-y}$, \quad $\E{Y \mid X}$, \quad $\pderiv{U}{c_t}$
+\end{lxcode}
+
+\subsection{An optional argument}
+\begin{lxcode}
+\newcommand{\var}[2][t]{#2_{#1}}   % default subscript is t
+$\var{y}$ and $\var[t-1]{y}$
+\end{lxcode}
+
+\begin{keyidea}
+Commands make documents \emph{semantic}. If every estimator is written \cmd{est\{\textbackslash beta\}} rather than \cmd{hat\{\textbackslash beta\}}, and your supervisor asks you to use a tilde instead of a hat, you change one line.
+\end{keyidea}
+
+\begin{pitfall}
+\cmd{newcommand} refuses to overwrite an existing command (``\texttt{Command \textbackslash E already defined}''). Choose another name, or, if you really mean to replace it, use \cmd{renewcommand}.
+\end{pitfall}
+
+\subsection{Your own environments}
+\begin{lstlisting}
+\newenvironment{researchq}
+  {\begin{quote}\itshape\textbf{Research question.} }   % begin code
+  {\end{quote}}                                         % end code
+\end{lstlisting}
+
+\section{A personal style file}
+
+Once you have a set of packages, colours and commands you like, move them into your own package, \file{mystyle.sty}, and load it with \cmd{usepackage\{mystyle\}}. This book uses exactly that approach: all of its design lives in a file called \file{wgibook.sty}, which every White Globe Initiative book shares.
+
+\begin{codefile}{mystyle.sty}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mystyle}[2026/12/01 My personal style]
+\RequirePackage[a4paper,margin=2.5cm]{geometry}
+\RequirePackage{amsmath,amssymb,graphicx,booktabs,xcolor}
+\RequirePackage[colorlinks=true]{hyperref}
+\definecolor{wginavy}{HTML}{12355B}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}[1]{\mathbb{E}\left[#1\right]}
+\endinput
+\end{codefile}
+
+\begin{summarybox}
+\begin{itemize}
+  \item \pkg{geometry} for margins and paper; \pkg{xcolor} for colours (\cmd{definecolor} with HTML codes).
+  \item \pkg{tcolorbox} for boxes; define reusable box environments.
+  \item \pkg{titlesec} and \pkg{fancyhdr} restyle headings and headers.
+  \item \cmd{newcommand} with arguments keeps documents consistent; collect your settings in a \file{.sty} file.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}
+Create \file{mystyle.sty} with your margins, your institution's colours, a coloured \env{definition} box, and five maths shortcuts you use often (for example \cmd{R}, \cmd{E}, \cmd{Var}, \cmd{abs}, \cmd{pderiv}). Load it in two different documents and change one colour in the \file{.sty} file: both documents should change.
+\end{tryit}

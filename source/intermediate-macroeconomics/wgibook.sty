@@ -1,0 +1,421 @@
+%% =====================================================================
+%%  wgibook.sty  --  White Globe Initiative house style for textbooks
+%%  Compile with XeLaTeX (or LuaLaTeX).  Version 1.0, 2026.
+%%
+%%  Identity
+%%    Colours  : WGI navy #212D61 and WGI teal #22A4A4 (from the logo),
+%%               with light tints for boxes and slate grey for secondary text.
+%%    Type     : text and mathematics in Palatino (TeX Gyre Pagella);
+%%               display type (titles, headings, running heads, box titles)
+%%               in Garamond (EB Garamond).
+%%    Signature: the "orbit" swoosh and globe grid taken from the logo, used
+%%               on the cover, part pages and chapter openers; chapter
+%%               numbers set inside a globe ring.
+%%
+%%  Book metadata is set in the main file with \wgisetup{...} (see below).
+%% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{wgibook}[2026/12/13 v1.0 White Globe Initiative textbook style]
+
+% ---------------------------------------------------------------------
+%  Page: 189 x 246 mm (a standard textbook trim)
+% ---------------------------------------------------------------------
+\RequirePackage[paperwidth=189mm,paperheight=246mm,
+  inner=21mm,outer=19mm,top=23mm,bottom=24mm,
+  headheight=14pt,headsep=7mm,footskip=10mm]{geometry}
+
+% ---------------------------------------------------------------------
+%  Fonts
+% ---------------------------------------------------------------------
+\RequirePackage{amsmath}
+\RequirePackage{fontspec}
+\RequirePackage[math-style=TeX,bold-style=TeX]{unicode-math}
+\setmainfont{TeX Gyre Pagella}[Ligatures=TeX,Numbers=Lining]
+\setmathfont{TeX Gyre Pagella Math}
+\setmathfont{TeX Gyre Pagella Math}[range={\mathcal,\mathbfcal},StylisticSet=1]
+\newfontfamily\wgidisplay{EB Garamond}[Ligatures=TeX,Numbers={Lining,Proportional}]
+\newfontfamily\wgidisplayos{EB Garamond}[Ligatures=TeX,Numbers={OldStyle,Proportional}]
+\setsansfont{EB Garamond}[Ligatures=TeX,Numbers=Lining]
+\linespread{1.08}
+\setlength{\emergencystretch}{1.2em}
+\RequirePackage{microtype}
+
+% ---------------------------------------------------------------------
+%  Colours
+% ---------------------------------------------------------------------
+\RequirePackage{xcolor}
+\definecolor{wginavy}{HTML}{212D61}
+\definecolor{wgiteal}{HTML}{22A4A4}
+\definecolor{wgitealdark}{HTML}{147C7C}   % teal for text (better contrast)
+\definecolor{wgislate}{HTML}{5D6678}      % secondary text
+\definecolor{wgiloss}{HTML}{E07A5F}       % used only for loss areas in figures
+\definecolor{wgipaper}{HTML}{F6F7FA}      % lightest navy tint
+\definecolor{wgitint}{HTML}{EEF7F7}       % lightest teal tint
+% names used inside figures and tables
+\colorlet{wgiblue}{wginavy}
+\colorlet{wgigold}{wgiteal}
+\colorlet{wgigreen}{wgislate}
+\colorlet{wgigrey}{wgislate}
+\colorlet{wgilight}{wgipaper}
+
+% ---------------------------------------------------------------------
+%  General packages
+% ---------------------------------------------------------------------
+\RequirePackage{graphicx}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{emptypage}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,decorations.pathreplacing,patterns,shapes.symbols}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{fancyhdr}
+\RequirePackage{caption}
+\RequirePackage[nottoc]{tocbibind}
+\RequirePackage{imakeidx}
+\RequirePackage[hyperindex=true,colorlinks=true,linkcolor=wginavy,urlcolor=wgitealdark,
+  citecolor=wginavy,bookmarksnumbered=true]{hyperref}
+\RequirePackage{xparse}
+
+% ---------------------------------------------------------------------
+%  Book metadata
+% ---------------------------------------------------------------------
+\def\wgi@title{Title}\def\wgi@subtitle{}\def\wgi@tagline{}
+\def\wgi@authors{Author}\def\wgi@prepared{}\def\wgi@edition{First edition}
+\def\wgi@year{\the\year}\def\wgi@series{White Globe Initiative Books}
+\def\wgi@coverline{White Globe Initiative Books}
+\def\wgi@motto{Education Without Borders}
+\def\wgi@blurb{}\def\wgi@highlights{}\def\wgi@place{Dhaka}
+\def\wgi@logo{assets/wgi-logo}
+\pgfkeys{/wgi/.cd,
+  title/.store in=\wgi@title, subtitle/.store in=\wgi@subtitle,
+  tagline/.store in=\wgi@tagline, authors/.store in=\wgi@authors,
+  prepared/.store in=\wgi@prepared, edition/.store in=\wgi@edition,
+  year/.store in=\wgi@year, series/.store in=\wgi@series, coverline/.store in=\wgi@coverline, motto/.store in=\wgi@motto,
+  blurb/.store in=\wgi@blurb, highlights/.store in=\wgi@highlights,
+  place/.store in=\wgi@place, logo/.store in=\wgi@logo}
+\newcommand{\wgisetup}[1]{\pgfkeys{/wgi/.cd,#1}}
+\newcommand{\wgititle}{\wgi@title}
+\newcommand{\wgisubtitle}{\wgi@subtitle}
+
+% ---------------------------------------------------------------------
+%  Signature drawings: orbit swoosh and globe grid
+% ---------------------------------------------------------------------
+% \wgiglobe{centre}{radius}{style}
+\newcommand{\wgiglobe}[3]{%
+  \begin{scope}[shift={#1}]
+    \draw[#3] (0,0) circle (#2);
+    \foreach \k in {0.38,0.74}{\draw[#3] (0,0) ellipse ({\k*#2} and {#2});}
+    \draw[#3] (0,-#2) -- (0,#2);
+    \draw[#3] (-#2,0) -- (#2,0);
+    \foreach \l in {-0.62,0.62}{\draw[#3] ({-sqrt(1-\l*\l)*#2},{\l*#2}) -- ({sqrt(1-\l*\l)*#2},{\l*#2});}
+  \end{scope}}
+% \wgiorbit{start}{end}{bend}{thickness}{colour}: tapered swoosh like the logo
+\newcommand{\wgiorbit}[5]{%
+  \fill[#5] #1 .. controls ($#1!0.35!#2+(0,-#3)$) and ($#1!0.75!#2+(0,-#3*0.55)$) .. #2
+            .. controls ($#1!0.75!#2+(0,-#3*0.55-#4)$) and ($#1!0.35!#2+(0,-#3-#4)$) .. #1 -- cycle;}
+
+% ---------------------------------------------------------------------
+%  Headings
+% ---------------------------------------------------------------------
+\newcommand{\wgichapterbadge}[1]{%
+  \begin{tikzpicture}[baseline=(n.base)]
+    \wgiglobe{(0,0)}{11mm}{wgiteal!40,line width=0.5pt}
+    \draw[wgiteal,line width=1.1pt] (0,0) circle (11mm);
+    \node[fill=white,inner sep=1.2pt,circle] (n) at (0,0)
+      {\wgidisplay\fontsize{30}{30}\selectfont\color{wginavy}#1};
+  \end{tikzpicture}}
+\titleformat{\chapter}[display]
+  {\normalfont\wgidisplay\raggedright}
+  {\begin{tikzpicture}[remember picture,overlay]
+     \wgiorbit{([xshift=-8mm,yshift=-30mm]current page.north)}{([xshift=4mm,yshift=-6mm]current page.north east)}{-14mm}{1.6mm}{wgiteal!55}
+   \end{tikzpicture}%
+   \wgichapterbadge{\thechapter}\hspace{5mm}%
+   {\addfontfeature{LetterSpace=14}\scshape\large\color{wgitealdark}\MakeLowercase{\chaptertitlename}}}
+  {7mm}
+  {\color{wginavy}\fontsize{27}{31}\selectfont}
+  [\vspace{4mm}{\color{wginavy}\rule{\textwidth}{0.4pt}}]
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\wgidisplay\raggedright}
+  {}
+  {0pt}
+  {\color{wginavy}\fontsize{27}{31}\selectfont}
+  [\vspace{4mm}{\color{wginavy}\rule{\textwidth}{0.4pt}}]
+\titlespacing*{\chapter}{0pt}{6mm}{11mm}
+
+\titleformat{\section}
+  {\normalfont\wgidisplay\fontsize{16}{19}\selectfont\color{wginavy}}
+  {\color{wgiteal}\thesection}{0.75em}{}
+\titleformat{\subsection}
+  {\normalfont\wgidisplay\itshape\fontsize{13.5}{16}\selectfont\color{wginavy}}
+  {\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}
+  {\normalfont\wgidisplay\scshape\color{wginavy}}
+  {}{0em}{}
+\titleformat{\paragraph}[runin]
+  {\normalfont\bfseries\color{wginavy}}
+  {}{0em}{}
+\titlespacing*{\section}{0pt}{3.4ex plus 1ex minus .2ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.6ex plus 1ex minus .2ex}{0.9ex}
+\titlespacing*{\paragraph}{0pt}{1.6ex plus .5ex minus .2ex}{0.6em}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+% Part pages: full navy page with the globe and the orbit
+\newcommand{\wgipartart}{%
+  \begin{tikzpicture}[remember picture,overlay]
+     \fill[wginavy] (current page.south west) rectangle (current page.north east);
+     \begin{scope}
+       \clip (current page.south west) rectangle (current page.north east);
+       \wgiglobe{([xshift=-30mm,yshift=-62mm]current page.north east)}{62mm}{wginavy!78!white,line width=0.5pt}
+     \end{scope}
+     \wgiorbit{([xshift=-4mm,yshift=-212mm]current page.north west)}{([xshift=4mm,yshift=-150mm]current page.north east)}{22mm}{2.8mm}{wgiteal}
+     \wgiorbit{([xshift=-4mm,yshift=-220mm]current page.north west)}{([xshift=4mm,yshift=-160mm]current page.north east)}{22mm}{0.6mm}{white!85!wginavy}
+  \end{tikzpicture}}
+\titleformat{\part}[display]
+  {\thispagestyle{empty}\normalfont\wgidisplay\raggedright\color{white}}
+  {\wgipartart\vspace*{70mm}\endgraf{\addfontfeature{LetterSpace=16}\scshape\Large\color{wgiteal}part \thepart}}
+  {5mm}
+  {\fontsize{34}{40}\selectfont}
+  []
+\renewcommand{\thepart}{\Roman{part}}
+\titlespacing*{\part}{0pt}{0pt}{0pt}
+
+% ---------------------------------------------------------------------
+%  Running heads
+% ---------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\ifnum\c@secnumdepth>\m@ne\if@mainmatter\chaptertitlename\ \thechapter\quad\fi\fi #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\newcommand{\wgiheadfont}{\wgidisplay\itshape\small\color{wgislate}}
+\fancyhead[LE]{\wgidisplay\color{wginavy}\thepage\hspace{6mm}\wgiheadfont\leftmark}
+\fancyhead[RO]{\wgiheadfont\rightmark\hspace{6mm}\wgidisplay\upshape\normalsize\color{wginavy}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\wgidisplay\color{wginavy}\thepage}}
+
+% ---------------------------------------------------------------------
+%  Contents
+% ---------------------------------------------------------------------
+\contentsmargin{2.6em}
+\titlecontents{part}[0pt]
+  {\addvspace{5mm}\wgidisplay\scshape\color{wgitealdark}}
+  {\addfontfeature{LetterSpace=8}part \thecontentslabel\quad\upshape\normalsize\color{wginavy}}
+  {}{\hfill\contentspage}[\addvspace{1mm}]
+\titlecontents{chapter}[8mm]
+  {\addvspace{2.2mm}\wgidisplay\large\color{wginavy}}
+  {\contentslabel{8mm}}
+  {\hspace*{-8mm}}{\titlerule*[0.6pc]{\color{wgislate!50}.}\contentspage}
+\titlecontents{section}[17mm]
+  {\small}
+  {\contentslabel{9mm}}{}{\titlerule*[0.6pc]{\color{wgislate!50}.}\contentspage}
+\titlecontents{figure}[11mm]{\small}{\contentslabel{11mm}}{}{\titlerule*[0.6pc]{\color{wgislate!50}.}\contentspage}
+\titlecontents{table}[11mm]{\small}{\contentslabel{11mm}}{}{\titlerule*[0.6pc]{\color{wgislate!50}.}\contentspage}
+
+% Brief contents: parts and chapters only
+\newcommand{\briefcontents}{%
+  \chapter*{Brief contents}\markboth{Brief contents}{Brief contents}%
+  \setcounter{tocdepth}{0}\IfFileExists{\jobname.toc}{\input{\jobname.toc}}{}\setcounter{tocdepth}{1}}
+
+% ---------------------------------------------------------------------
+%  Captions, lists, footnotes
+% ---------------------------------------------------------------------
+\DeclareCaptionLabelFormat{wgi}{{\wgidisplay\scshape\color{wginavy}\MakeLowercase{#1}~#2}}
+\captionsetup{font=small,labelformat=wgi,labelsep=period,justification=justified,singlelinecheck=true,
+  skip=6pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlist[itemize,1]{label={\color{wgiteal}\raisebox{0.25ex}{\rule{1.3mm}{1.3mm}}}}
+\setlist[itemize,2]{label={\color{wgislate}\textendash}}
+\setlist[enumerate,1]{label={\color{wginavy}\arabic*.}}
+\setlist[enumerate,2]{label={\color{wginavy}(\alph*)}}
+
+% ---------------------------------------------------------------------
+%  Feature boxes: light tints, thin rules; some with dashed borders
+% ---------------------------------------------------------------------
+\tikzset{wgidash/.style={dash pattern=on 3.2pt off 2.2pt}}
+\tcbset{
+  wgibase/.style={enhanced,breakable,sharp corners,boxrule=0pt,frame hidden,
+     left=3.2mm,right=3.2mm,top=2.2mm,bottom=2.2mm,
+     before skip=11pt,after skip=11pt,
+     fonttitle=\wgidisplay\scshape\normalsize,
+     colbacktitle=white,opacitybacktitle=0,titlerule=0pt,
+     toptitle=1.2mm,bottomtitle=0.2mm,lefttitle=3.2mm},
+  wgidashed/.style={borderline={0.6pt}{0pt}{#1,wgidash}},
+}
+\newcommand{\wgi@boxtitle}[2]{#1\ifx\relax#2\relax\else\ \textperiodcentered\ #2\fi}
+
+% Definition: navy tint, solid navy rule on the left
+\newtcolorbox[auto counter,number within=chapter]{definition}[1][]{wgibase,
+  colback=wgipaper,borderline west={1.8pt}{0pt}{wginavy},coltitle=wginavy,
+  title={\wgi@boxtitle{Definition~\thetcbcounter}{#1}}}
+% Assumption: white, dashed navy frame
+\newtcolorbox[auto counter,number within=chapter]{assumption}[1][]{wgibase,
+  colback=white,wgidashed=wginavy!55,coltitle=wginavy,
+  title={\wgi@boxtitle{Assumption~\thetcbcounter}{#1}}}
+% Key result: teal tint, thin solid teal frame
+\newtcolorbox{keyresult}[1][Key result]{wgibase,
+  colback=wgitint,borderline={0.6pt}{0pt}{wgiteal},coltitle=wgitealdark,title={#1}}
+% Economic intuition: no fill, dashed teal rule on the left
+\newtcolorbox{intuition}[1][Economic intuition]{wgibase,
+  colback=white,borderline west={1.1pt}{0pt}{wgiteal,wgidash},
+  coltitle=wgitealdark,fonttitle=\wgidisplay\itshape\normalsize,title={#1},top=1mm}
+% Worked example: very light grey-blue, dashed teal frame
+\newtcolorbox[auto counter,number within=chapter]{example}[1][]{wgibase,
+  colback=wgipaper!60,wgidashed=wgiteal,coltitle=wginavy,
+  title={\wgi@boxtitle{Worked example~\thetcbcounter}{#1}}}
+% Policy focus: teal tint, teal rules above and below, small globe mark
+\newcommand{\wgiglobemark}{\tikz[baseline=-0.6ex]{\wgiglobe{(0,0)}{1.35mm}{wgitealdark,line width=0.35pt}}}
+\newtcolorbox{policybox}[1][Policy focus]{wgibase,
+  colback=wgitint!70,borderline north={0.9pt}{0pt}{wgiteal},borderline south={0.9pt}{0pt}{wgiteal},
+  coltitle=wgitealdark,title={\wgiglobemark\enspace #1}}
+% Key question: dashed navy frame
+\newtcolorbox{question}{wgibase,colback=white,wgidashed=wginavy!50,coltitle=wginavy,title={Key question}}
+% Learning objectives: open box with teal rules
+\newtcolorbox{objectives}{wgibase,colback=white,
+  borderline north={0.6pt}{0pt}{wgiteal},borderline south={0.6pt}{0pt}{wgiteal},
+  left=0mm,right=0mm,lefttitle=0mm,coltitle=wgitealdark,title={Learning objectives}}
+% Chapter summary: navy tint, dashed navy frame
+\newtcolorbox{summarybox}{wgibase,colback=wgipaper,wgidashed=wginavy!45,coltitle=wginavy,
+  title={Chapter summary}}
+% Review questions: unboxed, navy rule above
+\newtcolorbox{exercises}{wgibase,colback=white,borderline north={0.9pt}{0pt}{wginavy},
+  left=0mm,right=0mm,lefttitle=0mm,coltitle=wginavy,fonttitle=\wgidisplay\scshape\large,
+  title={Review questions}}
+
+% ---------------------------------------------------------------------
+%  Mathematics
+% ---------------------------------------------------------------------
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dd}{\,\mathrm{d}}
+\numberwithin{equation}{chapter}
+
+% ---------------------------------------------------------------------
+%  Figures (economics diagrams)
+% ---------------------------------------------------------------------
+\pgfplotsset{
+  econ/.style={axis lines=left,axis line style={-{Stealth[length=2.2mm]},thick,wginavy!85!black},
+     xtick=\empty,ytick=\empty,clip=false,
+     every axis x label/.style={at={(current axis.right of origin)},anchor=north east,yshift=-15pt},
+     title style={yshift=14pt,font=\wgidisplay\normalsize},
+     every axis y label/.style={at={(current axis.above origin)},anchor=south west,xshift=-2pt},
+     label style={font=\small},width=8.6cm,height=6.4cm,samples=120},
+  curveA/.style={very thick,wginavy},
+  curveB/.style={very thick,wgiteal},
+  curveC/.style={thick,wgislate},
+  guide/.style={densely dashed,gray,thin},
+}
+\tikzset{guide/.style={densely dashed,gray,thin},curveA/.style={very thick,wginavy},curveB/.style={very thick,wgiteal}}
+
+% ---------------------------------------------------------------------
+%  Index
+% ---------------------------------------------------------------------
+\begin{filecontents*}[overwrite]{wgi.ist}
+headings_flag 1
+heading_prefix "\\par\\addvspace{3mm}{\\wgidisplay\\large\\color{wgitealdark}"
+heading_suffix "}\\par\\nopagebreak\\smallskip"
+delim_0 ",\\ "
+delim_1 ",\\ "
+\end{filecontents*}
+\indexsetup{level=\chapter*,toclevel=chapter,othercode=\small}
+\makeindex[intoc,columns=2,title=Index,options=-s wgi.ist]
+
+% ---------------------------------------------------------------------
+%  Covers and front-matter pages
+% ---------------------------------------------------------------------
+% \wgicoverart[y-left][y-right]: navy field, globe grid and the orbit swoosh
+\NewDocumentCommand{\wgicoverart}{O{86mm}O{150mm}}{%
+  \fill[wginavy] (current page.south west) rectangle (current page.north east);
+  \begin{scope}
+    \clip (current page.south west) rectangle (current page.north east);
+    \wgiglobe{([xshift=-24mm,yshift=-74mm]current page.north east)}{78mm}{wginavy!76!white,line width=0.6pt}
+  \end{scope}
+  \wgiorbit{([xshift=-6mm,yshift=#1]current page.south west)}{([xshift=5mm,yshift=#2]current page.south east)}{26mm}{3.6mm}{wgiteal}
+  \wgiorbit{([xshift=-6mm,yshift=#1-8mm]current page.south west)}{([xshift=5mm,yshift=#2-11mm]current page.south east)}{26mm}{0.8mm}{white!88!wginavy}
+}
+\newcommand{\wgimakecover}{%
+  \begin{titlepage}\thispagestyle{empty}
+  \begin{tikzpicture}[remember picture,overlay]
+    \wgicoverart
+    % white base band with the logo
+    \fill[white] (current page.south west) rectangle ([yshift=31mm]current page.south east);
+    \fill[wgiteal] ([yshift=31mm]current page.south west) rectangle ([yshift=32.4mm]current page.south east);
+    \node[anchor=south west,inner sep=0] at ([xshift=17mm,yshift=8.5mm]current page.south west)
+      {\includegraphics[height=14mm]{\wgi@logo}};
+    \node[anchor=south east,align=right,text=wginavy,font=\wgidisplay] at ([xshift=-17mm,yshift=9.5mm]current page.south east)
+      {{\addfontfeature{LetterSpace=10}\scshape\MakeLowercase{\wgi@edition}}\\[0.6mm]
+       {\itshape\small\color{wgislate}White Globe Initiative}};
+    % series line
+    \node[anchor=north west,text=wgiteal,font=\wgidisplay\scshape] at ([xshift=17mm,yshift=-17mm]current page.north west)
+      {\addfontfeature{LetterSpace=14}\MakeLowercase{\wgi@coverline}};
+    \draw[wgiteal,line width=0.8pt] ([xshift=17mm,yshift=-25mm]current page.north west) -- ++(22mm,0);
+    % title block
+    \node[anchor=north west,text=white,align=left,font=\wgidisplay\fontsize{58}{60}\selectfont]
+      (T) at ([xshift=15.5mm,yshift=-38mm]current page.north west) {\wgi@title};
+    \node[anchor=north west,text=wgiteal!55!white,align=left,font=\wgidisplay\itshape\fontsize{25}{30}\selectfont]
+      (S) at ([xshift=1.2mm,yshift=-2mm]T.south west) {\wgi@subtitle};
+    \node[anchor=north west,text=white!78!wginavy,align=left,font=\wgidisplay\large]
+      at ([yshift=-3mm]S.south west) {\wgi@tagline};
+    % authors
+    \node[anchor=south west,text=white,align=left,font=\wgidisplay\fontsize{17}{22}\selectfont]
+      at ([xshift=17mm,yshift=42mm]current page.south west) {\wgi@authors};
+  \end{tikzpicture}
+  \end{titlepage}}
+
+\newcommand{\wgimakebackcover}{%
+  \clearpage\ifodd\value{page}\thispagestyle{empty}\hbox{}\newpage\fi\thispagestyle{empty}
+  \begin{tikzpicture}[remember picture,overlay]
+    \wgicoverart[58mm][78mm]
+    \fill[white] (current page.south west) rectangle ([yshift=31mm]current page.south east);
+    \fill[wgiteal] ([yshift=31mm]current page.south west) rectangle ([yshift=32.4mm]current page.south east);
+    \node[anchor=north west,text width=128mm,align=justify,text=white,font=\normalsize\linespread{1.25}\selectfont]
+      at ([xshift=19mm,yshift=-22mm]current page.north west)
+      {{\wgidisplay\fontsize{22}{26}\selectfont\color{white}{\def\\{ }\wgi@title}\par}\vspace{1mm}
+       {\wgidisplay\itshape\large\color{wgiteal!55!white}\wgi@subtitle\par}\vspace{6mm}
+       \wgi@blurb\par\vspace{4mm}
+       \wgi@highlights};
+    \node[anchor=south west,inner sep=0] at ([xshift=17mm,yshift=8.5mm]current page.south west)
+      {\includegraphics[height=14mm]{\wgi@logo}};
+    \node[anchor=south east,align=right,text=wginavy,font=\wgidisplay] at ([xshift=-17mm,yshift=9.5mm]current page.south east)
+      {{\itshape Education Without Borders}\\[0.6mm]{\small\color{wgislate}whiteglobeinitiative.org}};
+  \end{tikzpicture}}
+
+\newcommand{\wgihalftitle}{%
+  \thispagestyle{empty}\vspace*{48mm}
+  {\raggedright\wgidisplay\color{wginavy}\fontsize{30}{34}\selectfont\wgi@title\par}
+  \vspace{2mm}{\raggedright\wgidisplay\itshape\Large\color{wgitealdark}\wgi@subtitle\par}
+  \clearpage}
+
+\newcommand{\wgiseriespage}{%
+  \thispagestyle{empty}\vspace*{\fill}
+  {\raggedright
+  {\wgidisplay\scshape\color{wginavy}\addfontfeature{LetterSpace=8}\MakeLowercase{\wgi@series}\par}\vspace{3mm}
+  {\wgidisplay\itshape\Large\color{wgitealdark}\wgi@motto\par}\vspace{3mm}
+  {\color{wgiteal}\rule{22mm}{0.6pt}\par}\vspace{3mm}
+  {\small White Globe Initiative believes that good education should reach everyone, wherever they live and
+  whatever their means. Our books are written so that any student, in any country, can learn a subject
+  thoroughly and with confidence.\par}}
+  \vspace*{30mm}\clearpage}
+
+\newcommand{\wgititlepage}{%
+  \thispagestyle{empty}
+  \noindent\begin{tikzpicture}[remember picture,overlay]
+    \wgiorbit{([xshift=-4mm,yshift=-30mm]current page.north west)}{([xshift=4mm,yshift=-8mm]current page.north east)}{12mm}{1.6mm}{wgiteal!60}
+  \end{tikzpicture}\par
+  \vspace*{30mm}
+  {\raggedright
+   {\wgidisplay\color{wginavy}\fontsize{40}{44}\selectfont\wgi@title\par}\vspace{3mm}
+   {\wgidisplay\itshape\color{wgitealdark}\fontsize{22}{26}\selectfont\wgi@subtitle\par}\vspace{2mm}
+   {\wgidisplay\large\color{wgislate}\wgi@tagline\par}\vspace{22mm}
+   {\wgidisplay\fontsize{17}{23}\selectfont\color{wginavy}\wgi@authors\par}\vspace{8mm}
+   \ifx\wgi@prepared\@empty\else{\wgidisplay\color{wgislate}\itshape Prepared by\par}\vspace{0.5mm}
+   {\wgidisplay\large\color{wginavy}\wgi@prepared\par}\fi
+   \vfill
+   \includegraphics[height=13mm]{\wgi@logo}\par\vspace{2mm}
+   {\wgidisplay\color{wgislate}White Globe Initiative\enspace\textperiodcentered\enspace\wgi@place\par}}
+  \clearpage}

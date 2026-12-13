@@ -1,0 +1,89 @@
+% =====================================================================
+%  resume.tex  --  a one-page resume built from scratch
+%  Compile with pdfLaTeX (works on Overleaf, LetX or any local install)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Packages ----------
+\usepackage[a4paper,margin=1.6cm,top=1.3cm,bottom=1.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}                 % clean, ATS-friendly font
+\usepackage{microtype}
+\usepackage{titlesec}                % section style
+\usepackage{enumitem}                % compact lists
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}               % make the PDF text machine-readable
+\pdfgentounicode=1
+
+% ---------- Colours and layout ----------
+\definecolor{accent}{HTML}{12355B}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.1em, itemsep=1pt, topsep=2pt, label=\textbullet}
+
+% Section headings: small caps, accent colour, rule underneath
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\vspace{-6pt}\color{accent}\rule{\linewidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+
+% ---------- Our own commands ----------
+% \entry{Title}{Dates}{Organisation}{Place}
+\newcommand{\entry}[4]{%
+  \textbf{#1} \hfill #2\\
+  \textit{#3} \hfill \textit{#4}\par\vspace{1pt}}
+% one-line entry: \oneline{Left}{Right}
+\newcommand{\oneline}[2]{#1 \hfill #2\par}
+
+\begin{document}
+
+% ---------- Header ----------
+\begin{center}
+  {\Huge\bfseries\color{accent} Tahmid Hasan}\\[4pt]
+  {\small Dhaka, Bangladesh \;$\cdot$\; +880 1XXX-XXXXXX \;$\cdot$\;
+  \href{mailto:tahmid.hasan@example.com}{tahmid.hasan@example.com} \;$\cdot$\;
+  \href{https://www.linkedin.com/in/example}{linkedin.com/in/example} \;$\cdot$\;
+  \href{https://github.com/example}{github.com/example}}
+\end{center}
+
+% ---------- Sections ----------
+\section{Education}
+\entry{MSc in Economics}{2024 -- 2026}{University of Dhaka}{Dhaka}
+\begin{itemize}
+  \item CGPA 3.82/4.00; thesis: \emph{Remittances and Consumption Smoothing in Rural Bangladesh}
+\end{itemize}
+\entry{BSS (Honours) in Economics}{2019 -- 2023}{University of Dhaka}{Dhaka}
+\begin{itemize}
+  \item CGPA 3.76/4.00; Dean's List (four semesters); merit scholarship
+\end{itemize}
+
+\section{Research Experience}
+\entry{Research Assistant}{Jan 2025 -- Present}{White Globe Initiative}{Dhaka}
+\begin{itemize}
+  \item Cleaned and merged household survey rounds (14{,}400 households) in Stata; built district panels
+  \item Estimated fixed-effects and IV models of remittance effects; produced journal-ready tables in \LaTeX
+  \item Co-drafted a policy brief on social protection coverage, presented to development partners
+\end{itemize}
+\entry{Teaching Assistant, Econometrics}{2023 -- 2024}{University of Dhaka}{Dhaka}
+\begin{itemize}
+  \item Ran weekly Stata labs for 60 students; designed problem sets and graded assignments
+\end{itemize}
+
+\section{Publications and Working Papers}
+\begin{itemize}
+  \item \textbf{Hasan, T.} and A.~Author (2026). ``Remittances and Consumption Smoothing.'' \emph{Working paper}.
+  \item \textbf{Hasan, T.} (2025). ``Mobile Money and Household Resilience.'' \emph{Policy brief}, White Globe Initiative.
+\end{itemize}
+
+\section{Skills}
+\oneline{\textbf{Econometrics:} panel data, IV, difference-in-differences, RCT analysis}{}
+\oneline{\textbf{Software:} Stata, R, Python (pandas), \LaTeX, Excel, KoboToolbox, Git}{}
+\oneline{\textbf{Languages:} Bangla (native), English (fluent)}{}
+
+\section{Awards}
+\oneline{Merit Scholarship, University of Dhaka}{2020 -- 2023}
+\oneline{Second place, National Economics Olympiad}{2018}
+
+\section{References}
+Available on request.
+
+\end{document}

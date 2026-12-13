@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Page Layout, Colour, Boxes and Your Own Commands — From \begin to \end | WGI Learn</title>
+</head>
+<body class="reader" data-book="complete-latex-guide" data-page="ch-11">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">From \begin to \end</a> &rsaquo; <span>Chapter 11</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="complete-latex-guide"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">From \begin to \end</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Getting Started</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Why LaTeX?</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Setting Up Your Workspace</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">The Engines: pdfLaTeX, XeLaTeX and LuaLaTeX</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Anatomy of a LaTeX Document</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">Formatting Text</span></a></li>
+<li class="side-part">Part II &middot; Core Skills</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Mathematics</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Tables</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Figures and Graphics</span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Citations, Bibliographies and Cross-References</span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Long Documents: Theses and Books</span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Page Layout, Colour, Boxes and Your Own Commands</span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Presentations with Beamer</span></a></li>
+<li class="side-part">Part III &middot; Working Like a Professional</li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Journal Templates and Moving from Word</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Getting LaTeX Code from AI, and Making It Work</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Troubleshooting: Reading Errors Like a Professional</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Creating Your CV and Resume in LaTeX</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Quick Reference</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Mathematical Symbols</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">Further Reading and Resources</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="From-begin-to-end-The-Complete-LaTeX-Guide.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">From \begin to \end &middot; Chapter 11</div><h1>Page Layout, Colour, Boxes and Your Own Commands</h1></header>
+    <article class="chapter">
+
+<p>So far we have accepted the look that the document class gives us. This chapter shows how to change it: margins and paper size, colours, coloured boxes like the ones in this book, heading styles, and, most importantly, how to define your own commands so that your documents stay consistent and easy to change.</p>
+<h2 data-number="11.1" id="margins-and-paper-size-geometry"><span class="header-section-number">11.1</span> Margins and paper size: <strong>geometry</strong></h2>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\usepackage</span><span class="tk-brace">[</span>a4paper, margin=2.5cm<span class="tk-brace">]</span><span class="tk-brace">{</span>geometry<span class="tk-brace">}</span>
+<span class="tk-com">% or individually:</span>
+<span class="tk-cmd">\usepackage</span><span class="tk-brace">[</span>a4paper, top=2.5cm, bottom=2.5cm, left=3cm, right=2cm<span class="tk-brace">]</span><span class="tk-brace">{</span>geometry<span class="tk-brace">}</span>
+<span class="tk-com">% thesis with binding: extra space on the inner edge</span>
+<span class="tk-cmd">\usepackage</span><span class="tk-brace">[</span>a4paper, inner=3.5cm, outer=2.5cm, top=2.5cm, bottom=2.5cm<span class="tk-brace">]</span><span class="tk-brace">{</span>geometry<span class="tk-brace">}</span></code></pre></div>
+<p>Change the layout for a few pages with <code>\newgeometry{margin=1.5cm}</code> and return with <code>\restoregeometry</code>. For landscape pages, use <strong>pdflscape</strong>’s <code>landscape</code> environment.</p>
+<h2 data-number="11.2" id="colours-with-xcolor"><span class="header-section-number">11.2</span> Colours with <strong>xcolor</strong></h2>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\textcolor</span><span class="tk-brace">{</span>red<span class="tk-brace">}</span><span class="tk-brace">{</span>red<span class="tk-brace">}</span>, <span class="tk-cmd">\textcolor</span><span class="tk-brace">{</span>blue!60<span class="tk-brace">}</span><span class="tk-brace">{</span>60<span class="tk-cmd">\%</span> blue<span class="tk-brace">}</span>,
+<span class="tk-cmd">\textcolor</span><span class="tk-brace">{</span>blue!50!green<span class="tk-brace">}</span><span class="tk-brace">{</span>half blue, half green<span class="tk-brace">}</span>,
+<span class="tk-cmd">\textcolor</span><span class="tk-brace">{</span>wginavy<span class="tk-brace">}</span><span class="tk-brace">{</span>WGI navy<span class="tk-brace">}</span>, <span class="tk-cmd">\textcolor</span><span class="tk-brace">{</span>wgiteal<span class="tk-brace">}</span><span class="tk-brace">{</span>WGI teal<span class="tk-brace">}</span>.</code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/e67c9fa6a1af.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Ctextcolor%7Bred%7D%7Bred%7D%2C%20%5Ctextcolor%7Bblue%2160%7D%7B60%5C%25%20blue%7D%2C%0A%5Ctextcolor%7Bblue%2150%21green%7D%7Bhalf%20blue%2C%20half%20green%7D%2C%0A%5Ctextcolor%7Bwginavy%7D%7BWGI%20navy%7D%2C%20%5Ctextcolor%7Bwgiteal%7D%7BWGI%20teal%7D.">Try it in the Virtual Lab &rarr;</a>
+<p>Define colours once in the preamble, by name, using the exact brand values:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>xcolor<span class="tk-brace">}</span>
+<span class="tk-cmd">\definecolor</span><span class="tk-brace">{</span>wginavy<span class="tk-brace">}</span><span class="tk-brace">{</span>HTML<span class="tk-brace">}</span><span class="tk-brace">{</span>12355B<span class="tk-brace">}</span>
+<span class="tk-cmd">\definecolor</span><span class="tk-brace">{</span>wgiteal<span class="tk-brace">}</span><span class="tk-brace">{</span>HTML<span class="tk-brace">}</span><span class="tk-brace">{</span>1B9AAA<span class="tk-brace">}</span>
+<span class="tk-cmd">\definecolor</span><span class="tk-brace">{</span>lightgrey<span class="tk-brace">}</span><span class="tk-brace">{</span>RGB<span class="tk-brace">}</span><span class="tk-brace">{</span>240,240,240<span class="tk-brace">}</span></code></pre></div>
+<h2 data-number="11.3" id="boxes-with-tcolorbox"><span class="header-section-number">11.3</span> Boxes with <strong>tcolorbox</strong></h2>
+<p>All the boxes in this book (<em>Key Idea</em>, <em>Note</em>, <em>Common Pitfall</em>, the code boxes) are made with <strong>tcolorbox</strong>. Here is how you can build your own:</p>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>tcolorbox<span class="tk-brace">}</span><span class="tk-brace">[</span>colback=wgiteallight, colframe=wgiteal,
+                  title=Definition: Opportunity cost, fonttitle=<span class="tk-cmd">\bfseries</span><span class="tk-brace">]</span>
+The value of the next best alternative forgone.
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>tcolorbox<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/44bb40e2ccbe.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cbegin%7Btcolorbox%7D%5Bcolback%3Dwgiteallight%2C%20colframe%3Dwgiteal%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20title%3DDefinition%3A%20Opportunity%20cost%2C%20fonttitle%3D%5Cbfseries%5D%0AThe%20value%20of%20the%20next%20best%20alternative%20forgone.%0A%5Cend%7Btcolorbox%7D">Try it in the Virtual Lab &rarr;</a>
+<p>To reuse a style, define a new environment once in the preamble:</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\usepackage</span><span class="tk-brace">[</span>most<span class="tk-brace">]</span><span class="tk-brace">{</span>tcolorbox<span class="tk-brace">}</span>
+<span class="tk-cmd">\newtcolorbox</span><span class="tk-brace">{</span>example<span class="tk-brace">}</span><span class="tk-brace">[</span>1<span class="tk-brace">]</span><span class="tk-brace">[</span><span class="tk-brace">]</span><span class="tk-brace">{</span>colback=yellow!5, colframe=orange!70!black,
+   fonttitle=<span class="tk-cmd">\bfseries</span>, title=Example, #1<span class="tk-brace">}</span></code></pre></div>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>tcolorbox<span class="tk-brace">}</span><span class="tk-brace">[</span>enhanced, colback=wgigoldlight, frame hidden,
+     borderline=<span class="tk-brace">{</span>0.8pt<span class="tk-brace">}</span><span class="tk-brace">{</span>0pt<span class="tk-brace">}</span><span class="tk-brace">{</span>wgigold, dashed<span class="tk-brace">}</span>, arc=4pt<span class="tk-brace">]</span>
+A light box with a dashed border, the style used for the pitfalls in this book.
+<span class="tk-cmd">\end</span><span class="tk-brace">{</span>tcolorbox<span class="tk-brace">}</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/7e0743f7855f.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cbegin%7Btcolorbox%7D%5Benhanced%2C%20colback%3Dwgigoldlight%2C%20frame%20hidden%2C%0A%20%20%20%20%20borderline%3D%7B0.8pt%7D%7B0pt%7D%7Bwgigold%2C%20dashed%7D%2C%20arc%3D4pt%5D%0AA%20light%20box%20with%20a%20dashed%20border%2C%20the%20style%20used%20for%20the%20pitfalls%20in%20this%20book.%0A%5Cend%7Btcolorbox%7D">Try it in the Virtual Lab &rarr;</a>
+<h2 data-number="11.4" id="styling-headings-titlesec"><span class="header-section-number">11.4</span> Styling headings: <strong>titlesec</strong></h2>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>titlesec<span class="tk-brace">}</span>
+<span class="tk-cmd">\titleformat</span><span class="tk-brace">{</span><span class="tk-cmd">\section</span><span class="tk-brace">}</span>
+  <span class="tk-brace">{</span><span class="tk-cmd">\Large</span><span class="tk-cmd">\bfseries</span><span class="tk-cmd">\color</span><span class="tk-brace">{</span>wginavy<span class="tk-brace">}</span><span class="tk-brace">}</span>   <span class="tk-com">% format</span>
+  <span class="tk-brace">{</span><span class="tk-cmd">\thesection</span><span class="tk-brace">}</span>                       <span class="tk-com">% label (the number)</span>
+  <span class="tk-brace">{</span>1em<span class="tk-brace">}</span>                               <span class="tk-com">% gap between number and title</span>
+  <span class="tk-brace">{</span><span class="tk-brace">}</span>                                  <span class="tk-com">% code before the title</span>
+<span class="tk-cmd">\titlespacing*</span><span class="tk-brace">{</span><span class="tk-cmd">\section</span><span class="tk-brace">}</span><span class="tk-brace">{</span>0pt<span class="tk-brace">}</span><span class="tk-brace">{</span>18pt<span class="tk-brace">}</span><span class="tk-brace">{</span>8pt<span class="tk-brace">}</span>   <span class="tk-com">% left, space above, space below</span></code></pre></div>
+<h2 data-number="11.5" id="defining-your-own-commands"><span class="header-section-number">11.5</span> Defining your own commands</h2>
+<p>This is the habit that separates LaTeX beginners from experienced users. If you type something more than twice, make it a command.</p>
+<h3 data-number="11.5.1" id="commands-without-arguments"><span class="header-section-number">11.5.1</span> Commands without arguments</h3>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\newcommand</span><span class="tk-brace">{</span><span class="tk-cmd">\wgi</span><span class="tk-brace">}</span><span class="tk-brace">{</span>White Globe Initiative<span class="tk-brace">}</span>
+<span class="tk-cmd">\newcommand</span><span class="tk-brace">{</span><span class="tk-cmd">\R</span><span class="tk-brace">}</span><span class="tk-brace">{</span><span class="tk-cmd">\mathbb</span><span class="tk-brace">{</span>R<span class="tk-brace">}</span><span class="tk-brace">}</span>
+The <span class="tk-cmd">\wgi</span><span class="tk-cmd">\ </span>was founded to spread education. Let <span class="tk-math">$</span>f:<span class="tk-cmd">\R</span><span class="tk-cmd">\to</span><span class="tk-cmd">\R</span><span class="tk-math">$</span>.</code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/b687d29fd1a4.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cnewcommand%7B%5Cwgi%7D%7BWhite%20Globe%20Initiative%7D%0A%5Cnewcommand%7B%5CR%7D%7B%5Cmathbb%7BR%7D%7D%0AThe%20%5Cwgi%5C%20was%20founded%20to%20spread%20education.%20Let%20%24f%3A%5CR%5Cto%5CR%24.">Try it in the Virtual Lab &rarr;</a>
+<h3 data-number="11.5.2" id="commands-with-arguments"><span class="header-section-number">11.5.2</span> Commands with arguments</h3>
+<p><code>\newcommand{\name}[n]{definition}</code> where <code>#1</code>, <code>#2</code>… stand for the arguments:</p>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\newcommand</span><span class="tk-brace">{</span><span class="tk-cmd">\abs</span><span class="tk-brace">}</span><span class="tk-brace">[</span>1<span class="tk-brace">]</span><span class="tk-brace">{</span><span class="tk-cmd">\left</span><span class="tk-cmd">\lvert</span> #1 <span class="tk-cmd">\right</span><span class="tk-cmd">\rvert</span><span class="tk-brace">}</span>
+<span class="tk-cmd">\newcommand</span><span class="tk-brace">{</span><span class="tk-cmd">\E</span><span class="tk-brace">}</span><span class="tk-brace">[</span>1<span class="tk-brace">]</span><span class="tk-brace">{</span><span class="tk-cmd">\mathbb</span><span class="tk-brace">{</span>E<span class="tk-brace">}</span><span class="tk-cmd">\left</span><span class="tk-brace">[</span> #1 <span class="tk-cmd">\right</span><span class="tk-brace">]</span><span class="tk-brace">}</span>
+<span class="tk-cmd">\newcommand</span><span class="tk-brace">{</span><span class="tk-cmd">\pderiv</span><span class="tk-brace">}</span><span class="tk-brace">[</span>2<span class="tk-brace">]</span><span class="tk-brace">{</span><span class="tk-cmd">\frac</span><span class="tk-brace">{</span><span class="tk-cmd">\partial</span> #1<span class="tk-brace">}</span><span class="tk-brace">{</span><span class="tk-cmd">\partial</span> #2<span class="tk-brace">}</span><span class="tk-brace">}</span>
+<span class="tk-math">$</span><span class="tk-cmd">\abs</span><span class="tk-brace">{</span>x-y<span class="tk-brace">}</span><span class="tk-math">$</span>, <span class="tk-cmd">\quad</span> <span class="tk-math">$</span><span class="tk-cmd">\E</span><span class="tk-brace">{</span>Y <span class="tk-cmd">\mid</span> X<span class="tk-brace">}</span><span class="tk-math">$</span>, <span class="tk-cmd">\quad</span> <span class="tk-math">$</span><span class="tk-cmd">\pderiv</span><span class="tk-brace">{</span>U<span class="tk-brace">}</span><span class="tk-brace">{</span>c_t<span class="tk-brace">}</span><span class="tk-math">$</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/8a2803752942.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cnewcommand%7B%5Cabs%7D%5B1%5D%7B%5Cleft%5Clvert%20%231%20%5Cright%5Crvert%7D%0A%5Cnewcommand%7B%5CE%7D%5B1%5D%7B%5Cmathbb%7BE%7D%5Cleft%5B%20%231%20%5Cright%5D%7D%0A%5Cnewcommand%7B%5Cpderiv%7D%5B2%5D%7B%5Cfrac%7B%5Cpartial%20%231%7D%7B%5Cpartial%20%232%7D%7D%0A%24%5Cabs%7Bx-y%7D%24%2C%20%5Cquad%20%24%5CE%7BY%20%5Cmid%20X%7D%24%2C%20%5Cquad%20%24%5Cpderiv%7BU%7D%7Bc_t%7D%24">Try it in the Virtual Lab &rarr;</a>
+<h3 data-number="11.5.3" id="an-optional-argument"><span class="header-section-number">11.5.3</span> An optional argument</h3>
+<div class="code-pair"><div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\newcommand</span><span class="tk-brace">{</span><span class="tk-cmd">\var</span><span class="tk-brace">}</span><span class="tk-brace">[</span>2<span class="tk-brace">]</span><span class="tk-brace">[</span>t<span class="tk-brace">]</span><span class="tk-brace">{</span>#2_<span class="tk-brace">{</span>#1<span class="tk-brace">}</span><span class="tk-brace">}</span>   <span class="tk-com">% default subscript is t</span>
+<span class="tk-math">$</span><span class="tk-cmd">\var</span><span class="tk-brace">{</span>y<span class="tk-brace">}</span><span class="tk-math">$</span> and <span class="tk-math">$</span><span class="tk-cmd">\var</span><span class="tk-brace">[</span>t-1<span class="tk-brace">]</span><span class="tk-brace">{</span>y<span class="tk-brace">}</span><span class="tk-math">$</span></code></pre></div><div class="code-result"><div class="code-head"><span>Output</span></div><img src="out/386ab46b2853.png" alt="The output of the code above" loading="lazy"></div></div><a class="code-try" href="../../console.html#latex=%5Cnewcommand%7B%5Cvar%7D%5B2%5D%5Bt%5D%7B%232_%7B%231%7D%7D%20%20%20%25%20default%20subscript%20is%20t%0A%24%5Cvar%7By%7D%24%20and%20%24%5Cvar%5Bt-1%5D%7By%7D%24">Try it in the Virtual Lab &rarr;</a>
+<div class="box box-key"><div class="box-title">Key idea</div><div class="box-body">
+<p>Commands make documents <em>semantic</em>. If every estimator is written <code>\est{\beta}</code> rather than <code>\hat{\beta}</code>, and your supervisor asks you to use a tilde instead of a hat, you change one line.</p>
+</div></div>
+<div class="box box-careful"><div class="box-title">Common pitfall</div><div class="box-body">
+<p><code>\newcommand</code> refuses to overwrite an existing command (“<code>Command \E already defined</code>”). Choose another name, or, if you really mean to replace it, use <code>\renewcommand</code>.</p>
+</div></div>
+<h3 data-number="11.5.4" id="your-own-environments"><span class="header-section-number">11.5.4</span> Your own environments</h3>
+<div class="codeblock lang-latex"><div class="code-head"><span>LaTeX</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\newenvironment</span><span class="tk-brace">{</span>researchq<span class="tk-brace">}</span>
+  <span class="tk-brace">{</span><span class="tk-cmd">\begin</span><span class="tk-brace">{</span>quote<span class="tk-brace">}</span><span class="tk-cmd">\itshape</span><span class="tk-cmd">\textbf</span><span class="tk-brace">{</span>Research question.<span class="tk-brace">}</span> <span class="tk-brace">}</span>   <span class="tk-com">% begin code</span>
+  <span class="tk-brace">{</span><span class="tk-cmd">\end</span><span class="tk-brace">{</span>quote<span class="tk-brace">}</span><span class="tk-brace">}</span>                                         <span class="tk-com">% end code</span></code></pre></div>
+<h2 data-number="11.6" id="a-personal-style-file"><span class="header-section-number">11.6</span> A personal style file</h2>
+<p>Once you have a set of packages, colours and commands you like, move them into your own package, <code>mystyle.sty</code>, and load it with <code>\usepackage{mystyle}</code>. This book uses exactly that approach: all of its design lives in a file called <code>wgibook.sty</code>, which every White Globe Initiative book shares.</p>
+<div class="codeblock lang-latex"><div class="code-head"><span>mystyle.sty</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-cmd">\NeedsTeXFormat</span><span class="tk-brace">{</span>LaTeX2e<span class="tk-brace">}</span>
+<span class="tk-cmd">\ProvidesPackage</span><span class="tk-brace">{</span>mystyle<span class="tk-brace">}</span><span class="tk-brace">[</span>2026/12/01 My personal style<span class="tk-brace">]</span>
+<span class="tk-cmd">\RequirePackage</span><span class="tk-brace">[</span>a4paper,margin=2.5cm<span class="tk-brace">]</span><span class="tk-brace">{</span>geometry<span class="tk-brace">}</span>
+<span class="tk-cmd">\RequirePackage</span><span class="tk-brace">{</span>amsmath,amssymb,graphicx,booktabs,xcolor<span class="tk-brace">}</span>
+<span class="tk-cmd">\RequirePackage</span><span class="tk-brace">[</span>colorlinks=true<span class="tk-brace">]</span><span class="tk-brace">{</span>hyperref<span class="tk-brace">}</span>
+<span class="tk-cmd">\definecolor</span><span class="tk-brace">{</span>wginavy<span class="tk-brace">}</span><span class="tk-brace">{</span>HTML<span class="tk-brace">}</span><span class="tk-brace">{</span>12355B<span class="tk-brace">}</span>
+<span class="tk-cmd">\newcommand</span><span class="tk-brace">{</span><span class="tk-cmd">\R</span><span class="tk-brace">}</span><span class="tk-brace">{</span><span class="tk-cmd">\mathbb</span><span class="tk-brace">{</span>R<span class="tk-brace">}</span><span class="tk-brace">}</span>
+<span class="tk-cmd">\newcommand</span><span class="tk-brace">{</span><span class="tk-cmd">\E</span><span class="tk-brace">}</span><span class="tk-brace">[</span>1<span class="tk-brace">]</span><span class="tk-brace">{</span><span class="tk-cmd">\mathbb</span><span class="tk-brace">{</span>E<span class="tk-brace">}</span><span class="tk-cmd">\left</span><span class="tk-brace">[</span>#1<span class="tk-cmd">\right</span><span class="tk-brace">]</span><span class="tk-brace">}</span>
+<span class="tk-cmd">\endinput</span></code></pre></div>
+<div class="box box-summary"><div class="box-title">Chapter summary</div><div class="box-body">
+<ul>
+<li><p><strong>geometry</strong> for margins and paper; <strong>xcolor</strong> for colours (<code>\definecolor</code> with HTML codes).</p></li>
+<li><p><strong>tcolorbox</strong> for boxes; define reusable box environments.</p></li>
+<li><p><strong>titlesec</strong> and <strong>fancyhdr</strong> restyle headings and headers.</p></li>
+<li><p><code>\newcommand</code> with arguments keeps documents consistent; collect your settings in a <code>.sty</code> file.</p></li>
+</ul>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Try it yourself</div><div class="box-body">
+<p>Create <code>mystyle.sty</code> with your margins, your institution’s colours, a coloured <code>definition</code> box, and five maths shortcuts you use often (for example <code>\R</code>, <code>\E</code>, <code>\Var</code>, <code>\abs</code>, <code>\pderiv</code>). Load it in two different documents and change one colour in the <code>.sty</code> file: both documents should change.</p>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-10.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Long Documents: Theses and Books</span></a><a class="pn next" href="ch-12.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Presentations with Beamer</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-complete-latex-guide.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

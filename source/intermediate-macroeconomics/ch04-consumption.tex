@@ -1,0 +1,401 @@
+% =====================================================================
+\chapter{Consumption and Saving}\label{ch:cons}
+% =====================================================================
+
+\begin{objectives}
+After studying this chapter you should be able to:
+\begin{itemize}
+  \item set up the two-period consumption--saving problem and derive the intertemporal budget constraint;
+  \item describe preferences over consumption at different dates, including iso-elastic utility;
+  \item derive and interpret the consumption Euler equation;
+  \item solve for the consumption function and the marginal propensities to consume out of current and
+        future income;
+  \item analyse the effects of a change in the real interest rate, separating substitution and income
+        effects for savers and borrowers;
+  \item explain the life-cycle and permanent-income hypotheses, the role of borrowing constraints, and how the
+        real interest rate is determined in general equilibrium.
+\end{itemize}
+\end{objectives}
+
+Consumption is the largest component of aggregate expenditure, typically between half and three quarters of
+GDP. Understanding how households decide what to consume, and therefore what to save, is essential both for
+growth, because saving finances capital accumulation, and for fluctuations, because consumption responds to
+income, interest rates and expectations. This chapter develops the modern theory of consumption, in which
+households look ahead and plan consumption over their lifetimes.
+
+% ---------------------------------------------------------------------
+\section{The consumption--saving problem}
+% ---------------------------------------------------------------------
+
+Consider a household that lives for two periods, the present ($t$) and the future ($t+1$). It receives
+exogenous real income $y_t$ and $y_{t+1}$, chooses consumption $c_t$ and $c_{t+1}$, and can save or borrow at
+the real interest rate $r_t$. Saving $s_t$ is income not consumed in period $t$; if $s_t<0$, the household
+borrows.
+
+\subsection{The budget constraints}
+In each period the household faces a budget constraint:
+\begin{align}
+  c_t + s_t &= y_t, \label{eq:c-bc1}\\
+  c_{t+1} &= y_{t+1} + (1+r_t)s_t . \label{eq:c-bc2}
+\end{align}
+In the second period the household consumes its income plus its savings with interest. Because it is the last
+period, the household neither saves nor leaves debts.
+
+\subsection{The intertemporal budget constraint}
+Eliminating $s_t$ from \eqref{eq:c-bc1} and \eqref{eq:c-bc2} gives a single constraint.
+
+\begin{keyresult}[The intertemporal budget constraint]\index{intertemporal budget constraint}
+\begin{equation}\label{eq:c-ibc}
+  c_t + \frac{c_{t+1}}{1+r_t} = y_t + \frac{y_{t+1}}{1+r_t}.
+\end{equation}
+\end{keyresult}
+The present value of lifetime consumption must equal the present value of lifetime income, which we call
+\emph{lifetime wealth} and write $W_t$. Only the present value of income matters, not its timing: the
+household can borrow against future income or save current income to spread consumption as it wishes.
+
+% ---------------------------------------------------------------------
+\section{Preferences}
+% ---------------------------------------------------------------------
+
+Lifetime utility is
+\begin{equation}\label{eq:c-U}
+  U = u(c_t) + \beta\,u(c_{t+1}), \qquad 0<\beta<1,
+\end{equation}
+where the period utility function $u$ is increasing and concave and $\beta$ is the discount factor. Concavity
+implies diminishing marginal utility, which gives the household a motive to smooth consumption over time.
+
+A convenient and widely used functional form is \textbf{iso-elastic} (constant relative risk aversion)
+utility\index{iso-elastic utility},
+\begin{equation}\label{eq:c-crra}
+  u(c) = \frac{c^{1-\sigma}-1}{1-\sigma}, \qquad \sigma>0 .
+\end{equation}
+Its marginal utility is $u'(c)=c^{-\sigma}$, and $-cu''(c)/u'(c)=\sigma$ is constant. The parameter $1/\sigma$
+is the \textbf{elasticity of intertemporal substitution}\index{elasticity of intertemporal substitution}: it
+measures how willingly the household shifts consumption between periods when the return to doing so changes.
+As $\sigma\to1$, \eqref{eq:c-crra} tends to $\ln c$, the logarithmic case used in many examples. When
+$\sigma\to0$, utility becomes linear and the household has no desire to smooth consumption.
+
+% ---------------------------------------------------------------------
+\section{The Euler equation}
+% ---------------------------------------------------------------------
+
+The household maximises \eqref{eq:c-U} subject to \eqref{eq:c-ibc}. The Lagrangian is
+\[
+  \mathcal{L} = u(c_t) + \beta u(c_{t+1}) + \lambda\left[y_t + \frac{y_{t+1}}{1+r_t} - c_t - \frac{c_{t+1}}{1+r_t}\right].
+\]
+The first-order conditions are
+\[
+  \frac{\partial\mathcal L}{\partial c_t} = u'(c_t)-\lambda = 0, \qquad
+  \frac{\partial\mathcal L}{\partial c_{t+1}} = \beta u'(c_{t+1}) - \frac{\lambda}{1+r_t} = 0 .
+\]
+Eliminating $\lambda$:
+\begin{keyresult}[The consumption Euler equation]\index{Euler equation!consumption}
+\begin{equation}\label{eq:c-euler}
+  u'(c_t) = \beta(1+r_t)\,u'(c_{t+1}).
+\end{equation}
+\end{keyresult}
+
+The Euler equation is the fundamental condition of consumption theory. Giving up one unit of consumption
+today costs $u'(c_t)$ in utility. Saving that unit yields $1+r_t$ units tomorrow, each worth $\beta u'(c_{t+1})$
+in today's utility. At an optimum the two must be equal. Note that the Euler equation does not determine the
+\emph{level} of consumption; it determines its \emph{slope} over time, as a function of the real interest
+rate and the discount factor. The level is pinned down by the budget constraint.
+
+With iso-elastic utility the Euler equation becomes
+\begin{equation}\label{eq:c-euler-crra}
+  \frac{c_{t+1}}{c_t} = \big[\beta(1+r_t)\big]^{1/\sigma},
+\end{equation}
+and in the logarithmic case $c_{t+1}=\beta(1+r_t)c_t$. Consumption grows over time if $\beta(1+r_t)>1$, that
+is, if the reward for waiting exceeds the household's impatience; it is flat if $\beta(1+r_t)=1$.
+
+% ---------------------------------------------------------------------
+\section{Graphical analysis}
+% ---------------------------------------------------------------------
+
+\subsection{The budget line}
+In the $(c_t,c_{t+1})$ plane, the intertemporal budget constraint is a straight line,
+\[
+  c_{t+1} = (1+r_t)(y_t - c_t) + y_{t+1},
+\]
+with slope $-(1+r_t)$. It passes through the \emph{endowment point} $(y_t,y_{t+1})$, where the household
+neither saves nor borrows. Points on the line to the left of the endowment point involve saving; points to the
+right involve borrowing. The horizontal intercept is lifetime wealth $W_t=y_t+y_{t+1}/(1+r_t)$, the most the
+household could consume today; the vertical intercept is $(1+r_t)W_t$.
+
+\subsection{Indifference curves and the optimal bundle}
+An indifference curve shows the combinations of $c_t$ and $c_{t+1}$ that give the same lifetime utility. Its
+slope is $-u'(c_t)/[\beta u'(c_{t+1})]$, the marginal rate of substitution between consumption today and
+tomorrow. The optimal bundle lies on the highest indifference curve that touches the budget line: at the point
+of tangency the two slopes are equal,
+\[
+  \frac{u'(c_t)}{\beta u'(c_{t+1})} = 1+r_t ,
+\]
+which is the Euler equation again.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,xmin=0,xmax=112,ymin=0,ymax=118,xlabel={$c_t$},ylabel={$c_{t+1}$}]
+  \addplot[curveA,domain=0:100] {1.1*(100-x)};
+  \addplot[curveB,domain=28:108,samples=150] {exp((7.129023-ln(x))/0.8)};
+  \addplot[curveC,domain=19:100,samples=150] {exp((6.75-ln(x))/0.8)};
+  \addplot[curveC,dashed,domain=38.5:108,samples=150] {exp((7.45-ln(x))/0.8)};
+  \node[font=\small,right] at (axis cs:100,14.6) {$U_0$};
+  \node[font=\small,right] at (axis cs:108,21.3) {$U_1$};
+  \node[font=\small,right] at (axis cs:108,31.8) {$U_2$};
+  \draw[guide] (axis cs:55.56,0) -- (axis cs:55.56,48.89) -- (axis cs:0,48.89);
+  \fill[wginavy] (axis cs:55.56,48.89) circle (1.8pt) node[above right,font=\small] {$A$};
+  \fill[wgislate] (axis cs:70,33) circle (1.8pt) node[below left,font=\small] {$E$};
+  \node[font=\small,below] at (axis cs:55.56,0) {$c_t^*$};
+  \node[font=\small,left] at (axis cs:0,48.89) {$c_{t+1}^*$};
+  \node[font=\small,below] at (axis cs:100,0) {$W_t$};
+  \node[font=\small,anchor=west] (sl) at (axis cs:72,96) {slope $=-(1+r_t)$};
+  \draw[-{Stealth[length=1.8mm]},thin,wgislate] (sl.west) -- (axis cs:22,86.5);
+\end{axis}
+\end{tikzpicture}
+\caption{The optimal consumption bundle. The household chooses point $A$, where indifference curve $U_1$ is
+tangent to the budget line; $E$ is the endowment point. Bundles on $U_0$ are affordable but inferior, and
+bundles on $U_2$ are unaffordable. (Drawn for $\ln c_t+0.8\ln c_{t+1}$, $y_t=70$, $y_{t+1}=33$, $r_t=0.1$.)}
+\label{fig:c-opt}
+\end{figure}
+
+Figure~\ref{fig:c-opt} illustrates. The household's endowment is $E$, but it prefers to consume less than its
+income today and save, reaching point $A$. Any bundle on the lower indifference curve $U_0$ is feasible but
+gives less utility; the household could do better by moving along the budget line towards $A$. Bundles on the
+higher curve $U_2$ lie entirely outside the budget set and cannot be reached.
+
+% ---------------------------------------------------------------------
+\section{The consumption function}
+% ---------------------------------------------------------------------
+
+Combining the logarithmic Euler equation $c_{t+1}=\beta(1+r_t)c_t$ with the budget constraint
+\eqref{eq:c-ibc} gives $c_t+\beta c_t = y_t + y_{t+1}/(1+r_t)$, and so
+\begin{keyresult}[The consumption function]\index{consumption function}
+\begin{equation}\label{eq:c-cfun}
+  c_t = \frac{1}{1+\beta}\left[y_t + \frac{y_{t+1}}{1+r_t}\right] = \frac{W_t}{1+\beta}.
+\end{equation}
+\end{keyresult}
+
+Current consumption is a fixed fraction of lifetime wealth. This simple formula contains the central message of
+forward-looking consumption theory: consumption depends on the present value of \emph{all} income, not only on
+current income.
+
+\subsection{The effect of current income}
+The marginal propensity to consume out of current income is
+\[
+  MPC = \frac{\partial c_t}{\partial y_t} = \frac{1}{1+\beta}.
+\]
+Since $0<\beta<1$, the MPC lies between one half and one. A household that receives an extra taka today
+consumes part of it and saves the rest, spreading the gain over both periods.
+
+\subsection{The effect of future income}
+The effect of an increase in expected future income on current consumption is
+\[
+  \frac{\partial c_t}{\partial y_{t+1}} = \frac{1}{(1+\beta)(1+r_t)} > 0 .
+\]
+Households consume more \emph{today} when they expect higher income \emph{tomorrow}, borrowing or saving less to
+do so. This is why news about the future, such as a promised wage increase or an expected recovery, can affect
+spending immediately.
+
+\begin{example}[Marginal propensities to consume]
+Let $\beta=0.8$ and $r_t=0.1$. The marginal propensity to consume out of current income is
+$1/1.8=0.556$, and that out of future income is $1/(1.8\times1.1)=0.505$. A household with $y_t=70$ and
+$y_{t+1}=33$ has lifetime wealth $W_t=70+33/1.1=100$, so $c_t=100/1.8=55.6$, saving is $s_t=70-55.6=14.4$,
+and $c_{t+1}=33+1.1\times14.4=48.9=0.8\times1.1\times55.6$, as the Euler equation requires.
+\end{example}
+
+% ---------------------------------------------------------------------
+\section{The real interest rate}
+% ---------------------------------------------------------------------
+
+A change in the real interest rate changes the slope of the budget line, rotating it around the endowment
+point, which remains affordable whatever the interest rate. Its effect on consumption combines two forces.
+
+\begin{definition}[Substitution and income effects of the interest rate]
+\begin{itemize}
+  \item The \textbf{substitution effect}\index{substitution effect} is the change in consumption when the
+        interest rate changes and the household is compensated so that its lifetime utility is unchanged. A
+        higher interest rate makes future consumption cheaper relative to current consumption, so the
+        substitution effect always lowers $c_t$ and raises $c_{t+1}$.
+  \item The \textbf{income effect}\index{income effect} is the remaining change, caused by the change in the
+        household's real purchasing power. Its sign depends on whether the household is a saver or a borrower.
+\end{itemize}
+\end{definition}
+
+\subsection{A saver}
+For a household that saves, a higher interest rate raises the return on its saving and makes it better off.
+The income effect raises consumption in both periods. For $c_{t+1}$ both effects work in the same direction,
+so future consumption rises. For $c_t$ the substitution effect (down) and the income effect (up) conflict, and
+the overall effect is ambiguous.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,xmin=0,xmax=112,ymin=0,ymax=145,xlabel={$c_t$},ylabel={$c_{t+1}$},
+  legend style={font=\scriptsize,draw=none,fill=none,at={(0.98,0.98)},anchor=north east},legend cell align=left]
+  \addplot[curveC,domain=0:100] {1.1*(100-x)}; \addlegendentry{old budget line}
+  \addplot[curveA,domain=0:92] {1.5*(92-x)}; \addlegendentry{new budget line}
+  \addplot[guide,domain=0:87.12] {1.5*(87.12-x)}; \addlegendentry{compensated line}
+  \addplot[curveB,forget plot,domain=26:108,samples=150] {exp((7.129023-ln(x))/0.8)};
+  \addplot[curveB,forget plot,domain=30:108,samples=150] {exp((7.2271-ln(x))/0.8)};
+  \fill[wgislate] (axis cs:70,33) circle (1.8pt) node[below left,font=\small] {$E$};
+  \fill[wginavy] (axis cs:55.56,48.89) circle (1.8pt) node[right,font=\small] {$A$};
+  \fill[wginavy] (axis cs:48.4,58.08) circle (1.8pt) node[left,font=\small] {$B$};
+  \fill[wginavy] (axis cs:51.11,61.33) circle (1.8pt) node[above right,font=\small] {$C$};
+\end{axis}
+\end{tikzpicture}
+\caption{A rise in the interest rate for a saver ($r_t$ from 0.1 to 0.5). The budget line rotates around the
+endowment point $E$. The substitution effect is the move from $A$ to $B$ along the original indifference
+curve; the income effect is the move from $B$ to $C$ (dashed line: compensated budget line).}
+\label{fig:c-saver}
+\end{figure}
+
+Figure~\ref{fig:c-saver} shows the decomposition for the household of the example when $r_t$ rises from 10 to
+50 per cent. The substitution effect moves the household from $A$ to $B$: current consumption falls from 55.6
+to 48.4 and future consumption rises from 48.9 to 58.1. The income effect moves it from $B$ to $C$, raising
+both: $c_t$ to 51.1 and $c_{t+1}$ to 61.3. On balance current consumption falls slightly and future consumption
+rises markedly.
+
+\subsection{A borrower}
+For a borrower, a higher interest rate raises the cost of its debt and makes it worse off. The income effect
+lowers consumption in both periods. For $c_t$ both effects now work in the same direction, so current
+consumption falls unambiguously; for $c_{t+1}$ the effects conflict. A household with $y_t=30$ and $y_{t+1}=77$
+has the same lifetime wealth of 100 when $r_t=0.1$ and makes the same choice $A$, but it borrows 25.6. When the
+interest rate rises to 0.5, its current consumption falls to 45.2: the substitution effect lowers it to 48.4
+and the income effect lowers it further.
+
+\begin{keyresult}[Interest rates and consumption]
+A rise in the real interest rate lowers current consumption for a borrower. For a saver it raises future
+consumption, but its effect on current consumption, and hence on saving, is ambiguous: the substitution effect
+favours saving and the income effect favours current consumption.
+\end{keyresult}
+
+\begin{intuition}
+With logarithmic utility the consumption function \eqref{eq:c-cfun} shows that the interest rate affects
+$c_t$ only through the present value of future income, $y_{t+1}/(1+r_t)$. For a household whose income comes
+only in the first period, the two effects cancel exactly. This is why, in the overlapping generations model
+with log utility, the young save a constant fraction of their wage.
+\end{intuition}
+
+% ---------------------------------------------------------------------
+\section{Consumption smoothing over the life cycle}
+% ---------------------------------------------------------------------
+
+The two-period model captures the essential idea of \textbf{consumption smoothing}\index{consumption
+smoothing}: because marginal utility is diminishing, households prefer a stable path of consumption to one that
+tracks fluctuations in income. Two influential theories develop this idea.
+
+\paragraph{The life-cycle hypothesis.} Franco Modigliani's \textbf{life-cycle hypothesis}\index{life-cycle
+hypothesis} emphasises the predictable pattern of income over a lifetime. Income is low early in life, rises
+during the working years and falls at retirement. To keep consumption roughly constant, people borrow when
+young, save during their working years and run down their savings in retirement (Figure~\ref{fig:c-lc}). The
+hypothesis explains why saving rates depend on the age structure of the population and on the length of
+retirement.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[econ,xmin=20,xmax=82,ymin=0,ymax=10,xlabel={Age},ylabel={Income and consumption}]
+  \addplot[curveA,domain=22:65,samples=100] {1.5+6.5*sin(deg((x-22)/43*3.1416))^0.7};
+  \addplot[curveA] coordinates {(65,1.5) (80,1.5)};
+  \addplot[curveB] coordinates {(22,4.6) (80,4.6)} node[pos=0.95,above,font=\small] {consumption};
+  \node[font=\small,wginavy] at (axis cs:44,9.0) {income};
+  \node[font=\scriptsize,wgislate] at (axis cs:44,6.2) {saving};
+  \node[font=\scriptsize,wgislate] at (axis cs:30,3.4) {borrowing};
+  \node[font=\scriptsize,wgislate] at (axis cs:72,3.2) {dissaving};
+  \draw[guide] (axis cs:65,0) -- (axis cs:65,4.6);
+  \node[font=\small,below] at (axis cs:65,0) {retirement};
+\end{axis}
+\end{tikzpicture}
+\caption{The life-cycle hypothesis. Consumption is smoothed over a lifetime while income rises and falls; the
+gaps are financed by borrowing, saving and dissaving.}
+\label{fig:c-lc}
+\end{figure}
+
+\paragraph{The permanent-income hypothesis.} Milton Friedman's \textbf{permanent-income
+hypothesis}\index{permanent-income hypothesis} distinguishes \emph{permanent} income, the average income a
+household expects over the long run, from \emph{transitory} income, the temporary deviations from it.
+Consumption depends mainly on permanent income. A temporary windfall is largely saved; a permanent rise in
+income, such as a promotion, is largely consumed. In the two-period model the same logic appears: a rise in
+$y_t$ alone raises $c_t$ by only $1/(1+\beta)$ of the increase, while a rise in both $y_t$ and $y_{t+1}$ raises
+$c_t$ by more.
+
+\subsection{Borrowing constraints}
+The analysis so far assumes that the household can borrow freely against future income. Many households,
+particularly in developing economies, cannot. If a household that would like to borrow is unable to, it is
+\emph{liquidity constrained}\index{liquidity constraint}: it consumes its current income, $c_t=y_t$, and the
+Euler equation holds as an inequality, $u'(c_t)>\beta(1+r_t)u'(c_{t+1})$. For such households the marginal
+propensity to consume out of current income is one, and consumption responds strongly to current income
+rather than to expected future income.
+
+\begin{policybox}[Policy focus: who spends a tax rebate?]
+Forward-looking households spend only a small part of a temporary tax cut, because it changes their lifetime
+wealth by little. Liquidity-constrained households spend most of it. The effectiveness of temporary fiscal
+transfers as a stimulus therefore depends on how many households are constrained. In economies where many households have limited access to formal credit, transfers targeted at poorer
+households tend to have larger effects on spending. Microfinance has widened access to small loans in
+Bangladesh, but borrowing against expected future income remains difficult for many households.
+\end{policybox}
+
+% ---------------------------------------------------------------------
+\section{From individual to aggregate consumption}
+% ---------------------------------------------------------------------
+
+To move from a single household to the economy, suppose all households are identical, so that aggregate
+consumption is the household's consumption multiplied by the number of households. Aggregate demand is
+\begin{equation}\label{eq:c-agg}
+  Y_t = C_t + I_t + G_t .
+\end{equation}
+In a closed economy without investment and with government purchases given, goods-market equilibrium
+requires $C_t=Y_t-G_t$ in every period. But the representative household's consumption must also satisfy its
+Euler equation. With logarithmic utility,
+\[
+  \frac{C_{t+1}}{C_t} = \beta(1+r_t) \qquad\Longrightarrow\qquad
+  1+r_t = \frac{1}{\beta}\,\frac{Y_{t+1}-G_{t+1}}{Y_t-G_t}.
+\]
+In general equilibrium it is the \emph{real interest rate} that adjusts so that households are content to
+consume what the economy produces. When output is expected to grow quickly, households would like to borrow
+against the future; since the economy as a whole cannot do so, the real interest rate must rise until they are
+willing to consume only current output.
+
+\begin{keyresult}[The equilibrium real interest rate]
+The real interest rate is determined jointly by household saving decisions and firms' investment decisions.
+It is higher when households are less patient (lower $\beta$) and when output, net of government purchases, is
+expected to grow faster.
+\end{keyresult}
+
+Chapter~\ref{ch:inv} studies the investment decision of firms, the other side of this market, and
+Chapters~\ref{ch:rbc} and \ref{ch:nk} embed the Euler equation in complete dynamic models of the economy.
+
+\begin{summarybox}
+\begin{itemize}
+  \item The intertemporal budget constraint equates the present value of consumption to lifetime wealth.
+  \item The Euler equation $u'(c_t)=\beta(1+r_t)u'(c_{t+1})$ determines the slope of consumption over time.
+  \item With log utility, $c_t=W_t/(1+\beta)$; the MPC out of current income is $1/(1+\beta)$, and future
+        income raises current consumption.
+  \item A higher interest rate lowers current consumption for borrowers; for savers the effect is ambiguous.
+  \item The life-cycle and permanent-income hypotheses explain consumption smoothing; liquidity constraints
+        make consumption sensitive to current income.
+  \item In general equilibrium the real interest rate adjusts to reconcile household saving with the economy's
+        output and investment.
+\end{itemize}
+\end{summarybox}
+
+\begin{exercises}
+\begin{enumerate}
+  \item Derive the intertemporal budget constraint from the two period budget constraints. Interpret its
+        two sides.
+  \item Derive the Euler equation for iso-elastic utility and show that consumption grows if and only if
+        $\beta(1+r_t)>1$.
+  \item Let $u(c)=\ln c$, $\beta=0.9$, $r_t=0.05$, $y_t=100$ and $y_{t+1}=110$. Find $c_t$, $c_{t+1}$ and
+        saving. Is the household a saver or a borrower?
+  \item Using a diagram, decompose the effect of a fall in the interest rate on a saver's consumption into
+        substitution and income effects.
+  \item Why does a borrower unambiguously reduce current consumption when the interest rate rises?
+  \item Explain the difference between the effect of a temporary and a permanent rise in income on
+        consumption.
+  \item How do borrowing constraints change the marginal propensity to consume? What does this imply for
+        fiscal policy?
+  \item In an economy with log utility and $\beta=0.95$, output net of government purchases is expected to
+        grow by 4 per cent. What is the equilibrium real interest rate?
+\end{enumerate}
+\end{exercises}

@@ -1,0 +1,191 @@
+\chapter{Opening Stata and Looking Around}\label{ch:screen}
+
+\begin{goalbox}
+Open Stata, learn what each part of the screen is for, and type your first commands. About 20 minutes, most of it looking.
+\end{goalbox}
+
+\begin{wordbox}
+\begin{itemize}
+\item \textbf{command} — one instruction for Stata, typed on one line.
+\item \textbf{Results window} — the large area in the middle. Everything Stata says appears here.
+\item \textbf{Command window} — the narrow box at the bottom where you type.
+\item \textbf{dataset} — the table of data that Stata has open. Stata holds one dataset at a time.
+\end{itemize}
+\end{wordbox}
+
+\needspace{7\baselineskip}\section{The Stata screen}
+
+Open Stata from the Start menu. This is what you see.
+
+\shot{u01_welcome_clean}{1000.0mm}{Stata right after it opens. The large white area is the Results window. Nothing is loaded yet, so the Variables window on the right says there are no items to show.}{}
+
+The screen has five main parts. Figure \ref{fig:u03_main_annot} shows the same window after a small dataset has been opened, with each part numbered.
+
+\shot{u03_main_annot}{1000.0mm}{The five parts of the Stata window: (1) Results, (2) Command, (3) History, (4) Variables, (5) Properties.}{}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}r l Y@{}}
+\toprule
+\leavevmode\tablehead{Number} & \leavevmode\tablehead{Part} & \leavevmode\tablehead{What it is for}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Number} & \leavevmode\tablehead{Part} & \leavevmode\tablehead{What it is for}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode 1 & \leavevmode Results & \leavevmode Everything Stata prints. Your commands also appear here, each with a full stop in front.\\
+\leavevmode 2 & \leavevmode Command & \leavevmode Where you type a command. Press Enter and Stata runs it.\\
+\leavevmode 3 & \leavevmode History & \leavevmode A list of every command you typed in this session. Click one to put it back in the Command box.\\
+\leavevmode 4 & \leavevmode Variables & \leavevmode The list of columns in the dataset that is open.\\
+\leavevmode 5 & \leavevmode Properties & \leavevmode Details about whichever column you click in the Variables window.\\
+\end{xltabular}
+\endgroup
+
+You will use the menus at the top (File, Edit, Data…) very little in this book. Everything can be done by typing, and typing is better because it can be saved and repeated. You will see why in Chapter \ref{ch:dofiles}.
+
+\needspace{7\baselineskip}\section{Your first commands}
+
+Click inside the Command window at the bottom. Type the first line below and press \textbf{Enter}. Then type the second line and press Enter again.
+
+\needspace{4\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+display "Data starts with a Question"
+display 2 + 2
+\end{lstlisting}
+
+Stata answers in the Results window. Now try three more, one at a time, pressing Enter after each. The last one has a deliberate mistake in it.
+
+\needspace{5\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+display 45000 / 12
+display 17546 * 12
+Display 2 + 2
+\end{lstlisting}
+
+\shot{r01_display}{77.2mm}{What Stata prints for the five commands. The last one fails, because \code{Display} starts with a capital letter.}{STATA ANSWERS}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{display}\ \st{\textquotedbl{}Data\ starts\ with\ a\ Question\textquotedbl{}} & \leavevmode \code{display} tells Stata: calculate this, or print this on the screen. Put words inside double quotes (\code{\textquotedbl{}\ \textquotedbl{}}) and Stata prints them exactly as you typed them.\\[2pt]
+\leavevmode \kw{display}\ 2\ +\ 2 & \leavevmode Without quotes, Stata treats what follows as a sum, works it out, and prints the answer: \code{4}. Used like this, \code{display} is a pocket calculator. No data needs to be open, so you can check any sum here before you trust it inside your code.\\[2pt]
+\leavevmode \kw{display}\ 45000\ /\allowbreak{}\ 12 & \leavevmode Divides a yearly amount by 12 to get a monthly amount. You will do this kind of sum often in both projects.\\[2pt]
+\leavevmode \kw{display}\ 17546\ *\ 12 & \leavevmode Multiplies a monthly amount by 12 to get a yearly one. (Tk 17,546 is the monthly income of the middle household in HIES 2022. You will meet it again in Chapter \ref{ch:incresults}.)\\[2pt]
+\leavevmode Display\ 2\ +\ 2 & \leavevmode This fails. Stata does not know any command called \code{Display} with a capital D.\\
+\end{xltabular}
+\endgroup
+
+Look at the Results window. Every command you typed appears there with a full stop and a space in front of it (\code{.\ display\ 2\ +\ 2}). The full stop means “this line was typed by you”. The answer appears on the next line, without a full stop.
+
+The last command produced an error in \textcolor{staterror}{\textbf{red}}:\code{command\ Display\ is\ unrecognized}, followed by \code{r(199);}. The \code{r(199)} is an error number. Every kind of error in Stata has its own number, and Chapter \ref{ch:errors} lists the ones you are most likely to meet.
+
+\begin{carefulbox}
+\textbf{Capital letters matter in Stata.} Commands are always in small letters: \code{display}, never \code{Display}. Variable names also care about capitals, and the HIES files are not consistent: some variables are written like \code{s4aq02} and others like \code{S9A2Q08}. You must type each one exactly as it is stored. Chapter \ref{ch:look} shows you how to see the exact names.
+\end{carefulbox}
+
+\needspace{7\baselineskip}\section{Stata as a calculator}
+
+\code{display} can do any arithmetic you need. Try these:
+
+\needspace{8\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+display 2 + 3 * 4
+display (2 + 3) * 4
+display 2^10
+display sqrt(144)
+display 10 / 3
+display round(10 / 3, 0.01)
+display 7 / 0
+\end{lstlisting}
+
+\needspace{10\baselineskip}\statasays
+\begin{lstlisting}[style=output]
+. display 2 + 3 * 4
+14
+
+. display (2 + 3) * 4
+20
+
+. display 2^10
+1024
+
+. display sqrt(144)
+12
+
+. display 10 / 3
+3.3333333
+
+. display round(10 / 3, 0.01)
+3.33
+
+. display 7 / 0
+.
+\end{lstlisting}
+
+\needspace{7\baselineskip}\whyline
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\ttfamily\fontsize{7.6}{9.6}\selectfont}p{0.37\linewidth} Y@{}}
+\toprule
+\tablehead{The code} & \tablehead{What it does, and why it is there}\\
+\midrule\endfirsthead
+\tablehead{The code} & \tablehead{What it does (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \kw{display}\ 2\ +\ 3\ *\ 4 & \leavevmode Stata follows the usual order of arithmetic: multiplication and division before addition and subtraction. So this is 2 + 12 = 14.\\[2pt]
+\leavevmode \kw{display}\ (2\ +\ 3)\ *\ 4 & \leavevmode Brackets change the order: 5 × 4 = 20. When in doubt, use brackets. They cost nothing and make your meaning clear.\\[2pt]
+\leavevmode \kw{display}\ 2\textasciicircum{}10 & \leavevmode \code{\textasciicircum{}} means “to the power of”: 2 multiplied by itself ten times.\\[2pt]
+\leavevmode \kw{display}\ sqrt(144) & \leavevmode \code{sqrt()} is a \textbf{function}: a name followed by brackets, which takes a value and gives back another. Stata has hundreds of functions; you will meet the useful ones as you need them.\\[2pt]
+\leavevmode \kw{display}\ 10\ /\allowbreak{}\ 3 & \leavevmode Stata shows about eight significant digits.\\[2pt]
+\leavevmode \kw{display}\ \kw{round}(10\ /\allowbreak{}\ 3,\allowbreak{}\ 0.01) & \leavevmode \code{round(x,\allowbreak{}\ 0.01)} rounds to the nearest hundredth. \code{round(x)} alone rounds to a whole number.\\[2pt]
+\leavevmode \kw{display}\ 7\ /\allowbreak{}\ 0 & \leavevmode Dividing by zero does not crash Stata. It gives a \textbf{missing value}, shown as a dot. You will learn all about missing values in Chapter \ref{ch:missing}.\\
+\end{xltabular}
+\endgroup
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}l l Y r@{}}
+\toprule
+\leavevmode\tablehead{Symbol} & \leavevmode\tablehead{Meaning} & \leavevmode\tablehead{Example} & \leavevmode\tablehead{Answer}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Symbol} & \leavevmode\tablehead{Meaning} & \leavevmode\tablehead{Example} & \leavevmode\tablehead{Answer}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{+} \code{-\allowbreak{}} & \leavevmode add, subtract & \leavevmode \code{display\ 45000\ -\allowbreak{}\ 5000} & \leavevmode 40000\\
+\leavevmode \code{*} \code{/\allowbreak{}} & \leavevmode multiply, divide & \leavevmode \code{display\ 2500\ *\ 12} & \leavevmode 30000\\
+\leavevmode \code{\textasciicircum{}} & \leavevmode power & \leavevmode \code{display\ 10\textasciicircum{}3} & \leavevmode 1000\\
+\leavevmode \code{(\ )} & \leavevmode do this first & \leavevmode \code{display\ (4\ +\ 6)\ /\allowbreak{}\ 2} & \leavevmode 5\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{What Stata means by a dataset}
+
+Stata keeps one table of data in memory at a time. Think of a single spreadsheet sheet with no formulas and no colours.
+
+\begin{itemize}
+\item The \textbf{rows} are called \textbf{observations}. In our practice data one row is one car. In HIES, depending on the file, one row can be one household, one person, one job, one crop, or one food item eaten on one day.
+\item The \textbf{columns} are called \textbf{variables}. Each variable has a short name that you type, and usually a longer label that describes it.
+\end{itemize}
+
+\begin{plainbox}
+Observation = row = one thing you measured. Variable = column = one fact you recorded about it. The word “variable” in Stata simply means a column.
+\end{plainbox}
+
+Because Stata holds only one dataset at a time, opening a second dataset removes the first one from memory. That sounds awkward, and at first it is. Chapter \ref{ch:save} shows how to turn it to your advantage, by saving each step as its own file and moving on to the next.
+
+\begin{turnbox}
+\begin{enumerate}
+\item Use \code{display} to find the yearly income of a household that earns Tk 25,000 a month.
+\item Type \code{DISPLAY\ 5\ +\ 5}. What does Stata say? What is the error number?
+\item Click on one of your earlier commands in the History window. What happens in the Command window?
+\item A household earns Tk 18,000 a month and has 5 members. Use one \code{display} command to find its \textbf{yearly income per person}.
+\end{enumerate}
+\end{turnbox}
+
+\begin{checkbox}
+\begin{itemize}
+\item Stata is open, and you can find the Results, Command, History, Variables and Properties windows.
+\item \code{display\ 2\ +\ 2} printed \code{4}.
+\item You know that commands are always typed in small letters.
+\item You can explain what an observation and a variable are.
+\end{itemize}
+\end{checkbox}
+

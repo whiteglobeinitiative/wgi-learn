@@ -1,0 +1,173 @@
+\chapter{Command Card}\label{ch:commands}
+
+Every command used in this book, grouped by what it does, with the chapter where it is explained. Keep these pages next to your keyboard.
+
+\needspace{6\baselineskip}\subsection{Setting up a do-file}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y l@{}}
+\toprule
+\leavevmode\tablehead{Command} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Ch.}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Command} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Ch.}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{clear\ all} & \leavevmode empties memory; the first command of every do-file & \leavevmode \ref{ch:dofiles}\\
+\leavevmode \code{set\ more\ off} / \code{set\ varabbrev\ off} & \leavevmode never pause; forbid shortened names & \leavevmode \ref{ch:dofiles}\\
+\leavevmode \code{cd\ \textquotedbl{}C:/\allowbreak{}MyResearch\textquotedbl{}} & \leavevmode stand in your main folder; the only line to change & \leavevmode \ref{ch:dofiles}\\
+\leavevmode \code{pwd} & \leavevmode shows the folder Stata is standing in & \leavevmode \ref{ch:dofiles}\\
+\leavevmode \code{capture\ log\ close\ \_\allowbreak{}all} & \leavevmode closes any open log, quietly & \leavevmode \ref{ch:dofiles}\\
+\leavevmode \code{log\ using\ \textquotedbl{}f.log\textquotedbl{},\allowbreak{}\ replace\ text} / \code{log\ close} & \leavevmode records everything printed / stops & \leavevmode \ref{ch:dofiles}\\
+\leavevmode \code{global\ name\ \textquotedbl{}text\textquotedbl{}} then \code{\$name} & \leavevmode stores text to use later & \leavevmode \ref{ch:macros}\\
+\leavevmode \code{capture\ mkdir\ \textquotedbl{}\$out\textquotedbl{}} & \leavevmode makes a folder; no error if it exists & \leavevmode \ref{ch:hiesfiles}\\
+\leavevmode \code{do\ \textquotedbl{}file.do\textquotedbl{}} / \code{run\ \textquotedbl{}file.do\textquotedbl{}} & \leavevmode runs a do-file, shown / silently & \leavevmode \ref{ch:dofiles}\\
+\end{xltabular}
+\endgroup
+
+\needspace{6\baselineskip}\subsection{Getting data in, and looking at it}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y l@{}}
+\toprule
+\leavevmode\tablehead{Command} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Ch.}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Command} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Ch.}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{sysuse\ auto,\allowbreak{}\ clear} & \leavevmode opens a practice dataset & \leavevmode \ref{ch:look}\\
+\leavevmode \code{use\ \textquotedbl{}file.dta\textquotedbl{},\allowbreak{}\ clear} & \leavevmode opens a Stata data file & \leavevmode \ref{ch:look}\\
+\leavevmode \code{use\ a\ b\ c\ using\ \textquotedbl{}file.dta\textquotedbl{},\allowbreak{}\ clear} & \leavevmode opens only some variables & \leavevmode \ref{ch:saving}\\
+\leavevmode \code{import\ delimited\ using\ \textquotedbl{}f.csv\textquotedbl{},\allowbreak{}\ clear} & \leavevmode reads a CSV file & \leavevmode \ref{ch:clean}\\
+\leavevmode \code{input\ …\ end} & \leavevmode types a small dataset in & \leavevmode \ref{ch:gen}\\
+\leavevmode \code{describe} / \code{,\allowbreak{}\ short} / \code{,\allowbreak{}\ simple} & \leavevmode lists variables, types and labels & \leavevmode \ref{ch:look}\\
+\leavevmode \code{codebook\ x} / \code{,\allowbreak{}\ compact} & \leavevmode range, missing values and codes of a variable & \leavevmode \ref{ch:look}\\
+\leavevmode \code{lookfor\ word} & \leavevmode finds variables whose name or label contains a word & \leavevmode \ref{ch:bridge}\\
+\leavevmode \code{list\ a\ b\ in\ 1/\allowbreak{}10} & \leavevmode prints rows & \leavevmode \ref{ch:look}\\
+\leavevmode \code{browse\ a\ b} & \leavevmode opens the Data Editor to look at data & \leavevmode \ref{ch:look}\\
+\leavevmode \code{count} / \code{count\ if\ …} & \leavevmode counts rows & \leavevmode \ref{ch:look}\\
+\leavevmode \code{sort\ x} / \code{gsort\ -\allowbreak{}x} & \leavevmode orders the rows, smallest or largest first & \leavevmode \ref{ch:look}\\
+\leavevmode \code{order\ a\ b} & \leavevmode moves variables to the front & \leavevmode \ref{ch:look}\\
+\leavevmode \code{misstable\ summarize} & \leavevmode which variables have missing values, and how many & \leavevmode \ref{ch:missing}\\
+\end{xltabular}
+\endgroup
+
+\needspace{6\baselineskip}\subsection{Describing data}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y l@{}}
+\toprule
+\leavevmode\tablehead{Command} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Ch.}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Command} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Ch.}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{summarize\ x} / \code{,\allowbreak{}\ detail} / \code{,\allowbreak{}\ meanonly} & \leavevmode mean, sd, min, max; percentiles; mean only & \leavevmode \ref{ch:summ}\\
+\leavevmode \code{tabstat\ x\ y,\allowbreak{}\ by(g)\ statistics(n\ mean\ p50)} & \leavevmode chosen statistics, by group & \leavevmode \ref{ch:summ}\\
+\leavevmode \code{tabulate\ x} / \code{,\allowbreak{}\ missing} & \leavevmode frequency table; with missing values & \leavevmode \ref{ch:summ}\\
+\leavevmode \code{tabulate\ x\ y,\allowbreak{}\ column} / \code{,\allowbreak{}\ row} & \leavevmode cross-table with percentages & \leavevmode \ref{ch:summ}\\
+\leavevmode \code{correlate\ x\ y\ z} & \leavevmode correlations & \leavevmode \ref{ch:relate}\\
+\leavevmode \code{ttest\ x,\allowbreak{}\ by(g)} & \leavevmode compares two means & \leavevmode \ref{ch:relate}\\
+\leavevmode \code{regress\ y\ x1\ x2} & \leavevmode linear regression & \leavevmode \ref{ch:relate}\\
+\end{xltabular}
+\endgroup
+
+\needspace{6\baselineskip}\subsection{Making and changing variables}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y l@{}}
+\toprule
+\leavevmode\tablehead{Command} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Ch.}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Command} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Ch.}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{generate\ double\ x\ =\ a\ *\ b} & \leavevmode new variable from a formula & \leavevmode \ref{ch:gen}\\
+\leavevmode \code{generate\ byte\ flag\ =\ (condition)} & \leavevmode 0/1 flag & \leavevmode \ref{ch:gen}\\
+\leavevmode \code{replace\ x\ =\ 1\ if\ …} & \leavevmode changes some values & \leavevmode \ref{ch:gen}\\
+\leavevmode \code{recode\ x\ (1/\allowbreak{}2\ =\ 1\ \textquotedbl{}Low\textquotedbl{})\ …,\allowbreak{}\ generate(y)} & \leavevmode groups values into a new variable & \leavevmode \ref{ch:gen}\\
+\leavevmode \code{rename\ old\ new} & \leavevmode renames a variable & \leavevmode \ref{ch:gen}\\
+\leavevmode \code{keep\ a\ b} / \code{drop\ a\ b} & \leavevmode keeps or removes variables & \leavevmode \ref{ch:gen}\\
+\leavevmode \code{keep\ if\ …} / \code{drop\ if\ …} & \leavevmode keeps or removes rows & \leavevmode \ref{ch:gen}\\
+\leavevmode \code{egen\ double\ t\ =\ rowtotal(a\ b\ c)} & \leavevmode adds across variables, missing as zero & \leavevmode \ref{ch:egen}\\
+\leavevmode \code{egen\ m\ =\ rowmean(a\ b\ c)} / \code{rowmiss()} & \leavevmode mean across variables / counts missing ones & \leavevmode \ref{ch:egen}\\
+\leavevmode \code{bysort\ g:\ generate\ k\ =\ \_\allowbreak{}n} / \code{=\ \_\allowbreak{}N} & \leavevmode numbers rows inside groups / size of group & \leavevmode \ref{ch:groups}\\
+\leavevmode \code{bysort\ g:\ egen\ m\ =\ mean(x)} & \leavevmode a group statistic on every row & \leavevmode \ref{ch:groups}\\
+\leavevmode \code{destring\ x,\allowbreak{}\ replace\ ignore(\textquotedbl{},\allowbreak{}\textquotedbl{})} & \leavevmode text that looks like numbers to numbers & \leavevmode \ref{ch:clean}\\
+\leavevmode \code{mvencode\ a\ b,\allowbreak{}\ mv(0)\ override} & \leavevmode fills missing values with zero & \leavevmode \ref{ch:missing}\\
+\leavevmode \code{mvdecode\ a\ b,\allowbreak{}\ mv(-\allowbreak{}99\ =\ .r)} & \leavevmode turns special codes into missing values & \leavevmode \ref{ch:clean}\\
+\leavevmode \code{label\ variable\ x\ \textquotedbl{}…\textquotedbl{}} & \leavevmode describes a variable & \leavevmode \ref{ch:macros}\\
+\leavevmode \code{label\ define\ lbl\ 1\ \textquotedbl{}…\textquotedbl{}\ 2\ \textquotedbl{}…\textquotedbl{}} then \code{label\ values\ x\ lbl} & \leavevmode words for codes & \leavevmode \ref{ch:macros}\\
+\leavevmode \code{xtile\ q\ =\ x\ [pw=w],\allowbreak{}\ nq(5)} & \leavevmode weighted quintiles & \leavevmode \ref{ch:incresults}\\
+\leavevmode \code{compress} & \leavevmode makes the file smaller without losing anything & \leavevmode \ref{ch:clean}\\
+\end{xltabular}
+\endgroup
+
+\needspace{6\baselineskip}\subsection{Reshaping and joining}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y l@{}}
+\toprule
+\leavevmode\tablehead{Command} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Ch.}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Command} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Ch.}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{collapse\ (sum)\ x,\allowbreak{}\ by(PSU\ HHID)} & \leavevmode one row per group & \leavevmode \ref{ch:collapse}\\
+\leavevmode \code{preserve} / \code{restore} & \leavevmode snapshot and return & \leavevmode \ref{ch:collapse}\\
+\leavevmode \code{reshape\ long\ inc,\allowbreak{}\ i(id)\ j(month)} / \code{reshape\ wide\ …} & \leavevmode wide to long / long to wide & \leavevmode \ref{ch:collapse}\\
+\leavevmode \code{merge\ 1:1\ PSU\ HHID\ using\ \textquotedbl{}f.dta\textquotedbl{}} & \leavevmode joins one row to one row & \leavevmode \ref{ch:merge}\\
+\leavevmode \code{merge\ m:1\ key\ using\ \textquotedbl{}f.dta\textquotedbl{}} & \leavevmode joins many rows to one row & \leavevmode \ref{ch:merge}\\
+\leavevmode \code{,\allowbreak{}\ nogen} / \code{,\allowbreak{}\ keepusing(a\ b)} & \leavevmode no \code{\_\allowbreak{}merge} variable / bring only some variables & \leavevmode \ref{ch:merge}\\
+\leavevmode \code{append\ using\ \textquotedbl{}f.dta\textquotedbl{}} & \leavevmode stacks the rows of another file below & \leavevmode \ref{ch:merge}\\
+\leavevmode \code{duplicates\ report\ id} / \code{duplicates\ drop} & \leavevmode finds / removes duplicate rows & \leavevmode \ref{ch:clean}\\
+\leavevmode \code{isid\ PSU\ HHID} & \leavevmode checks that variables identify rows uniquely & \leavevmode \ref{ch:weights}\\
+\leavevmode \code{assert\ condition} & \leavevmode stops if the condition is false for any row & \leavevmode \ref{ch:clean}\\
+\leavevmode \code{save\ \textquotedbl{}f.dta\textquotedbl{},\allowbreak{}\ replace} & \leavevmode writes data to disk & \leavevmode \ref{ch:save}\\
+\leavevmode \code{export\ delimited\ using\ \textquotedbl{}f.csv\textquotedbl{},\allowbreak{}\ replace} & \leavevmode writes a CSV file for Excel & \leavevmode \ref{ch:incresults}\\
+\end{xltabular}
+\endgroup
+
+\needspace{6\baselineskip}\subsection{Conditions and functions}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y@{}}
+\toprule
+\leavevmode\tablehead{Write} & \leavevmode\tablehead{Means}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Write} & \leavevmode\tablehead{Means}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{==}  \code{!=}  \code{\textgreater{}}  \code{\textless{}}  \code{\textgreater{}=}  \code{\textless{}=} & \leavevmode equal, not equal, greater, less… (never \code{=} in a condition)\\
+\leavevmode \code{\&}  \code{\textbar{}}  \code{!} & \leavevmode and, or, not\\
+\leavevmode \code{missing(x)} / \code{!missing(x)} & \leavevmode x is missing / is not missing\\
+\leavevmode \code{inlist(x,\allowbreak{}1,\allowbreak{}4)} / \code{inrange(x,\allowbreak{}1,\allowbreak{}5)} & \leavevmode x is one of / x is between\\
+\leavevmode \code{abs(x)}  \code{round(x,\allowbreak{}\ 0.1)}  \code{mod(x,\allowbreak{}2)} & \leavevmode size, rounding, remainder\\
+\leavevmode \code{ln(x)}  \code{sqrt(x)}  \code{cond(a,\allowbreak{}b,\allowbreak{}c)} & \leavevmode natural log, square root, if-then-else\\
+\leavevmode \code{lower(s)}  \code{upper(s)}  \code{strtrim(s)} & \leavevmode small letters, capitals, no outer spaces\\
+\leavevmode \code{word(s,\allowbreak{}1)}  \code{substr(s,\allowbreak{}1,\allowbreak{}3)}  \code{strpos(s,\allowbreak{}\textquotedbl{}x\textquotedbl{})} & \leavevmode first word, part of a text, position of a text\\
+\end{xltabular}
+\endgroup
+
+\needspace{6\baselineskip}\subsection{Survey, results, loops and graphs}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y Y l@{}}
+\toprule
+\leavevmode\tablehead{Command} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Ch.}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Command} & \leavevmode\tablehead{What it does} & \leavevmode\tablehead{Ch.}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{svyset\ PSU\ [pweight=hh\_\allowbreak{}wgt],\allowbreak{}\ strata(stratum16)\ singleunit(centered)} & \leavevmode declares the survey design & \leavevmode \ref{ch:weights}\\
+\leavevmode \code{svy:\ mean\ x} / \code{,\allowbreak{}\ over(g)} & \leavevmode weighted mean with correct uncertainty & \leavevmode \ref{ch:incresults}\\
+\leavevmode \code{summarize\ x\ [aw=w]} & \leavevmode quick weighted mean & \leavevmode \ref{ch:weights}\\
+\leavevmode \code{\_\allowbreak{}pctile\ x\ [pw=w],\allowbreak{}\ p(50)} & \leavevmode weighted median, saved in \code{r(r1)} & \leavevmode \ref{ch:incresults}\\
+\leavevmode \code{local\ m\ =\ r(mean)} then \code{\textasciigrave{}m\textquotesingle{}} | saves a stored result | \ref{ch:macros} & \leavevmode  & \leavevmode \\
+\leavevmode \code{display\ \textquotedbl{}text\ \textquotedbl{}\ \%9.2f\ x} & \leavevmode prints text and numbers & \leavevmode \ref{ch:macros}\\
+\leavevmode \code{foreach\ v\ of\ varlist\ a\ b\ c\ \{\ …\ \}} & \leavevmode repeats commands for each variable & \leavevmode \ref{ch:macros}\\
+\leavevmode \code{capture\ cmd} then \code{\_\allowbreak{}rc} & \leavevmode runs a command that may fail; the error number & \leavevmode \ref{ch:macros}\\
+\leavevmode \code{quietly\ cmd} & \leavevmode runs without printing & \leavevmode \ref{ch:macros}\\
+\leavevmode \code{graph\ bar\ (mean)\ x,\allowbreak{}\ over(g)} & \leavevmode bar chart & \leavevmode \ref{ch:graphs}\\
+\leavevmode \code{histogram\ x} & \leavevmode distribution of one variable & \leavevmode \ref{ch:graphs}\\
+\leavevmode \code{twoway\ (scatter\ y\ x)\ (lfit\ y\ x)} & \leavevmode scatter plot with a fitted line & \leavevmode \ref{ch:graphs}\\
+\leavevmode \code{graph\ box\ x,\allowbreak{}\ over(g)} & \leavevmode box plot by group & \leavevmode \ref{ch:graphs}\\
+\leavevmode \code{graph\ export\ \textquotedbl{}f.png\textquotedbl{},\allowbreak{}\ replace\ width(1600)} & \leavevmode saves a graph as a picture & \leavevmode \ref{ch:graphs}\\
+\leavevmode \code{help\ cmd} / \code{search\ word} & \leavevmode help & \leavevmode \ref{ch:macros}\\
+\leavevmode \code{/\allowbreak{}/\allowbreak{}/\allowbreak{}} & \leavevmode the command continues on the next line & \leavevmode \ref{ch:egen}\\
+\leavevmode \code{*} / \code{/\allowbreak{}/\allowbreak{}} / \code{/\allowbreak{}*\ */\allowbreak{}} & \leavevmode comment & \leavevmode \ref{ch:dofiles}\\
+\end{xltabular}
+\endgroup
+

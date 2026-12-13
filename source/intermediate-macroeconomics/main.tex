@@ -1,0 +1,62 @@
+% Intermediate Macroeconomics -- compile with XeLaTeX:
+%   xelatex main && xelatex main && makeindex -s wgi.ist main.idx && xelatex main
+\documentclass[11pt,twoside,openright]{book}
+\usepackage{wgibook}
+
+\wgisetup{
+  title    = {Intermediate\\Macroeconomics},
+  subtitle = {Growth, Cycles and Policy},
+  tagline  = {Dynamic Models of the Aggregate Economy},
+  authors  = {Biplob Kumar Nandi},
+  prepared = {Khan Mahi Uddin Farhan\enspace\textperiodcentered\enspace Atikur Rahman},
+  edition  = {First edition},
+  year     = {2026},
+  blurb    = {Why do some countries grow rich while others stay poor? How do households decide how much
+              to consume and save, and firms how much to invest? Why does output fluctuate, and what can
+              monetary policy do about it? \emph{Intermediate Macroeconomics: Growth, Cycles and Policy}
+              answers these questions with a small number of carefully built dynamic models, from the
+              Solow and overlapping generations models of growth to the real business cycle and New
+              Keynesian models of fluctuations. Every model is derived step by step from the decisions of
+              households and firms, solved with clear algebra, and illustrated with diagrams and numerical
+              examples.},
+  highlights = {{\wgidisplay\scshape\color{wgiteal}\addfontfeature{LetterSpace=8}inside the book}\par\vspace{1mm}
+              \begin{itemize}[leftmargin=5mm,itemsep=0pt]
+                \item the Solow and overlapping generations models of growth
+                \item consumption, saving and the Euler equation
+                \item investment and Tobin's $q$
+                \item real business cycles and impulse responses
+                \item the New Keynesian model and the Taylor rule
+              \end{itemize}},
+}
+
+\hypersetup{pdftitle={Intermediate Macroeconomics: Growth, Cycles and Policy},
+            pdfauthor={Biplob Kumar Nandi},
+            pdfsubject={Intermediate macroeconomics textbook, White Globe Initiative},
+            pdfkeywords={macroeconomics, Solow model, overlapping generations, consumption, investment,
+                         Tobin's q, real business cycles, New Keynesian model, Taylor rule}}
+
+\begin{document}
+\frontmatter
+\input{front}
+
+\mainmatter
+\part{Foundations}
+\input{ch01-intro}
+\part{Long-Run Growth}
+\input{ch02-solow}
+\input{ch03-olg}
+\part{Households and Firms}
+\input{ch04-consumption}
+\input{ch05-investment}
+\part{Fluctuations and Policy}
+\input{ch06-rbc}
+\input{ch07-nk}
+
+\appendix
+\input{appA-math}
+
+\backmatter
+\input{back}
+\printindex
+\wgimakebackcover
+\end{document}

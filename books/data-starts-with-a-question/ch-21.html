@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>From Question to Variable — Data Starts with a Question | WGI Learn</title>
+</head>
+<body class="reader" data-book="data-starts-with-a-question" data-page="ch-21">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">Data Starts with a Question</a> &rsaquo; <span>Chapter 21</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="data-starts-with-a-question"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">Data Starts with a Question</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li><a href="how-to-use.html" data-page="how-to-use">How to Use This Book</a></li>
+<li class="side-part">Part I &middot; Learning Stata</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Data Starts with a Question</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Opening Stata and Looking Around</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">Do-files, Log Files and Your Main Folder</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Opening Data and Looking at It</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">How Much and How Many: <code>summarize</code> and <code>tabulate</code></span></a></li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Only Some Rows: the <code>if</code> Qualifier</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Missing Values</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Making New Variables: <code>generate</code> and <code>replace</code></span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Adding Across Variables: <code>egen</code> with <code>rowtotal</code></span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Working Inside Groups: <code>bysort</code>, <code>_n</code>, <code>_N</code> and <code>egen</code></span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Changing the Shape of Data: <code>collapse</code> and <code>reshape</code></span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Joining Files: <code>merge</code> and <code>append</code></span></a></li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Saving Files, and the One-Dataset Rule</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Helpful Tools: Macros, Stored Results, Labels, Loops and Help</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Cleaning a Messy Survey File</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Graphs: Seeing Your Data</span></a></li>
+<li><a href="ch-17.html" data-page="ch-17"><span class="side-num">17</span><span class="side-title">Relationships: Correlation, Comparing Means and Regression</span></a></li>
+<li><a href="ch-18.html" data-page="ch-18"><span class="side-num">18</span><span class="side-title">How to Interpret Any Result</span></a></li>
+<li class="side-part">Part II &middot; From Questionnaire to Data</li>
+<li><a href="ch-19.html" data-page="ch-19"><span class="side-num">19</span><span class="side-title">Reading Any Survey Questionnaire</span></a></li>
+<li><a href="ch-20.html" data-page="ch-20"><span class="side-num">20</span><span class="side-title">The HIES 2022 Survey and Its Files</span></a></li>
+<li><a href="ch-21.html" data-page="ch-21"><span class="side-num">21</span><span class="side-title">From Question to Variable</span></a></li>
+<li><a href="ch-22.html" data-page="ch-22"><span class="side-num">22</span><span class="side-title">Keys, Weights and Geography</span></a></li>
+<li class="side-part">Part III &middot; Household Income</li>
+<li><a href="ch-23.html" data-page="ch-23"><span class="side-num">23</span><span class="side-title">Setting Up the Income Project</span></a></li>
+<li><a href="ch-24.html" data-page="ch-24"><span class="side-num">24</span><span class="side-title">Block A: Wages and Salaries</span></a></li>
+<li><a href="ch-25.html" data-page="ch-25"><span class="side-num">25</span><span class="side-title">Block B: Farming, After Costs</span></a></li>
+<li><a href="ch-26.html" data-page="ch-26"><span class="side-num">26</span><span class="side-title">Block C: The Family Business</span></a></li>
+<li><a href="ch-27.html" data-page="ch-27"><span class="side-num">27</span><span class="side-title">Block D: Rent, Remittances, Gifts and the Safety Net</span></a></li>
+<li><a href="ch-28.html" data-page="ch-28"><span class="side-num">28</span><span class="side-title">Income: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part IV &middot; Household Consumption</li>
+<li><a href="ch-29.html" data-page="ch-29"><span class="side-num">29</span><span class="side-title">How Consumption Is Asked: Different Periods, One Year</span></a></li>
+<li><a href="ch-30.html" data-page="ch-30"><span class="side-num">30</span><span class="side-title">Food Eaten Every Day (Section 9A)</span></a></li>
+<li><a href="ch-31.html" data-page="ch-31"><span class="side-num">31</span><span class="side-title">Food Recorded Weekly (Section 9B)</span></a></li>
+<li><a href="ch-32.html" data-page="ch-32"><span class="side-num">32</span><span class="side-title">Non-food: Monthly, Yearly, and Durables</span></a></li>
+<li><a href="ch-33.html" data-page="ch-33"><span class="side-num">33</span><span class="side-title">Consumption: the Total, the Checks and the Results</span></a></li>
+<li class="side-part">Part V &middot; Putting It Together</li>
+<li><a href="ch-34.html" data-page="ch-34"><span class="side-num">34</span><span class="side-title">Income Meets Consumption</span></a></li>
+<li><a href="ch-35.html" data-page="ch-35"><span class="side-num">35</span><span class="side-title">Reporting What You Found</span></a></li>
+<li><a href="ch-36.html" data-page="ch-36"><span class="side-num">36</span><span class="side-title">When Something Goes Wrong</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Command Card</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Glossary</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">The Question-to-Variable Worksheet</span></a></li>
+<li><a href="appendix-d.html" data-page="appendix-d"><span class="side-num">D</span><span class="side-title">The Income Program</span></a></li>
+<li><a href="appendix-e.html" data-page="appendix-e"><span class="side-num">E</span><span class="side-title">The Consumption Program</span></a></li>
+<li><a href="appendix-f.html" data-page="appendix-f"><span class="side-num">F</span><span class="side-title">The Joint Program: Income Meets Consumption</span></a></li>
+<li><a href="appendix-g.html" data-page="appendix-g"><span class="side-num">G</span><span class="side-title">Answers to “Your Turn”</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="Data-Starts-with-a-Question.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">Data Starts with a Question &middot; Chapter 21</div><h1>From Question to Variable</h1></header>
+    <article class="chapter">
+
+<div class="box box-objectives"><div class="box-title">What you will learn</div><div class="box-body">
+<p>You can read a question; now find its answer in the data. This chapter shows how variable names follow the questionnaire, how to search the labels, how to check a code list against the data, and then works through two real examples, one for income and one for consumption. Knowing Stata is one thing; knowing which column answers which question is what makes the HIES projects possible. About one hour.</p>
+</div></div>
+<div class="box box-definition"><div class="box-title">New words</div><div class="box-body">
+<ul>
+<li><p><strong>bridge table</strong> — a table that links each question to its variable, with who was asked, the period and the unit.</p></li>
+<li><p><code>lookfor</code> — searches variable names and labels for a word.</p></li>
+<li><p><strong>COICOP code</strong> — the international code number for each food or non-food item. HIES uses it to identify items.</p></li>
+</ul>
+</div></div>
+<h2 data-number="21.1" id="the-bridge"><span class="header-section-number">21.1</span> The bridge</h2>
+<p><a href="ch-19.html">Chapter 19</a> taught you to read a question. This chapter builds the <strong>bridge</strong> from each question to the column that holds its answer, and then walks across it twice: once for an income question and once for a consumption question. The bridge is a simple table with one row per question you need:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Question</strong></th>
+<th style="text-align: left;"><strong>Variable</strong></th>
+<th style="text-align: left;"><strong>What it asks</strong></th>
+<th style="text-align: left;"><strong>Who</strong></th>
+<th style="text-align: left;"><strong>Period</strong></th>
+<th style="text-align: left;"><strong>Unit</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">4B Q9</td>
+<td style="text-align: left;"><code>s4bq09</code></td>
+<td style="text-align: left;">paid on a daily basis?</td>
+<td style="text-align: left;">people with a wage job</td>
+<td style="text-align: left;">(status)</td>
+<td style="text-align: left;">code: 1 yes, 2 no</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4B Q15</td>
+<td style="text-align: left;"><code>s4bq15</code></td>
+<td style="text-align: left;">gross remuneration per month</td>
+<td style="text-align: left;">salaried workers only</td>
+<td style="text-align: left;">per month</td>
+<td style="text-align: left;">taka</td>
+</tr>
+</tbody>
+</table></div>
+<p>Make this table for every project before you write any code. Think of it as the plan, and the do-file as carrying the plan out. <a href="appendix-c.html">Appendix C</a> has a blank worksheet.</p>
+<h2 data-number="21.2" id="finding-the-variable-for-a-question"><span class="header-section-number">21.2</span> Finding the variable for a question</h2>
+<p>Most surveys name their variables after the questions. HIES does. <code>s4aq02</code> is Section <strong>4</strong>, Part <strong>A</strong>, Question <strong>02</strong>. <code>s4bq15</code> is Section 4, Part B, Question 15. <code>S9A2Q08</code> is Section 9, Part A, question 08. The capital letters change from file to file, so always check with <code>describe</code>. When a survey does <strong>not</strong> name variables after questions, the labels, the survey’s own codebook (its documentation), and <code>lookfor</code> are your way in.</p>
+<p>The fastest way to connect a question to a variable is to <code>describe</code> the variables you think you need and read their labels:</p>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">use</span> <span class="tk-str">"$raw/HH_SEC_4A.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">describe</span> s4aq02 s4aq03 s4aq06 s4aq07 s4aq08 s4bq09 s4bq10c s4bq15 s4bq16 s4bq17
+lookfor salary</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-h02_findvars"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/h02_findvars.png" alt="The variable labels are the questions themselves. But lookfor salary finds nothing, because the questionnaire uses the word “remuneration”, not “salary”." loading="lazy"></div><figcaption><span class="fig-num">Figure 21.1.</span> The variable labels are the questions themselves. But <code>lookfor salary</code> finds nothing, because the questionnaire uses the word “remuneration”, not “salary”.</figcaption></figure>
+<p>The labels are copied from the questionnaire, so you can match every variable to its question. <code>s4bq15</code> is “What is your gross remuneration per month?” and <code>s4bq16</code> is the net (take-home) amount.</p>
+<p>Look at the last command. <code>lookfor salary</code> found <strong>nothing</strong>. That is a useful lesson: <code>lookfor</code> searches the labels, and the labels use the questionnaire’s own words. Search with the words the <strong>questionnaire</strong> uses (<code>lookfor remuneration</code>), not the words you would use.</p>
+<div class="step-label">Why that line</div>
+<div class="table-wrap"><table class="code-col-1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>The code</strong></th>
+<th style="text-align: left;"><strong>What it does, and why it is there</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>use</code></strong><code> "$raw/HH_SEC_4A.dta", </code><strong><code>clear</code></strong></td>
+<td style="text-align: left;">Opens the work file, Section 4.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code><strong><code>describe</code></strong><code> s4aq02 … s4bq17</code></td>
+<td style="text-align: left;">Shows only the variables we name, with their labels. The value-label column tells you which variables are codes (<code>s4aq06</code>, <code>s4aq07</code>, <code>s4aq08</code>, <code>s4bq09</code>): for those you need the code list from the questionnaire.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code> </code><strong><code>lookfor</code></strong><code> salary</code></td>
+<td style="text-align: left;">Searches names and labels for “salary”. No match, because the form says “remuneration”.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="21.3" id="a-worked-example-from-the-income-side-section-7b-crops"><span class="header-section-number">21.3</span> A worked example from the income side: Section 7B, crops</h2>
+<p>Section 7B asks, for each crop the household grew:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Question</strong></th>
+<th style="text-align: left;"><strong>Variable</strong></th>
+<th style="text-align: left;"><strong>What it asks</strong></th>
+<th style="text-align: left;"><strong>Unit</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Q4a</td>
+<td style="text-align: left;"><code>s7bq04a</code></td>
+<td style="text-align: left;">how much was produced in the last 12 months</td>
+<td style="text-align: left;">kg</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q4b</td>
+<td style="text-align: left;"><code>s7bq04b</code></td>
+<td style="text-align: left;">the unit price</td>
+<td style="text-align: left;">Tk per kg</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q5</td>
+<td style="text-align: left;"><code>s7bq05</code></td>
+<td style="text-align: left;">how much the household ate</td>
+<td style="text-align: left;">kg</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q6</td>
+<td style="text-align: left;"><code>s7bq06</code></td>
+<td style="text-align: left;">how much was sold</td>
+<td style="text-align: left;">kg</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q7</td>
+<td style="text-align: left;"><code>s7bq07</code></td>
+<td style="text-align: left;">how much was stocked</td>
+<td style="text-align: left;">kg</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q8a–f</td>
+<td style="text-align: left;"><code>s7bq08a</code>–<code>f</code></td>
+<td style="text-align: left;">given to the landlord, given as wages, used as seed, fed to animals, wasted, other</td>
+<td style="text-align: left;">kg</td>
+</tr>
+</tbody>
+</table></div>
+<p>Now the six questions:</p>
+<ol>
+<li><p><strong>Who?</strong> Only households that grew that crop. Others have no row.</p></li>
+<li><p><strong>Period?</strong> The last 12 months. Already yearly, so no multiplying.</p></li>
+<li><p><strong>Unit?</strong> Kilograms, except Q4b which is taka per kilogram. Kilograms are not money: they must be multiplied by the price.</p></li>
+<li><p><strong>Gross or net?</strong> Gross. Farm costs are asked separately in Section 7D and must be subtracted later.</p></li>
+<li><p><strong>Overlap?</strong> Yes, and it is the important one. Q4a is the total; Q5 to Q8 are its parts. <strong>Adding Q4a to Q5–Q8 would count the harvest twice.</strong></p></li>
+<li><p><strong>Identity?</strong> The form prints one: <strong>4 = 5 + 6 + 7 + 8</strong>.</p></li>
+</ol>
+<p>Point 6 is good news. Because the form claims a sum, we can test it. In <a href="ch-25.html">Chapter 25</a> you will see that it holds in <strong>100%</strong> of rows, which allows the program to value the parts (eaten, sold, stocked, other) and leave out the parts that are really costs (landlord’s share, wages in kind, seed, animal feed) or losses (waste).</p>
+<h2 data-number="21.4" id="a-worked-example-from-the-consumption-side-section-9a-daily-food"><span class="header-section-number">21.4</span> A worked example from the consumption side: Section 9A, daily food</h2>
+<p>Section 9A is a big table. Each row is a food item: rice, lentils, hilsa, beef, eggs, tea in a restaurant… more than 200 items, each with a COICOP code. For each item and each day, the household reports the quantity, the unit price, the <strong>total value</strong> (column 08) and the <strong>main source</strong> (column 09): purchased, OMS, received as wages, own production, from government, or gift.</p>
+<p>The interviewer visits seven times and records <strong>two days</strong> each visit: 14 days in all.</p>
+<div class="box box-example"><div class="box-title">Section 9A, the key columns</div><div class="box-body">
+<p><strong>08 — Total value of consumed food items</strong> (in taka). <strong>09 — Major source:</strong> 1 Purchased, 2 OMS, 3 Received as wage, 4 Own production, 5 Received from govt., 6 Received/gift.</p>
+</div></div>
+<div class="step-label">Type this</div>
+<div class="codeblock lang-stata"><div class="code-head"><span>Stata</span><button class="code-copy" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="tk-kw">use</span> <span class="tk-str">"$raw/HH_SEC_9A1.dta"</span>, <span class="tk-kw">clear</span>
+<span class="tk-kw">describe</span>, short
+<span class="tk-kw">list</span> PSU HHID DAY S9A2Q02 S9A2Q08 S9A2Q09 <span class="tk-kw">in</span> 1/8
+<span class="tk-kw">tabulate</span> S9A2Q09</code></pre></div>
+<figure class="wgi-figure is-image" id="fig-fig-h03_food"><div class="fig-kind">STATA ANSWERS</div><div class="fig-static"><img src="fig/h03_food.png" alt="The daily food file has 2,724,541 rows. One row is one food item eaten by one household on one day. 93% of the food records are purchases." loading="lazy"></div><figcaption><span class="fig-num">Figure 21.2.</span> The daily food file has 2,724,541 rows. One row is one food item eaten by one household on one day. 93% of the food records are purchases.</figcaption></figure>
+<p>Now the six questions for column 08:</p>
+<ol>
+<li><p><strong>Who?</strong> Every household, for every item it ate. Items not eaten have no row.</p></li>
+<li><p><strong>Period?</strong> One day at a time, for up to 14 days. To get a year, we need the average per day multiplied by 365.</p></li>
+<li><p><strong>Unit?</strong> Taka. Good: it is already a value, so we do not need to multiply quantity by price ourselves.</p></li>
+<li><p><strong>Gross or net?</strong> Not relevant for spending.</p></li>
+<li><p><strong>Overlap?</strong> Food eaten from the household’s own harvest appears here as consumption <strong>and</strong> in Section 7B as income. That is correct, not a double count: it is income when grown and consumption when eaten, just like a salary earned and then spent.</p></li>
+<li><p><strong>Identity?</strong> Value = quantity × unit price, but we use the value column directly.</p></li>
+</ol>
+<div class="box box-careful"><div class="box-title">Be careful</div><div class="box-body">
+<p>The code list printed on the form is not always exactly the code list in the data. The form lists sources 1 to 6, but the data has one row with source <strong>7</strong> (<a href="ch-21.html#fig-fig-h03_food">Figure 21.2</a>). Always <code>tabulate</code> a coded variable before you write conditions on it, and decide what to do with surprises. The consumption project puts code 7 with the gifts and other non-purchased food.</p>
+</div></div>
+<div class="box box-exercises"><div class="box-title">Your turn</div><div class="box-body">
+<ol>
+<li><p>Open the questionnaire at Section 8B. Pick three of its fourteen items and answer the six questions for each.</p></li>
+<li><p>Section 7C2 (animal products) gives a total in Q6 and then splits it into sold (Q7) and eaten (Q8). Which should you use? What happens if you use all three?</p></li>
+<li><p>Section 9C has three value columns: 4 (bought), 5 (home-made or gift) and 6 (total). Which identity does the form imply? How would you test it?</p></li>
+</ol>
+</div></div>
+<div class="box box-key"><div class="box-title">Check before you move on</div><div class="box-body">
+<ul>
+<li><p>You can find a question in the questionnaire and the variable that holds its answer.</p></li>
+<li><p>You can run the six questions over any question without looking at the list.</p></li>
+<li><p>You search with <code>lookfor</code> using the questionnaire’s own words.</p></li>
+<li><p>You <code>tabulate</code> coded variables before using them.</p></li>
+</ul>
+</div></div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="ch-20.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">The HIES 2022 Survey and Its Files</span></a><a class="pn next" href="ch-22.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Keys, Weights and Geography</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-data-starts-with-a-question.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

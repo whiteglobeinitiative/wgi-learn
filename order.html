@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order a printed copy | WGI Learn</title>
+<meta name="description" content="Order printed copies of White Globe Initiative books.">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,500;0,700;1,500&amp;family=Caveat:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#212D61}a:hover{color:#151D42}
+.wgi-cloth{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.28))}
+</style>
+
+<style>body{margin:0;background:#FBF8F2;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1E1B16}#app>noscript{display:block;padding:40px;font-family:sans-serif}</style>
+</head>
+<body>
+<div id="app"><noscript>WGI Learn needs JavaScript turned on.</noscript></div>
+<template id="dc-Order"><x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,500;0,700;1,500&amp;family=Caveat:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#212D61}a:hover{color:#151D42}
+.wgi-cloth{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.28))}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FBF8F2; font-family: Inter, system-ui, sans-serif; color: #1E1B16">
+<header style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="bookshelf.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Bookshelf</a>
+<a href="lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<main style="max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: #1A7F7F">PRINTED BOOKS</p>
+<h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.1; color: #212D61">Order a printed copy</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A3F55">Every White Globe Initiative book stays free to read here. If you would like the book on paper, for yourself, a class or a library, we print and send it.</p>
+</div>
+
+<section aria-labelledby="pick-h" style="display: flex; flex-direction: column; gap: 14px">
+<h2 id="pick-h" style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px; color: #212D61">1. Choose a book</h2>
+<div role="radiogroup" aria-labelledby="pick-h" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px">
+<sc-for list="{{ books }}" as="b" hint-placeholder-count="4">
+<button type="button" role="radio" aria-checked="{{ b.on }}" onClick="{{ b.pick }}" style="display: flex; gap: 14px; align-items: center; text-align: left; padding: 14px; border-radius: 16px; border: 2px solid {{ b.border }}; background: {{ b.bg }}; cursor: pointer; font: inherit; color: #1E1B16">
+<img src="{{ b.cover }}" alt="" style="width: 64px; height: auto; border-radius: 2px 4px 4px 2px; box-shadow: 4px 5px 10px rgba(20,25,50,0.25); flex: none">
+<span style="display: flex; flex-direction: column; gap: 4px"><b style="font-family: Archivo, sans-serif; font-size: 16px; line-height: 1.2; color: #212D61">{{ b.title }}</b><span style="font-size: 13px; color: #5A5E72">{{ b.by }}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+<span id="qty-l" style="font-weight: 600">How many copies?</span>
+<div role="group" aria-labelledby="qty-l" style="display: inline-flex; align-items: center; border: 1.5px solid #D9CFBD; border-radius: 999px; background: #FFFFFF; overflow: hidden">
+<button type="button" onClick="{{ less }}" aria-label="One fewer copy" style="width: 44px; height: 44px; border: 0; background: none; font-size: 20px; cursor: pointer; color: #212D61">−</button>
+<span aria-live="polite" style="min-width: 36px; text-align: center; font-weight: 700; font-size: 17px">{{ qty }}</span>
+<button type="button" onClick="{{ more }}" aria-label="One more copy" style="width: 44px; height: 44px; border: 0; background: none; font-size: 20px; cursor: pointer; color: #212D61">+</button>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="who-h" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<h2 id="who-h" style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px; color: #212D61">2. Where should we send it?</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<label for="o-name" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #1E1B16">Full name<input id="o-name" type="text" value="{{ name }}" onChange="{{ set_name }}" autocomplete="name" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #D9CFBD; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 400; color: #1E1B16"></label>
+<label for="o-phone" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #1E1B16">Phone number<input id="o-phone" type="tel" value="{{ phone }}" onChange="{{ set_phone }}" autocomplete="tel" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #D9CFBD; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 400; color: #1E1B16"></label>
+<label for="o-email" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #1E1B16">Email<input id="o-email" type="email" value="{{ email }}" onChange="{{ set_email }}" autocomplete="email" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #D9CFBD; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 400; color: #1E1B16"></label>
+<label for="o-org" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #1E1B16">Institution <span style="font-weight: 400; color: #5A5E72">(optional)</span><input id="o-org" type="text" value="{{ org }}" onChange="{{ set_org }}" autocomplete="organization" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #D9CFBD; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 400; color: #1E1B16"></label>
+</div>
+<label for="o-addr" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #1E1B16">Delivery address<textarea id="o-addr" rows="3" value="{{ address }}" onChange="{{ set_address }}" autocomplete="street-address" style="padding: 12px 14px; border-radius: 10px; border: 1.5px solid #D9CFBD; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 400; resize: vertical"></textarea></label>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+<label for="o-city" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #1E1B16">City or district<input id="o-city" type="text" value="{{ city }}" onChange="{{ set_city }}" autocomplete="address-level2" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #D9CFBD; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 400; color: #1E1B16"></label>
+<label for="o-country" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #1E1B16">Country<input id="o-country" type="text" value="{{ country }}" onChange="{{ set_country }}" autocomplete="country-name" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #D9CFBD; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 400; color: #1E1B16"></label>
+</div>
+<label for="o-note" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #1E1B16">Anything else? <span style="font-weight: 400; color: #5A5E72">(optional)</span><textarea id="o-note" rows="2" value="{{ note }}" onChange="{{ set_note }}" style="padding: 12px 14px; border-radius: 10px; border: 1.5px solid #D9CFBD; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 400; resize: vertical"></textarea></label>
+</section>
+
+<section aria-labelledby="send-h" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<h2 id="send-h" style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 20px; color: #212D61">3. Send the order</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A3F55">Your order goes to White Globe Initiative by email. We reply within two working days with the price, the delivery cost to your address and how to pay. Nothing is charged until you confirm.</p>
+<sc-for list="{{ errors }}" as="e" hint-placeholder-count="0"><p role="alert" style="margin: 0; color: #B42318; font-weight: 600">{{ e }}</p></sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button type="button" onClick="{{ send }}" style="height: 54px; padding: 0 28px; border-radius: 999px; border: 0; background: #212D61; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer">Send order by email</button>
+<button type="button" onClick="{{ copy }}" style="height: 54px; padding: 0 24px; border-radius: 999px; border: 2px solid #212D61; background: transparent; color: #212D61; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer">{{ copyLabel }}</button>
+</div>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="background: #E3F4F4; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<b style="color: #155E5E; font-size: 17px">Your email app should now be open with the order written out.</b>
+<span style="font-size: 15px; line-height: 1.55; color: #22403F">Press send there. If nothing opened, copy the order details and email them to <a href="mailto:contact@whiteglobeinitiative.org" style="color: #155E5E; font-weight: 700">contact@whiteglobeinitiative.org</a>.</span>
+</div>
+</sc-if>
+</section>
+</main>
+</div>
+</x-dc></template>
+<script>window.WGI_SITE = true;</script>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/dc-lite.js"></script>
+<script>
+DC.def('Order', (function () {
+
+class Component extends DCLogic {
+  renderVals() {
+    const self = this;
+    const SITE = typeof window !== 'undefined' && !!window.WGI_SITE;
+    const BOOKS = [
+      { slug: 'public-finance', title: 'Public Finance', by: 'Biplob Kumar Nandi and Gazi Quamrul Hasan', cover: 'books/public-finance/cover.jpg' },
+      { slug: 'intermediate-macroeconomics', title: 'Intermediate Macroeconomics', by: 'Biplob Kumar Nandi', cover: 'books/intermediate-macroeconomics/cover.jpg' },
+      { slug: 'data-starts-with-a-question', title: 'Data Starts with a Question', by: 'Atikur Rahman and Gazi Quamrul Hasan', cover: 'books/data-starts-with-a-question/cover.jpg' },
+      { slug: 'complete-latex-guide', title: 'From \\begin to \\end', by: 'Atikur Rahman', cover: 'books/complete-latex-guide/cover.jpg' }
+    ];
+    if (!this.state) {
+      let pick = 'public-finance';
+      try { const q = /[?&]book=([\w-]+)/.exec(window.location.search); if (q && BOOKS.some(function (b) { return b.slug === q[1]; })) pick = q[1]; } catch (e) { }
+      this.state = { book: pick, qty: 1, name: '', phone: '', email: '', org: '', address: '', city: '', country: 'Bangladesh', note: '', errors: [], sent: false, copied: false };
+    }
+    const st = this.state;
+    const book = BOOKS.filter(function (b) { return b.slug === st.book; })[0] || BOOKS[0];
+    const setter = function (k) { return function (e) { const o = {}; o[k] = e.target.value; o.errors = []; self.setState(o); }; };
+    const text = function () {
+      return ['Order for a printed copy', '',
+        'Book: ' + book.title.replace(/\\/g, '\\'), 'Copies: ' + st.qty, '',
+        'Name: ' + st.name, 'Phone: ' + st.phone, 'Email: ' + st.email, (st.org ? 'Institution: ' + st.org : ''),
+        'Address: ' + st.address, 'City/district: ' + st.city, 'Country: ' + st.country, '',
+        (st.note ? 'Note: ' + st.note : '')].filter(function (l, i, a) { return l !== '' || a[i - 1] !== ''; }).join('\n');
+    };
+    const check = function () {
+      const er = [];
+      if (!st.name.trim()) er.push('Please write your name.');
+      if (!st.phone.trim()) er.push('Please give a phone number, so the courier can reach you.');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.email.trim())) er.push('Please give an email address we can reply to.');
+      if (!st.address.trim() || !st.city.trim() || !st.country.trim()) er.push('Please fill in the full delivery address.');
+      return er;
+    };
+    return {
+      books: BOOKS.map(function (b) { const on = b.slug === book.slug; return { title: b.title, by: b.by, cover: b.cover, on: on ? 'true' : 'false', border: on ? '#212D61' : '#ECE6DA', bg: on ? '#F1F3FA' : '#FFFFFF', pick: function () { self.setState({ book: b.slug, sent: false }); } }; }),
+      qty: st.qty,
+      less: function () { self.setState({ qty: Math.max(1, st.qty - 1) }); },
+      more: function () { self.setState({ qty: Math.min(500, st.qty + 1) }); },
+      name: st.name, phone: st.phone, email: st.email, org: st.org, address: st.address, city: st.city, country: st.country, note: st.note,
+      set_name: setter('name'), set_phone: setter('phone'), set_email: setter('email'), set_org: setter('org'), set_address: setter('address'), set_city: setter('city'), set_country: setter('country'), set_note: setter('note'),
+      errors: st.errors || [],
+      sent: !!st.sent,
+      copyLabel: st.copied ? 'Copied' : 'Copy order details',
+      copy: function () { try { navigator.clipboard.writeText(text()); } catch (e) { } self.setState({ copied: true }); },
+      send: function () {
+        const er = check();
+        if (er.length) { self.setState({ errors: er }); return; }
+        const subject = 'Printed copy order: ' + book.title.replace(/\\/g, '\\') + ' (x' + st.qty + ')';
+        const url = 'mailto:contact@whiteglobeinitiative.org?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text());
+        if (SITE) window.location.href = url;
+        self.setState({ sent: true, errors: [] });
+      }
+    };
+  }
+}
+
+return Component;
+})());
+DC.mount('Order', document.getElementById('app'));
+</script>
+</body>
+</html>

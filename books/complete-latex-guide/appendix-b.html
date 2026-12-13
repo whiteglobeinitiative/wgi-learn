@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B5CAD">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../assets/css/wgi.css">
+<link rel="stylesheet" href="../../assets/css/book-theme.css">
+<script>try{var f=localStorage.getItem('wgi-font');if(f)document.documentElement.style.setProperty('--reader-scale',f);}catch(e){}</script>
+<title>Mathematical Symbols — From \begin to \end | WGI Learn</title>
+</head>
+<body class="reader" data-book="complete-latex-guide" data-page="appendix-b">
+<header class="site-head" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="../../index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="../../assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="../../bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="../../lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="../../my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+<div class="crumbs"><div class="crumbs-in">
+  <button class="tbtn menu-btn" data-act="menu" aria-label="Open contents">&#9776;</button>
+  <nav class="crumb-path" aria-label="Breadcrumb"><a href="../../bookshelf.html">Bookshelf</a> &rsaquo; <a href="index.html">From \begin to \end</a> &rsaquo; <span>Appendix B</span></nav>
+  <div class="crumb-progress" aria-hidden="true"><div class="cp-bar"><span></span></div><span class="cp-txt">0% of chapter</span></div>
+  <div class="tools"><button class="tbtn" data-act="font-" title="Smaller text" aria-label="Smaller text">A&minus;</button><button class="tbtn" data-act="font+" title="Larger text" aria-label="Larger text">A+</button></div>
+</div></div>
+<div class="reader-grid">
+  <aside class="sidebar">
+    <div class="side-search"><input type="search" placeholder="Search this book…" aria-label="Search this book" data-search="complete-latex-guide"><div class="search-results"></div></div>
+    <nav class="toc-side" aria-label="Book contents">
+<a class="side-home" href="index.html">From \begin to \end</a>
+<ul>
+<li><a href="preface.html" data-page="preface">Preface</a></li>
+<li class="side-part">Part I &middot; Getting Started</li>
+<li><a href="ch-01.html" data-page="ch-01"><span class="side-num">1</span><span class="side-title">Why LaTeX?</span></a></li>
+<li><a href="ch-02.html" data-page="ch-02"><span class="side-num">2</span><span class="side-title">Setting Up Your Workspace</span></a></li>
+<li><a href="ch-03.html" data-page="ch-03"><span class="side-num">3</span><span class="side-title">The Engines: pdfLaTeX, XeLaTeX and LuaLaTeX</span></a></li>
+<li><a href="ch-04.html" data-page="ch-04"><span class="side-num">4</span><span class="side-title">Anatomy of a LaTeX Document</span></a></li>
+<li><a href="ch-05.html" data-page="ch-05"><span class="side-num">5</span><span class="side-title">Formatting Text</span></a></li>
+<li class="side-part">Part II &middot; Core Skills</li>
+<li><a href="ch-06.html" data-page="ch-06"><span class="side-num">6</span><span class="side-title">Mathematics</span></a></li>
+<li><a href="ch-07.html" data-page="ch-07"><span class="side-num">7</span><span class="side-title">Tables</span></a></li>
+<li><a href="ch-08.html" data-page="ch-08"><span class="side-num">8</span><span class="side-title">Figures and Graphics</span></a></li>
+<li><a href="ch-09.html" data-page="ch-09"><span class="side-num">9</span><span class="side-title">Citations, Bibliographies and Cross-References</span></a></li>
+<li><a href="ch-10.html" data-page="ch-10"><span class="side-num">10</span><span class="side-title">Long Documents: Theses and Books</span></a></li>
+<li><a href="ch-11.html" data-page="ch-11"><span class="side-num">11</span><span class="side-title">Page Layout, Colour, Boxes and Your Own Commands</span></a></li>
+<li><a href="ch-12.html" data-page="ch-12"><span class="side-num">12</span><span class="side-title">Presentations with Beamer</span></a></li>
+<li class="side-part">Part III &middot; Working Like a Professional</li>
+<li><a href="ch-13.html" data-page="ch-13"><span class="side-num">13</span><span class="side-title">Journal Templates and Moving from Word</span></a></li>
+<li><a href="ch-14.html" data-page="ch-14"><span class="side-num">14</span><span class="side-title">Getting LaTeX Code from AI, and Making It Work</span></a></li>
+<li><a href="ch-15.html" data-page="ch-15"><span class="side-num">15</span><span class="side-title">Troubleshooting: Reading Errors Like a Professional</span></a></li>
+<li><a href="ch-16.html" data-page="ch-16"><span class="side-num">16</span><span class="side-title">Creating Your CV and Resume in LaTeX</span></a></li>
+<li class="side-part">Appendices</li>
+<li><a href="appendix-a.html" data-page="appendix-a"><span class="side-num">A</span><span class="side-title">Quick Reference</span></a></li>
+<li><a href="appendix-b.html" data-page="appendix-b"><span class="side-num">B</span><span class="side-title">Mathematical Symbols</span></a></li>
+<li><a href="appendix-c.html" data-page="appendix-c"><span class="side-num">C</span><span class="side-title">Further Reading and Resources</span></a></li>
+</ul></nav>
+    <a class="side-pdf" href="From-begin-to-end-The-Complete-LaTeX-Guide.pdf" download>&#8681; Download PDF</a>
+  </aside>
+  <main class="content" id="content">
+    <header class="chapter-head"><div class="chapter-kicker">From \begin to \end &middot; Appendix B</div><h1>Mathematical Symbols</h1></header>
+    <article class="chapter">
+
+<div class="center">
+<p><strong>Greek letters</strong><br />
+</p>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: left;"><code>\alpha</code></td>
+<td style="text-align: center;"><span class="math inline">\(\beta\)</span></td>
+<td style="text-align: left;"><code>\beta</code></td>
+<td style="text-align: center;"><span class="math inline">\(\gamma\)</span></td>
+<td style="text-align: left;"><code>\gamma</code></td>
+<td style="text-align: center;"><span class="math inline">\(\delta\)</span></td>
+<td style="text-align: left;"><code>\delta</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\epsilon\)</span></td>
+<td style="text-align: left;"><code>\epsilon</code></td>
+<td style="text-align: center;"><span class="math inline">\(\varepsilon\)</span></td>
+<td style="text-align: left;"><code>\varepsilon</code></td>
+<td style="text-align: center;"><span class="math inline">\(\zeta\)</span></td>
+<td style="text-align: left;"><code>\zeta</code></td>
+<td style="text-align: center;"><span class="math inline">\(\eta\)</span></td>
+<td style="text-align: left;"><code>\eta</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\theta\)</span></td>
+<td style="text-align: left;"><code>\theta</code></td>
+<td style="text-align: center;"><span class="math inline">\(\vartheta\)</span></td>
+<td style="text-align: left;"><code>\vartheta</code></td>
+<td style="text-align: center;"><span class="math inline">\(\iota\)</span></td>
+<td style="text-align: left;"><code>\iota</code></td>
+<td style="text-align: center;"><span class="math inline">\(\kappa\)</span></td>
+<td style="text-align: left;"><code>\kappa</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: left;"><code>\lambda</code></td>
+<td style="text-align: center;"><span class="math inline">\(\mu\)</span></td>
+<td style="text-align: left;"><code>\mu</code></td>
+<td style="text-align: center;"><span class="math inline">\(\nu\)</span></td>
+<td style="text-align: left;"><code>\nu</code></td>
+<td style="text-align: center;"><span class="math inline">\(\xi\)</span></td>
+<td style="text-align: left;"><code>\xi</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\pi\)</span></td>
+<td style="text-align: left;"><code>\pi</code></td>
+<td style="text-align: center;"><span class="math inline">\(\rho\)</span></td>
+<td style="text-align: left;"><code>\rho</code></td>
+<td style="text-align: center;"><span class="math inline">\(\sigma\)</span></td>
+<td style="text-align: left;"><code>\sigma</code></td>
+<td style="text-align: center;"><span class="math inline">\(\tau\)</span></td>
+<td style="text-align: left;"><code>\tau</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\upsilon\)</span></td>
+<td style="text-align: left;"><code>\upsilon</code></td>
+<td style="text-align: center;"><span class="math inline">\(\phi\)</span></td>
+<td style="text-align: left;"><code>\phi</code></td>
+<td style="text-align: center;"><span class="math inline">\(\varphi\)</span></td>
+<td style="text-align: left;"><code>\varphi</code></td>
+<td style="text-align: center;"><span class="math inline">\(\chi\)</span></td>
+<td style="text-align: left;"><code>\chi</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\psi\)</span></td>
+<td style="text-align: left;"><code>\psi</code></td>
+<td style="text-align: center;"><span class="math inline">\(\omega\)</span></td>
+<td style="text-align: left;"><code>\omega</code></td>
+<td style="text-align: center;"><span class="math inline">\(\Gamma\)</span></td>
+<td style="text-align: left;"><code>\Gamma</code></td>
+<td style="text-align: center;"><span class="math inline">\(\Delta\)</span></td>
+<td style="text-align: left;"><code>\Delta</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\Theta\)</span></td>
+<td style="text-align: left;"><code>\Theta</code></td>
+<td style="text-align: center;"><span class="math inline">\(\Lambda\)</span></td>
+<td style="text-align: left;"><code>\Lambda</code></td>
+<td style="text-align: center;"><span class="math inline">\(\Xi\)</span></td>
+<td style="text-align: left;"><code>\Xi</code></td>
+<td style="text-align: center;"><span class="math inline">\(\Pi\)</span></td>
+<td style="text-align: left;"><code>\Pi</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\Sigma\)</span></td>
+<td style="text-align: left;"><code>\Sigma</code></td>
+<td style="text-align: center;"><span class="math inline">\(\Phi\)</span></td>
+<td style="text-align: left;"><code>\Phi</code></td>
+<td style="text-align: center;"><span class="math inline">\(\Psi\)</span></td>
+<td style="text-align: left;"><code>\Psi</code></td>
+<td style="text-align: center;"><span class="math inline">\(\Omega\)</span></td>
+<td style="text-align: left;"><code>\Omega</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Binary operators and relations</strong><br />
+</p>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\pm\)</span></td>
+<td style="text-align: left;"><code>\pm</code></td>
+<td style="text-align: center;"><span class="math inline">\(\mp\)</span></td>
+<td style="text-align: left;"><code>\mp</code></td>
+<td style="text-align: center;"><span class="math inline">\(\times\)</span></td>
+<td style="text-align: left;"><code>\times</code></td>
+<td style="text-align: center;"><span class="math inline">\(\div\)</span></td>
+<td style="text-align: left;"><code>\div</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\cdot\)</span></td>
+<td style="text-align: left;"><code>\cdot</code></td>
+<td style="text-align: center;"><span class="math inline">\(\circ\)</span></td>
+<td style="text-align: left;"><code>\circ</code></td>
+<td style="text-align: center;"><span class="math inline">\(\otimes\)</span></td>
+<td style="text-align: left;"><code>\otimes</code></td>
+<td style="text-align: center;"><span class="math inline">\(\oplus\)</span></td>
+<td style="text-align: left;"><code>\oplus</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\leq\)</span></td>
+<td style="text-align: left;"><code>\leq</code></td>
+<td style="text-align: center;"><span class="math inline">\(\geq\)</span></td>
+<td style="text-align: left;"><code>\geq</code></td>
+<td style="text-align: center;"><span class="math inline">\(\neq\)</span></td>
+<td style="text-align: left;"><code>\neq</code></td>
+<td style="text-align: center;"><span class="math inline">\(\approx\)</span></td>
+<td style="text-align: left;"><code>\approx</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\equiv\)</span></td>
+<td style="text-align: left;"><code>\equiv</code></td>
+<td style="text-align: center;"><span class="math inline">\(\sim\)</span></td>
+<td style="text-align: left;"><code>\sim</code></td>
+<td style="text-align: center;"><span class="math inline">\(\simeq\)</span></td>
+<td style="text-align: left;"><code>\simeq</code></td>
+<td style="text-align: center;"><span class="math inline">\(\propto\)</span></td>
+<td style="text-align: left;"><code>\propto</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\ll\)</span></td>
+<td style="text-align: left;"><code>\ll</code></td>
+<td style="text-align: center;"><span class="math inline">\(\gg\)</span></td>
+<td style="text-align: left;"><code>\gg</code></td>
+<td style="text-align: center;"><span class="math inline">\(\prec\)</span></td>
+<td style="text-align: left;"><code>\prec</code></td>
+<td style="text-align: center;"><span class="math inline">\(\succ\)</span></td>
+<td style="text-align: left;"><code>\succ</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\preceq\)</span></td>
+<td style="text-align: left;"><code>\preceq</code></td>
+<td style="text-align: center;"><span class="math inline">\(\succeq\)</span></td>
+<td style="text-align: left;"><code>\succeq</code></td>
+<td style="text-align: center;"><span class="math inline">\(\succsim\)</span></td>
+<td style="text-align: left;"><code>\succsim</code></td>
+<td style="text-align: center;"><span class="math inline">\(\perp\)</span></td>
+<td style="text-align: left;"><code>\perp</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sets, logic and arrows</strong><br />
+</p>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\in\)</span></td>
+<td style="text-align: left;"><code>\in</code></td>
+<td style="text-align: center;"><span class="math inline">\(\notin\)</span></td>
+<td style="text-align: left;"><code>\notin</code></td>
+<td style="text-align: center;"><span class="math inline">\(\subset\)</span></td>
+<td style="text-align: left;"><code>\subset</code></td>
+<td style="text-align: center;"><span class="math inline">\(\subseteq\)</span></td>
+<td style="text-align: left;"><code>\subseteq</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\cup\)</span></td>
+<td style="text-align: left;"><code>\cup</code></td>
+<td style="text-align: center;"><span class="math inline">\(\cap\)</span></td>
+<td style="text-align: left;"><code>\cap</code></td>
+<td style="text-align: center;"><span class="math inline">\(\emptyset\)</span></td>
+<td style="text-align: left;"><code>\emptyset</code></td>
+<td style="text-align: center;"><span class="math inline">\(\setminus\)</span></td>
+<td style="text-align: left;"><code>\setminus</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\forall\)</span></td>
+<td style="text-align: left;"><code>\forall</code></td>
+<td style="text-align: center;"><span class="math inline">\(\exists\)</span></td>
+<td style="text-align: left;"><code>\exists</code></td>
+<td style="text-align: center;"><span class="math inline">\(\neg\)</span></td>
+<td style="text-align: left;"><code>\neg</code></td>
+<td style="text-align: center;"><span class="math inline">\(\therefore\)</span></td>
+<td style="text-align: left;"><code>\therefore</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\land\)</span></td>
+<td style="text-align: left;"><code>\land</code></td>
+<td style="text-align: center;"><span class="math inline">\(\lor\)</span></td>
+<td style="text-align: left;"><code>\lor</code></td>
+<td style="text-align: center;"><span class="math inline">\(\Rightarrow\)</span></td>
+<td style="text-align: left;"><code>\Rightarrow</code></td>
+<td style="text-align: center;"><span class="math inline">\(\Leftrightarrow\)</span></td>
+<td style="text-align: left;"><code>\Leftrightarrow</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: left;"><code>\rightarrow</code></td>
+<td style="text-align: center;"><span class="math inline">\(\leftarrow\)</span></td>
+<td style="text-align: left;"><code>\leftarrow</code></td>
+<td style="text-align: center;"><span class="math inline">\(\mapsto\)</span></td>
+<td style="text-align: left;"><code>\mapsto</code></td>
+<td style="text-align: center;"><span class="math inline">\(\uparrow\)</span></td>
+<td style="text-align: left;"><code>\uparrow</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\to\)</span></td>
+<td style="text-align: left;"><code>\to</code></td>
+<td style="text-align: center;"><span class="math inline">\(\implies\)</span></td>
+<td style="text-align: left;"><code>\implies</code></td>
+<td style="text-align: center;"><span class="math inline">\(\iff\)</span></td>
+<td style="text-align: left;"><code>\iff</code></td>
+<td style="text-align: center;"><span class="math inline">\(\downarrow\)</span></td>
+<td style="text-align: left;"><code>\downarrow</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Calculus, operators and miscellaneous</strong><br />
+</p>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\partial\)</span></td>
+<td style="text-align: left;"><code>\partial</code></td>
+<td style="text-align: center;"><span class="math inline">\(\nabla\)</span></td>
+<td style="text-align: left;"><code>\nabla</code></td>
+<td style="text-align: center;"><span class="math inline">\(\infty\)</span></td>
+<td style="text-align: left;"><code>\infty</code></td>
+<td style="text-align: center;"><span class="math inline">\(\prime\)</span></td>
+<td style="text-align: left;"><code>\prime</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\sum\)</span></td>
+<td style="text-align: left;"><code>\sum</code></td>
+<td style="text-align: center;"><span class="math inline">\(\prod\)</span></td>
+<td style="text-align: left;"><code>\prod</code></td>
+<td style="text-align: center;"><span class="math inline">\(\int\)</span></td>
+<td style="text-align: left;"><code>\int</code></td>
+<td style="text-align: center;"><span class="math inline">\(\oint\)</span></td>
+<td style="text-align: left;"><code>\oint</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+<td style="text-align: left;"><code>\ldots</code></td>
+<td style="text-align: center;"><span class="math inline">\(\cdots\)</span></td>
+<td style="text-align: left;"><code>\cdots</code></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: left;"><code>\vdots</code></td>
+<td style="text-align: center;"><span class="math inline">\(\ddots\)</span></td>
+<td style="text-align: left;"><code>\ddots</code></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+    </article>
+    <div class="complete-row"><button class="btn-complete" data-act="complete">Mark this chapter as complete</button></div>
+    <nav class="prevnext"><a class="pn prev" href="appendix-a.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Quick Reference</span></a><a class="pn next" href="appendix-c.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Further Reading and Resources</span></a></nav>
+  </main>
+  <aside class="onthispage"><div class="otp-title">On this page</div><ul class="otp-list"></ul></aside>
+</div>
+<footer class="site-foot"><div class="sf-in"><div class="sf-brand"><img src="../../assets/img/wgi-logo.png" alt="WGI"><b>Learn</b></div><nav><a href="../../bookshelf.html">Bookshelf</a><a href="../../lab.html">Virtual Lab</a><a href="../../my-learning.html">My learning</a><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org &#8599;</a></nav><div class="sf-copy">&copy; 2026 White Globe Initiative</div></div></footer>
+<script src="../../assets/js/catalog.js"></script>
+<script src="../../assets/js/search-complete-latex-guide.js"></script>
+<script src="../../assets/js/plot.js"></script>
+
+<script src="../../assets/js/wgi.js"></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".code-copy");if(!b)return;var c=b.closest(".codeblock").querySelector("code").innerText;navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)})});</script>
+<script>(function(){var b=document.querySelector(".cp-bar span"),t=document.querySelector(".cp-txt"),a=document.querySelector("article.chapter");function u(){if(!a)return;var r=a.getBoundingClientRect(),h=r.height-window.innerHeight*0.6,p=Math.max(0,Math.min(1,-r.top/(h>0?h:1)));b.style.width=(p*100).toFixed(0)+"%";t.textContent=Math.round(p*100)+"% of chapter";}window.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

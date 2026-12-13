@@ -1,0 +1,77 @@
+\chapter{When Something Goes Wrong}\label{ch:errors}
+
+\begin{goalbox}
+The errors you will actually meet, in Stata’s own words, and how to fix each one. Plus a checklist for the harder case: no error, but a wrong answer. Read it once now, and come back whenever the program stops.
+\end{goalbox}
+
+\needspace{7\baselineskip}\section{How to read an error}
+
+\needspace{3\baselineskip}\typethis
+\begin{lstlisting}[style=stata]
+summarize prices
+\end{lstlisting}
+
+\shot{r17_error}{77.2mm}{A typical error: the variable name is misspelled (\code{prices} instead of \code{price}). The message is in red, followed by the error number.}{STATA ANSWERS}
+
+When Stata meets a problem it stops and prints two things in red and blue: a \textbf{message} and an \textbf{error number} such as \code{r(111)}. The number is the most useful part. It is the same whatever the wording, and \code{help\ r(111)} explains it.
+
+When a do-file stops, the \textbf{last command shown in the Results window} is the one that failed. Start looking there, not at the end of your file.
+
+\needspace{7\baselineskip}\section{The errors you will meet most}
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}Y r Y@{}}
+\toprule
+\leavevmode\tablehead{Message (in Stata’s words)} & \leavevmode\tablehead{Number} & \leavevmode\tablehead{What to do}\\
+\midrule\endfirsthead
+\leavevmode\tablehead{Message (in Stata’s words)} & \leavevmode\tablehead{Number} & \leavevmode\tablehead{What to do}\\\midrule\endhead
+\bottomrule\endlastfoot
+\leavevmode \code{variable\ …\ not\ found} & \leavevmode 111 & \leavevmode Check the spelling and the capital letters. HIES mixes \code{s4aq02} and \code{S9A2Q08}. Use \code{describe} or \code{lookfor} to see the real name. Or you have the wrong file open.\\
+\leavevmode \code{command\ …\ is\ unrecognized} & \leavevmode 199 & \leavevmode A command is misspelled or has a capital letter (\code{Display}).\\
+\leavevmode \code{file\ …\ not\ found} & \leavevmode 601 & \leavevmode The path is wrong. Look for a backslash, a missing folder or a typo. \code{display\ \textquotedbl{}\$raw\textquotedbl{}} shows what the path really is.\\
+\leavevmode \code{variable\ …\ already\ defined} & \leavevmode 110 & \leavevmode You used \code{generate} for a name that exists. Use \code{replace}, or \code{drop} it first, or choose another name.\\
+\leavevmode \code{no;\ data\ in\ memory\ would\ be\ lost} & \leavevmode 4 & \leavevmode You opened a file without \code{,\allowbreak{}\ clear}.\\
+\leavevmode \code{type\ mismatch} & \leavevmode 109 & \leavevmode You used text where a number was needed, or a number where text was needed: for example \code{if\ foreign\ ==\ \textquotedbl{}Foreign\textquotedbl{}}. Use the number code.\\
+\leavevmode \code{variable\ …\ does\ not\ uniquely\ identify\ the\ observations} & \leavevmode 459 & \leavevmode \code{isid} or a \code{1:1} merge failed. The key needs another variable, or the file has duplicates (\code{duplicates\ report\ PSU\ HHID}).\\
+\leavevmode \code{invalid\ syntax} & \leavevmode 198 & \leavevmode Usually a comma in the wrong place, a missing bracket, or commas between variable names.\\
+\leavevmode \code{too\ many\ values} & \leavevmode 134 & \leavevmode You tabulated a variable with thousands of different values. \code{tabulate} categories; \code{summarize} measurements.\\
+\leavevmode \code{no\ observations} & \leavevmode 2000 & \leavevmode Your \code{if} condition matched no rows. Run \code{count\ if\ …} on its own to check it.\\
+\leavevmode \code{assertion\ is\ false} & \leavevmode 9 & \leavevmode An \code{assert} found rows where your promise is not true. That is exactly what it is for: find out why.\\
+\end{xltabular}
+\endgroup
+
+\needspace{7\baselineskip}\section{No error, but the answer is wrong}
+
+This is harder, and more common. Go through this list in order; it finds most problems quickly.
+
+\begin{enumerate}
+\item \textbf{Did a count change when it should not?} Put \code{count} before and after every \code{keep}, \code{drop}, \code{merge} and \code{collapse}. The first number that surprises you is where the problem is.
+\item \textbf{Did a merge leave rows unmatched?} Read the merge table. Many “master only” rows can mean a wrong key.
+\item \textbf{Are missing values spoiling a sum?} \code{count\ if\ missing(x)} on every part. If a total is missing, one of its parts is.
+\item \textbf{Is a period wrong?} A number twelve times too big or too small is almost always a month/year mix-up. Go back to the questionnaire.
+\item \textbf{Is something counted twice?} A total about twice what you expect usually means a total and its parts were both added.
+\item \textbf{Are the weights right?} Weighted and unweighted means differ by about 6\% for income and 2\% for consumption in HIES 2022. A much bigger difference means the weight variable is wrong.
+\item \textbf{Is a “greater than” catching missing values?} Add \code{\&\ !missing(x)} (Chapter \ref{ch:if}).
+\end{enumerate}
+
+\begin{plainbox}
+The single most useful habit in survey work: after every command that can change the number of rows, print the number of rows. Most bugs show themselves as a surprising count long before they show up as a wrong answer.
+\end{plainbox}
+
+\needspace{7\baselineskip}\section{Where to get help next}
+
+\begin{itemize}
+\item \textbf{Stata’s help pages:} \code{help} followed by a command name. Every example at the bottom of a help page can be copied and run.
+\item \textbf{The Stata manuals:} the “View complete PDF manual entry” link at the top of each help page opens the full manual, with long worked examples.
+\item \textbf{Statalist:} the online forum of Stata users (www.statalist.org). Search it before you ask; most beginner questions have been answered there many times.
+\end{itemize}
+
+\begin{checkbox}
+\begin{itemize}
+\item You can find the failing line in a do-file that stopped.
+\item You recognise errors 111, 199, 601 and 459.
+\item You know the seven checks to run when there is no error but the answer is wrong.
+\item \textbf{You have finished the book.} You can now take any household survey, read its questionnaire, find the variables, build an estimate and defend it. Well done.
+\end{itemize}
+\end{checkbox}
+

@@ -1,0 +1,274 @@
+% =====================================================================
+%  wgibook.sty  --  Signature style for White Globe Initiative books
+%  Compile with XeLaTeX or LuaLaTeX (uses fontspec).
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{wgibook}[2026/12/13 White Globe Initiative book style]
+
+% ---------- Page geometry ----------
+\RequirePackage[a4paper,inner=28mm,outer=24mm,top=28mm,bottom=28mm,
+  headheight=14pt,headsep=10mm,footskip=12mm]{geometry}
+
+% ---------- Fonts: Palatino family ----------
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage{mathpazo}                 % Palatino-style maths
+\RequirePackage[no-math]{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{Fira Sans}[Scale=MatchLowercase,BoldFont={Fira Sans SemiBold}]
+\setmonofont{DejaVu Sans Mono}[Scale=0.80]
+\newfontfamily\wgiblack{Archivo Black}
+\RequirePackage{microtype}
+\linespread{1.07}
+\raggedbottom
+\tolerance=1500
+\emergencystretch=3em
+\hbadness=3000
+
+% ---------- Colours (WGI navy & teal) ----------
+\RequirePackage[dvipsnames,table]{xcolor}
+\definecolor{wginavy}{HTML}{12355B}
+\definecolor{wgiteal}{HTML}{1B9AAA}
+\definecolor{wgideep}{HTML}{0B2340}
+\definecolor{wgigold}{HTML}{E0A526}
+\definecolor{wgiteallight}{HTML}{E8F5F6}
+\definecolor{wginavylight}{HTML}{EBF0F6}
+\definecolor{wgigoldlight}{HTML}{FDF6E6}
+\definecolor{wgigreenlight}{HTML}{EDF6EE}
+\definecolor{wgired}{HTML}{B23A48}
+\definecolor{wgiredlight}{HTML}{FBEDEE}
+\definecolor{codebg}{HTML}{F6F8FA}
+\definecolor{codekw}{HTML}{12355B}
+\definecolor{codecmd}{HTML}{0F7C89}
+\definecolor{codecomment}{HTML}{7A8793}
+
+% ---------- General packages ----------
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,multirow,array,tabularx,longtable}
+\RequirePackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlist[itemize]{label=\textcolor{wgiteal}{\small$\blacktriangleright$}}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,decorations.pathmorphing,shadows}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\RequirePackage{caption}
+\captionsetup{font=small,labelfont={bf,color=wginavy},labelsep=period}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{emptypage}
+
+% ---------- Code listings ----------
+\RequirePackage{listings}
+\lstdefinelanguage{LaTeXplus}[LaTeX]{TeX}{%
+  moretexcs={documentclass,usepackage,begin,end,section,subsection,
+    subsubsection,chapter,part,paragraph,textbf,textit,emph,label,ref,eqref,
+    cite,citet,citep,caption,includegraphics,newcommand,renewcommand,title,
+    author,date,maketitle,tableofcontents,item,frac,sqrt,sum,int,left,right,
+    hline,toprule,midrule,bottomrule,multicolumn,multirow,centering,
+    footnote,href,url,input,include,bibliography,bibliographystyle,
+    setmainfont,setsansfont,printbibliography,addbibresource,usetheme,
+    frametitle,textcolor,hspace,vspace,small,large,Large,LARGE,huge,Huge,
+    noindent,newpage,clearpage,cref,autoref,mathbb,mathrm,text,quad,qquad,
+    alpha,beta,gamma,delta,epsilon,sigma,mu,pi,lambda,theta,partial,cdot,
+    times,leq,geq,neq,infty,hat,bar,tilde,underline,texttt,textsc,
+    newenvironment,setlength,geometry,hypersetup,pagestyle,thispagestyle,
+    fancyhead,fancyfoot,definecolor,color,tikz,draw,node,fill,path},
+}
+\lstdefinestyle{wgicode}{
+  language=LaTeXplus,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{codecmd}\bfseries,
+  texcsstyle=*\color{codecmd}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{wginavy},
+  backgroundcolor=\color{codebg},
+  breaklines=true, breakatwhitespace=false,
+  showstringspaces=false, columns=fullflexible, keepspaces=true,
+  upquote=true, tabsize=2,
+  frame=leftline, framerule=2.2pt, rulecolor=\color{wgiteal},
+  xleftmargin=8pt, framexleftmargin=6pt, framesep=0pt,
+  aboveskip=8pt, belowskip=8pt,
+  literate={~}{{\textasciitilde}}1,
+}
+\lstdefinestyle{plaincode}{style=wgicode,language={},texcsstyle={}}
+\lstset{style=wgicode}
+
+% ---------- Boxes ----------
+\RequirePackage[most]{tcolorbox}
+\tcbuselibrary{listings,breakable,skins}
+
+% code + compiled result (the box typesets its own content!)
+\newtcblisting{lxcode}{%
+  enhanced, breakable, listing and text,
+  listing options={style=wgicode},
+  colback=white, colframe=wginavy!35, boxrule=0.5pt, arc=2pt,
+  colbacklower=wgiteallight!45,
+  segmentation style={wgiteal,dashed,line width=0.6pt},
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  title={\sffamily\small Code \hfill $\downarrow$ Output}, fonttitle=\small,
+  colbacktitle=wginavy!8, coltitle=wginavy}
+% side-by-side variant
+\newtcblisting{codeside}{%
+  enhanced, listing side text, righthand width=0.42\linewidth,
+  listing options={style=wgicode,basicstyle=\ttfamily\footnotesize},
+  colback=white, colframe=wginavy!35, boxrule=0.5pt, arc=2pt,
+  colbacklower=wgiteallight!45,
+  segmentation style={wgiteal,dashed,line width=0.6pt},
+  left=5pt,right=5pt,top=4pt,bottom=4pt,
+  title={\sffamily\small Code \hfill Output $\rightarrow$}, fonttitle=\small,
+  colbacktitle=wginavy!8, coltitle=wginavy}
+% code only, in a titled box (for whole files)
+\newtcblisting{codefile}[2][]{%
+  enhanced, breakable, listing only,
+  listing options={style=wgicode,frame=none,xleftmargin=0pt,backgroundcolor={}},
+  colback=codebg, colframe=wginavy!35, boxrule=0.5pt, arc=2pt,
+  left=6pt,right=6pt,top=2pt,bottom=2pt,
+  title={\sffamily\small\faFile\ #2}, fonttitle=\small,
+  colbacktitle=wginavy!8, coltitle=wginavy,
+  #1}
+\newcommand{\faFile}{\textcolor{wgiteal}{$\blacksquare$}}
+
+\newtcolorbox{keyidea}[1][Key Idea]{enhanced,breakable,
+  colback=wgiteallight, colframe=wgiteal, boxrule=0pt, leftrule=3pt, arc=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  fonttitle=\sffamily\bfseries\small, coltitle=wgiteal!70!black,
+  attach title to upper={\ \ }, title={#1.}}
+
+\newtcolorbox{note}[1][Note]{enhanced,breakable,
+  colback=wginavylight, colframe=wginavy!70, boxrule=0.6pt, arc=3pt,
+  borderline={0.6pt}{0pt}{wginavy!70,dashed}, frame hidden,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  fonttitle=\sffamily\bfseries\small, coltitle=wginavy,
+  attach title to upper={\ \ }, title={#1.}}
+
+\newtcolorbox{pitfall}[1][Common Pitfall]{enhanced,breakable,
+  colback=wgigoldlight, frame hidden,
+  borderline={0.7pt}{0pt}{wgigold,dashed},
+  left=8pt,right=8pt,top=5pt,bottom=5pt, arc=3pt,
+  fonttitle=\sffamily\bfseries\small, coltitle=wgigold!60!black,
+  attach title to upper={\ \ }, title={#1.}}
+
+\newtcolorbox{tryit}[1][Try It Yourself]{enhanced,breakable,
+  colback=wgigreenlight, colframe=ForestGreen!55!black, boxrule=0.5pt, arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  title={\sffamily\bfseries #1}, colbacktitle=ForestGreen!12,
+  coltitle=ForestGreen!45!black, fonttitle=\small}
+
+\newtcolorbox{summarybox}{enhanced,breakable,
+  colback=white, colframe=wginavy, boxrule=0.8pt, arc=0pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,
+  title={\sffamily\bfseries Chapter Summary}, colbacktitle=wginavy,
+  coltitle=white, fonttitle=\small}
+
+\newtcolorbox{aibox}[1][Prompt]{enhanced,breakable,
+  colback=white, frame hidden, borderline={0.7pt}{0pt}{wgiteal,dashed},
+  left=10pt,right=10pt,top=6pt,bottom=6pt, arc=4pt,
+  fonttitle=\sffamily\bfseries\small, coltitle=wgiteal!70!black,
+  title={\textcolor{wgiteal}{$\triangleright$}\ #1}, colbacktitle=white,
+  fontupper=\small\itshape}
+
+% ---------- Handy commands ----------
+\newcommand{\cmd}[1]{\texttt{\textcolor{codecmd}{\textbackslash#1}}}
+\newcommand{\env}[1]{\texttt{\textcolor{wginavy}{#1}}}
+\newcommand{\pkg}[1]{\textsf{\textcolor{wginavy}{#1}}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\keys}[1]{\tikz[baseline=(k.base)]\node[draw=gray!60,fill=gray!8,rounded corners=1.5pt,inner sep=1.8pt,font=\sffamily\footnotesize](k){#1};}
+\newcommand{\menu}[1]{\textsf{\textbf{#1}}}
+\newcommand{\XeLaTeX}{X\kern-.125em\lower.5ex\hbox{\reflectbox{E}}\kern-.1667em\LaTeX}
+\newcommand{\LuaLaTeX}{Lua\LaTeX}
+\newcommand{\pdfLaTeX}{pdf\LaTeX}
+\newcommand{\BibTeX}{\textsc{Bib}\TeX}
+
+% ---------- Theorem-like (for maths chapter demos) ----------
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[chapter]
+
+% ---------- Chapter & section headings ----------
+\titleformat{\chapter}[display]
+  {\normalfont}
+  {\begin{tikzpicture}[remember picture,overlay]
+     \fill[wginavy] (current page.north west) rectangle ([yshift=-62mm]current page.north east);
+     \fill[wgiteal] ([yshift=-62mm]current page.north west) rectangle ([yshift=-64.5mm]current page.north east);
+     \node[anchor=south east,font=\sffamily\bfseries\color{white!65!wginavy},inner sep=0pt]
+        at ([xshift=-24mm,yshift=-52mm]current page.north east)
+        {\fontsize{90}{90}\selectfont\thechapter};
+     \node[anchor=south west,font=\sffamily\small\color{wgiteal!60!white},inner sep=0pt]
+        at ([xshift=28mm,yshift=-22mm]current page.north west)
+        {\MakeUppercase{\chaptertitlename}\ \thechapter};
+   \end{tikzpicture}}
+  {0pt}
+  {\vspace*{-8mm}\color{white}\sffamily\bfseries\fontsize{24}{28}\selectfont\begin{minipage}[b]{0.72\linewidth}\raggedright}
+  [\end{minipage}\vspace{30mm}]
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont}
+  {\begin{tikzpicture}[remember picture,overlay]
+     \fill[wginavy] (current page.north west) rectangle ([yshift=-62mm]current page.north east);
+     \fill[wgiteal] ([yshift=-62mm]current page.north west) rectangle ([yshift=-64.5mm]current page.north east);
+   \end{tikzpicture}}
+  {0pt}
+  {\vspace*{-8mm}\color{white}\sffamily\bfseries\fontsize{24}{28}\selectfont}
+  [\vspace{30mm}]
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+
+\titleformat{\section}
+  {\sffamily\Large\bfseries\color{wginavy}}
+  {\textcolor{wgiteal}{\thesection}}{0.8em}{}
+  [\vspace{-6pt}\textcolor{wgiteal!40}{\rule{\linewidth}{0.6pt}}]
+\titleformat{\subsection}
+  {\sffamily\large\bfseries\color{wginavy}}
+  {\textcolor{wgiteal}{\thesubsection}}{0.7em}{}
+\titleformat{\subsubsection}
+  {\sffamily\normalsize\bfseries\color{wgiteal!70!black}}{}{0em}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\subsection}{0pt}{14pt}{5pt}
+
+% Part pages
+\titleformat{\part}[display]
+  {\normalfont\centering}
+  {\begin{tikzpicture}[remember picture,overlay]
+     \fill[wginavy] (current page.south west) rectangle (current page.north east);
+     \fill[wgiteal] ([yshift=-3mm]current page.center -| current page.west) rectangle ([yshift=-5mm]current page.center -| current page.east);
+     \node[font=\ttfamily\color{white!12!wginavy},scale=9] at ([yshift=-60mm]current page.center) {\textbackslash};
+   \end{tikzpicture}%
+   \sffamily\large\color{wgiteal!70!white}\MakeUppercase{\partname}\ \thepart}
+  {12pt}
+  {\color{white}\sffamily\bfseries\Huge}
+\titlespacing*{\part}{0pt}{60mm}{0pt}
+
+% TOC
+\contentsmargin{2.5em}
+\titlecontents{part}[0em]{\addvspace{14pt}\sffamily\bfseries\color{wgiteal}}
+  {\MakeUppercase{\partname}~\thecontentslabel\quad}{}{\hfill}[\addvspace{2pt}]
+\titlecontents{chapter}[2.3em]{\addvspace{7pt}\sffamily\bfseries\color{wginavy}}
+  {\contentslabel{2.3em}}{\hspace*{-2.3em}}{\titlerule*[0.6pc]{}\contentspage}
+\titlecontents{section}[5.2em]{\small}
+  {\contentslabel{2.9em}}{}{\titlerule*[0.7pc]{.}\contentspage}
+\setcounter{tocdepth}{1}
+
+% ---------- Running heads ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\fancyhead[LE]{\sffamily\footnotesize\color{wginavy}\thepage\quad\textcolor{wgiteal}{|}\quad\leftmark}
+\fancyhead[RO]{\sffamily\footnotesize\color{wginavy}\rightmark\quad\textcolor{wgiteal}{|}\quad\thepage}
+\fancyfoot[C]{\sffamily\scriptsize\color{gray}White Globe Initiative \textperiodcentered\ Education Without Borders}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\sffamily\footnotesize\color{wginavy}\thepage}}
+
+% ---------- Hyperlinks ----------
+\RequirePackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=wginavy,urlcolor=wgiteal!80!black,
+  citecolor=wgiteal!80!black,bookmarksnumbered=true}
+\RequirePackage[nameinlink,capitalise]{cleveref}
+\urlstyle{same}
+\crefname{figure}{Figure}{Figures}\Crefname{figure}{Figure}{Figures}
+\crefname{equation}{equation}{equations}\Crefname{equation}{Equation}{Equations}
+\creflabelformat{equation}{#2(#1)#3}
+\crefname{appendix}{Appendix}{Appendices}
+
+\endinput

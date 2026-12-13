@@ -1,0 +1,491 @@
+\chapter{The Consumption Program}\label{ch:consprog}
+
+The complete consumption program, \code{HIES2022\_\allowbreak{}CONSUMPTION.do}, from your \code{STATA/\allowbreak{}Consumption} folder. The line numbers match those used in Chapters \ref{ch:consperiods} to \ref{ch:consresults}. As in the income program, the \code{cd} line (line 17) is the only line to change.
+
+\needspace{10\baselineskip}\begin{lstlisting}[style=stataN, firstnumber=1]
+*==============================================================================*
+*      HIES 2022  —  HOUSEHOLD YEARLY CONSUMPTION                              *
+*      consumption = food + non-food                                           *
+*      food     = section 9 part A (daily, 14 days) + part B (weekly, 2 weeks) *
+*      non-food = part C (monthly) + part D1 + part D2 (both 12-month)         *
+*      durables (part E) are kept as a separate variable, not in the total     *
+*      everything on a 12-month basis, everything merged onto the 14,395       *
+*      household roster in HH_SEC_1A                                           *
+*==============================================================================*
+
+clear all
+set more off
+set varabbrev off
+
+*--- change the directory ---------------------------------------------------
+* the ONE line to edit: your main folder (the one holding RawData and STATA)
+cd "C:/MyResearch"
+global raw  "RawData/HIES-2022"       // the HIES 2022 files (only read)
+global proj "STATA/Consumption"       // this project's own files
+
+global work "$proj/work"
+global out  "$proj/output"
+capture mkdir "$work"
+capture mkdir "$out"
+
+capture log close _all
+log using "$out/hies2022_consumption_simple.log", replace text
+
+di as text _n "{hline 70}"
+di as result "HIES 2022 household yearly consumption — simple version"
+di as text "Run: `c(current_date)' `c(current_time)'"
+di as text "{hline 70}"
+
+* how the recall periods are turned into a year:
+*   part A  value over the days the household was actually visited  x 365/days
+*   part B  value over the weeks actually recorded                  x 365/(7*weeks)
+*   part C  "monthly expenses"                                      x 12
+*   part D1 "last 12 months"                                        as it is
+*   part D2 "last 12 months"                                        as it is
+* nothing else is scaled anywhere in this file.
+
+*==============================================================================*
+* PART A — FOOD, DAILY RECALL                                     HH_SEC_9A1
+*==============================================================================*
+
+di as text _n "--- A. daily food ---"
+
+use "$raw/HH_SEC_9A1.dta", clear
+drop if missing(PSU) | missing(HHID)
+mvencode S9A2Q08, mv(0) override
+
+* 7 visits x 2 days = 14 days per household. a few households got fewer, so
+* count the days each household actually has instead of assuming 14.
+bysort PSU HHID DAY: gen byte firstday = _n == 1
+
+* major source: 1 purchased, 2 OMS, 3 wage, 4 own production, 5 govt, 6 gift
+gen double fd_purchased = S9A2Q08 if S9A2Q09 == 1 | S9A2Q09 == 2
+gen double fd_ownprod   = S9A2Q08 if S9A2Q09 == 4
+gen double fd_inkind    = S9A2Q08 if S9A2Q09 == 3 | inrange(S9A2Q09,5,7)
+mvencode fd_purchased fd_ownprod fd_inkind, mv(0) override
+
+collapse (sum) fd_value = S9A2Q08 fd_purchased fd_ownprod fd_inkind ///
+         (sum) ndays = firstday, by(PSU HHID)
+
+di as text "   households in part A        : " _N
+sum ndays, meanonly
+di as text "   mean days recorded          : " %4.1f r(mean) "   (expect 14)"
+
+gen double food_daily_annual      = fd_value     / ndays * 365
+gen double food_daily_purchased   = fd_purchased / ndays * 365
+gen double food_daily_ownprod     = fd_ownprod   / ndays * 365
+gen double food_daily_inkind      = fd_inkind    / ndays * 365
+
+keep PSU HHID ndays food_daily_annual food_daily_purchased ///
+     food_daily_ownprod food_daily_inkind
+label var food_daily_annual "Food from daily recall, annualised (Tk/yr)"
+save "$work/A_food_daily.dta", replace
+
+*==============================================================================*
+* PART B — FOOD, WEEKLY RECALL                                    HH_SEC_9B2
+*==============================================================================*
+* spices, tea, drinks, tobacco, betel. two weeks per household.
+
+di as text _n "--- B. weekly food ---"
+
+use "$raw/HH_SEC_9B2.dta", clear
+drop if missing(PSU) | missing(HHID)
+mvencode S9B2Q08, mv(0) override
+
+bysort PSU HHID WEEK: gen byte firstweek = _n == 1
+
+gen double fw_purchased = S9B2Q08 if S9B2Q09 == 1 | S9B2Q09 == 2
+gen double fw_ownprod   = S9B2Q08 if S9B2Q09 == 4
+gen double fw_inkind    = S9B2Q08 if S9B2Q09 == 3 | inrange(S9B2Q09,5,7)
+mvencode fw_purchased fw_ownprod fw_inkind, mv(0) override
+
+* tobacco and betel nut sit inside this module (codes 0221x and 0231x).
+* BBS keeps them in food, so they stay in. kept as its own variable so the
+* food total can be shown without them if a reviewer asks.
+gen double fw_tobacco_betel = S9B2Q08 if inrange(S9B2Q02, 22111, 23119)
+mvencode fw_tobacco_betel, mv(0) override
+
+collapse (sum) fw_value = S9B2Q08 fw_purchased fw_ownprod fw_inkind ///
+               fw_tobacco_betel (sum) nweeks = firstweek, by(PSU HHID)
+
+di as text "   households in part B        : " _N
+sum nweeks, meanonly
+di as text "   mean weeks recorded         : " %4.1f r(mean) "   (expect 2)"
+
+gen double food_weekly_annual     = fw_value        / (nweeks*7) * 365
+gen double food_weekly_purchased  = fw_purchased    / (nweeks*7) * 365
+gen double food_weekly_ownprod    = fw_ownprod      / (nweeks*7) * 365
+gen double food_weekly_inkind     = fw_inkind       / (nweeks*7) * 365
+gen double food_tobacco_betel     = fw_tobacco_betel/ (nweeks*7) * 365
+
+keep PSU HHID nweeks food_weekly_annual food_weekly_purchased ///
+     food_weekly_ownprod food_weekly_inkind food_tobacco_betel
+label var food_weekly_annual "Food from weekly recall, annualised (Tk/yr)"
+save "$work/B_food_weekly.dta", replace
+
+*==============================================================================*
+* PART C — NON-FOOD, MONTHLY RECALL                                HH_SEC_9C
+*==============================================================================*
+* utilities, fuel, cleaning, transport, health, personal care.
+* column 4 = bought with cash/credit/wage, column 5 = home made/gift,
+* column 6 = 4 + 5. check the identity, then use column 6.
+
+di as text _n "--- C. monthly non-food ---"
+
+use "$raw/HH_SEC_9C.dta", clear
+drop if missing(PSU) | missing(HHID)
+mvencode S9CQ01 S9CQ02 S9CQ03, mv(0) override
+
+gen byte okc = abs(S9CQ03 - (S9CQ01 + S9CQ02)) < 0.5
+sum okc, meanonly
+di as text "   identity 6 = 4 + 5 holds in " %5.2f r(mean)*100 "% of rows"
+drop okc
+
+collapse (sum) nfc_cash = S9CQ01 nfc_inkind = S9CQ02 nfc_total = S9CQ03, ///
+         by(PSU HHID)
+
+* monthly x 12
+gen double nonfood_monthly_annual   = nfc_total  * 12
+gen double nonfood_monthly_cash     = nfc_cash   * 12
+gen double nonfood_monthly_inkind   = nfc_inkind * 12
+
+keep PSU HHID nonfood_monthly_annual nonfood_monthly_cash nonfood_monthly_inkind
+label var nonfood_monthly_annual "Non-food, monthly module x 12 (Tk/yr)"
+di as text "   households in part C        : " _N
+save "$work/C_nonfood_monthly.dta", replace
+
+*==============================================================================*
+* PART D — NON-FOOD, 12-MONTH RECALL                        HH_SEC_9D1  9D2
+*==============================================================================*
+
+di as text _n "--- D. annual non-food ---"
+
+*--- D1 clothing, footwear, house rent, repair, furniture, utensils -----------
+use "$raw/HH_SEC_9D1.dta", clear
+drop if missing(PSU) | missing(HHID)
+mvencode S9D1Q05, mv(0) override
+
+* 41111 = actual rent paid by a tenant, 42111 = imputed rent of the owner
+* occupied house. both are consumption and both stay in the total. pulled out
+* here only so the housing share can be reported on its own.
+gen double rent_actual  = S9D1Q05 if S9D1Q02 == 41111
+gen double rent_imputed = S9D1Q05 if S9D1Q02 == 42111
+mvencode rent_actual rent_imputed, mv(0) override
+
+collapse (sum) nonfood_annual_d1 = S9D1Q05 rent_actual rent_imputed, ///
+         by(PSU HHID)
+di as text "   households in part D1       : " _N
+save "$work/D1_nonfood_annual.dta", replace
+
+*--- D2 transport, communication, education, recreation, jewellery, services --
+use "$raw/HH_SEC_9D2.dta", clear
+drop if missing(PSU) | missing(HHID)
+mvencode S9D2Q05, mv(0) override
+
+collapse (sum) nonfood_annual_d2 = S9D2Q05, by(PSU HHID)
+di as text "   households in part D2       : " _N
+save "$work/D2_nonfood_annual.dta", replace
+
+*==============================================================================*
+* PART E — DURABLE GOODS                                           HH_SEC_9E
+*==============================================================================*
+* Q3 is what the item would sell for today  -> a stock of wealth, not spending
+* Q4 is what was paid for it in the last 12 months -> spending, but on an asset
+* BBS does not put Q4 in the published consumption figure, so it is not in the
+* total here either. both are carried in the output so they can be added back.
+
+di as text _n "--- E. durables (kept out of the total) ---"
+
+use "$raw/HH_SEC_9E.dta", clear
+drop if missing(PSU) | missing(HHID)
+mvencode S9EQ03 S9EQ04, mv(0) override
+
+collapse (sum) durable_stock_value = S9EQ03 durable_purchase_annual = S9EQ04, ///
+         by(PSU HHID)
+di as text "   households in part E        : " _N
+label var durable_stock_value     "Resale value of durables owned (Tk, stock)"
+label var durable_purchase_annual "Durables bought in last 12 months (Tk/yr)"
+save "$work/E_durables.dta", replace
+
+*==============================================================================*
+* PART F — TOTAL
+*==============================================================================*
+
+di as text _n "--- F. total ---"
+
+use "$raw/HH_SEC_1A.dta", clear
+drop if missing(PSU) | missing(HHID)
+keep PSU HHID MEMBER urbrural domain16 ID_01_CODE ID_01_NAME
+rename ID_01_CODE division_code
+rename ID_01_NAME division_name
+di as text "   roster households           : " _N "   (expect 14,395)"
+
+merge 1:1 PSU HHID using "$raw/weight_final_2022.dta", ///
+      keepusing(hh_wgt pop_wgt stratum16) nogen
+
+merge 1:1 PSU HHID using "$work/A_food_daily.dta",      nogen
+merge 1:1 PSU HHID using "$work/B_food_weekly.dta",     nogen
+merge 1:1 PSU HHID using "$work/C_nonfood_monthly.dta", nogen
+merge 1:1 PSU HHID using "$work/D1_nonfood_annual.dta", nogen
+merge 1:1 PSU HHID using "$work/D2_nonfood_annual.dta", nogen
+merge 1:1 PSU HHID using "$work/E_durables.dta",        nogen
+
+* a household missing from a module simply did not consume from it -> zero
+ds, has(type numeric)
+mvencode `r(varlist)', mv(0) override
+
+* 1 = rural, 2 = urban. checked against domain16 parity below.
+label define urbrural_lbl 1 "Rural" 2 "Urban", replace
+label values urbrural urbrural_lbl
+gen byte domodd = mod(domain16, 2)
+di as text "   urbrural vs domain16 parity (rural should be odd):"
+tab urbrural domodd
+drop domodd
+
+*--- the two sub totals -------------------------------------------------------
+egen double food_consumption_annual = rowtotal(food_daily_annual ///
+     food_weekly_annual)
+
+egen double nonfood_consumption_annual = rowtotal(nonfood_monthly_annual ///
+     nonfood_annual_d1 nonfood_annual_d2)
+
+gen double hh_consumption_annual = food_consumption_annual + ///
+                                   nonfood_consumption_annual
+
+*--- the same split by how the food was obtained ------------------------------
+egen double food_purchased_annual = rowtotal(food_daily_purchased food_weekly_purchased)
+egen double food_ownprod_annual   = rowtotal(food_daily_ownprod   food_weekly_ownprod)
+egen double food_inkind_annual    = rowtotal(food_daily_inkind    food_weekly_inkind)
+
+*--- housing, and the variant with durables added in --------------------------
+gen double housing_rent_annual = rent_actual + rent_imputed
+gen double hh_consumption_annual_wdur = hh_consumption_annual + durable_purchase_annual
+
+* dividing by 12 is only for presentation. the measure is the 12-month total.
+gen double hh_consumption_monthly    = hh_consumption_annual / 12
+gen double food_monthly              = food_consumption_annual / 12
+gen double nonfood_monthly           = nonfood_consumption_annual / 12
+gen double hh_consumption_pc_annual  = hh_consumption_annual / MEMBER
+gen double hh_consumption_pc_monthly = hh_consumption_annual / (12 * MEMBER)
+
+gen double food_share    = 100 * food_consumption_annual    / hh_consumption_annual
+gen double nonfood_share = 100 * nonfood_consumption_annual / hh_consumption_annual
+
+gen byte flag_zero_consumption = hh_consumption_annual == 0
+gen byte flag_no_food          = food_consumption_annual == 0
+gen byte flag_no_rent          = housing_rent_annual == 0
+
+label var food_consumption_annual    "FOOD consumption, last 12 months (Tk)"
+label var nonfood_consumption_annual "NON-FOOD consumption, last 12 months (Tk)"
+label var hh_consumption_annual      "Household total consumption, last 12 months (Tk)"
+label var hh_consumption_monthly     "Household total consumption per month (Tk)"
+label var hh_consumption_pc_annual   "Per capita consumption, last 12 months (Tk)"
+label var hh_consumption_pc_monthly  "Per capita consumption per month (Tk)"
+label var housing_rent_annual        "House rent, actual + imputed (Tk/yr)"
+
+xtile cons_quintile = hh_consumption_pc_annual [pw=pop_wgt], nq(5)
+xtile cons_decile   = hh_consumption_pc_annual [pw=pop_wgt], nq(10)
+
+svyset PSU [pweight=hh_wgt], strata(stratum16) singleunit(centered)
+
+order PSU HHID MEMBER urbrural domain16 division_code division_name         ///
+      hh_wgt pop_wgt                                                        ///
+      hh_consumption_annual hh_consumption_monthly                          ///
+      food_consumption_annual nonfood_consumption_annual                    ///
+      hh_consumption_pc_annual hh_consumption_pc_monthly
+
+compress
+save "$out/hies2022_household_consumption_simple.dta", replace
+di as text "   saved: $out/hies2022_household_consumption_simple.dta"
+
+*==============================================================================*
+* PART G — CHECKS AND EXPORT
+*==============================================================================*
+
+di as text _n "--- G1 households ---"
+di as text "   rows : " _N "   (expect 14,395)"
+duplicates report PSU HHID
+
+di as text _n "--- G2 nothing missing ---"
+foreach v of varlist food_consumption_annual nonfood_consumption_annual ///
+        hh_consumption_annual {
+    qui count if missing(`v')
+    di as text "   missing `v' : " r(N)
+}
+
+di as text _n "--- G3 weights ---"
+qui count if missing(hh_wgt)
+di as text "   households with no hh_wgt : " r(N)
+
+di as text _n "--- G4 flags ---"
+foreach v of varlist flag_zero_consumption flag_no_food flag_no_rent {
+    qui count if `v' == 1
+    di as text "   `v' : " r(N)
+}
+
+*--- G5 the numbers -----------------------------------------------------------
+di as text _n "--- G5 unweighted ---"
+sum hh_consumption_annual hh_consumption_monthly food_monthly nonfood_monthly ///
+    hh_consumption_pc_monthly, detail
+
+di as text _n "--- G5b weighted, with standard errors ---"
+svy: mean hh_consumption_monthly food_monthly nonfood_monthly ///
+          hh_consumption_pc_monthly
+
+di as text _n "--- G5c by urban/rural ---"
+svy: mean hh_consumption_monthly food_monthly nonfood_monthly, over(urbrural)
+
+di as text _n "--- G5d by division ---"
+svy: mean hh_consumption_monthly, over(division_code)
+di as text "   (10 Barishal, 20 Chattogram, 30 Dhaka, 40 Khulna,"
+di as text "    45 Mymensingh, 50 Rajshahi, 55 Rangpur, 60 Sylhet)"
+
+di as text _n "--- G5e weighted medians ---"
+_pctile hh_consumption_monthly [pw=hh_wgt], p(50)
+di as text "   median household monthly  : " %9.0f r(r1)
+_pctile hh_consumption_pc_monthly [pw=pop_wgt], p(50)
+di as text "   median per capita monthly : " %9.0f r(r1)
+
+*--- G6 composition -----------------------------------------------------------
+di as text _n "--- G6 composition (weighted mean, Tk/year) ---"
+preserve
+    gen byte one = 1
+    collapse (mean) fooddaily = food_daily_annual        ///
+                    foodweek  = food_weekly_annual       ///
+                    nfmonth   = nonfood_monthly_annual   ///
+                    nfd1      = nonfood_annual_d1        ///
+                    nfd2      = nonfood_annual_d2        ///
+                    food      = food_consumption_annual  ///
+                    nonfood   = nonfood_consumption_annual ///
+                    rent      = housing_rent_annual      ///
+                    durable   = durable_purchase_annual  ///
+                    total     = hh_consumption_annual [pw=hh_wgt], by(one)
+    export delimited using "$out/summary_composition.csv", replace
+
+    di as text "   " %-30s "component" %14s "Tk/year" %10s "share"
+    foreach v of varlist fooddaily foodweek nfmonth nfd1 nfd2 {
+        di as text "   " %-30s "`v'" %14.0fc `v'[1] %9.1f 100*`v'[1]/total[1] "%"
+    }
+    di as text "   {hline 54}"
+    di as text "   " %-30s "FOOD"     %14.0fc food[1]    %9.1f 100*food[1]/total[1] "%"
+    di as text "   " %-30s "NON-FOOD" %14.0fc nonfood[1] %9.1f 100*nonfood[1]/total[1] "%"
+    di as text "   " %-30s "TOTAL"    %14.0fc total[1]
+    di as text "   {hline 54}"
+    di as text "   " %-30s "of which house rent" %14.0fc rent[1]
+    di as text "   " %-30s "durables bought (excluded)" %14.0fc durable[1]
+    di as result "   mean monthly household consumption: " %9.0fc total[1]/12
+restore
+
+*--- G7 food by how it was obtained ------------------------------------------
+di as text _n "--- G7 food by source (weighted mean, Tk/year) ---"
+preserve
+    gen byte one = 1
+    collapse (mean) purchased = food_purchased_annual ///
+                    ownprod   = food_ownprod_annual   ///
+                    inkind    = food_inkind_annual    ///
+                    tobacco   = food_tobacco_betel    ///
+                    food      = food_consumption_annual [pw=hh_wgt], by(one)
+    foreach v of varlist purchased ownprod inkind {
+        di as text "   " %-30s "`v'" %14.0fc `v'[1] %9.1f 100*`v'[1]/food[1] "%"
+    }
+    di as text "   " %-30s "(memo) tobacco and betel" %14.0fc tobacco[1]
+restore
+
+*--- G8 against the published BBS numbers ------------------------------------
+di as text _n "--- G8 vs BBS (HIES 2022 report, p.12) ---"
+foreach x in hh_consumption_monthly food_monthly nonfood_monthly {
+    sum `x' [aw=hh_wgt], meanonly
+    local `x'_n = r(mean)
+    sum `x' [aw=hh_wgt] if urbrural == 1, meanonly
+    local `x'_r = r(mean)
+    sum `x' [aw=hh_wgt] if urbrural == 2, meanonly
+    local `x'_u = r(mean)
+}
+
+di as text "   " %-26s "" %12s "this run" %12s "BBS" %10s "diff %"
+di as text "   " %-26s "total, national" %12.0fc `hh_consumption_monthly_n' %12.0fc 30603 %9.1f 100*(`hh_consumption_monthly_n'-30603)/30603
+di as text "   " %-26s "total, rural"    %12.0fc `hh_consumption_monthly_r' %12.0fc 26207 %9.1f 100*(`hh_consumption_monthly_r'-26207)/26207
+di as text "   " %-26s "total, urban"    %12.0fc `hh_consumption_monthly_u' %12.0fc 39971 %9.1f 100*(`hh_consumption_monthly_u'-39971)/39971
+di as text "   " %-26s "food, national"  %12.0fc `food_monthly_n'  %12.0fc 14003 %9.1f 100*(`food_monthly_n'-14003)/14003
+di as text "   " %-26s "food, rural"     %12.0fc `food_monthly_r'  %12.0fc 13125 %9.1f 100*(`food_monthly_r'-13125)/13125
+di as text "   " %-26s "food, urban"     %12.0fc `food_monthly_u'  %12.0fc 15875 %9.1f 100*(`food_monthly_u'-15875)/15875
+di as text "   " %-26s "non-food, national" %12.0fc `nonfood_monthly_n' %12.0fc 16600 %9.1f 100*(`nonfood_monthly_n'-16600)/16600
+di as text "   " %-26s "non-food, rural"    %12.0fc `nonfood_monthly_r' %12.0fc 13082 %9.1f 100*(`nonfood_monthly_r'-13082)/13082
+di as text "   " %-26s "non-food, urban"    %12.0fc `nonfood_monthly_u' %12.0fc 24097 %9.1f 100*(`nonfood_monthly_u'-24097)/24097
+
+sum food_share [aw=hh_wgt], meanonly
+di as text _n "   mean food share (household level) : " %5.1f r(mean) "%"
+sum food_consumption_annual [aw=hh_wgt], meanonly
+local f = r(mean)
+sum hh_consumption_annual [aw=hh_wgt], meanonly
+di as text "   food share of the aggregate       : " %5.1f 100*`f'/r(mean) "%   (BBS 45.8%)"
+
+*--- G9 distribution ----------------------------------------------------------
+di as text _n "--- G9 by per capita consumption quintile ---"
+mean hh_consumption_monthly food_monthly nonfood_monthly food_share ///
+     [pw=hh_wgt], over(cons_quintile)
+
+di as text _n "--- G9b by decile ---"
+mean hh_consumption_pc_monthly [pw=hh_wgt], over(cons_decile)
+
+*--- G10 export ---------------------------------------------------------------
+di as text _n "--- G10 export ---"
+
+* nolabel so the csv keeps numbers, not words. otherwise urbrural comes out as
+* "Rural"/"Urban" and  keep if urbrural == 1  stops working after reimport.
+export delimited PSU HHID MEMBER urbrural domain16 division_code division_name ///
+    hh_wgt pop_wgt                                                             ///
+    food_daily_annual food_weekly_annual food_consumption_annual              ///
+    food_purchased_annual food_ownprod_annual food_inkind_annual              ///
+    food_tobacco_betel                                                        ///
+    nonfood_monthly_annual nonfood_annual_d1 nonfood_annual_d2                ///
+    nonfood_consumption_annual housing_rent_annual rent_actual rent_imputed   ///
+    durable_purchase_annual durable_stock_value                               ///
+    hh_consumption_annual hh_consumption_monthly                              ///
+    hh_consumption_pc_annual hh_consumption_pc_monthly                        ///
+    hh_consumption_annual_wdur food_share nonfood_share                       ///
+    cons_quintile cons_decile                                                 ///
+    flag_zero_consumption flag_no_food flag_no_rent                           ///
+    using "$out/hies2022_household_consumption_simple.csv", replace nolabel
+
+preserve
+    gen byte one = 1
+    collapse (mean) hh_consumption_monthly food_monthly nonfood_monthly ///
+             hh_consumption_pc_monthly                                  ///
+             (rawsum) n_households = one [pw=hh_wgt], by(urbrural)
+    export delimited using "$out/summary_by_urbrural.csv", replace
+    list, clean noobs
+restore
+
+preserve
+    gen byte one = 1
+    collapse (mean) hh_consumption_monthly food_monthly nonfood_monthly ///
+             hh_consumption_pc_monthly                                  ///
+             (rawsum) n_households = one [pw=hh_wgt], by(division_code division_name)
+    export delimited using "$out/summary_by_division.csv", replace
+    list, clean noobs
+restore
+
+preserve
+    gen byte one = 1
+    collapse (mean) hh_consumption_monthly food_monthly nonfood_monthly ///
+             food_share [pw=hh_wgt], by(cons_quintile)
+    export delimited using "$out/summary_by_quintile.csv", replace
+    list, clean noobs
+restore
+
+di as text _n "   written to $out"
+di as text "     hies2022_household_consumption_simple.dta / .csv"
+di as text "     summary_composition.csv"
+di as text "     summary_by_urbrural.csv"
+di as text "     summary_by_division.csv"
+di as text "     summary_by_quintile.csv"
+di as text "     hies2022_consumption_simple.log"
+di as text "   step files kept in $work — open them if you want to check a part"
+
+di as result _n "{hline 70}"
+di as result "DONE"
+di as result "{hline 70}"
+log close
+\end{lstlisting}
+

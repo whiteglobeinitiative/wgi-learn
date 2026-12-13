@@ -1,0 +1,154 @@
+\chapter{Creating Your CV and Resume in \LaTeX}\label{ch:resume}
+
+We finish with something every reader needs: a CV. A \LaTeX\ CV is clean, consistent and easy to update, and in academia and research it quietly signals that you know the tools of the trade. In this chapter you will build a complete one-page resume from scratch, understand every line of it, and then learn how to adapt it into a longer academic CV, use ready-made templates, and keep it friendly to the software that employers use to read applications.
+
+\section{CV or resume?}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X X@{}}
+\toprule
+ & \textbf{Resume} & \textbf{Academic CV} \\
+\midrule
+Length & One page (two at most) & As long as needed \\
+Used for & Jobs in industry, NGOs, development organisations, many research assistant posts & Graduate admissions, PhD and pre-doctoral programmes, lecturer and faculty positions, grants \\
+Content & Selected, results-focused experience & Complete record: education, publications, working papers, presentations, teaching, grants, awards, referees \\
+Order & Most relevant first & Education first; then research \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The good news: in \LaTeX\ both are the same document with different sections, so you build the machinery once.
+
+\section{Planning the layout}
+
+A good resume has a strong \textbf{header} (name and contact details), clear \textbf{section headings} with a rule, and \textbf{entries} with the title and dates on one line and the organisation and place on the next, followed by a few bullet points. The trick is to make each entry a \emph{command}, so every entry looks identical and you only type content.
+
+\section{The complete resume}
+
+Here is the full source. It compiles with pdf\LaTeX\ on Overleaf, LetX or any local installation; type it in yourself, or copy it from the WGI \emph{LaTeX-Training} repository. The result is shown in \cref{fig:resume}.
+
+\begin{tcolorbox}[enhanced,breakable,colback=codebg,colframe=wginavy!35,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=2pt,bottom=2pt,
+  title={\sffamily\small\faFile\ resume.tex},fonttitle=\small,colbacktitle=wginavy!8,coltitle=wginavy]
+\lstinputlisting[style=wgicode,frame=none,xleftmargin=0pt,backgroundcolor={},basicstyle=\ttfamily\footnotesize]{examples/resume.tex}
+\end{tcolorbox}
+
+\begin{figure}[p]
+  \centering
+  \fcolorbox{gray!50}{white}{\includegraphics[width=0.88\linewidth]{examples/resume.pdf}}
+  \caption{The compiled \file{resume.tex}. The person and details are fictional.}
+  \label{fig:resume}
+\end{figure}
+
+\section{Understanding the code}
+
+\subsection{The preamble}
+\begin{itemize}
+  \item \pkg{geometry} with small margins gives a resume enough room to fit one page without shrinking the font.
+  \item \pkg{lmodern} with \texttt{T1} encoding gives a clean font whose text can be copied correctly.
+  \item The two lines \cmd{input\{glyphtounicode\}} and \cmd{pdfgentounicode=1} make every character in the PDF map to a real Unicode letter. This matters because many employers use an \textbf{Applicant Tracking System (ATS)} that extracts the text from your PDF; without these lines, ligatures like ``fi'' may come out as garbage.
+  \item \pkg{titlesec} restyles \cmd{section} into a coloured heading with a rule underneath, and with no number.
+  \item \pkg{enumitem} makes the bullet lists compact.
+  \item \cmd{pagestyle\{empty\}} removes the page number.
+\end{itemize}
+
+\subsection{The entry command}
+The heart of the resume is a command with four arguments:
+
+\begin{lstlisting}
+\newcommand{\entry}[4]{%
+  \textbf{#1} \hfill #2\\
+  \textit{#3} \hfill \textit{#4}\par\vspace{1pt}}
+\end{lstlisting}
+
+\cmd{hfill} pushes what follows to the right margin, so dates line up perfectly down the page. Every job, degree or position is then one line of input:
+
+\begin{lxcode}
+\entry{Research Assistant}{Jan 2025 -- Present}{White Globe Initiative}{Dhaka}
+\end{lxcode}
+
+\begin{keyidea}
+Because every entry uses the same command, you can change the look of \emph{all} entries (say, put dates in italics) by editing one line. This is \cref{ch:layout}'s lesson applied to the document that matters most to your career.
+\end{keyidea}
+
+\subsection{The header}
+The name uses \cmd{Huge} and the accent colour; the contact line uses \cmd{href} so that the e-mail address and profile links are clickable. \cmd{;}\texttt{\$\textbackslash cdot\$}\cmd{;} places a centred dot with a little space on each side.
+
+\section{Turning it into an academic CV}
+
+For graduate admissions, pre-doctoral fellowships or lecturer positions, keep the same preamble and commands and change the sections. A typical order:
+
+\begin{enumerate}
+  \item Contact details (add your website or Google Scholar profile).
+  \item Research interests (one line).
+  \item Education (with thesis titles and supervisors).
+  \item Publications, then working papers and work in progress.
+  \item Research experience.
+  \item Teaching experience.
+  \item Conference and seminar presentations.
+  \item Grants, scholarships, honours and awards.
+  \item Skills (software, languages, test scores).
+  \item Referees, with full titles, affiliations and e-mail addresses.
+\end{enumerate}
+
+For a long publication list, you can even generate it from your \file{.bib} file with \pkg{biblatex}:
+
+\begin{lstlisting}
+\usepackage[style=authoryear,sorting=ydnt,maxbibnames=99]{biblatex}  % newest first
+\addbibresource{mypapers.bib}
+...
+\section{Publications}
+\nocite{*}
+\printbibliography[heading=none]
+\end{lstlisting}
+
+\section{Ready-made CV templates}
+
+If you prefer to start from a polished design, Overleaf's and LetX's template galleries both have a CV category. Popular choices:
+
+\begin{itemize}
+  \item \textbf{moderncv}: a classic document class with several styles (\texttt{classic}, \texttt{banking}, \texttt{casual}); good for academic CVs.
+  \item \textbf{``Jake's Resume''} and similar single-column templates: very popular for industry jobs because they are simple and ATS-friendly.
+  \item \textbf{AltaCV} and \textbf{Awesome-CV}: modern two-column designs with icons. They usually require \XeLaTeX\ or Lua\LaTeX, because they use system fonts (\cref{ch:engines}).
+\end{itemize}
+
+\begin{pitfall}
+Two-column designs with icons, sidebars and skill ``bars'' look impressive but are often read badly by ATS software, and skill bars communicate nothing measurable. For job applications, a single column with clear headings is safer. Keep the fancy design for a personal website.
+\end{pitfall}
+
+\section{Using AI to build or convert your CV}
+
+You can ask an AI assistant (\cref{ch:ai}) to turn your existing Word CV into \LaTeX\ using the commands from this chapter:
+
+\begin{aibox}[CV conversion]
+Below is the preamble and command definitions of my \LaTeX\ resume, followed by the text of my old CV. Convert the CV content into the body of the \LaTeX\ document using only my \textbackslash entry and \textbackslash oneline commands and itemize lists. Do not invent, rephrase or embellish any information. Keep it to one page. Escape special characters.\\
+\texttt{[paste preamble]}\quad\texttt{[paste old CV text]}
+\end{aibox}
+
+Then check every date, grade and title against your records. An AI that ``improves'' your CV by adding a skill you do not have creates a problem you will meet in the interview.
+
+\section{Resume checklist}
+
+\begin{itemize}
+  \item Fits on one page (resume) and has no orphaned single line on a second page.
+  \item Name, phone and e-mail are correct and the links work.
+  \item Dates are consistent in format (``Jan 2025 -- Present'') and right-aligned.
+  \item Every bullet starts with an action verb and, where possible, contains a number (``14,400 households'', ``60 students'').
+  \item Tailored to the post: the most relevant experience comes first.
+  \item The PDF text copies cleanly: select all text in your PDF viewer and paste into a plain text editor. If it is garbled, an ATS will read it the same way.
+  \item File name is professional: \file{Tahmid\_Hasan\_CV.pdf}, not \file{resume\_final\_v7.pdf}.
+\end{itemize}
+
+\begin{summarybox}
+\begin{itemize}
+  \item A resume is short and targeted; an academic CV is a complete record; both use the same \LaTeX\ machinery.
+  \item Define an \cmd{entry} command with \cmd{hfill} for perfectly aligned entries.
+  \item Use \pkg{geometry}, \pkg{titlesec}, \pkg{enumitem} and \pkg{hyperref}; add \cmd{pdfgentounicode=1} for ATS-readable text.
+  \item Templates such as moderncv, Jake's Resume, AltaCV and Awesome-CV are available on Overleaf and LetX.
+\end{itemize}
+\end{summarybox}
+
+\begin{tryit}[Final Project]
+Build your own CV with the code in this chapter. Replace every detail with your own, add or remove sections, and keep it to one page. Then make a second version, an academic CV, by adding sections for research interests, publications, presentations, teaching and referees. Compile both, check that the text copies cleanly from the PDF, and you have finished this book: from \cmd{begin} to \cmd{end}.
+\end{tryit}
