@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WGI Learn — Virtual Lab · Calculus &amp; Calculator</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#212D61}a:hover{color:#151D42}
+input[type=range]{accent-color:#212D61}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1E1B16; background: #FBF8F2; width: 100%">
+
+<header style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="Main.dc.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="/_blob/67e89eba8f97d5ca286b558db52ce6db" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="Bookshelf.dc.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Bookshelf</a>
+<a href="Grapher.dc.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Virtual Lab</a>
+<a href="Dashboard.dc.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+
+<div style="max-width: 1320px; margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="Virtual Lab tools" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px">
+<h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 30px; line-height: 1.1; color: #212D61">Virtual Lab</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="Grapher.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid #E3E0D6; background: #FFFFFF; color: #212D61; text-decoration: none; font-weight: 700; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22A4A4" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 4v16h16"></path><path d="M7 16c3-8 7-9 12-9"></path></svg>Graphing</a>
+<a href="Calc.dc.html" aria-current="page" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 999px; border: 0; background: #212D61; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7FD6D6" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 7h8"></path><path d="M8 12h.01"></path><path d="M12 12h.01"></path><path d="M16 12h.01"></path><path d="M8 16h.01"></path><path d="M12 16h.01"></path><path d="M16 16h.01"></path></svg>Calculator</a>
+<a href="Console.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid #E3E0D6; background: #FFFFFF; color: #212D61; text-decoration: none; font-weight: 700; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22A4A4" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M8 7l-5 5 5 5"></path><path d="M16 7l5 5-5 5"></path></svg>Code console</a>
+</div>
+</nav>
+
+<div role="tablist" aria-label="Calculator mode" style="display: flex; align-self: flex-start; background: #FFFFFF; border: 1px solid #E3E0D6; border-radius: 999px; padding: 4px; gap: 2px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{ m.on }}" onClick="{{ m.pick }}" style="height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: {{ m.bg }}; color: {{ m.fg }}; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer">{{ m.name }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ mNormal }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: center">
+<section aria-label="Calculator" style="width: 100%; max-width: 460px; min-width: 0; background: #FFFFFF; border-radius: 22px; border: 1px solid #ECE6DA; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #1E1B16; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<label for="calc-in" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Calculation</label>
+<input id="calc-in" type="text" value="{{ calcText }}" onChange="{{ onCalc }}" onKeyDown="{{ onCalcKey }}" spellcheck="false" placeholder="e.g. 2^10 / 4" style="width: 100%; box-sizing: border-box; height: 46px; border: 0; outline: none; background: transparent; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 20px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 600; color: #22A4A4; text-align: right; min-height: 36px; word-break: break-all">{{ calcResult }}</span>
+<sc-if value="{{ calcErr }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #FFB4A8">{{ calcErrTxt }}</span></sc-if>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="30">
+<button type="button" onClick="{{ k.press }}" aria-label="{{ k.aria }}" style="height: 46px; border-radius: 10px; border: 0; background: {{ k.bg }}; color: {{ k.fg }}; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; cursor: pointer">{{ k.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ hasHistory }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ history }}" as="h" hint-placeholder-count="3">
+<button type="button" onClick="{{ h.reuse }}" style="display: flex; justify-content: space-between; gap: 10px; border: 0; background: #FBF8F2; border-radius: 10px; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #1E1B16; cursor: pointer; text-align: left; min-height: 40px"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ h.expr }}</span><span style="font-weight: 700; color: #212D61; white-space: nowrap">= {{ h.result }}</span></button>
+</sc-for>
+</div>
+</sc-if>
+</section>
+</div>
+</sc-if>
+<sc-if value="{{ mCalculus }}" hint-placeholder-val="{{ false }}">
+<section aria-label="Calculus" style="flex: 999 1 620px; min-width: 0; background: #FFFFFF; border-radius: 22px; border: 1px solid #ECE6DA; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+<div role="tablist" aria-label="Derivative, integral or area" style="display: flex; background: #F4EADA; border-radius: 999px; padding: 4px">
+<sc-for list="{{ ctabs }}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="height: 40px; padding: 0 18px; border-radius: 999px; border: 0; background: {{ t.bg }}; color: {{ t.fg }}; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">{{ t.name }}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<label for="fx" style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 600">f(x) =</label>
+<input id="fx" type="text" value="{{ fxText }}" onChange="{{ onFx }}" spellcheck="false" style="flex: 1 1 260px; min-width: 0; height: 48px; box-sizing: border-box; border: 1.5px solid #DCCFB8; border-radius: 12px; padding: 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 17px; color: #1E1B16; background: #FFFDF8">
+<button type="button" onClick="{{ zoomOut }}" aria-label="Zoom out" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #DDE0EA; background: #FFFFFF; font: inherit; font-size: 20px; font-weight: 700; color: #212D61; cursor: pointer">−</button>
+<button type="button" onClick="{{ zoomIn }}" aria-label="Zoom in" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #DDE0EA; background: #FFFFFF; font: inherit; font-size: 20px; font-weight: 700; color: #212D61; cursor: pointer">+</button>
+</div>
+<sc-if value="{{ fxErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #B42318">{{ fxErrTxt }}</p></sc-if>
+
+<svg viewBox="0 0 800 440" role="img" aria-label="{{ graphAria }}" style="width: 100%; height: auto; border-radius: 12px; border: 1px solid #F1E8D8; background: #FFFFFF">
+<sc-for list="{{ gridV }}" as="g" hint-placeholder-count="10"><line x1="{{ g.x }}" y1="0" x2="{{ g.x }}" y2="440" stroke="#EFE7DA" style="stroke-width: 1"></line></sc-for>
+<sc-for list="{{ gridH }}" as="g" hint-placeholder-count="8"><line x1="0" y1="{{ g.y }}" x2="800" y2="{{ g.y }}" stroke="#EFE7DA" style="stroke-width: 1"></line></sc-for>
+<sc-if value="{{ isInteg }}" hint-placeholder-val="{{ false }}">
+<polygon points="{{ areaPts }}" fill="#212D61" style="opacity: 0.18"></polygon>
+<sc-for list="{{ rects }}" as="r" hint-placeholder-count="0"><rect x="{{ r.x }}" y="{{ r.y }}" width="{{ r.w }}" height="{{ r.h }}" fill="#22A4A4" stroke="#1A7F7F" style="opacity: 0.55; stroke-width: 1"></rect></sc-for>
+<line x1="{{ ax }}" y1="0" x2="{{ ax }}" y2="440" stroke="#212D61" style="stroke-width: 1.5; stroke-dasharray: 5 5"></line>
+<line x1="{{ bx }}" y1="0" x2="{{ bx }}" y2="440" stroke="#212D61" style="stroke-width: 1.5; stroke-dasharray: 5 5"></line>
+<text x="{{ ax }}" y="20" style="font-size: 14px; font-weight: 700; fill: #212D61; text-anchor: middle; font-family: Inter, sans-serif">a</text>
+<text x="{{ bx }}" y="20" style="font-size: 14px; font-weight: 700; fill: #212D61; text-anchor: middle; font-family: Inter, sans-serif">b</text>
+</sc-if>
+<line x1="0" y1="{{ axisY }}" x2="800" y2="{{ axisY }}" stroke="#4A4337" style="stroke-width: 1.5"></line>
+<line x1="{{ axisX }}" y1="0" x2="{{ axisX }}" y2="440" stroke="#4A4337" style="stroke-width: 1.5"></line>
+<sc-for list="{{ gridV }}" as="g" hint-placeholder-count="10"><text x="{{ g.x }}" y="{{ g.ly }}" style="font-size: 12px; fill: #6B6152; text-anchor: middle; font-family: Inter, sans-serif">{{ g.label }}</text></sc-for>
+<sc-for list="{{ gridH }}" as="g" hint-placeholder-count="8"><text x="{{ g.lx }}" y="{{ g.yl }}" style="font-size: 12px; fill: #6B6152; text-anchor: end; font-family: Inter, sans-serif">{{ g.label }}</text></sc-for>
+<sc-if value="{{ showDerivCurve }}" hint-placeholder-val="{{ false }}"><path d="{{ dPath }}" fill="none" stroke="#1E7A4F" style="stroke-width: 2.5; stroke-dasharray: 7 6"></path></sc-if>
+<sc-if value="{{ showF }}" hint-placeholder-val="{{ false }}"><path d="{{ FPath }}" fill="none" stroke="#1A7F7F" style="stroke-width: 3; stroke-dasharray: 9 6; stroke-linejoin: round"></path></sc-if>
+<path d="{{ fPath }}" fill="none" stroke="#212D61" style="stroke-width: 3.5; stroke-linejoin: round"></path>
+<sc-if value="{{ isDeriv }}" hint-placeholder-val="{{ true }}">
+<line x1="{{ t1x }}" y1="{{ t1y }}" x2="{{ t2x }}" y2="{{ t2y }}" stroke="#C2570C" style="stroke-width: 3"></line>
+<circle cx="{{ px }}" cy="{{ py }}" r="7" fill="#C2570C" stroke="#FFFFFF" style="stroke-width: 2"></circle>
+</sc-if>
+</svg>
+
+<sc-if value="{{ isDeriv }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="x0" style="display: flex; justify-content: space-between; font-size: 15px"><span style="font-weight: 700; color: #C2570C">x = {{ x0Txt }}</span></label>
+<input id="x0" type="range" min="{{ xmin }}" max="{{ xmax }}" step="{{ xstep }}" value="{{ x0 }}" onChange="{{ onX0 }}" style="width: 100%; height: 30px; accent-color: #C2570C">
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
+<div style="background: #EEF8F8; border-radius: 14px; padding: 12px 14px"><p style="margin: 0; font-size: 13px; color: #4A4337">f′(x)</p><p style="margin: 4px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 600; color: #212D61; word-break: break-word">{{ dFormula }}</p></div>
+<div style="background: #FDF0E6; border-radius: 14px; padding: 12px 14px"><p style="margin: 0; font-size: 13px; color: #4A4337">Slope at x = {{ x0Txt }}</p><p style="margin: 4px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: #A2470A">{{ slopeTxt }}</p></div>
+<div style="background: #F4EADA; border-radius: 14px; padding: 12px 14px"><p style="margin: 0; font-size: 13px; color: #4A4337">f″(x)</p><p style="margin: 4px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 600; word-break: break-word">{{ d2Formula }}</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button type="button" onClick="{{ toggleDerivCurve }}" style="height: 42px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #1E7A4F; background: {{ derivBtnBg }}; color: {{ derivBtnFg }}; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">{{ derivBtnLabel }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAnti }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px">
+<div style="background: #EEF8F8; border-radius: 14px; padding: 14px 16px"><p style="margin: 0; font-size: 13px; color: #4A4337">∫ f(x) dx</p><p style="margin: 6px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 600; color: #212D61; word-break: break-word">{{ FFormula }}</p><sc-if value="{{ showF }}" hint-placeholder-val="{{ true }}"><p style="margin: 8px 0 0; font-size: 14px; color: #4A4337">Area from a to b = F(b) − F(a) = <b style="color: #212D61">{{ FbFa }}</b></p></sc-if></div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #4A4337"><svg width="34" height="8" aria-hidden="true"><line x1="0" y1="4" x2="34" y2="4" stroke="#212D61" style="stroke-width: 3.5"></line></svg>f(x)<svg width="34" height="8" aria-hidden="true" style="margin-left: 12px"><line x1="0" y1="4" x2="34" y2="4" stroke="#1A7F7F" style="stroke-width: 3; stroke-dasharray: 9 6"></line></svg>F(x), with C = 0</div>
+</sc-if>
+
+<sc-if value="{{ isInteg }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 2px"><label for="ia" style="font-size: 15px; font-weight: 700; color: #212D61">a = {{ aTxt }}</label><input id="ia" type="range" min="{{ xmin }}" max="{{ xmax }}" step="{{ xstep }}" value="{{ a }}" onChange="{{ onA }}" style="width: 100%; height: 30px"></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><label for="ib" style="font-size: 15px; font-weight: 700; color: #212D61">b = {{ bTxt }}</label><input id="ib" type="range" min="{{ xmin }}" max="{{ xmax }}" step="{{ xstep }}" value="{{ b }}" onChange="{{ onB }}" style="width: 100%; height: 30px"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
+<div style="background: #EEF8F8; border-radius: 14px; padding: 12px 14px"><p style="margin: 0; font-size: 13px; color: #4A4337">Area under f(x)</p><p style="margin: 4px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 600; color: #212D61">∫ from {{ aTxt }} to {{ bTxt }} = {{ integTxt }}</p></div>
+<sc-if value="{{ showRects }}" hint-placeholder-val="{{ false }}"><div style="background: #FDF0D5; border-radius: 14px; padding: 12px 14px"><p style="margin: 0; font-size: 13px; color: #4A4337">{{ n }} rectangles</p><p style="margin: 4px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 600; color: #7A4B00">{{ rectTxt }}</p></div></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<button type="button" onClick="{{ toggleRects }}" style="height: 42px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #1A7F7F; background: {{ rectBtnBg }}; color: {{ rectBtnFg }}; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">{{ rectBtnLabel }}</button>
+<sc-if value="{{ showRects }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px"><label for="nr" style="font-size: 14px; font-weight: 600">{{ n }}</label><input id="nr" type="range" min="1" max="60" step="1" value="{{ n }}" onChange="{{ onN }}" style="width: 100%; height: 28px; accent-color: #1A7F7F"></div>
+</sc-if>
+</div>
+</sc-if>
+</section>
+</sc-if>
+<sc-if value="{{ mMatrix }}" hint-placeholder-val="{{ false }}">
+<dc-import name="MatrixPanel" hint-size="100%,640px"></dc-import>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1250}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const self = this;
+    const st = this.state || {};
+
+    // ================= parser → tree =================
+    const FN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, sqrt: Math.sqrt, ln: Math.log, log: function (v) { return Math.log(v) / Math.LN10; }, exp: Math.exp, abs: Math.abs };
+    function tokenize(src) {
+      const out = []; let i = 0;
+      while (i < src.length) {
+        const ch = src[i];
+        if (/\s/.test(ch)) { i++; continue; }
+        if (/[0-9.]/.test(ch)) { const m = src.slice(i).match(/^\d*\.?\d+/); if (!m) throw new Error('Check the number near “' + ch + '”.'); out.push({ t: 'num', v: parseFloat(m[0]) }); i += m[0].length; continue; }
+        if (/[a-zA-Z]/.test(ch)) {
+          const w = src.slice(i).match(/^[a-zA-Z]+/)[0]; i += w.length;
+          if (FN[w]) { out.push({ t: 'fn', v: w }); continue; }
+          if (w === 'pi') { out.push({ t: 'num', v: Math.PI, name: 'π' }); continue; }
+          if (w === 'Ans' || w === 'ans') { out.push({ t: 'ans' }); continue; }
+          for (let j = 0; j < w.length; j++) {
+            const c = w[j];
+            if (c === 'x') out.push({ t: 'var', v: 'x' });
+            else if (c === 'e') out.push({ t: 'num', v: Math.E, name: 'e' });
+            else throw new Error('Unknown name “' + w + '”. Use x, or functions like sin( ), ln( ), sqrt( ).');
+          }
+          continue;
+        }
+        const map = { '×': '*', '÷': '/', '−': '-', '·': '*' };
+        const c2 = map[ch] || ch;
+        if (c2 === 'π') { out.push({ t: 'num', v: Math.PI, name: 'π' }); i++; continue; }
+        if (c2 === '√') { out.push({ t: 'fn', v: 'sqrt' }); i++; continue; }
+        if (c2 === '²') { out.push({ t: 'op', v: '^' }); out.push({ t: 'num', v: 2 }); i++; continue; }
+        if ('+-*/^()'.indexOf(c2) >= 0) { out.push({ t: 'op', v: c2 }); i++; continue; }
+        throw new Error('I can’t read “' + ch + '”.');
+      }
+      const res = [];
+      for (let k = 0; k < out.length; k++) {
+        const A = out[k - 1], Bt = out[k];
+        const endsVal = A && (A.t === 'num' || A.t === 'var' || A.t === 'ans' || (A.t === 'op' && A.v === ')'));
+        const startsVal = Bt.t === 'num' || Bt.t === 'var' || Bt.t === 'ans' || Bt.t === 'fn' || (Bt.t === 'op' && Bt.v === '(');
+        if (endsVal && startsVal) res.push({ t: 'op', v: '*' });
+        res.push(Bt);
+      }
+      return res;
+    }
+    function parse(src, ansVal) {
+      const toks = tokenize(src); let p = 0;
+      const isOp = function (v) { const t = toks[p]; return t && t.t === 'op' && t.v === v; };
+      function expr() { let l = term(); while (isOp('+') || isOp('-')) { const o = toks[p++].v; const r = term(); l = { t: o === '+' ? 'add' : 'sub', a: l, b: r }; } return l; }
+      function term() { let l = unary(); while (isOp('*') || isOp('/')) { const o = toks[p++].v; const r = unary(); l = { t: o === '*' ? 'mul' : 'div', a: l, b: r }; } return l; }
+      function unary() { if (isOp('-')) { p++; return { t: 'neg', a: unary() }; } if (isOp('+')) { p++; return unary(); } return power(); }
+      function power() { const b = primary(); if (isOp('^')) { p++; return { t: 'pow', a: b, b: unary() }; } return b; }
+      function primary() {
+        const t = toks[p]; if (!t) throw new Error('The expression ends too early.');
+        if (t.t === 'num') { p++; return { t: 'num', v: t.v, name: t.name }; }
+        if (t.t === 'ans') { p++; return { t: 'num', v: ansVal || 0 }; }
+        if (t.t === 'var') { p++; return { t: 'var' }; }
+        if (t.t === 'fn') {
+          p++;
+          if (isOp('(')) { p++; const a = expr(); if (!isOp(')')) throw new Error('A bracket “)” is missing.'); p++; return { t: 'fn', f: t.v, a: a }; }
+          if (t.v === 'sqrt') return { t: 'fn', f: 'sqrt', a: power() };
+          throw new Error('Put brackets after ' + t.v + ', like ' + t.v + '(x).');
+        }
+        if (t.t === 'op' && t.v === '(') { p++; const a = expr(); if (!isOp(')')) throw new Error('A bracket “)” is missing.'); p++; return a; }
+        throw new Error('Something is missing near “' + t.v + '”.');
+      }
+      if (!toks.length) throw new Error('Type something first.');
+      const tree = expr();
+      if (p < toks.length) throw new Error('Something is out of place near “' + (toks[p].v || '') + '”.');
+      return tree;
+    }
+    function hasX(n) { if (!n) return false; if (n.t === 'var') return true; return hasX(n.a) || hasX(n.b); }
+    function ev(n, x) {
+      switch (n.t) {
+        case 'num': return n.v; case 'var': return x;
+        case 'neg': return -ev(n.a, x);
+        case 'add': return ev(n.a, x) + ev(n.b, x); case 'sub': return ev(n.a, x) - ev(n.b, x);
+        case 'mul': return ev(n.a, x) * ev(n.b, x); case 'div': return ev(n.a, x) / ev(n.b, x);
+        case 'pow': return Math.pow(ev(n.a, x), ev(n.b, x));
+        case 'fn': return FN[n.f](ev(n.a, x));
+      }
+      return NaN;
+    }
+    // ================= symbolic derivative =================
+    const N = function (v) { return { t: 'num', v: v }; };
+    const isN = function (n, v) { return n.t === 'num' && (v === undefined || Math.abs(n.v - v) < 1e-12) && !n.name; };
+    function simp(n) {
+      if (n.t === 'num' || n.t === 'var') return n;
+      const a = n.a ? simp(n.a) : null, b = n.b ? simp(n.b) : null;
+      const bothNum = a && b && isN(a) && isN(b);
+      switch (n.t) {
+        case 'neg': if (isN(a)) return N(-a.v); if (a.t === 'neg') return a.a; return { t: 'neg', a: a };
+        case 'add': if (isN(a, 0)) return b; if (isN(b, 0)) return a; if (bothNum) return N(a.v + b.v); if (b.t === 'neg') return simp({ t: 'sub', a: a, b: b.a }); if (isN(b) && b.v < 0) return { t: 'sub', a: a, b: N(-b.v) }; return { t: 'add', a: a, b: b };
+        case 'sub': if (isN(b, 0)) return a; if (isN(a, 0)) return simp({ t: 'neg', a: b }); if (bothNum) return N(a.v - b.v); if (b.t === 'neg') return { t: 'add', a: a, b: b.a }; if (b.t === 'sub') return simp({ t: 'add', a: { t: 'sub', a: a, b: b.a }, b: b.b }); if (b.t === 'add') return simp({ t: 'sub', a: { t: 'sub', a: a, b: b.a }, b: b.b }); return { t: 'sub', a: a, b: b };
+        case 'mul':
+          if (isN(a, 0) || isN(b, 0)) return N(0); if (isN(a, 1)) return b; if (isN(b, 1)) return a; if (bothNum) return N(a.v * b.v);
+          if (isN(b) && !isN(a)) return simp({ t: 'mul', a: b, b: a });
+          if (isN(a) && b.t === 'mul' && isN(b.a)) return simp({ t: 'mul', a: N(a.v * b.a.v), b: b.b });
+          if (isN(a, -1)) return { t: 'neg', a: b };
+          if (a.t === 'neg') return simp({ t: 'neg', a: { t: 'mul', a: a.a, b: b } });
+          if (b.t === 'neg') return simp({ t: 'neg', a: { t: 'mul', a: a, b: b.a } });
+          return { t: 'mul', a: a, b: b };
+        case 'div': if (n.keep) return { t: 'div', a: a, b: b, keep: true }; if (isN(a, 0)) return N(0); if (isN(b, 1)) return a; if (bothNum) return N(a.v / b.v); if (isN(b) && b.v !== 0 && hasX(a)) return simp({ t: 'mul', a: N(1 / b.v), b: a }); return { t: 'div', a: a, b: b };
+        case 'pow': if (isN(b, 0)) return N(1); if (isN(b, 1)) return a; if (bothNum) return N(Math.pow(a.v, b.v)); return { t: 'pow', a: a, b: b };
+        case 'fn': return { t: 'fn', f: n.f, a: a };
+      }
+      return n;
+    }
+    function D(n) {
+      switch (n.t) {
+        case 'num': return N(0); case 'var': return N(1);
+        case 'neg': return { t: 'neg', a: D(n.a) };
+        case 'add': return { t: 'add', a: D(n.a), b: D(n.b) };
+        case 'sub': return { t: 'sub', a: D(n.a), b: D(n.b) };
+        case 'mul': return { t: 'add', a: { t: 'mul', a: D(n.a), b: n.b }, b: { t: 'mul', a: n.a, b: D(n.b) } };
+        case 'div': if (!hasX(n.b)) return { t: 'div', a: D(n.a), b: n.b };
+        case 'div': return { t: 'div', a: { t: 'sub', a: { t: 'mul', a: D(n.a), b: n.b }, b: { t: 'mul', a: n.a, b: D(n.b) } }, b: { t: 'pow', a: n.b, b: N(2) } };
+        case 'pow':
+          if (!hasX(n.b)) return { t: 'mul', a: { t: 'mul', a: n.b, b: { t: 'pow', a: n.a, b: { t: 'sub', a: n.b, b: N(1) } } }, b: D(n.a) };
+          if (!hasX(n.a)) return { t: 'mul', a: { t: 'mul', a: n, b: { t: 'fn', f: 'ln', a: n.a } }, b: D(n.b) };
+          return { t: 'mul', a: n, b: { t: 'add', a: { t: 'mul', a: D(n.b), b: { t: 'fn', f: 'ln', a: n.a } }, b: { t: 'div', a: { t: 'mul', a: n.b, b: D(n.a) }, b: n.a } } };
+        case 'fn': {
+          const u = n.a, du = D(u);
+          const out = {
+            sin: { t: 'fn', f: 'cos', a: u },
+            cos: { t: 'neg', a: { t: 'fn', f: 'sin', a: u } },
+            tan: { t: 'div', a: N(1), b: { t: 'pow', a: { t: 'fn', f: 'cos', a: u }, b: N(2) } },
+            sqrt: { t: 'div', a: N(1), b: { t: 'mul', a: N(2), b: { t: 'fn', f: 'sqrt', a: u } } },
+            ln: { t: 'div', a: N(1), b: u },
+            log: { t: 'div', a: N(1), b: { t: 'mul', a: u, b: { t: 'fn', f: 'ln', a: N(10) } } },
+            exp: { t: 'fn', f: 'exp', a: u },
+            abs: { t: 'div', a: u, b: { t: 'fn', f: 'abs', a: u } }
+          }[n.f];
+          return { t: 'mul', a: out, b: du };
+        }
+      }
+      return N(0);
+    }
+    const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+    function fmtN(v) { if (!isFinite(v)) return 'undefined'; if (v !== 0 && (Math.abs(v) >= 1e7 || Math.abs(v) < 1e-4)) return v.toExponential(4); return String(parseFloat(v.toFixed(6))); }
+    const PREC = { add: 1, sub: 1, mul: 2, div: 2, neg: 3, pow: 4 };
+    function S(n, pp) {
+      let s, pr = PREC[n.t] || 5;
+      switch (n.t) {
+        case 'num': s = n.name || fmtN(Math.abs(n.v)); if (n.v < 0) { s = '−' + s; pr = 3; } break;
+        case 'var': s = 'x'; break;
+        case 'add': { const bs = S(n.b, 1); s = bs.charAt(0) === '−' ? S(n.a, 1) + ' − ' + bs.slice(1) : S(n.a, 1) + ' + ' + bs; break; }
+        case 'sub': s = S(n.a, 1) + ' − ' + S(n.b, 2); break;
+        case 'mul': {
+          const b = n.b;
+          const startsLetter = b.t === 'var' || b.t === 'fn' || (b.t === 'pow' && (b.a.t === 'var' || b.a.t === 'fn' || (b.a.t === 'num' && b.a.name))) || (b.t === 'num' && b.name);
+          const bs = S(b, 3);
+          if (n.a.t === 'num' && !n.a.name && (startsLetter || bs.charAt(0) === '(')) s = S(n.a, 2) + (startsLetter ? S(b, 2) : bs);
+          else s = S(n.a, 2) + '·' + S(b, 3);
+          break;
+        }
+        case 'div': s = S(n.a, 2) + '/' + S(n.b, 3); break;
+        case 'neg': s = '−' + S(n.a, 2); break;
+        case 'pow': {
+          const base = S(n.a, 5);
+          if (n.b.t === 'num' && Number.isInteger(n.b.v) && n.b.v >= 0 && n.b.v < 10 && !n.b.name) s = base + SUP[String(n.b.v)];
+          else if (n.b.t === 'num' && !n.b.name && rat(n.b.v) && rat(n.b.v)[1] > 1) { const rr = rat(n.b.v); s = base + '^(' + (rr[0] < 0 ? '−' : '') + Math.abs(rr[0]) + '/' + rr[1] + ')'; }
+          else s = base + '^' + S(n.b, 5);
+          break;
+        }
+        case 'fn': s = n.f === 'abs' ? '|' + S(n.a, 0) + '|' : n.f + '(' + S(n.a, 0) + ')'; break;
+      }
+      return pr < pp ? '(' + s + ')' : s;
+    }
+
+    // ================= symbolic integral =================
+    function rat(v) { for (let q = 1; q <= 720; q++) { const p = Math.round(v * q); if (Math.abs(p - v * q) < 1e-9 * Math.max(1, q)) return [p, q]; } return null; }
+    function scale(c, t) {
+      if (Math.abs(c - 1) < 1e-12) return t;
+      const r = rat(c);
+      if (r && r[1] !== 1) { const top = r[0] === 1 ? t : (r[0] === -1 ? { t: 'neg', a: t } : { t: 'mul', a: N(r[0]), b: t }); return { t: 'div', a: top, b: N(r[1]), keep: true }; }
+      return { t: 'mul', a: N(c), b: t };
+    }
+    function lin(u) { if (!hasX(u)) return null; const d = simp(D(u)); return d.t === 'num' && !d.name && Math.abs(d.v) > 1e-12 ? d.v : null; }
+    function poly(n) {
+      const P = {};
+      const addP = function (A, B, s) { const o = Object.assign({}, A); Object.keys(B).forEach(function (k) { o[k] = (o[k] || 0) + s * B[k]; }); return o; };
+      const mulP = function (A, B) { const o = {}; Object.keys(A).forEach(function (i) { Object.keys(B).forEach(function (j) { const k = +i + +j; o[k] = (o[k] || 0) + A[i] * B[j]; }); }); return o; };
+      switch (n.t) {
+        case 'num': return n.name ? null : { 0: n.v };
+        case 'var': return { 1: 1 };
+        case 'neg': { const a = poly(n.a); return a && addP({}, a, -1); }
+        case 'add': case 'sub': { const a = poly(n.a), b = poly(n.b); return a && b && addP(a, b, n.t === 'add' ? 1 : -1); }
+        case 'mul': { const a = poly(n.a), b = poly(n.b); return a && b && mulP(a, b); }
+        case 'div': { const a = poly(n.a), b = poly(n.b); if (!a || !b) return null; const ks = Object.keys(b).filter(function (k) { return Math.abs(b[k]) > 1e-12; }); if (ks.length !== 1) return null; const o = {}; Object.keys(a).forEach(function (k) { o[+k - +ks[0]] = a[k] / b[ks[0]]; }); return o; }
+        case 'pow': { if (hasX(n.b)) return null; const e = ev(n.b, 0); const a = poly(n.a); if (!a) return null; const ks = Object.keys(a).filter(function (k) { return Math.abs(a[k]) > 1e-12; });
+          if (Number.isInteger(e) && e >= 0 && e <= 12) { let o = { 0: 1 }; for (let i = 0; i < e; i++) o = mulP(o, a); return o; }
+          if (ks.length === 1 && Number.isFinite(e)) { const o = {}; o[+ks[0] * e] = Math.pow(a[ks[0]], e); return o; }
+          return null; }
+      }
+      return null;
+    }
+    function polyInt(P) {
+      const ks = Object.keys(P).map(Number).filter(function (k) { return Math.abs(P[k]) > 1e-12; }).sort(function (u, v) { return v - u; });
+      if (!ks.length) return N(0);
+      let out = null;
+      ks.forEach(function (k) {
+        const term = Math.abs(k + 1) < 1e-12 ? scale(P[k], { t: 'fn', f: 'ln', a: { t: 'fn', f: 'abs', a: { t: 'var' } } }) : scale(P[k] / (k + 1), Math.abs(k) < 1e-12 ? { t: 'var' } : { t: 'pow', a: { t: 'var' }, b: N(k + 1) });
+        out = out ? { t: 'add', a: out, b: term } : term;
+      });
+      return out;
+    }
+    const isE = function (n) { return n.t === 'num' && n.name === 'e'; };
+    function I(n, depth) {
+      depth = depth || 0; if (depth > 6) return null;
+      if (!hasX(n)) return { t: 'mul', a: n, b: { t: 'var' } };
+      if (n.t === 'pow' && !hasX(n.b) && n.a.t !== 'var' && lin(n.a)) { const k = lin(n.a), e = ev(n.b, 0); return Math.abs(e + 1) < 1e-12 ? scale(1 / k, { t: 'fn', f: 'ln', a: { t: 'fn', f: 'abs', a: n.a } }) : scale(1 / (k * (e + 1)), { t: 'pow', a: n.a, b: N(e + 1) }); }
+      const P = poly(n); if (P && Object.keys(P).every(function (k) { return Number.isInteger(+k); })) return polyInt(P);
+      switch (n.t) {
+        case 'neg': { const a = I(n.a, depth); return a && { t: 'neg', a: a }; }
+        case 'add': case 'sub': { const a = I(n.a, depth), b = I(n.b, depth); return a && b && { t: n.t, a: a, b: b }; }
+        case 'mul': {
+          if (!hasX(n.a)) { const b = I(n.b, depth); return b && { t: 'mul', a: n.a, b: b }; }
+          if (!hasX(n.b)) { const a = I(n.a, depth); return a && { t: 'mul', a: n.b, b: a }; }
+          // x^k · ln(x)
+          const lnSide = n.b.t === 'fn' && n.b.f === 'ln' && n.b.a.t === 'var' ? [n.a, n.b] : (n.a.t === 'fn' && n.a.f === 'ln' && n.a.a.t === 'var' ? [n.b, n.a] : null);
+          if (lnSide) { const Q = poly(lnSide[0]); if (Q) { const ks = Object.keys(Q).filter(function (k) { return Math.abs(Q[k]) > 1e-12; }); if (ks.length === 1 && +ks[0] !== -1) { const k = +ks[0], c = Q[ks[0]]; const xp = { t: 'pow', a: { t: 'var' }, b: N(k + 1) }; return { t: 'sub', a: { t: 'mul', a: scale(c / (k + 1), xp), b: lnSide[1] }, b: scale(c / ((k + 1) * (k + 1)), xp) }; } } }
+          // integration by parts: polynomial × something
+          for (const pr of [[n.a, n.b], [n.b, n.a]]) {
+            const Q = poly(pr[0]); if (!Q || !Object.keys(Q).every(function (k) { return +k >= 0 && Number.isInteger(+k); })) continue;
+            const G = I(pr[1], depth + 1); if (!G) continue;
+            const dp = simp(D(pr[0]));
+            const rest = isN(dp, 0) ? N(0) : I(simp({ t: 'mul', a: dp, b: G }), depth + 1);
+            if (rest) return { t: 'sub', a: { t: 'mul', a: pr[0], b: G }, b: rest };
+          }
+          return null;
+        }
+        case 'div': {
+          if (!hasX(n.b)) { const a = I(n.a, depth); return a && scale(1 / ev(n.b, 0), a); }
+          if (!hasX(n.a)) { const k = lin(n.b); if (k) return { t: 'mul', a: n.a, b: scale(1 / k, { t: 'fn', f: 'ln', a: { t: 'fn', f: 'abs', a: n.b } }) };
+            if (n.b.t === 'pow' && !hasX(n.b.b)) return I({ t: 'mul', a: n.a, b: { t: 'pow', a: n.b.a, b: { t: 'neg', a: n.b.b } } }, depth + 1); }
+          return null;
+        }
+        case 'pow': {
+          if (!hasX(n.b)) { const k = lin(n.a); if (!k) return null; const e = ev(n.b, 0);
+            if (Math.abs(e + 1) < 1e-12) return scale(1 / k, { t: 'fn', f: 'ln', a: { t: 'fn', f: 'abs', a: n.a } });
+            return scale(1 / (k * (e + 1)), { t: 'pow', a: n.a, b: N(e + 1) }); }
+          if (!hasX(n.a)) { const k = lin(n.b); if (!k) return null;
+            if (isE(n.a)) return scale(1 / k, n);
+            const c = ev(n.a, 0); if (!(c > 0) || Math.abs(c - 1) < 1e-12) return null;
+            return { t: 'div', a: scale(1 / k, n), b: { t: 'fn', f: 'ln', a: n.a }, keep: true }; }
+          return null;
+        }
+        case 'fn': {
+          const u = n.a, k = lin(u); if (!k) return null;
+          const F = {
+            sin: { t: 'neg', a: { t: 'fn', f: 'cos', a: u } },
+            cos: { t: 'fn', f: 'sin', a: u },
+            exp: { t: 'fn', f: 'exp', a: u },
+            tan: { t: 'neg', a: { t: 'fn', f: 'ln', a: { t: 'fn', f: 'abs', a: { t: 'fn', f: 'cos', a: u } } } },
+            ln: { t: 'sub', a: { t: 'mul', a: u, b: { t: 'fn', f: 'ln', a: u } }, b: u },
+            log: { t: 'div', a: { t: 'sub', a: { t: 'mul', a: u, b: { t: 'fn', f: 'ln', a: u } }, b: u }, b: { t: 'fn', f: 'ln', a: N(10) }, keep: true },
+            sqrt: scale(2 / 3, { t: 'pow', a: u, b: N(1.5) })
+          }[n.f];
+          return F ? scale(1 / k, F) : null;
+        }
+      }
+      return null;
+    }
+    // returns a simplified antiderivative only if it checks out numerically
+    function antideriv(tree) {
+      let F; try { F = I(tree); } catch (e) { F = null; }
+      if (!F) return null;
+      F = simp(F);
+      const dF = D(F); let checked = 0;
+      for (const x of [0.37, 1.3, 2.71, -0.8, 4.2, -2.3]) {
+        const want = ev(tree, x), got = ev(dF, x);
+        if (!isFinite(want) || !isFinite(got)) continue;
+        if (Math.abs(want - got) > 1e-6 * Math.max(1, Math.abs(want))) return null;
+        checked++;
+      }
+      return checked >= 2 ? F : null;
+    }
+    function integrate(tree, a, b) {
+      const n = 1000, h = (b - a) / n; let s = ev(tree, a) + ev(tree, b);
+      for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * ev(tree, a + i * h);
+      return s * h / 3;
+    }
+    function splitArgs(s) { const out = []; let depth = 0, cur = ''; for (let i = 0; i < s.length; i++) { const c = s[i]; if (c === '(') depth++; if (c === ')') depth--; if (c === ',' && depth === 0) { out.push(cur); cur = ''; } else cur += c; } out.push(cur); return out; }
+
+    // ================= calculator =================
+    const calcText = st.calc == null ? '' : st.calc;
+    const ans = st.ans || 0;
+    function runCalc(text) {
+      const t = text.trim();
+      let m = t.match(/^d\s*\/\s*dx\s*(.+)$/i) || t.match(/^diff\s*\((.+)\)$/i);
+      if (m) { const tr = parse(m[1], ans); return { show: S(simp(D(tr)), 0) }; }
+      m = t.match(/^(int|integrate|∫)\s*\((.+)\)$/i);
+      if (m) {
+        const parts = splitArgs(m[2]);
+        if (parts.length === 1) { const F = antideriv(parse(parts[0], ans)); if (!F) throw new Error('No simple formula for this one. Try int(f(x), a, b) for a number.'); return { show: S(F, 0) + ' + C' }; }
+        if (parts.length !== 3) throw new Error('Use int(x^2) for a formula, or int(x^2, 0, 3) for an area.');
+        const tr = parse(parts[0], ans), a = ev(parse(parts[1], ans), 0), b = ev(parse(parts[2], ans), 0);
+        const v = integrate(tr, a, b); if (!isFinite(v)) throw new Error('This area is not finite between those limits.');
+        return { show: fmtN(v), value: v };
+      }
+      const tr = parse(t, ans);
+      if (hasX(tr)) throw new Error('This has x in it. Use d/dx …, int(…) or int(…, a, b).');
+      const v = ev(tr, 0); return { show: fmtN(v), value: v };
+    }
+    let calcResult = '', calcErrTxt = '';
+    try { if (calcText.trim()) calcResult = runCalc(calcText).show; } catch (e) { calcErrTxt = e.message; }
+    const history = st.history || [];
+    const commit = function () {
+      const txt = (self.state && self.state.calc != null) ? self.state.calc : calcText;
+      try { const r = runCalc(txt); const h = [{ expr: txt, result: r.show }].concat((self.state && self.state.history) || []).slice(0, 6); self.setState({ history: h, ans: r.value != null ? r.value : ans }); } catch (e) { }
+    };
+    const add = function (s) { const cur = (self.state && self.state.calc != null) ? self.state.calc : calcText; self.setState({ calc: cur + s }); };
+    const KEYS = [
+      ['7', '7'], ['8', '8'], ['9', '9'], ['÷', '/'], ['⌫', 'BK'],
+      ['4', '4'], ['5', '5'], ['6', '6'], ['×', '*'], ['(', '('],
+      ['1', '1'], ['2', '2'], ['3', '3'], ['−', '-'], [')', ')'],
+      ['0', '0'], ['.', '.'], ['^', '^'], ['+', '+'], ['=', 'EQ'],
+      ['√', 'sqrt('], ['π', 'pi'], ['e', 'e'], ['ln', 'ln('], ['log', 'log('],
+      ['sin', 'sin('], ['cos', 'cos('], ['x', 'x'], ['d/dx', 'd/dx '], ['∫', 'int()'],
+      ['Ans', 'Ans'], ['C', 'CLR']
+    ];
+    const keys = KEYS.map(function (k) {
+      const special = k[1] === 'EQ' ? 'eq' : (k[1] === 'CLR' || k[1] === 'BK' ? 'ctl' : (/^[0-9.]$/.test(k[1]) ? 'num' : 'fn'));
+      return {
+        label: k[0], aria: k[1] === 'BK' ? 'Delete last character' : (k[1] === 'CLR' ? 'Clear' : (k[1] === 'EQ' ? 'Calculate' : 'Type ' + k[0])),
+        bg: special === 'eq' ? '#212D61' : (special === 'num' ? '#FBF8F2' : (special === 'ctl' ? '#F3D9D4' : '#F4EADA')),
+        fg: special === 'eq' ? '#FFFFFF' : '#1E1B16',
+        press: function () {
+          if (k[1] === 'EQ') return commit();
+          const cur = (self.state && self.state.calc != null) ? self.state.calc : calcText;
+          if (k[1] === 'CLR') return self.setState({ calc: '' });
+          if (k[1] === 'BK') return self.setState({ calc: cur.slice(0, -1) });
+          if (k[1] === 'int()') return self.setState({ calc: 'int(' + (cur || 'x^2') + ')' });
+          add(k[1]);
+        }
+      };
+    });
+
+    // ================= calculus explorer =================
+    const fxText = st.fx == null ? 'x^3 - 6x^2 + 9x + 1' : st.fx;
+    const mode = st.mode === 'anti' ? 'integ' : (st.mode || 'deriv');
+    const calcMode = st.calcMode || 'normal';
+    const xw = st.xw || [-1, 5];
+    const xmin = xw[0], xmax = xw[1];
+    const xstep = (xmax - xmin) / 400;
+    let tree = null, dTree = null, d2Tree = null, fxErrTxt = '';
+    try { tree = parse(fxText, 0); dTree = simp(D(tree)); d2Tree = simp(D(dTree)); } catch (e) { fxErrTxt = e.message; }
+    const FTree = tree && mode === 'integ' ? antideriv(tree) : null;
+    let ymin = -5, ymax = 5;
+    if (tree) {
+      const ys = [];
+      for (let k = 0; k <= 200; k++) { let y; try { y = ev(tree, xmin + (xmax - xmin) * k / 200); } catch (e) { y = NaN; } if (isFinite(y)) ys.push(y); }
+      if (ys.length > 4) {
+        ys.sort(function (u, v) { return u - v; });
+        let lo = ys[Math.floor(ys.length * 0.02)], hi = ys[Math.ceil(ys.length * 0.98) - 1];
+        lo = Math.min(lo, 0); hi = Math.max(hi, 0);
+        if (hi - lo < 1e-6) { lo -= 1; hi += 1; }
+        const pad = (hi - lo) * 0.12; ymin = lo - pad; ymax = hi + pad;
+      }
+    }
+    const clampX = function (v) { return Math.max(xmin, Math.min(xmax, v)); };
+    const x0 = clampX(st.x0 == null ? 2 : st.x0);
+    let a = clampX(st.a == null ? 0.5 : st.a), b = clampX(st.b == null ? 3.5 : st.b);
+    const n = st.n || 6;
+    const showRects = !!st.rects;
+    const showDC = !!st.dcurve;
+    const W = 800, H = 440;
+    const PX = function (x) { return (x - xmin) / (xmax - xmin) * W; };
+    const PY = function (y) { return H - (y - ymin) / (ymax - ymin) * H; };
+    const clampY = function (y) { return Math.max(-3000, Math.min(H + 3000, y)); };
+    function pathOf(t) {
+      if (!t) return 'M0 0';
+      let d = '', pen = false, prev = null;
+      for (let k = 0; k <= 500; k++) {
+        const x = xmin + (xmax - xmin) * k / 500; let y; try { y = ev(t, x); } catch (e) { y = NaN; }
+        if (!isFinite(y)) { pen = false; continue; }
+        const py = clampY(PY(y));
+        if (pen && prev !== null && Math.abs(py - prev) > H * 1.5) pen = false;
+        d += (pen ? 'L' : 'M') + PX(x).toFixed(1) + ' ' + py.toFixed(1) + ' '; pen = true; prev = py;
+      }
+      return d || 'M0 0';
+    }
+    const f0 = tree ? ev(tree, x0) : NaN;
+    const slope = dTree ? ev(dTree, x0) : NaN;
+    const tl = function (x) { return f0 + slope * (x - x0); };
+    const lo = Math.min(a, b), hi = Math.max(a, b);
+    const areaPts = (function () {
+      if (!tree) return '';
+      const pts = [PX(lo).toFixed(1) + ',' + PY(0).toFixed(1)];
+      for (let k = 0; k <= 200; k++) { const x = lo + (hi - lo) * k / 200; const y = ev(tree, x); pts.push(PX(x).toFixed(1) + ',' + clampY(PY(isFinite(y) ? y : 0)).toFixed(1)); }
+      pts.push(PX(hi).toFixed(1) + ',' + PY(0).toFixed(1));
+      return pts.join(' ');
+    })();
+    const integ = tree ? integrate(tree, a, b) : NaN;
+    const rects = [];
+    let rectSum = 0;
+    if (tree && showRects && mode === 'integ') {
+      const w = (b - a) / n;
+      for (let i = 0; i < n; i++) {
+        const xm = a + (i + 0.5) * w; const y = ev(tree, xm); rectSum += y * w;
+        const xl = Math.min(PX(a + i * w), PX(a + (i + 1) * w));
+        const y0 = PY(0), y1 = clampY(PY(y));
+        rects.push({ x: xl, y: Math.min(y0, y1), w: Math.abs(PX(a + w) - PX(a)), h: Math.abs(y1 - y0) });
+      }
+    }
+    function nice(span) { const raw = span / 10; const p10 = Math.pow(10, Math.floor(Math.log10(raw))); const m = raw / p10; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p10; }
+    const sx = nice(xmax - xmin), sy = nice(ymax - ymin);
+    const axisY = Math.max(0, Math.min(H, PY(0))), axisX = Math.max(0, Math.min(W, PX(0)));
+    const short = function (v) { return String(parseFloat(v.toFixed(3))); };
+    const gridV = [], gridH = [];
+    for (let v = Math.ceil(xmin / sx) * sx; v <= xmax + 1e-9; v += sx) { if (Math.abs(v) < 1e-9) continue; gridV.push({ x: PX(v), label: short(v), ly: Math.min(H - 6, Math.max(16, axisY + 18)) }); }
+    for (let v = Math.ceil(ymin / sy) * sy; v <= ymax + 1e-9; v += sy) { if (Math.abs(v) < 1e-9) continue; gridH.push({ y: PY(v), yl: PY(v) + 4, label: short(v), lx: Math.max(34, Math.min(W - 4, axisX - 6)) }); }
+
+    const derivNote = '', integNote = '';
+
+    return {
+      calcText: calcText,
+      onCalc: function (e) { self.setState({ calc: e.target.value }); },
+      onCalcKey: function (e) { if (e.key === 'Enter') commit(); },
+      calcResult: calcErrTxt ? '' : (calcResult ? '= ' + calcResult : ''),
+      calcErr: !!calcErrTxt, calcErrTxt: calcErrTxt,
+      keys: keys,
+      hasHistory: history.length > 0,
+      history: history.map(function (h) { return { expr: h.expr, result: h.result, reuse: function () { self.setState({ calc: h.expr }); } }; }),
+
+      modes: [['normal', 'Calculator'], ['calculus', 'Calculus'], ['matrix', 'Matrix']].map(function (m) { const on = m[0] === calcMode; return { name: m[1], on: on ? 'true' : 'false', bg: on ? '#212D61' : 'transparent', fg: on ? '#FFFFFF' : '#212D61', pick: function () { self.setState({ calcMode: m[0] }); } }; }),
+      mNormal: calcMode === 'normal', mCalculus: calcMode === 'calculus', mMatrix: calcMode === 'matrix',
+      zoomIn: function () { const c = (xmin + xmax) / 2, h = (xmax - xmin) / 4; self.setState({ xw: [c - h, c + h] }); },
+      zoomOut: function () { const c = (xmin + xmax) / 2, h = (xmax - xmin); self.setState({ xw: [c - h, c + h] }); },
+      fxText: fxText,
+      onFx: function (e) { self.setState({ fx: e.target.value }); },
+      fxErr: !!fxErrTxt, fxErrTxt: fxErrTxt,
+      isDeriv: mode === 'deriv', isInteg: mode === 'integ', isAnti: mode === 'integ',
+      ctabs: [['deriv', 'Derivative'], ['integ', 'Integral']].map(function (m) { const on = m[0] === mode; return { name: m[1], on: on ? 'true' : 'false', bg: on ? '#1E1B16' : 'transparent', fg: on ? '#FFFFFF' : '#1E1B16', pick: function () { self.setState({ mode: m[0] }); } }; }),
+      showF: !!FTree, FPath: pathOf(FTree), FbFa: FTree ? fmtN(ev(FTree, b) - ev(FTree, a)) : '',
+      FFormula: !tree ? '' : (FTree ? S(FTree, 0) + ' + C' : 'No simple formula for this function. The area below is still measured.'),
+      toDeriv: function () { self.setState({ mode: 'deriv' }); },
+      toInteg: function () { self.setState({ mode: 'integ' }); },
+      gridV: gridV, gridH: gridH, axisX: axisX, axisY: axisY,
+      fPath: pathOf(tree),
+      dPath: pathOf(dTree),
+      showDerivCurve: showDC && mode === 'deriv',
+      t1x: PX(xmin), t1y: clampY(PY(tl(xmin))), t2x: PX(xmax), t2y: clampY(PY(tl(xmax))),
+      px: PX(x0), py: clampY(PY(f0)),
+      xmin: xmin, xmax: xmax, xstep: xstep,
+      x0: x0, x0Txt: short(x0),
+      onX0: function (e) { self.setState({ x0: parseFloat(e.target.value) }); },
+      dFormula: dTree ? S(dTree, 0) : '—',
+      d2Formula: d2Tree ? S(d2Tree, 0) : '—',
+      slopeTxt: isFinite(slope) ? fmtN(slope) : 'undefined',
+      derivNote: derivNote,
+      toggleDerivCurve: function () { self.setState({ dcurve: !showDC }); },
+      derivBtnLabel: showDC ? 'Hide f′(x)' : 'Show f′(x)',
+      derivBtnBg: showDC ? '#1E7A4F' : '#FFFFFF', derivBtnFg: showDC ? '#FFFFFF' : '#1E7A4F',
+      a: a, b: b, aTxt: short(a), bTxt: short(b),
+      onA: function (e) { self.setState({ a: parseFloat(e.target.value) }); },
+      onB: function (e) { self.setState({ b: parseFloat(e.target.value) }); },
+      ax: PX(a), bx: PX(b),
+      areaPts: areaPts,
+      integTxt: isFinite(integ) ? fmtN(integ) : 'undefined',
+      showRects: showRects && mode === 'integ',
+      rects: rects,
+      n: n, onN: function (e) { self.setState({ n: parseInt(e.target.value, 10) }); },
+      rectTxt: fmtN(rectSum) + '  (off by ' + fmtN(Math.abs(rectSum - integ)) + ')',
+      toggleRects: function () { self.setState({ rects: !showRects }); },
+      rectBtnLabel: 'Rectangles',
+      rectBtnBg: showRects ? '#1A7F7F' : '#FFFFFF', rectBtnFg: showRects ? '#FFFFFF' : '#1A7F7F',
+      integNote: integNote,
+      graphAria: mode === 'deriv' ? 'Graph of f(x) with tangent line at x = ' + short(x0) + ', slope ' + fmtN(slope) :  'Graph of f(x), its integral F(x), and the shaded area from ' + short(a) + ' to ' + short(b) + ' equal to ' + fmtN(integ)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -6,18 +6,20 @@ A learning platform of [White Globe Initiative](https://whiteglobeinitiative.org
 | Page | What it is |
 |---|---|
 | `index.html` | Home page |
-| `bookshelf.html` | All books, arranged on shelves by subject |
+| `bookshelf.html` | The bookcase: WGI books and free books from other publishers, shelf by shelf |
 | `books/<book>/index.html` | A book's landing page: cover, search, contents, PDF download |
 | `books/<book>/ch-NN.html` | Chapters, with sidebar, "on this page", interactive figures |
+| `lab.html`, `calculator.html`, `console.html` | Virtual Lab: graphing; calculator (normal, calculus, matrix); code console (Python, R, STATA, LaTeX) |
 | `my-learning.html` | Reading progress (saved privately in the reader's browser) |
-| `lab.html` | Virtual Lab: a grapher for your own functions |
+| `start.html` | Find your starting point: a short adaptive check for a book |
 
 Books available now:
 
 - **Public Finance: Theory and Policy** (First edition), Biplob Kumar Nandi and Gazi Quamrul Hasan (interactive web edition + PDF)
-- **Intermediate Macroeconomics II**, Biplob Kumar Nandi (PDF edition)
+- **Intermediate Macroeconomics II**, Biplob Kumar Nandi (PDF edition; more chapters coming)
+- **STATA** (coming soon)
 
-The whole site is plain HTML, CSS and JavaScript. It needs no server, no database and no build step to run, so it can be hosted free on GitHub Pages.
+The whole site is plain HTML, CSS and JavaScript. After changing the LaTeX source run `python3 tools/build_book.py source/public-finance`; after changing a design run `python3 tools/build_pages.py`. It needs no server, no database and no build step to run, so it can be hosted free on GitHub Pages.
 
 ---
 
@@ -41,8 +43,10 @@ wgi-learn/
 │   └── eco477-macro/             ← PDF edition
 ├── source/
 │   └── public-finance/           ← the LaTeX source of the book + book.json
+├── design/                       ← screen designs (*.dc.html) the main pages are built from
 └── tools/
-    └── build_book.py             ← converts the LaTeX book into web pages
+    ├── build_book.py             ← converts the LaTeX book into web pages
+    └── build_pages.py            ← builds index, bookshelf, lab, my-learning and start pages from design/
 ```
 
 ---

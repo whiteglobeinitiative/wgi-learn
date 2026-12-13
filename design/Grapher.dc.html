@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WGI Learn — Virtual Lab · Graphing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#212D61}a:hover{color:#151D42}
+input[type=range]{accent-color:#212D61}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1E1B16; background: #FBF8F2; width: 100%">
+
+<header style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="Main.dc.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="/_blob/67e89eba8f97d5ca286b558db52ce6db" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="Bookshelf.dc.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Bookshelf</a>
+<a href="Grapher.dc.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Virtual Lab</a>
+<a href="Dashboard.dc.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+
+<div style="max-width: 1320px; margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="Virtual Lab tools" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px">
+<h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 30px; line-height: 1.1; color: #212D61">Virtual Lab</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="Grapher.dc.html" aria-current="page" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 999px; border: 0; background: #212D61; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7FD6D6" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 4v16h16"></path><path d="M7 16c3-8 7-9 12-9"></path></svg>Graphing</a>
+<a href="Calc.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid #E3E0D6; background: #FFFFFF; color: #212D61; text-decoration: none; font-weight: 700; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22A4A4" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 7h8"></path><path d="M8 12h.01"></path><path d="M12 12h.01"></path><path d="M16 12h.01"></path><path d="M8 16h.01"></path><path d="M12 16h.01"></path><path d="M16 16h.01"></path></svg>Calculator</a>
+<a href="Console.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid #E3E0D6; background: #FFFFFF; color: #212D61; text-decoration: none; font-weight: 700; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#22A4A4" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M8 7l-5 5 5 5"></path><path d="M16 7l5 5-5 5"></path></svg>Code console</a>
+</div>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<aside style="flex: 1 1 340px; max-width: 400px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #FFFFFF; border-radius: 20px; box-shadow: 0 2px 0 #EADFCB; overflow: hidden">
+<div style="padding: 14px 16px; border-bottom: 1px solid #F1E8D8; display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 700; font-size: 15px">Expressions</span></div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+<div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 12px 12px 10px; border-bottom: 1px solid #F1E8D8">
+<sc-if value="{{ r.shown }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ r.toggle }}" aria-label="{{ r.toggleLabel }}" style="flex: none; width: 34px; height: 34px; margin-top: 6px; border-radius: 50%; border: 0; background: {{ r.color }}; cursor: pointer"></button></sc-if>
+<sc-if value="{{ r.hiddenG }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ r.toggle }}" aria-label="{{ r.toggleLabel }}" style="flex: none; width: 34px; height: 34px; margin-top: 6px; border-radius: 50%; border: 3px solid {{ r.color }}; background: #FFFFFF; cursor: pointer"></button></sc-if>
+<sc-if value="{{ r.calc }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 34px; height: 34px; margin-top: 6px; border-radius: 50%; background: #F4EADA; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #7A5232">=</span></sc-if>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<label for="{{ r.inputId }}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Expression {{ r.n }}</label>
+<input id="{{ r.inputId }}" type="text" value="{{ r.text }}" onChange="{{ r.onChange }}" onFocus="{{ r.onFocus }}" spellcheck="false" placeholder="e.g. y = 2x + 1   or   ln(20)*3" style="width: 100%; box-sizing: border-box; height: 46px; border: 1.5px solid {{ r.border }}; border-radius: 10px; padding: 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #1E1B16; background: #FFFDF8; outline: none">
+<sc-if value="{{ r.hasValue }}" hint-placeholder-val="{{ false }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 600; color: #212D61; padding-left: 4px">= {{ r.value }}</span></sc-if>
+<sc-if value="{{ r.hasError }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #B42318; padding-left: 4px">{{ r.error }}</span></sc-if>
+</div>
+<button type="button" onClick="{{ r.remove }}" aria-label="Remove expression {{ r.n }}" style="flex: none; width: 36px; height: 36px; margin-top: 5px; border-radius: 8px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#6B6152" style="stroke-width: 2.4; stroke-linecap: round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
+</div>
+</sc-for>
+<button type="button" onClick="{{ addRow }}" style="width: 100%; height: 52px; border: 0; background: #FFFDF8; font: inherit; font-weight: 700; font-size: 15px; color: #212D61; cursor: pointer; text-align: left; padding: 0 18px">+ Add expression</button>
+</div>
+
+<sc-if value="{{ hasParams }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border-radius: 20px; box-shadow: 0 2px 0 #EADFCB; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-weight: 700; font-size: 15px">Sliders</span>
+<sc-for list="{{ params }}" as="pm" hint-placeholder-count="1">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<label for="{{ pm.id }}" style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 15px"><span style="font-weight: 600">{{ pm.name }}</span><span>{{ pm.valTxt }}</span></label>
+<input id="{{ pm.id }}" type="range" min="-50" max="400" step="0.5" value="{{ pm.val }}" onChange="{{ pm.onChange }}" style="width: 100%; height: 28px">
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="background: #FFFFFF; border-radius: 20px; box-shadow: 0 2px 0 #EADFCB; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="18">
+<button type="button" onClick="{{ k.press }}" aria-label="{{ k.aria }}" style="height: 44px; border-radius: 10px; border: 1px solid #EADFCB; background: #FBF8F2; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; color: #1E1B16; cursor: pointer">{{ k.label }}</button>
+</sc-for>
+</div>
+</div>
+
+</aside>
+
+<main style="flex: 999 1 600px; min-width: 0; background: #FFFFFF; border-radius: 20px; box-shadow: 0 2px 0 #EADFCB, 0 14px 32px rgba(30,27,22,0.06); padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div role="toolbar" aria-label="Graph view" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+<button type="button" onClick="{{ zoomIn }}" aria-label="Zoom in" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #EADFCB; background: #FFFFFF; font: inherit; font-size: 20px; font-weight: 700; color: #1E1B16; cursor: pointer">+</button>
+<button type="button" onClick="{{ zoomOut }}" aria-label="Zoom out" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #EADFCB; background: #FFFFFF; font: inherit; font-size: 20px; font-weight: 700; color: #1E1B16; cursor: pointer">−</button>
+<button type="button" onClick="{{ panL }}" aria-label="Move left" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #EADFCB; background: #FFFFFF; font: inherit; font-size: 16px; color: #1E1B16; cursor: pointer">←</button>
+<button type="button" onClick="{{ panR }}" aria-label="Move right" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #EADFCB; background: #FFFFFF; font: inherit; font-size: 16px; color: #1E1B16; cursor: pointer">→</button>
+<button type="button" onClick="{{ panU }}" aria-label="Move up" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #EADFCB; background: #FFFFFF; font: inherit; font-size: 16px; color: #1E1B16; cursor: pointer">↑</button>
+<button type="button" onClick="{{ panD }}" aria-label="Move down" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #EADFCB; background: #FFFFFF; font: inherit; font-size: 16px; color: #1E1B16; cursor: pointer">↓</button>
+<button type="button" onClick="{{ resetView }}" style="height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #EADFCB; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #1E1B16; cursor: pointer">Reset view</button>
+<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6B6152">{{ windowTxt }}</span>
+</div>
+
+<svg viewBox="0 0 800 560" role="img" aria-label="{{ graphAria }}" style="width: 100%; height: auto; border-radius: 12px; background: #FFFFFF; border: 1px solid #F1E8D8">
+<sc-for list="{{ gridV }}" as="g" hint-placeholder-count="10"><line x1="{{ g.x }}" y1="0" x2="{{ g.x }}" y2="560" stroke="#EFE7DA" style="stroke-width: 1"></line></sc-for>
+<sc-for list="{{ gridH }}" as="g" hint-placeholder-count="8"><line x1="0" y1="{{ g.y }}" x2="800" y2="{{ g.y }}" stroke="#EFE7DA" style="stroke-width: 1"></line></sc-for>
+<line x1="0" y1="{{ axisY }}" x2="800" y2="{{ axisY }}" stroke="#4A4337" style="stroke-width: 1.5"></line>
+<line x1="{{ axisX }}" y1="0" x2="{{ axisX }}" y2="560" stroke="#4A4337" style="stroke-width: 1.5"></line>
+<sc-for list="{{ gridV }}" as="g" hint-placeholder-count="10"><text x="{{ g.x }}" y="{{ g.ly }}" style="font-size: 12px; fill: #6B6152; text-anchor: middle; font-family: Inter, sans-serif">{{ g.label }}</text></sc-for>
+<sc-for list="{{ gridH }}" as="g" hint-placeholder-count="8"><text x="{{ g.lx }}" y="{{ g.yl }}" style="font-size: 12px; fill: #6B6152; text-anchor: end; font-family: Inter, sans-serif">{{ g.label }}</text></sc-for>
+<sc-for list="{{ curves }}" as="c" hint-placeholder-count="2"><path d="{{ c.d }}" fill="none" stroke="{{ c.color }}" style="stroke-width: 3; stroke-linejoin: round; stroke-linecap: round"></path></sc-for>
+<sc-for list="{{ points }}" as="p" hint-placeholder-count="1">
+<circle cx="{{ p.cx }}" cy="{{ p.cy }}" r="6" fill="#1E1B16" stroke="#FFFFFF" style="stroke-width: 2"></circle>
+<text x="{{ p.lx }}" y="{{ p.ly }}" style="font-size: 13px; font-weight: 700; fill: #1E1B16; font-family: Inter, sans-serif; paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px">{{ p.label }}</text>
+</sc-for>
+</svg>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 40px">
+<sc-for list="{{ points }}" as="p" hint-placeholder-count="1">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; background: #F4EADA; padding: 6px 10px; border-radius: 8px">{{ p.full }}</span>
+</sc-for>
+</div>
+</main>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1250}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const self = this;
+    const st = this.state || {};
+    const COLORS = ['#212D61', '#C2570C', '#1E7A4F', '#6B4FA0', '#9C2F4A', '#1F6F8B'];
+    const PRESETS = [
+      { name: 'Start', exprs: ['y = x^2 - 2', 'y = 2x'], params: {}, win: [-10, 10, -7, 7] },
+      { name: 'Cost curves', exprs: ['y = 2 + x', 'y = 100/x + 2 + 0.5x'], params: {}, win: [0, 30, 0, 40] },
+      { name: 'Utility & budget', exprs: ['y = a/x', 'y = (100 - 2x)/4'], params: { a: 150 }, win: [0, 55, 0, 32] },
+      { name: 'Functions', exprs: ['y = sin(x)', 'y = x^2/10 - 2', 'y = ln(x)'], params: {}, win: [-10, 10, -7, 7] }
+    ];
+    const pi0 = st.preset == null ? 0 : st.preset;
+    const P0 = PRESETS[pi0];
+    const exprs = st.exprs || P0.exprs.map(function (t) { return { text: t, hidden: false }; });
+    const params = Object.assign({ a: 1, b: 1, c: 1, d: 1 }, st.params || P0.params);
+    const win = st.win || P0.win;
+    const active = st.active == null ? 0 : Math.min(st.active, Math.max(0, exprs.length - 1));
+    const xmin = win[0], xmax = win[1], ymin = win[2], ymax = win[3];
+    const W = 800, H = 560;
+    const PX = function (x) { return (x - xmin) / (xmax - xmin) * W; };
+    const PY = function (y) { return H - (y - ymin) / (ymax - ymin) * H; };
+
+    // ---------- a small, safe maths parser ----------
+    const FUNCS = { sin: Math.sin, cos: Math.cos, tan: Math.tan, sqrt: Math.sqrt, ln: Math.log, log: function (v) { return Math.log(v) / Math.LN10; }, exp: Math.exp, abs: Math.abs };
+    const PARAMS = ['a', 'b', 'c', 'd'];
+    function tokenize(src) {
+      const out = []; let i = 0;
+      while (i < src.length) {
+        const ch = src[i];
+        if (/\s/.test(ch)) { i++; continue; }
+        if (/[0-9.]/.test(ch)) { const m = src.slice(i).match(/^\d*\.?\d+/); if (!m) throw new Error('Check the number near “' + ch + '”'); out.push({ t: 'num', v: parseFloat(m[0]) }); i += m[0].length; continue; }
+        if (/[a-zA-Z]/.test(ch)) {
+          const w = src.slice(i).match(/^[a-zA-Z]+/)[0]; i += w.length;
+          if (FUNCS[w]) { out.push({ t: 'fn', v: w }); continue; }
+          if (w === 'pi') { out.push({ t: 'num', v: Math.PI }); continue; }
+          for (let j = 0; j < w.length; j++) {
+            const c = w[j];
+            if (c === 'x') out.push({ t: 'var', v: 'x' });
+            else if (PARAMS.indexOf(c) >= 0) out.push({ t: 'par', v: c });
+            else if (c === 'e') out.push({ t: 'num', v: Math.E });
+            else throw new Error('Unknown name “' + w + '”. Use x, a–d, or a function like sin(x).');
+          }
+          continue;
+        }
+        const map = { '×': '*', '÷': '/', '−': '-', '·': '*' };
+        const c2 = map[ch] || ch;
+        if (c2 === 'π') { out.push({ t: 'num', v: Math.PI }); i++; continue; }
+        if (c2 === '√') { out.push({ t: 'fn', v: 'sqrt' }); i++; continue; }
+        if (c2 === '²' || c2 === '³') { out.push({ t: 'op', v: '^' }); out.push({ t: 'num', v: c2 === '²' ? 2 : 3 }); i++; continue; }
+        if ('+-*/^()'.indexOf(c2) >= 0) { out.push({ t: 'op', v: c2 }); i++; continue; }
+        throw new Error('I can’t read “' + ch + '”.');
+      }
+      const res = [];
+      for (let k = 0; k < out.length; k++) {
+        const A = out[k - 1], Bt = out[k];
+        const endsVal = A && (A.t === 'num' || A.t === 'var' || A.t === 'par' || (A.t === 'op' && A.v === ')'));
+        const startsVal = Bt.t === 'num' || Bt.t === 'var' || Bt.t === 'par' || Bt.t === 'fn' || (Bt.t === 'op' && Bt.v === '(');
+        if (endsVal && startsVal) res.push({ t: 'op', v: '*' });
+        res.push(Bt);
+      }
+      return res;
+    }
+    function compile(src) {
+      const toks = tokenize(src); let p = 0; const used = {};
+      const peek = function () { return toks[p]; };
+      const isOp = function (v) { const t = toks[p]; return t && t.t === 'op' && t.v === v; };
+      function expr() { let l = term(); while (isOp('+') || isOp('-')) { const o = toks[p++].v; const r = term(); const L = l; l = o === '+' ? function (e) { return L(e) + r(e); } : function (e) { return L(e) - r(e); }; } return l; }
+      function term() { let l = unary(); while (isOp('*') || isOp('/')) { const o = toks[p++].v; const r = unary(); const L = l; l = o === '*' ? function (e) { return L(e) * r(e); } : function (e) { return L(e) / r(e); }; } return l; }
+      function unary() { if (isOp('-')) { p++; const u = unary(); return function (e) { return -u(e); }; } if (isOp('+')) { p++; return unary(); } return power(); }
+      function power() { const b = primary(); if (isOp('^')) { p++; const ex = unary(); return function (e) { return Math.pow(b(e), ex(e)); }; } return b; }
+      function primary() {
+        const t = peek(); if (!t) throw new Error('The expression ends too early.');
+        if (t.t === 'num') { p++; const v = t.v; return function () { return v; }; }
+        if (t.t === 'var') { p++; used.x = true; return function (e) { return e.x; }; }
+        if (t.t === 'par') { p++; used[t.v] = true; const n = t.v; return function (e) { return e[n]; }; }
+        if (t.t === 'fn') {
+          p++; const f = FUNCS[t.v];
+          if (isOp('(')) { p++; const a = expr(); if (!isOp(')')) throw new Error('A bracket “)” is missing.'); p++; return function (e) { return f(a(e)); }; }
+          if (t.v === 'sqrt') { const a = power(); return function (e) { return f(a(e)); }; }
+          throw new Error('Put brackets after ' + t.v + ', like ' + t.v + '(x).');
+        }
+        if (t.t === 'op' && t.v === '(') { p++; const a = expr(); if (!isOp(')')) throw new Error('A bracket “)” is missing.'); p++; return a; }
+        throw new Error('Something is missing near “' + t.v + '”.');
+      }
+      const fn = expr();
+      if (p < toks.length) throw new Error('Something is out of place near “' + toks[p].v + '”.');
+      return { fn: fn, used: used };
+    }
+    function fmt(v) {
+      if (!isFinite(v)) return 'undefined';
+      if (v !== 0 && (Math.abs(v) >= 1e7 || Math.abs(v) < 1e-4)) return v.toExponential(4);
+      return String(parseFloat(v.toFixed(6)));
+    }
+
+    // ---------- evaluate rows ----------
+    const paramUsed = {};
+    const graphs = [];
+    const rows = exprs.map(function (ex, i) {
+      const color = COLORS[i % COLORS.length];
+      let text = ex.text || '';
+      let body = text.trim().replace(/^(y|f\s*\(\s*x\s*\))\s*=\s*/i, '');
+      const row = { n: i + 1, inputId: 'lab-expr-' + i, text: text, color: color, border: i === active ? '#212D61' : '#E3D9C6', hasValue: false, value: '', hasError: false, error: '', shown: false, hiddenG: false, calc: false };
+      if (body.indexOf('=') >= 0) { row.hasError = true; row.error = 'Write it as y = …  (one equals sign, at the start).'; row.calc = true; }
+      else if (body) {
+        try {
+          const c = compile(body);
+          PARAMS.forEach(function (k) { if (c.used[k]) paramUsed[k] = true; });
+          if (c.used.x) {
+            row.shown = !ex.hidden; row.hiddenG = !!ex.hidden;
+            if (!ex.hidden) graphs.push({ fn: c.fn, color: color, n: i + 1 });
+          } else {
+            row.calc = true; row.hasValue = true; row.value = fmt(c.fn(Object.assign({ x: 0 }, params)));
+          }
+        } catch (err) { row.hasError = true; row.error = err.message; row.calc = true; }
+      } else { row.calc = true; }
+      row.toggleLabel = (ex.hidden ? 'Show' : 'Hide') + ' graph ' + (i + 1);
+      row.onChange = function (e) { const nx = exprs.slice(); nx[i] = Object.assign({}, nx[i], { text: e.target.value }); self.setState({ exprs: nx, active: i }); };
+      row.onFocus = function () { if (active !== i) self.setState({ active: i }); };
+      row.toggle = function () { const nx = exprs.slice(); nx[i] = Object.assign({}, nx[i], { hidden: !nx[i].hidden }); self.setState({ exprs: nx }); };
+      row.remove = function () { const nx = exprs.slice(); nx.splice(i, 1); if (!nx.length) nx.push({ text: '', hidden: false }); self.setState({ exprs: nx, active: 0 }); };
+      return row;
+    });
+
+    // ---------- draw curves ----------
+    const N = 600;
+    const samples = graphs.map(function (g) {
+      const ys = [];
+      for (let k = 0; k <= N; k++) { const x = xmin + (xmax - xmin) * k / N; let y; try { y = g.fn(Object.assign({ x: x }, params)); } catch (e) { y = NaN; } ys.push(y); }
+      return ys;
+    });
+    const curves = graphs.map(function (g, gi) {
+      const ys = samples[gi]; let d = ''; let pen = false; let prev = null;
+      for (let k = 0; k <= N; k++) {
+        const y = ys[k];
+        if (!isFinite(y)) { pen = false; prev = null; continue; }
+        const px = PX(xmin + (xmax - xmin) * k / N); let py = PY(y);
+        py = Math.max(-2000, Math.min(H + 2000, py));
+        if (pen && prev !== null && Math.abs(py - prev) > H * 1.5) pen = false;
+        d += (pen ? 'L' : 'M') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';
+        pen = true; prev = py;
+      }
+      return { d: d || 'M0 0', color: g.color };
+    });
+
+    // ---------- intersections ----------
+    const points = [];
+    for (let a = 0; a < graphs.length && a < 4; a++) {
+      for (let b = a + 1; b < graphs.length && b < 4; b++) {
+        const fa = graphs[a].fn, fb = graphs[b].fn;
+        const h = function (x) { const e = Object.assign({ x: x }, params); return fa(e) - fb(e); };
+        for (let k = 0; k < N && points.length < 8; k++) {
+          const x0 = xmin + (xmax - xmin) * k / N, x1 = xmin + (xmax - xmin) * (k + 1) / N;
+          let h0 = h(x0), h1 = h(x1);
+          if (!isFinite(h0) || !isFinite(h1)) continue;
+          if (Math.abs(samples[a][k] - samples[b][k]) > (ymax - ymin) * 4) continue;
+          if (h0 === 0 || h0 * h1 < 0) {
+            let lo = x0, hi = x1;
+            for (let it = 0; it < 50; it++) { const mid = (lo + hi) / 2; const hm = h(mid); if (h0 * hm <= 0) { hi = mid; h1 = hm; } else { lo = mid; h0 = hm; } }
+            const xr = (lo + hi) / 2; const yr = fa(Object.assign({ x: xr }, params));
+            if (isFinite(yr) && yr >= ymin && yr <= ymax && Math.abs(h(xr)) < 1e-6 * Math.max(1, Math.abs(yr))) {
+              if (!points.some(function (q) { return Math.abs(q.x - xr) < (xmax - xmin) / 400; })) points.push({ x: xr, y: yr, pair: graphs[a].n + ' & ' + graphs[b].n });
+            }
+          }
+        }
+      }
+    }
+    const short = function (v) { return String(parseFloat(v.toFixed(2))); };
+    const pts = points.map(function (q) {
+      const cx = PX(q.x), cy = PY(q.y);
+      return { cx: cx, cy: cy, lx: Math.min(cx + 10, W - 120), ly: Math.max(cy - 12, 16), label: '(' + short(q.x) + ', ' + short(q.y) + ')', full: 'Graphs ' + q.pair + ': (' + short(q.x) + ', ' + short(q.y) + ')' };
+    });
+
+    // ---------- grid ----------
+    function nice(span) { const raw = span / 10; const p10 = Math.pow(10, Math.floor(Math.log10(raw))); const m = raw / p10; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p10; }
+    const sx = nice(xmax - xmin), sy = nice(ymax - ymin);
+    const axisY = Math.max(0, Math.min(H, PY(0))), axisX = Math.max(0, Math.min(W, PX(0)));
+    const gridV = [], gridH = [];
+    for (let v = Math.ceil(xmin / sx) * sx; v <= xmax + 1e-9; v += sx) { if (Math.abs(v) < 1e-9) continue; gridV.push({ x: PX(v), label: short(v), ly: Math.min(H - 6, Math.max(16, axisY + 18)) }); }
+    for (let v = Math.ceil(ymin / sy) * sy; v <= ymax + 1e-9; v += sy) { if (Math.abs(v) < 1e-9) continue; gridH.push({ y: PY(v), yl: PY(v) + 4, label: short(v), lx: Math.max(34, Math.min(W - 4, axisX - 6)) }); }
+
+    const setWin = function (w) { self.setState({ win: w }); };
+    const cxm = (xmin + xmax) / 2, cym = (ymin + ymax) / 2, hx = (xmax - xmin) / 2, hy = (ymax - ymin) / 2;
+    const insert = function (s) {
+      const nx = exprs.slice(); const i = active;
+      nx[i] = Object.assign({}, nx[i], { text: (nx[i].text || '') + s }); self.setState({ exprs: nx });
+    };
+    const KEYS = [['x', 'x'], ['y =', 'y = '], ['^', '^'], ['x²', '^2'], ['√', 'sqrt('], ['π', 'pi'], ['(', '('], [')', ')'], ['×', '*'], ['÷', '/'], ['+', '+'], ['−', '-'], ['sin', 'sin('], ['cos', 'cos('], ['ln', 'ln('], ['log', 'log('], ['e', 'e'], ['a', 'a']];
+
+    return {
+      presets: PRESETS.map(function (p, i) {
+        return { name: p.name, load: function () { self.setState({ preset: i, exprs: p.exprs.map(function (t) { return { text: t, hidden: false }; }), params: Object.assign({}, p.params), win: p.win.slice(), active: 0 }); } };
+      }),
+      presetName: P0.name,
+      rows: rows,
+      addRow: function () { const nx = exprs.concat([{ text: '', hidden: false }]); self.setState({ exprs: nx, active: nx.length - 1 }); },
+      hasParams: Object.keys(paramUsed).length > 0,
+      params: PARAMS.filter(function (k) { return paramUsed[k]; }).map(function (k) {
+        return { name: k, id: 'lab-param-' + k, val: params[k], valTxt: fmt(params[k]), onChange: function (e) { const np = Object.assign({}, params); np[k] = parseFloat(e.target.value); self.setState({ params: np }); } };
+      }),
+      activeN: active + 1,
+      keys: KEYS.map(function (k) { return { label: k[0], aria: 'Type ' + k[0], press: function () { insert(k[1]); } }; }),
+      zoomIn: function () { setWin([cxm - hx / 2, cxm + hx / 2, cym - hy / 2, cym + hy / 2]); },
+      zoomOut: function () { setWin([cxm - hx * 2, cxm + hx * 2, cym - hy * 2, cym + hy * 2]); },
+      panL: function () { setWin([xmin - hx / 2, xmax - hx / 2, ymin, ymax]); },
+      panR: function () { setWin([xmin + hx / 2, xmax + hx / 2, ymin, ymax]); },
+      panU: function () { setWin([xmin, xmax, ymin + hy / 2, ymax + hy / 2]); },
+      panD: function () { setWin([xmin, xmax, ymin - hy / 2, ymax - hy / 2]); },
+      resetView: function () { setWin(P0.win.slice()); },
+      windowTxt: 'x: ' + short(xmin) + ' to ' + short(xmax) + '   y: ' + short(ymin) + ' to ' + short(ymax),
+      graphAria: graphs.length + ' graphs plotted. ' + pts.map(function (p) { return p.full; }).join('. '),
+      gridV: gridV, gridH: gridH, axisX: axisX, axisY: axisY,
+      curves: curves,
+      points: pts,
+      noPoints: pts.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -3,67 +3,228 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#FBF4E6">
-<title>WGI Learn — Interactive economics books | White Globe Initiative</title>
-<meta name="description" content="WGI Learn: free interactive textbooks in economics, mathematics, statistics and econometrics from White Globe Initiative.">
-<link rel="icon" href="assets/img/wgi-mark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<link rel="stylesheet" href="assets/css/wgi.css">
-<script>try{var t=localStorage.getItem('wgi-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<title>WGI Learn — free interactive books in economics | White Globe Initiative</title>
+<meta name="description" content="Free interactive textbooks in economics, mathematics, statistics and research skills from White Globe Initiative.">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,500;0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#212D61}a:hover{color:#151D42}
+.wgi-new{transition:transform .3s ease}
+.wgi-new:hover{transform:translateY(-6px)}
+.wgi-tile{transition:transform .25s ease}
+.wgi-tile:hover{transform:translateY(-3px)}
+.wgi-cloth{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.28))}
+.wgi-plank{background-image:linear-gradient(180deg,#D9A574 0,#C08A58 8%,#A8723F 45%,#8E5C31 100%);box-shadow:0 10px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,236,206,.55)}
+</style>
+
+<style>body{margin:0;background:#FBF8F2}#app>noscript{display:block;padding:40px;font-family:sans-serif}</style>
 </head>
-<body class="home">
-<header class="topbar">
-  <a class="brand" href="index.html"><img src="assets/img/wgi-mark.svg" alt="" width="30" height="30"><span>WGI <b>Learn</b></span></a>
-  <nav class="topnav">
-    <a href="index.html">Home</a>
-    <a href="bookshelf.html">Bookshelf</a>
-    <a href="lab.html">Virtual Lab</a>
-    <a href="my-learning.html">My learning</a>
-    <a href="https://whiteglobeinitiative.org">WGI website</a>
-  </nav>
-  <div class="tools">
-    <button class="tbtn" data-act="theme" title="Dark / light mode" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-    <button class="tbtn menu-btn" data-act="menu" aria-label="Open menu">&#9776;</button>
-  </div>
+<body>
+<div id="app"><noscript>WGI Learn needs JavaScript turned on.</noscript></div>
+<template id="dc-Main"><x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,500;0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#212D61}a:hover{color:#151D42}
+.wgi-new{transition:transform .3s ease}
+.wgi-new:hover{transform:translateY(-6px)}
+.wgi-tile{transition:transform .25s ease}
+.wgi-tile:hover{transform:translateY(-3px)}
+.wgi-cloth{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.28))}
+.wgi-plank{background-image:linear-gradient(180deg,#D9A574 0,#C08A58 8%,#A8723F 45%,#8E5C31 100%);box-shadow:0 10px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,236,206,.55)}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1E1B16; background: #FBF8F2; width: 100%">
+
+<header style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="bookshelf.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Bookshelf</a>
+<a href="lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
 </header>
 
-<main class="wrap">
-  <section class="home-hero">
-    <div>
-      <span class="pill">Education Without Borders</span>
-      <h1>Learn economics from books that <em>move</em>.</h1>
-      <p class="lead">WGI Learn is a free library of textbooks in economics, mathematics, statistics and econometrics. Every book is written for the web: equations you can read clearly, graphs you can play with, and progress that follows you.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="bookshelf.html">Open the bookshelf</a>
-        <a class="btn" href="books/public-finance/index.html">Read <i>Public Finance</i></a>
-      </div>
-    </div>
-    <div class="hero-art" id="hero-covers" aria-hidden="true"></div>
-  </section>
+<section style="background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 58px; line-height: 1.06; letter-spacing: -0.01em; color: #212D61">A good book shouldn’t depend on <span style="color: #22A4A4">where you were born.</span></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.65; color: #4A4D5E; max-width: 560px">We are opening economics, mathematics, statistics and research skills to every learner — the same books and the same tools, whatever your city, your school or your budget.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<a href="bookshelf.html" style="display: inline-flex; align-items: center; height: 54px; padding: 0 26px; border-radius: 999px; background: #212D61; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px">Start reading</a>
+<a href="start.html" style="display: inline-flex; align-items: center; height: 54px; padding: 0 24px; border-radius: 999px; border: 2px solid #212D61; color: #212D61; text-decoration: none; font-weight: 700; font-size: 16px">Find where to start</a>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
+<div aria-hidden="true" style="position: relative; width: 400px; max-width: 100%; height: 340px"><div style="position: absolute; width: 190px; height: 266px; box-sizing: border-box; padding: 20px 18px 16px 26px; border-radius: 2px 8px 8px 2px; background: #2F4A3E; box-shadow: inset 8px 0 0 rgba(0,0,0,0.22), 14px 16px 26px rgba(20,25,50,0.28); transform: translate(0px, 40px) rotate(-9deg); z-index: 1; display: flex; flex-direction: column; gap: 8px; color: #E9DDB8"><span style="height: 1.5px; background: #E9DDB8; opacity: 0.8"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-weight: 700; font-size: 23px; line-height: 1.1">STATA</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 14px; opacity: 0.9">Programming &amp; Skills</span><span style="margin-top: auto; height: 1.5px; background: #E9DDB8; opacity: 0.8"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em">WHITE GLOBE INITIATIVE</span></div><div style="position: absolute; width: 190px; height: 266px; box-sizing: border-box; padding: 20px 18px 16px 26px; border-radius: 2px 8px 8px 2px; background: #6E2F34; box-shadow: inset 8px 0 0 rgba(0,0,0,0.22), 14px 16px 26px rgba(20,25,50,0.28); transform: translate(190px, 34px) rotate(8deg); z-index: 2; display: flex; flex-direction: column; gap: 8px; color: #E5D09A"><span style="height: 1.5px; background: #E5D09A; opacity: 0.8"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-weight: 700; font-size: 23px; line-height: 1.1">Intermediate Macroeconomics II</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 14px; opacity: 0.9">Macroeconomics</span><span style="margin-top: auto; height: 1.5px; background: #E5D09A; opacity: 0.8"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em">WHITE GLOBE INITIATIVE</span></div><div style="position: absolute; width: 190px; height: 266px; box-sizing: border-box; padding: 20px 18px 16px 26px; border-radius: 2px 8px 8px 2px; background: #212D61; box-shadow: inset 8px 0 0 rgba(0,0,0,0.22), 14px 16px 26px rgba(20,25,50,0.28); transform: translate(96px, 10px); z-index: 3; display: flex; flex-direction: column; gap: 8px; color: #E5D09A"><span style="height: 1.5px; background: #E5D09A; opacity: 0.8"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-weight: 700; font-size: 23px; line-height: 1.1">Public Finance</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 14px; opacity: 0.9">Public Economics</span><span style="margin-top: auto; height: 1.5px; background: #E5D09A; opacity: 0.8"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em">WHITE GLOBE INITIATIVE</span></div></div>
+</div>
+</div>
+</section>
 
-  <section class="steps">
-    <div class="step"><div class="n">1</div><h3>Choose a shelf</h3><p>Books are arranged on shelves by subject: microeconomics, macroeconomics, public economics and more.</p></div>
-    <div class="step"><div class="n">2</div><h3>Pick a book</h3><p>Open a book to see its chapters, reading times and interactive figures, or download the PDF edition.</p></div>
-    <div class="step"><div class="n">3</div><h3>Read, play, practise</h3><p>Move the sliders in each graph, work through the examples and mark chapters complete as you go.</p></div>
-  </section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 40px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 36px; line-height: 1.15; color: #212D61; max-width: 760px">Knowledge grows when it is shared, not sold.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
+<div style="background: #FFFFFF; border: 1px solid #ECE6DA; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 34px; color: #22A4A4; line-height: 1">01</span>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; color: #212D61">Every book stays open</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4D5E">No fees, no paywalls, no subscriptions. What we write, everyone can read.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #ECE6DA; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 34px; color: #22A4A4; line-height: 1">02</span>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; color: #212D61">Every corner of the map</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4D5E">From a village classroom to a city university — a phone and a connection are enough.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #ECE6DA; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 34px; color: #22A4A4; line-height: 1">03</span>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; color: #212D61">Learning without a tutor</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4D5E">Graphs you can move and examples that explain themselves, so understanding never depends on who you can pay.</p>
+</div>
+</div>
+</section>
 
-  <div class="section-title"><h2>On the shelves</h2><a href="bookshelf.html">See all shelves &rarr;</a></div>
-  <div id="shelves" data-filled="1"></div>
+<section style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 24px; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 14px; font-weight: 800; letter-spacing: 0.08em; color: #1A7F7F">NEW ARRIVALS</p>
+<h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 32px; line-height: 1.1; color: #212D61">Just placed on the shelf</h2>
+</div>
+<a href="bookshelf.html" style="font-weight: 700; font-size: 15px; text-decoration: none; color: #212D61; padding: 10px 0">Go to the bookshelf →</a>
+</div>
+<div style="background: #2A1A0F; background-image: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0) 30%); border-radius: 16px 16px 0 0; padding: 36px 28px 0; display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; align-items: flex-end">
+<sc-for list="{{ newBooks }}" as="b" hint-placeholder-count="4">
+<a href="{{ b.href }}" class="wgi-new" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; width: 180px">
+<span class="wgi-cloth" style="position: relative; width: 170px; height: 236px; box-sizing: border-box; border-radius: 2px 8px 8px 2px; background-color: {{ b.color }}; box-shadow: inset 7px 0 0 rgba(0,0,0,0.22), 12px 12px 20px rgba(0,0,0,0.5); padding: 18px 16px 14px 24px; display: flex; flex-direction: column; gap: 8px; color: #F2E6C4">
+<span style="position: absolute; top: 12px; right: -8px; background: #1A7F7F; color: #FFFFFF; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 4px 0 0 4px">{{ b.tag }}</span>
+<span style="height: 1.5px; background: #E5D09A; opacity: 0.8; margin-top: 18px"></span>
+<span style="font-family: 'EB Garamond', serif; font-weight: 700; font-size: 21px; line-height: 1.1">{{ b.title }}</span>
+<span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 13px; opacity: 0.9">{{ b.shelf }}</span>
+<span style="margin-top: auto; height: 1.5px; background: #E5D09A; opacity: 0.8"></span>
+<span style="font-family: 'EB Garamond', serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em">WHITE GLOBE INITIATIVE</span>
+</span>
+<span style="font-size: 14px; font-weight: 700; color: #F2E6C4; text-align: center">{{ b.title }}</span>
+</a>
+</sc-for>
+</div>
+<div class="wgi-plank" style="height: 30px; margin-top: -26px; border-radius: 0 0 6px 6px"></div>
+</section>
 
-  <div class="section-title"><h2>What's in WGI Learn</h2></div>
-  <section class="features">
-    <div class="feature"><div class="ic">📚</div><h3>Bookshelf</h3><p>Open textbooks written by the WGI team, free to read on any device.</p></div>
-    <div class="feature"><div class="ic">📈</div><h3>Interactive graphs</h3><p>Change elasticities, tax rates and interest rates and watch the model respond.</p></div>
-    <div class="feature"><div class="ic">🧪</div><h3>Virtual Lab</h3><p>A grapher for your own equations. Calculator, whiteboard and code console<span class="soon">coming soon</span></p></div>
-    <div class="feature"><div class="ic">✅</div><h3>My learning</h3><p>Your progress is saved in your browser, so you can always continue where you stopped.</p></div>
-  </section>
-</main>
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 22px">
+<div style="background: #FFFFFF; border: 1px solid #ECE6DA; border-radius: 26px; padding: 32px; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: #1A7F7F; background: #E3F4F4; padding: 5px 12px; border-radius: 999px">IN RESEARCH &amp; DEVELOPMENT</span>
+<h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 32px; line-height: 1.15; color: #212D61">Next: K-12</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A4D5E">We are working out how to bring the same open, interactive books to school learners. Follow our progress here.</p>
+</div>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #212D61; color: #212D61; text-decoration: none; font-weight: 700; font-size: 15px">Get updates</a>
+</div>
+<ol aria-label="K-12 project tracker" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0">
+<sc-for list="{{ k12 }}" as="s" hint-placeholder-count="5">
+<li style="display: flex; flex-direction: column; gap: 10px; padding-right: 12px">
+<div style="display: flex; align-items: center; gap: 0">
+<sc-if value="{{ s.now }}" hint-placeholder-val="{{ false }}"><span style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #22A4A4; box-shadow: 0 0 0 6px #D3EEEE; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF"></span></span></sc-if>
+<sc-if value="{{ s.later }}" hint-placeholder-val="{{ true }}"><span style="flex: none; width: 34px; height: 34px; box-sizing: border-box; border-radius: 50%; border: 2px solid #C9CEDF; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #6B7090">{{ s.n }}</span></sc-if>
+<span style="flex: 1; height: 3px; margin-left: 10px; background: {{ s.line }}"></span>
+</div>
+<span style="font-weight: 800; font-size: 16px; color: #212D61">{{ s.name }}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #5A5E72">{{ s.desc }}</span>
+<sc-if value="{{ s.now }}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; font-size: 12px; font-weight: 800; color: #1A7F7F">WE ARE HERE</span></sc-if>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
 
-<footer class="foot"><div>&copy; 2026 White Globe Initiative &middot; <i>Education Without Borders</i></div><div><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org</a></div></footer>
-<script src="assets/js/catalog.js"></script>
-<script src="assets/js/wgi.js"></script>
+<section style="max-width: 1200px; margin: 0 auto; padding: 8px 24px 72px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
+<a href="bookshelf.html" class="wgi-tile" style="text-decoration: none; background: #FFFFFF; border: 1px solid #ECE6DA; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; color: #212D61">Bookshelf</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4A4D5E">Take a book to the desk and read.</span>
+<span style="margin-top: 6px; font-weight: 700; color: #1A7F7F">Open →</span>
+</a>
+<a href="lab.html" class="wgi-tile" style="text-decoration: none; background: #FFFFFF; border: 1px solid #ECE6DA; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; color: #212D61">Virtual Lab</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4A4D5E">Graph, calculate and code.</span>
+<span style="margin-top: 6px; font-weight: 700; color: #1A7F7F">Open →</span>
+</a>
+<a href="my-learning.html" class="wgi-tile" style="text-decoration: none; background: #FFFFFF; border: 1px solid #ECE6DA; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; color: #212D61">My learning</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4A4D5E">Your progress, and where to start.</span>
+<span style="margin-top: 6px; font-weight: 700; color: #1A7F7F">Open →</span>
+</a>
+</div>
+</section>
+
+<section style="background: #212D61; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div style="flex: none; background: #FFFFFF; border-radius: 20px; padding: 20px 26px">
+<img src="assets/img/wgi-logo.png" alt="White Globe Initiative logo" style="height: 72px; width: auto; display: block">
+</div>
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 28px">Be part of it</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #CBD1E6">Read a book. Pass it on to someone who needs it. Help us write the next one. WGI Learn is a project of White Globe Initiative.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 24px; border-radius: 999px; background: #1A7F7F; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 16px">Visit White Globe Initiative ↗</a>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #7F89B8; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">Support our work</a>
+</div>
+</div>
+</section>
+
+<footer style="background: #151D42; color: #CBD1E6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 14px">
+<span>WGI Learn · White Globe Initiative</span>
+<div style="display: flex; gap: 20px; flex-wrap: wrap">
+<a href="bookshelf.html" style="color: #CBD1E6; text-decoration: none; padding: 8px 0">Bookshelf</a>
+<a href="lab.html" style="color: #CBD1E6; text-decoration: none; padding: 8px 0">Virtual Lab</a>
+<a href="my-learning.html" style="color: #CBD1E6; text-decoration: none; padding: 8px 0">My learning</a>
+<a href="https://whiteglobeinitiative.org" style="color: #FFFFFF; font-weight: 600; padding: 8px 0">whiteglobeinitiative.org ↗</a>
+</div>
+</div>
+</footer>
+</div>
+</x-dc></template>
+<script>window.WGI_SITE = true;</script>
+<script src="assets/js/dc-lite.js"></script>
+<script>
+DC.def('Main', (function () {
+
+class Component extends DCLogic {
+  renderVals() {
+    const STAGES = [
+      ['Research & development', 'Studying school curricula and how young learners use interactive books.'],
+      ['Curriculum design', 'Mapping topics grade by grade.'],
+      ['Writing the books', 'Creating interactive books for each grade.'],
+      ['Pilot with schools', 'Testing with real classrooms.'],
+      ['Open to everyone', 'K-12 books on WGI Learn.']
+    ];
+    const current = 0;
+    const SITE = typeof window !== 'undefined' && !!window.WGI_SITE;
+    return {
+      newBooks: [
+        { title: 'Public Finance', shelf: 'Public Economics', color: '#212D61', tag: 'NEW · INTERACTIVE', href: 'books/public-finance/index.html' },
+        { title: 'Intermediate Macroeconomics II', shelf: 'Macroeconomics', color: '#6E2F34', tag: 'PDF · MORE CHAPTERS SOON', href: SITE ? 'books/eco477-macro/ECO477-Intermediate-Macroeconomics-II.pdf' : 'bookshelf.html' },
+        { title: 'STATA', shelf: 'Programming & Skills', color: '#2F4A3E', tag: 'COMING SOON', href: 'bookshelf.html' }
+      ],
+      k12: STAGES.map(function (s, i) {
+        return { n: i + 1, name: s[0], desc: s[1], now: i === current, later: i !== current, line: i < STAGES.length - 1 ? (i < current ? '#22A4A4' : '#E2E5EF') : 'transparent' };
+      })
+    };
+  }
+}
+
+return Component;
+})());
+DC.mount('Main', document.getElementById('app'));
+</script>
 </body>
 </html>

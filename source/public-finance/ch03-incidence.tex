@@ -10,7 +10,7 @@ After studying this chapter you should be able to:
   \item compute the burden of a per-unit tax on consumers and producers in a linear market;
   \item model per-unit and ad valorem taxes;
   \item derive the incidence formula from the elasticities of demand and supply;
-  \item analyse incidence in factor markets---labour, capital and land;
+  \item analyse incidence in the markets for labour, capital and land;
   \item distinguish partial from general equilibrium incidence.
 \end{itemize}
 \end{objectives}
@@ -23,11 +23,11 @@ Taxes raise revenue, but they also take resources away from someone. The first q
 therefore \emph{who} actually pays.
 
 \begin{definition}[Tax incidence]
-\textbf{Tax incidence} is the distribution of the burden of a tax among economic agents---in a single market,
+\textbf{Tax incidence}\index{tax incidence} is the distribution of the burden of a tax among economic agents: in a single market,
 between consumers and producers; in factor markets, between workers, owners of capital and owners of land.
 \begin{itemize}
-  \item \textbf{Statutory incidence} identifies who is legally required to pay the tax to the government.
-  \item \textbf{Economic incidence} measures the actual change in the resources available to each agent as a
+  \item \textbf{Statutory incidence}\index{tax incidence!statutory} identifies who is legally required to pay the tax to the government.
+  \item \textbf{Economic incidence}\index{tax incidence!economic} measures the actual change in the resources available to each agent as a
         result of the tax.
 \end{itemize}
 \end{definition}
@@ -52,8 +52,8 @@ higher price; a buyer who pays nothing to the authority may nonetheless bear mos
 
 Commodity taxes come in two forms, each of which may be levied on consumers or on producers.
 \begin{itemize}
-  \item A \textbf{per-unit} (specific) tax is a fixed amount $t$ per unit sold, for example 10 taka per litre.
-  \item An \textbf{ad valorem} tax is a percentage $\tau$ of the price, for example a 15\% value added tax.
+  \item A \textbf{per-unit}\index{per-unit tax} (specific) tax is a fixed amount $t$ per unit sold, for example 10 taka per litre.
+  \item An \textbf{ad valorem}\index{ad valorem tax} tax is a percentage $\tau$ of the price, for example a 15\% value added tax.
 \end{itemize}
 
 Suppose supply is $Q_S = c + dP$, where $P$ is the price paid by buyers.
@@ -91,10 +91,10 @@ Consumers now pay 86 taka; producers receive $86-10=76$ taka.
 
 \paragraph{The burden.}
 \begin{align*}
-  \text{Consumer burden} &= (\text{price after tax} - \text{price before tax}) + \text{tax remitted by consumers}\\
-                         &= (86-80) + 0 = 6,\\
-  \text{Producer burden} &= (\text{price before tax} - \text{price after tax}) + \text{tax remitted by producers}\\
-                         &= (80-86) + 10 = 4 .
+  \text{Consumer burden} &= (\text{price after tax} - \text{price before tax})\\
+                         &\qquad + \text{tax remitted by consumers} = (86-80) + 0 = 6,\\
+  \text{Producer burden} &= (\text{price before tax} - \text{price after tax})\\
+                         &\qquad + \text{tax remitted by producers} = (80-86) + 10 = 4 .
 \end{align*}
 Although producers hand over the full 10 taka, consumers bear 6 taka and producers 4 taka of each unit's tax.
 \end{example}
@@ -119,7 +119,7 @@ Although producers hand over the full 10 taka, consumers bear 6 taka and produce
   axis lines=left,xtick={328,340},ytick={76,80,86},tick label style={font=\scriptsize},title={\small Detail around equilibrium},clip=true,clip mode=individual]
   \fill[wgiblue!18] (axis cs:300,80) rectangle (axis cs:328,86);
   \fill[wgigold!25] (axis cs:300,76) rectangle (axis cs:328,80);
-  \fill[red!35] (axis cs:328,86) -- (axis cs:340,80) -- (axis cs:328,76) -- cycle;
+  \fill[wgiloss!35] (axis cs:328,86) -- (axis cs:340,80) -- (axis cs:328,76) -- cycle;
   \addplot[curveA,domain=316:360] {250-0.5*x};
   \addplot[curveB,domain=310:368] {-100/3+x/3};
   \addplot[curveB,dashed,domain=300:345] {-70/3+x/3};
@@ -196,7 +196,7 @@ Because $\varepsilon_D\le 0$, the burden of the tax is shared as follows:
   \text{producers' share} = \frac{|\varepsilon_D|}{\varepsilon_S+|\varepsilon_D|}, \qquad
   \text{consumers' share} = \frac{\varepsilon_S}{\varepsilon_S+|\varepsilon_D|}.
 \]
-The shares depend only on the elasticities---not on which side of the market the tax is levied.
+The shares depend only on the elasticities, not on which side of the market the tax is levied.
 \end{keyresult}
 
 \begin{example}[Checking the formula]
@@ -368,9 +368,9 @@ employment.}
 
 The extreme cases are instructive.
 \begin{itemize}
-  \item If labour supply is \textbf{perfectly elastic}, because workers can always find the same wage
+  \item If labour supply is \textbf{perfectly elastic}\index{elasticity!perfectly elastic}, because workers can always find the same wage
         elsewhere, a tax on firms leaves the wage unchanged and reduces employment; workers bear none of the burden.
-  \item If the supply of capital to a sector is \textbf{perfectly inelastic} in the short run, a tax on the
+  \item If the supply of capital to a sector is \textbf{perfectly inelastic}\index{elasticity!perfectly inelastic} in the short run, a tax on the
         return to capital lowers the return received by its owners by the full amount of the tax; capital owners
         bear the whole burden.
   \item In the long run labour and capital are mobile, but \textbf{land} is not: its supply is fixed. A tax on
@@ -381,9 +381,9 @@ The extreme cases are instructive.
 \section{Partial and general equilibrium incidence}
 % ---------------------------------------------------------------------
 
-\begin{definition}[Partial and general incidence]
-\textbf{Partial equilibrium} incidence analysis focuses on the specific market in which a tax is imposed and
-ignores related markets. \textbf{General equilibrium} incidence is determined by considering all the related
+\begin{definition}[Partial and general incidence]\index{tax incidence!partial and general}
+\textbf{Partial equilibrium}\index{partial equilibrium} incidence analysis focuses on the specific market in which a tax is imposed and
+ignores related markets. \textbf{General equilibrium}\index{general equilibrium} incidence is determined by considering all the related
 markets together with the specific market in which the tax is initially imposed.
 \end{definition}
 

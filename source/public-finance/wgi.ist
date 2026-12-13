@@ -1,0 +1,5 @@
+headings_flag 1
+heading_prefix "\\par\\addvspace{3mm}{\\wgidisplay\\large\\color{wgitealdark}"
+heading_suffix "}\\par\\nopagebreak\\smallskip"
+delim_0 ",\\ "
+delim_1 ",\\ "

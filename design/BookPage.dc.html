@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; height: 100%; box-sizing: border-box; container-type: inline-size; overflow: hidden; font-family: 'EB Garamond', Georgia, serif; color: #2A241B; background-color: #FFFDF6; background-image: {{ gutter }}; border-radius: {{ radius }}">
+<div style="position: absolute; inset: 0; padding: 9% 10% 11%; box-sizing: border-box; display: flex; flex-direction: column">
+
+<sc-if value="{{ isTitle }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4cqw">
+<span style="font-family: Inter, sans-serif; font-size: 3cqw; font-weight: 700; letter-spacing: 0.16em; color: #7A5232">{{ shelf }}</span>
+<span style="font-weight: 700; font-size: 10cqw; line-height: 1.08">{{ title }}</span>
+<span style="width: 14cqw; height: 0.5cqw; background: #22A4A4"></span>
+<span style="font-style: italic; font-size: 5cqw">{{ author }}</span>
+<img src="/_blob/67e89eba8f97d5ca286b558db52ce6db" alt="White Globe Initiative" style="width: 26cqw; height: auto; margin-top: 10cqw">
+</div>
+</sc-if>
+
+<sc-if value="{{ isToc }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 1cqw">
+<span style="font-weight: 700; font-size: 8cqw; margin-bottom: 3cqw">Contents</span>
+<sc-for list="{{ toc }}" as="t" hint-placeholder-count="8">
+<button type="button" onClick="{{ t.go }}" style="display: flex; align-items: baseline; gap: 2.4cqw; border: 0; background: transparent; padding: 1.1cqw 0.6cqw; font-family: 'EB Garamond', serif; font-size: 4.3cqw; color: #2A241B; text-align: left; cursor: pointer; border-radius: 1cqw">
+<span style="font-weight: 700; color: #212D61; min-width: 5cqw">{{ t.num }}</span><span style="flex: 1">{{ t.title }}</span><span style="color: #8A7D68">{{ t.page }}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOpener }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 3.5cqw; padding-top: 18cqw">
+<span style="font-family: Inter, sans-serif; font-size: 3.2cqw; font-weight: 700; letter-spacing: 0.16em; color: #22A4A4">CHAPTER {{ num }}</span>
+<span style="font-weight: 700; font-size: 10cqw; line-height: 1.08">{{ title }}</span>
+<span style="width: 14cqw; height: 0.5cqw; background: #22A4A4"></span>
+<span style="font-style: italic; font-size: 5cqw; line-height: 1.5; color: #4A4337">{{ intro }}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ isText }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 3cqw">
+<span style="font-weight: 700; font-size: 6.4cqw; line-height: 1.2">{{ heading }}</span>
+<sc-for list="{{ paras }}" as="p" hint-placeholder-count="2"><p style="margin: 0; font-size: 4.4cqw; line-height: 1.55; text-align: justify; hyphens: auto">{{ p }}</p></sc-for>
+<sc-if value="{{ hasEq }}" hint-placeholder-val="{{ false }}"><p style="margin: 1cqw 0; text-align: center; font-style: italic; font-size: 5.6cqw; background: #F6EFE2; padding: 2.5cqw; border-radius: 1.5cqw">{{ eq }}</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasLink }}" hint-placeholder-val="{{ false }}">
+<a href="Reader.dc.html" style="display: block; margin-top: 3cqw; padding-top: 3cqw; border-top: 1px solid #E2D6C1; font-family: Inter, sans-serif; font-size: 3.6cqw; font-weight: 700; color: #212D61; text-decoration: underline; text-underline-offset: 0.8cqw">Read this chapter in interactive mode →</a>
+</sc-if>
+</div>
+
+<sc-if value="{{ bookmark }}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="position: absolute; top: 0; right: 12%; width: 4.5cqw; height: 18cqw; background: #22A4A4; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%)"></span>
+</sc-if>
+<span style="position: absolute; bottom: 4.5%; left: 0; right: 0; text-align: center; font-size: 3.4cqw; color: #8A7D68">{{ pageNo }}</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"page":{"editor":null},"side":{"editor":null},"$preview":{"width":450,"height":600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props.page || { kind: 'title', title: 'Principles of Microeconomics', shelf: 'MICROECONOMICS', author: '[Author name]' };
+    const side = this.props.side || 'right';
+    const k = p.kind;
+    return {
+      isTitle: k === 'title', isToc: k === 'toc', isOpener: k === 'opener', isText: k === 'text',
+      title: p.title || '', shelf: p.shelf || '', author: p.author || '', num: p.num || '', intro: p.intro || '',
+      heading: p.heading || '', paras: p.paras || [], eq: p.eq || '', hasEq: !!p.eq,
+      toc: p.toc || [],
+      hasLink: !!p.link,
+      bookmark: !!p.bookmark,
+      pageNo: p.pageNo || '',
+      gutter: side === 'left'
+        ? 'linear-gradient(to left, rgba(60,40,20,0.20), rgba(60,40,20,0.04) 7%, rgba(60,40,20,0) 14%)'
+        : 'linear-gradient(to right, rgba(60,40,20,0.20), rgba(60,40,20,0.04) 7%, rgba(60,40,20,0) 14%)',
+      radius: side === 'left' ? '6px 0 0 6px' : '0 6px 6px 0'
+    };
+  }
+}
+</script>
+</body>
+</html>

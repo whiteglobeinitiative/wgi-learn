@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WGI Learn — Find your starting point</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#212D61}a:hover{color:#151D42}
+@keyframes wgiIn{from{opacity:0}to{opacity:1}}
+.wgi-in{animation:wgiIn .3s ease both}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01s !important}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1E1B16; background: #FBF8F2; width: 100%">
+
+<header style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="Main.dc.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="/_blob/67e89eba8f97d5ca286b558db52ce6db" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="Bookshelf.dc.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Bookshelf</a>
+<a href="Grapher.dc.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="Dashboard.dc.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+
+<div style="max-width: 900px; margin: 0 auto; padding: 32px 24px 96px; display: flex; flex-direction: column; gap: 24px">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #5A5E72; display: flex; gap: 8px"><a href="Dashboard.dc.html" style="color: #5A5E72">My learning</a><span aria-hidden="true">›</span><span style="color: #212D61; font-weight: 600">Find your starting point</span></nav>
+
+<sc-if value="{{ pPick }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 42px; line-height: 1.1; color: #212D61">Find your starting point</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A4D5E">Answer a few questions and we’ll tell you where in the book to begin.</p>
+</div>
+<div role="radiogroup" aria-label="Book" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+<sc-for list="{{ subjects }}" as="s" hint-placeholder-count="4">
+<button type="button" role="radio" aria-checked="{{ s.on }}" onClick="{{ s.pick }}" style="display: flex; align-items: center; gap: 14px; text-align: left; min-height: 84px; padding: 14px 16px; border-radius: 18px; border: {{ s.border }}; background: #FFFFFF; font: inherit; color: #1E1B16; cursor: pointer">
+<span style="flex: none; width: 40px; height: 56px; border-radius: 2px 6px 6px 2px; background: {{ s.color }}; box-shadow: inset 4px 0 0 rgba(0,0,0,0.2)"></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 17px; font-family: Archivo, sans-serif; color: #212D61">{{ s.name }}</span><span style="font-size: 13px; color: #5A5E72">{{ s.book }}</span></span>
+<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid {{ s.ring }}; display: flex; align-items: center; justify-content: center"><span style="width: 12px; height: 12px; border-radius: 50%; background: {{ s.dot }}"></span></span>
+</button>
+</sc-for>
+</div>
+<button type="button" onClick="{{ start }}" style="align-self: flex-start; height: 56px; padding: 0 32px; border-radius: 999px; border: 0; background: {{ startBg }}; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer">Begin</button>
+</sc-if>
+
+<sc-if value="{{ pPlay }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.05em; color: #FFFFFF; background: #212D61; padding: 6px 12px; border-radius: 999px">{{ qSubject }}</span>
+<div aria-label="{{ levelAria }}" style="display: flex; gap: 6px; align-items: center">
+<sc-for list="{{ levels }}" as="l" hint-placeholder-count="3"><span style="font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: {{ l.bg }}; color: {{ l.fg }}">{{ l.name }}</span></sc-for>
+</div>
+</div>
+<main class="wgi-in" style="background: #FFFFFF; border-radius: 24px; padding: 32px; box-shadow: 0 2px 0 #EADFCB, 0 14px 32px rgba(30,27,22,0.07); display: flex; flex-direction: column; gap: 22px">
+<h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.45; white-space: pre-line">{{ qText }}</h1>
+
+<sc-if value="{{ isChoice }}" hint-placeholder-val="{{ true }}">
+<div role="{{ choiceRole }}" aria-label="Answer options" style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
+<sc-if value="{{ o.idle }}" hint-placeholder-val="{{ true }}"><button type="button" role="{{ o.role }}" aria-checked="false" onClick="{{ o.pick }}" style="display: flex; align-items: center; gap: 14px; text-align: left; min-height: 58px; padding: 12px 16px; border-radius: 14px; border: 1.5px solid #DCCFB8; background: #FFFFFF; font: inherit; font-size: 17px; color: #1E1B16; cursor: pointer"><span style="flex: none; width: 32px; height: 32px; border-radius: {{ o.shape }}; background: #F4EADA; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">{{ o.letter }}</span><span style="font-family: {{ o.font }}">{{ o.text }}</span></button></sc-if>
+<sc-if value="{{ o.selected }}" hint-placeholder-val="{{ false }}"><button type="button" role="{{ o.role }}" aria-checked="true" onClick="{{ o.pick }}" style="display: flex; align-items: center; gap: 14px; text-align: left; min-height: 58px; padding: 12px 16px; border-radius: 14px; border: 2px solid #212D61; background: #EEF8F8; font: inherit; font-size: 17px; color: #1E1B16; cursor: pointer"><span style="flex: none; width: 32px; height: 32px; border-radius: {{ o.shape }}; background: #212D61; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">{{ o.letter }}</span><span style="font-family: {{ o.font }}">{{ o.text }}</span></button></sc-if>
+<sc-if value="{{ o.right }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 12px 16px; border-radius: 14px; border: 2px solid #1E7A4F; background: #E3F2EA; font-size: 17px"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #1E7A4F; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Correct answer" fill="none" stroke="#FFFFFF" style="stroke-width: 3"><path d="M5 12l4 4 10-10"></path></svg></span><span style="flex: 1; font-family: {{ o.font }}">{{ o.text }}</span><span style="font-size: 13px; font-weight: 700; color: #0F4A2E">{{ o.rightTag }}</span></div></sc-if>
+<sc-if value="{{ o.wrong }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 12px 16px; border-radius: 14px; border: 2px solid #B42318; background: #FDECEA; font-size: 17px"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #B42318; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Your answer, incorrect" fill="none" stroke="#FFFFFF" style="stroke-width: 3"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></span><span style="flex: 1; font-family: {{ o.font }}">{{ o.text }}</span><span style="font-size: 13px; font-weight: 700; color: #8A1C13">{{ o.wrongTag }}</span></div></sc-if>
+<sc-if value="{{ o.dim }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 12px 16px; border-radius: 14px; border: 1.5px solid #EADFCB; font-size: 17px; color: #6B6152"><span style="flex: none; width: 32px; height: 32px; border-radius: {{ o.shape }}; background: #F4EADA; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">{{ o.letter }}</span><span style="font-family: {{ o.font }}">{{ o.text }}</span></div></sc-if>
+</sc-for>
+</div>
+<sc-if value="{{ isMulti }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #6B6152">Select every answer that applies, then check.</p></sc-if>
+</sc-if>
+
+<sc-if value="{{ isInput }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 520px">
+<label for="ans" style="font-size: 15px; font-weight: 700">{{ inputLabel }}</label>
+<input id="ans" type="text" value="{{ typed }}" onChange="{{ onType }}" onKeyDown="{{ onTypeKey }}" disabled="{{ checked }}" spellcheck="false" autocomplete="off" placeholder="{{ inputHint }}" style="height: 56px; box-sizing: border-box; border: 2px solid {{ inputBorder }}; border-radius: 14px; padding: 0 16px; font-family: {{ inputFont }}; font-size: 20px; color: #1E1B16; background: #FFFDF8">
+</div>
+</sc-if>
+
+<sc-if value="{{ canCheck }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ check }}" style="align-self: flex-start; height: 52px; padding: 0 28px; border-radius: 999px; border: 0; background: #212D61; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer">Check answer</button>
+</sc-if>
+<sc-if value="{{ waiting }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 15px; color: #6B6152">{{ waitHint }}</p></sc-if>
+
+<sc-if value="{{ showRight }}" hint-placeholder-val="{{ false }}">
+<div class="wgi-in" style="background: #E3F2EA; border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; color: #0F4A2E">{{ praise }}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.65"><span style="font-weight: 700">Why: </span>{{ how }}</p>
+<a href="{{ refHref }}" style="align-self: flex-start; font-weight: 700; font-size: 15px; text-decoration: none; padding: 6px 0">Read more: {{ ref }} →</a>
+</div>
+</sc-if>
+
+<sc-if value="{{ showWrong }}" hint-placeholder-val="{{ false }}">
+<div class="wgi-in" style="background: #FFF6F4; border: 1px solid #F3C9C3; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; color: #8A1C13">Not quite — here’s how to fix it.</p>
+<div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; color: #8A1C13">WHY YOUR ANSWER IS WRONG</p><p style="margin: 0; font-size: 16px; line-height: 1.65; white-space: pre-line">{{ why }}</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; color: #0F4A2E">THE CORRECT ANSWER</p><p style="margin: 0; font-size: 17px; font-weight: 700; white-space: pre-line">{{ correctText }}</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; color: #212D61">HOW TO GET IT</p><p style="margin: 0; font-size: 16px; line-height: 1.65">{{ how }}</p></div>
+<a href="{{ refHref }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 999px; background: #FBF8F2; border: 1px solid #DCCFB8; color: #1E1B16; text-decoration: none; font-weight: 700; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A5232" style="stroke-width: 2"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"></path><path d="M12 6v14"></path></svg>Revise: {{ ref }}</a>
+</div>
+</sc-if>
+
+<sc-if value="{{ checked }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ next }}" style="align-self: flex-end; height: 54px; padding: 0 30px; border-radius: 999px; border: 0; background: #212D61; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer">{{ nextLabel }}</button>
+</sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ pDone }}" hint-placeholder-val="{{ false }}">
+<div class="wgi-in" style="background: #FFFFFF; border: 1px solid #ECE6DA; border-radius: 26px; padding: 34px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 14px; font-weight: 800; letter-spacing: 0.06em; color: #1A7F7F">YOUR STARTING POINT</p>
+<h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 38px; line-height: 1.12; color: #212D61">{{ resTitle }}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A4D5E">{{ resText }}</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{ resLevels }}" as="l" hint-placeholder-count="3"><span style="font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px; background: {{ l.bg }}; color: {{ l.fg }}">{{ l.name }}</span></sc-for>
+</div>
+<sc-if value="{{ hasRevise }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #5A5E72">Worth a look first</p>
+<sc-for list="{{ revise }}" as="r" hint-placeholder-count="2">
+<a href="{{ r.href }}" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; background: #FBF8F2; text-decoration: none; color: #212D61; font-weight: 600; font-size: 15px">{{ r.name }}<span style="margin-left: auto">→</span></a>
+</sc-for>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="{{ bookHref }}" style="display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 999px; background: #212D61; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px">{{ bookLabel }}</a>
+<button type="button" onClick="{{ saveStart }}" style="display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 999px; border: 2px solid #212D61; background: transparent; color: #212D61; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer">Save to My learning</button>
+<button type="button" onClick="{{ again }}" style="height: 52px; padding: 0 20px; border-radius: 999px; border: 0; background: transparent; font: inherit; font-weight: 600; font-size: 15px; color: #5A5E72; cursor: pointer">Try again</button>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const self = this;
+    const st = this.state || {};
+    // ================= helpers =================
+    const R = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+    const pick = function (arr) { return arr[Math.floor(Math.random() * arr.length)]; };
+    const shuffle = function (arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+    const f = function (v, d) { return String(parseFloat(v.toFixed(d == null ? 2 : d))); };
+    // multiple choice: correct text, [[wrong text, why], ...]
+    const MC = function (id, text, right, wrongs, how, ref, mono) {
+      return { id: id, style: 'mcq', text: text, mono: !!mono, opts: shuffle([{ t: right, ok: true, why: '' }].concat(wrongs.map(function (w) { return { t: w[0], ok: false, why: w[1] }; }))), how: how, ref: ref };
+    };
+    const TF = function (id, text, truth, whyIfWrong, how, ref) {
+      return { id: id, style: 'tf', text: text, opts: [{ t: 'True', ok: truth, why: truth ? '' : whyIfWrong }, { t: 'False', ok: !truth, why: truth ? whyIfWrong : '' }], how: how, ref: ref };
+    };
+    const NUM = function (id, text, ans, tol, how, ref, traps, unit) {
+      return { id: id, style: 'num', text: text, ans: ans, tol: tol, how: how, ref: ref, traps: traps || [], unit: unit || '' };
+    };
+    const MULTI = function (id, text, items, how, ref) {
+      return { id: id, style: 'multi', text: text, opts: shuffle(items.map(function (it) { return { t: it[0], ok: it[1], why: it[2] }; })), how: how, ref: ref };
+    };
+    const TXT = function (id, text, accept, shown, how, ref, label, hint, traps) {
+      return { id: id, style: 'text', text: text, accept: accept, shown: shown, how: how, ref: ref, label: label, hint: hint, traps: traps || [] };
+    };
+
+
+    // ================= question makers: Public Finance (written from the book's chapters) =================
+    const C1 = 'Chapter 1 · Public Finance and the Role of Government', C2 = 'Chapter 2 · Microeconomic Tools for Public Finance',
+      C3 = 'Chapter 3 · Tax Incidence', C4 = 'Chapter 4 · Taxation and Economic Efficiency', C5 = 'Chapter 5 · Optimal Taxation',
+      C6 = 'Chapter 6 · Taxes and Labour Supply', C7 = 'Chapter 7 · Taxes and Saving', C9 = 'Chapter 9 · Personal Income Taxation',
+      C10 = 'Chapter 10 · Indirect Taxation: Import Duties and the Value Added Tax', C12 = 'Chapter 12 · Evaluating the Tax System and Tax Reform',
+      C13 = 'Chapter 13 · Budget Deficits and Their Financing', C14 = 'Chapter 14 · Public Debt Dynamics and Fiscal Sustainability';
+    const BANK = {
+      pf: [
+        [
+          function () { const b = R(4, 40) * 50, t = pick([5, 10, 15, 20, 25]); const T = b * t / 100;
+            return NUM('pf-bt-' + b + '-' + t, 'The tax base is ' + b + ' crore taka and the tax rate is ' + t + '%.\nHow much tax revenue is collected (crore taka)?', T, 0.01, 'Revenue = base × rate: T = b × t = ' + b + ' × ' + (t / 100) + ' = ' + f(T) + '.', C1,
+              [[b * t, 'Write the rate as a decimal: ' + t + '% = ' + (t / 100) + '.'], [b + t, 'Revenue multiplies the base by the rate.']]); },
+          function () { const a = pick([1, 2, 3]), bb = pick([1, 2, 3]), m = pick([600, 900, 1200, 1800]), p = pick([10, 15, 20, 30]); const F = a / (a + bb) * m / p;
+            return NUM('pf-cd-' + [a, bb, m, p].join('-'), 'Utility is Cobb–Douglas with exponents α = ' + a + ' on fried rice and β = ' + bb + ' on dessert. Income is ' + m + ' taka and fried rice costs ' + p + ' taka a plate.\nHow many plates of fried rice does the consumer buy?', F, 0.05,
+              'F* = α/(α+β) × m/P_F = ' + a + '/' + (a + bb) + ' × ' + m + '/' + p + ' = ' + f(F) + '.', C2,
+              [[m / p, 'Only the share α/(α+β) of income goes to fried rice.'], [bb / (a + bb) * m / p, 'That is the share of income spent on dessert.']]); },
+          function () { return TF('pf-se', 'When the price of a good rises, the substitution effect always reduces consumption of that good.', true, 'The substitution effect always moves away from the good that became relatively dearer.', 'Only the income effect can push the other way (inferior and Giffen goods).', C2); },
+          function () { return MC('pf-mp', 'A firm’s market power is measured by…', 'The mark-up of price over marginal cost, P − MC', [['Its total revenue', 'A large firm in a competitive market can still have P = MC.'], ['Its number of workers', 'Size is not the same as the power to price above cost.'], ['P − AC, its average profit', 'Market power is about price over marginal cost.']], 'In perfect competition P = MC and market power is zero; a monopolist has the largest mark-up.', C1); },
+          function () { return MC('pf-cs', 'Consumer surplus is the area…', 'Below the demand curve and above the price', [['Above the supply curve and below the price', 'That is producer surplus.'], ['Under the demand curve down to zero', 'That is total willingness to pay, not the surplus.'], ['Between the supply and demand curves to the right of equilibrium', 'Units beyond equilibrium are not bought.']], 'It adds up what buyers are willing to pay minus what they actually pay, over every unit bought.', C2); },
+          function () { return MC('pf-num', 'A good whose price is set equal to one, so that every other price is measured in it, is called…', 'A numeraire', [['A normal good', 'A normal good is defined by how demand responds to income.'], ['A Giffen good', 'A Giffen good is one whose demand rises with its price.'], ['A public good', 'Public goods are about rivalry and exclusion, not units of account.']], 'Setting one price to 1 makes that good the unit of account.', C2); }
+        ],
+        [
+          function () { const es = pick([1, 2, 3, 4]), ed = pick([1, 2, 3, 4]), t = pick([6, 8, 10, 12]); const dp = es / (es + ed) * t;
+            return NUM('pf-inc-' + [es, ed, t].join('-'), 'A per-unit tax of ' + t + ' taka is levied on sellers. The elasticity of supply is ' + es + ' and the elasticity of demand is −' + ed + '.\nBy how much does the price paid by consumers rise (taka)?', dp, 0.05,
+              'ΔP_consumers = ε_S / (ε_S − ε_D) × t = ' + es + ' / (' + es + ' + ' + ed + ') × ' + t + ' = ' + f(dp) + '.', C3,
+              [[ed / (es + ed) * t, 'That is the part borne by producers. Consumers’ share uses ε_S on top.'], [t, 'Consumers bear the whole tax only if demand is perfectly inelastic.']]); },
+          function () { return MC('pf-side', 'A per-unit tax collected from sellers is replaced by the same tax collected from buyers. The economic burden on consumers…', 'Stays exactly the same', [['Rises, because buyers now pay the government', 'Who writes the cheque does not decide who bears the tax.'], ['Falls, because sellers no longer pay', 'Prices adjust so that the split of the burden is unchanged.'], ['Depends on who has more money', 'Incidence depends on elasticities, not on income.']], 'The side of the market on which the tax is imposed is irrelevant to its incidence; only the elasticities matter.', C3); },
+          function () { return MC('pf-inel', 'Demand for a good is perfectly inelastic. A tax of t per unit is imposed. Who bears it?', 'Consumers bear all of it', [['Producers bear all of it', 'That happens when demand is perfectly elastic.'], ['It is split equally', 'An equal split needs equal elasticities.'], ['Nobody: the price does not change', 'With inelastic demand the consumer price rises by the full t.']], 'The less elastic side bears more. With ε_D = 0 the consumer price rises by the full tax.', C3); },
+          function () { const k = pick([2, 3, 4]);
+            return NUM('pf-dwl-' + k, 'A tax rate is multiplied by ' + k + ', and the elasticities do not change.\nBy what factor does the deadweight loss rise?', k * k, 0.01, 'DWL is proportional to t², so it rises by ' + k + '² = ' + (k * k) + '.', C4, [[k, 'The deadweight loss grows with the square of the tax rate, not in proportion to it.']]); },
+          function () { return MC('pf-ier', 'Under the inverse elasticity rule, which good should carry the higher tax rate?', 'The good with the less elastic demand', [['The good with the more elastic demand', 'Taxing elastic demand causes a larger fall in quantity and a larger deadweight loss.'], ['Both should carry the same rate', 'Uniform rates are optimal only if elasticities are equal.'], ['The good bought mostly by the rich', 'The rule is about efficiency, through elasticities.']], 't_i* = λ / |ε_D,i|: optimal rates are inversely proportional to the elasticity of demand.', C5); },
+          function () { return TF('pf-lump', 'For the same revenue, a lump-sum tax leaves the consumer better off than a tax on one commodity.', true, 'The commodity tax changes a relative price and causes a substitution effect; the lump-sum tax does not.', 'The welfare gap is the excess burden of the commodity tax.', C4); },
+          function () { return MC('pf-ramsey', 'The Ramsey rule says that at the optimum…', 'The marginal deadweight loss per taka of marginal revenue is equal for every taxed good', [['Every good is taxed at the same rate', 'Equal rates are a special case, not the rule.'], ['Total deadweight loss is zero', 'Some deadweight loss is unavoidable when raising revenue.'], ['Revenue is the same from every good', 'It is the ratio MDWL/MR that is equalised.']], 'MDWL₁/MR₁ = MDWL₂/MR₂ = … = λ.', C5); }
+        ],
+        [
+          function () { const d = pick([1, 2, 3]), n = pick([8, 10, 12]), i = pick([4, 5, 6]); const bbar = d * (1 + n / 100) / ((n - i) / 100);
+            return NUM('pf-bbar-' + [d, n, i].join('-'), 'The primary deficit is ' + d + '% of GDP every year, nominal GDP grows at ' + n + '% and the interest rate is ' + i + '%.\nWhat is the steady-state debt-to-GDP ratio (in %)?', bbar, 0.6,
+              'b̄ = d(1+n)/(n−i) = ' + (d / 100) + ' × ' + (1 + n / 100) + ' / ' + ((n - i) / 100) + ' = ' + f(bbar / 100, 4) + ', i.e. ' + f(bbar, 1) + '%.', C14,
+              [[d / ((n - i) / 100), 'Don’t forget the factor (1+n) in the numerator.']], '%'); },
+          function () { return MC('pf-unstable', 'The interest rate on public debt exceeds the growth rate of nominal GDP (i > n), and the government runs a persistent primary deficit. The debt-to-GDP ratio…', 'Grows without limit', [['Settles at a steady level', 'That needs i < n.'], ['Falls to zero', 'A primary deficit adds to debt every year.'], ['Stays where it is', 'With a = (1+i)/(1+n) > 1, a^t keeps growing.']], 'With a = (1+i)/(1+n) > 1, the term a^t explodes: unstable debt dynamics.', C14); },
+          function () { const inc = pick([300000, 400000, 500000, 800000]), tax = pick([15000, 24000, 30000, 36000]); const atr = tax / inc * 100;
+            return NUM('pf-atr-' + inc + '-' + tax, 'A taxpayer earns ' + inc.toLocaleString('en-US') + ' taka and pays ' + tax.toLocaleString('en-US') + ' taka in income tax.\nWhat is the average tax rate (in %)?', atr, 0.05, 'ATR = total tax ÷ total income × 100 = ' + f(atr) + '%.', C9, [[tax / inc, 'Multiply by 100 to express it in %.']], '%'); },
+          function () { return MC('pf-prog', 'A tax structure in which the average tax rate is below the marginal tax rate is…', 'Progressive', [['Proportional', 'Proportional means ATR = MTR.'], ['Regressive', 'Regressive means ATR > MTR.'], ['Lump-sum', 'A lump-sum tax does not depend on income at all.']], 'ATR < MTR means each extra taka is taxed more heavily, so the average rate rises with income.', C9); },
+          function () { const i = pick([9, 10, 12, 14]), p = pick([3, 4, 5, 6]); const r = ((1 + i / 100) / (1 + p / 100) - 1) * 100;
+            return NUM('pf-fisher-' + i + '-' + p, 'The nominal interest rate is ' + i + '% and inflation is ' + p + '%.\nWhat is the real interest rate (in %)?', r, 0.4, '1 + r = (1+i)/(1+π), so r = ' + f(r) + '%, close to i − π = ' + (i - p) + '%.', C7, [[i + p, 'Inflation is subtracted, not added.']], '%'); },
+          function () { return MC('pf-labour', 'For a worker the income effect of a wage tax is larger than the substitution effect. The tax…', 'Increases the hours she works', [['Reduces the hours she works', 'That is the case |SE| > |IE|.'], ['Leaves hours unchanged', 'The two effects do not cancel here.'], ['Always reduces hours, whatever the effects', 'Theory alone cannot sign the effect; it depends on which effect is larger.']], 'With |IE| > |SE| she works more to make up for lost income: a backward-bending labour supply.', C6); },
+          function () { const buy = pick([400, 500, 600, 700]), sell = pick([1000, 1200, 1500]), t = 15; const v = (sell - buy) * t / 100;
+            return NUM('pf-vat-' + buy + '-' + sell, 'A shop buys goods for ' + buy + ' taka and sells them for ' + sell + ' taka. The VAT rate is 15%.\nHow much VAT is due on the value it adds (taka)?', v, 0.01, 'Value addition = ' + sell + ' − ' + buy + ' = ' + (sell - buy) + '; VAT = ' + (sell - buy) + ' × 0.15 = ' + f(v) + '.', C10, [[sell * 0.15, 'VAT is charged on value addition, not on the full sale price.']]); },
+          function () { const od = pick([80, 100, 120, 150]), ip = pick([20, 30, 40]);
+            return NUM('pf-prim-' + od + '-' + ip, 'The overall budget deficit is ' + od + ' billion taka, of which ' + ip + ' billion is interest on past debt.\nWhat is the primary deficit (billion taka)?', od - ip, 0.01, 'Primary deficit = overall deficit − interest payments = ' + (od - ip) + '.', C13, [[od + ip, 'Interest is taken out of the deficit, not added.']]); },
+          function () { const g = pick([12, 14, 15, 18]), y = pick([8, 10, 12]); const tb = g / y;
+            return NUM('pf-tb-' + g + '-' + y, 'Tax revenue grew by ' + g + '% while nominal GDP grew by ' + y + '%.\nWhat is tax buoyancy?', tb, 0.01, 'T_b = growth of tax revenue ÷ growth of NGDP = ' + g + ' ÷ ' + y + ' = ' + f(tb) + '.', C12, [[y / g, 'Revenue growth goes on top.']]); }
+        ]
+      ]
+    };
+
+    const SUBJ = [
+      { id: 'pf', name: 'Public Finance', book: 'Public Finance: Theory and Policy', color: '#212D61' }
+    ];
+    const SITE = typeof window !== 'undefined' && !!window.WGI_SITE;
+    const chapHref = function (ref) { const m = /^Chapter (\d+)/.exec(ref || ''); if (!SITE) return 'Reader.dc.html'; return m ? 'books/public-finance/ch-' + (m[1].length < 2 ? '0' : '') + m[1] + '.html' : 'books/public-finance/index.html'; };
+    const LEVELS = ['Foundations', 'Core', 'Advanced'];
+    const PER_LEVEL = 2;
+    const subjOf = function (id) { return SUBJ.filter(function (x) { return x.id === id; })[0]; };
+    const phase = st.phase || 'pick';
+    const chosen = st.chosen || null;
+    const q = st.q || null;
+    const picked = st.picked || [];
+    const typed = st.typed || '';
+    const checked = !!st.checked;
+    const level = st.level || 0;
+
+    const draw = function (sid, lv, seenIds) {
+      for (let t = 0; t < 40; t++) {
+        const qq = pick(BANK[sid][lv])();
+        if (qq && seenIds.indexOf(qq.id) < 0) { qq.subj = sid; return qq; }
+      }
+      const qq = pick(BANK[sid][lv])(); qq.subj = sid; return qq;
+    };
+    const norm = function (s) { return String(s).trim().replace(/\s+/g, ' ').replace(/\s*([=,()])\s*/g, '$1').toLowerCase(); };
+    function grade(q, picked, typed) {
+      let isRight = false, why = '', correctText = '';
+      if (q.style === 'mcq' || q.style === 'tf') {
+        const p = q.opts[picked[0]]; isRight = !!(p && p.ok); why = p ? p.why : '';
+        correctText = q.opts.filter(function (o) { return o.ok; })[0].t;
+      } else if (q.style === 'multi') {
+        const sel = q.opts.map(function (o, i) { return picked.indexOf(i) >= 0; });
+        isRight = q.opts.every(function (o, i) { return o.ok === sel[i]; });
+        const lines = [];
+        q.opts.forEach(function (o, i) { if (sel[i] && !o.ok) lines.push('You chose “' + o.t + '”: ' + o.why); if (!sel[i] && o.ok) lines.push('You missed “' + o.t + '” — it does apply.'); });
+        why = lines.join('\n');
+        correctText = q.opts.filter(function (o) { return o.ok; }).map(function (o) { return '✓ ' + o.t; }).join('\n');
+      } else if (q.style === 'num') {
+        const v = parseFloat(String(typed).replace(/[,%\s৳$]/g, ''));
+        isRight = isFinite(v) && Math.abs(v - q.ans) <= q.tol + 1e-9;
+        if (!isRight) {
+          const trap = isFinite(v) ? q.traps.filter(function (t) { return Math.abs(v - t[0]) <= Math.max(q.tol, 0.01) + 1e-9; })[0] : null;
+          why = !isFinite(v) ? 'Type a number (you can use decimals, like 12.5).' : (trap ? trap[1] : 'Your answer, ' + typed + ', doesn’t match. Check each step in “How to get it” below.');
+        }
+        correctText = f(q.ans, 2) + (q.unit ? q.unit : '');
+      } else if (q.style === 'text') {
+        isRight = q.accept.map(norm).indexOf(norm(typed)) >= 0;
+        if (!isRight) { const trap = q.traps.filter(function (t) { return norm(t[0]) === norm(typed); })[0]; why = trap ? trap[1] : 'That isn’t a command that does this. Compare it with the correct answer below.'; }
+        correctText = q.shown;
+      }
+      return { isRight: isRight, why: why, correctText: correctText };
+    }
+
+    const G = (q && checked) ? grade(q, picked, typed) : { isRight: false, why: '', correctText: '' };
+    const isRight = G.isRight, why = G.why, correctText = G.correctText;
+    const doCheck = function () {
+      const cur = self.state || {};
+      if (cur.checked || !cur.q) return;
+      const g = grade(cur.q, cur.picked || [], cur.typed || '');
+      const mr = cur.missed || [];
+      self.setState({ checked: true, lastRight: g.isRight, asked: (cur.asked || 0) + 1, wrong: (cur.wrong || 0) + (g.isRight ? 0 : 1), missed: (!g.isRight && mr.indexOf(cur.q.ref) < 0) ? mr.concat([cur.q.ref]) : mr });
+    };
+    const next = function () {
+      const cur = self.state || {};
+      const lv = cur.level || 0;
+      const seen = cur.seen || [];
+      if ((cur.wrong || 0) > 0) { self.setState({ phase: 'done', result: lv }); return; }
+      if ((cur.asked || 0) >= PER_LEVEL) {
+        if (lv >= LEVELS.length - 1) { self.setState({ phase: 'done', result: 3 }); return; }
+        const nq = draw(cur.chosen, lv + 1, seen);
+        self.setState({ level: lv + 1, asked: 0, wrong: 0, q: nq, seen: seen.concat([nq.id]), picked: [], typed: '', checked: false });
+        return;
+      }
+      const nq = draw(cur.chosen, lv, seen);
+      self.setState({ q: nq, seen: seen.concat([nq.id]), picked: [], typed: '', checked: false });
+    };
+
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+    const isChoice = q && (q.style === 'mcq' || q.style === 'tf' || q.style === 'multi');
+    const isMulti = q && q.style === 'multi';
+    const opts = isChoice ? q.opts.map(function (o, i) {
+      const sel = picked.indexOf(i) >= 0;
+      return {
+        letter: q.style === 'tf' ? (i === 0 ? 'T' : 'F') : letters[i], text: o.t, role: isMulti ? 'checkbox' : 'radio', shape: isMulti ? '8px' : '50%',
+        font: q.mono ? "'JetBrains Mono', monospace" : 'inherit',
+        idle: !checked && !sel, selected: !checked && sel,
+        right: checked && o.ok, rightTag: isMulti ? (sel ? 'Correct' : 'You missed this') : 'Correct answer',
+        wrong: checked && sel && !o.ok, wrongTag: 'Your answer',
+        dim: checked && !o.ok && !sel,
+        pick: function () {
+          if (checked) return;
+          if (isMulti) { const nx = picked.indexOf(i) >= 0 ? picked.filter(function (x) { return x !== i; }) : picked.concat([i]); self.setState({ picked: nx }); }
+          else self.setState({ picked: [i] });
+        }
+      };
+    }) : [];
+    const ready = q && (isChoice ? picked.length > 0 : String(typed).trim().length > 0);
+    const result = st.result == null ? 0 : st.result;
+    const S = chosen ? subjOf(chosen) : SUBJ[0];
+    const RES = [
+      { t: 'Start at the beginning', x: 'Begin with Chapters 1 and 2. They set out the role of government and the microeconomic tools (budget lines, demand, elasticities, surplus) that the rest of the book uses.', go: 'Chapter 1 · Public Finance and the Role of Government' },
+      { t: 'Start with tax incidence', x: 'You have the foundations. Skim Chapters 1–2 and begin properly with Chapter 3 on tax incidence, then efficiency and optimal taxation in Chapters 4–5.', go: C3 },
+      { t: 'Go to taxes and behaviour', x: 'You’re comfortable with incidence and efficiency. Head to Chapters 6–14: taxes on work, saving and investment, the tax system, deficits and public debt.', go: C6 },
+      { t: 'You’re ready for the whole book', x: 'You handled every level. Use the book for practice and reference, starting wherever you like.', go: 'Contents' }
+    ];
+    const saveStart = function () { try { const k = 'wgi-start'; const o = JSON.parse(localStorage.getItem(k) || '{}'); o.pf = { result: result, title: RES[result].t, at: Date.now() }; localStorage.setItem(k, JSON.stringify(o)); } catch (e) { } if (SITE) window.location.href = 'my-learning.html'; else self.setState({ saved: true }); };
+    return {
+      pPick: phase === 'pick', pPlay: phase === 'play' && !!q, pDone: phase === 'done',
+      subjects: SUBJ.map(function (s) { const on = s.id === chosen; return { name: s.name, book: s.book, color: s.color, on: on ? 'true' : 'false', border: on ? '2px solid #212D61' : '1.5px solid #ECE6DA', ring: on ? '#212D61' : '#C9CEDF', dot: on ? '#212D61' : 'transparent', pick: function () { self.setState({ chosen: s.id }); } }; }),
+      startBg: chosen ? '#212D61' : '#A6AABD',
+      start: function () { if (!chosen) return; const nq = draw(chosen, 0, []); self.setState({ phase: 'play', level: 0, asked: 0, wrong: 0, q: nq, seen: [nq.id], picked: [], typed: '', checked: false, missed: [] }); },
+      qSubject: S.name.toUpperCase(),
+      levels: LEVELS.map(function (n, i) { return { name: n, bg: i === level ? '#22A4A4' : (i < level ? '#D3EEEE' : '#FFFFFF'), fg: i === level ? '#10163A' : (i < level ? '#1A7F7F' : '#8A8FA8') }; }),
+      levelAria: 'Current level: ' + LEVELS[level],
+      qStyleName: '',
+      qText: q ? q.text : '',
+      isChoice: !!isChoice, isMulti: !!isMulti,
+      choiceRole: isMulti ? 'group' : 'radiogroup',
+      opts: opts,
+      isInput: !!q && (q.style === 'num' || q.style === 'text'),
+      inputLabel: q && q.style === 'num' ? 'Your answer' : (q ? q.label : ''),
+      inputHint: q && q.style === 'num' ? 'Type a number' : (q ? q.hint : ''),
+      inputFont: q && q.style === 'text' ? "'JetBrains Mono', monospace" : 'inherit',
+      inputBorder: !checked ? '#DCCFB8' : (isRight ? '#1E7A4F' : '#B42318'),
+      typed: typed,
+      onType: function (e) { if (!checked) self.setState({ typed: e.target.value }); },
+      onTypeKey: function (e) { if (e.key === 'Enter' && String((self.state && self.state.typed) || '').trim()) doCheck(); },
+      checked: checked,
+      canCheck: !checked && !!ready,
+      waiting: false,
+      waitHint: '',
+      check: doCheck,
+      showRight: checked && isRight,
+      showWrong: checked && !isRight,
+      praise: 'Correct!',
+      why: why, correctText: correctText,
+      how: q ? q.how : '', ref: q ? q.ref : '',
+      next: next,
+      nextLabel: checked && !isRight ? 'See my starting point →' : 'Next →',
+      resTitle: RES[result].t, resText: RES[result].x,
+      resLevels: LEVELS.map(function (n, i) { const passed = i < result; const here = i === result; return { name: (passed ? '✓ ' : '') + n, bg: here ? '#22A4A4' : (passed ? '#D3EEEE' : '#F1F2F7'), fg: here ? '#10163A' : (passed ? '#1A7F7F' : '#8A8FA8') }; }),
+      hasRevise: (st.missed || []).length > 0,
+      revise: (st.missed || []).map(function (r) { return { name: r, href: chapHref(r) }; }),
+      refHref: chapHref(q ? q.ref : ''),
+      bookHref: SITE ? chapHref(RES[result].go) : 'Course.dc.html',
+      bookLabel: RES[result].go === 'Contents' ? 'Open the book' : 'Open ' + RES[result].go.split(' · ')[0],
+      saveStart: saveStart,
+      again: function () { self.setState({ phase: 'pick', q: null, result: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

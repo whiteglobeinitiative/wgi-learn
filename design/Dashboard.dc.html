@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WGI Learn — My learning</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,500;0,700;1,500&amp;family=Caveat:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#212D61}a:hover{color:#151D42}
+.wgi-cloth{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.28))}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1E1B16; background: #FBF8F2; width: 100%">
+
+<header style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="Main.dc.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="/_blob/67e89eba8f97d5ca286b558db52ce6db" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="Bookshelf.dc.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Bookshelf</a>
+<a href="Grapher.dc.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="Dashboard.dc.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</header>
+
+<div style="max-width: 1100px; margin: 0 auto; padding: 36px 24px 80px; display: flex; flex-direction: column; gap: 22px">
+<h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 40px; line-height: 1.1; color: #212D61">My learning</h1>
+
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<sc-if value="{{ hasContinue }}" hint-placeholder-val="{{ true }}"><a href="{{ contHref }}" style="flex: 999 1 460px; min-width: 0; text-decoration: none; color: #FFFFFF; background-color: #6E4527; background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 1px, transparent 1px, transparent 23px); border-radius: 22px; padding: 24px; display: flex; gap: 20px; align-items: center">
+<span class="wgi-cloth" style="flex: none; width: 86px; height: 118px; border-radius: 2px 6px 6px 2px; background-color: #212D61; box-shadow: inset 5px 0 0 rgba(0,0,0,0.22), 6px 8px 14px rgba(0,0,0,0.4); padding: 10px 8px 8px 12px; box-sizing: border-box; font-family: 'EB Garamond', serif; font-weight: 700; font-size: 13px; line-height: 1.1; color: #F2E6C4">Public Finance</span>
+<span style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: #F3D9B4">CONTINUE READING</span>
+<span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px">{{ contTitle }}</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 180px; height: 8px; background: rgba(255,255,255,0.25); border-radius: 4px"><span style="display: block; width: {{ contPct }}%; height: 8px; background: #7FD6D6; border-radius: 4px"></span></span><span style="font-size: 13px; color: #F3E6D2">{{ contPct }}%</span></span>
+</span>
+</a></sc-if><sc-if value="{{ noContinue }}" hint-placeholder-val="{{ false }}"><a href="Bookshelf.dc.html" style="flex: 999 1 460px; min-width: 0; text-decoration: none; color: #FFFFFF; background-color: #6E4527; background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 1px, transparent 1px, transparent 23px); border-radius: 22px; padding: 24px; display: flex; gap: 20px; align-items: center">
+<span class="wgi-cloth" style="flex: none; width: 86px; height: 118px; border-radius: 2px 6px 6px 2px; background-color: #212D61; box-shadow: inset 5px 0 0 rgba(0,0,0,0.22), 6px 8px 14px rgba(0,0,0,0.4); padding: 10px 8px 8px 12px; box-sizing: border-box; font-family: 'EB Garamond', serif; font-weight: 700; font-size: 13px; line-height: 1.1; color: #F2E6C4">Public Finance</span>
+<span style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: #F3D9B4">START READING</span>
+<span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px">Pick a book from the shelf</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 180px; height: 8px; background: rgba(255,255,255,0.25); border-radius: 4px"><span style="display: block; width: 22%; height: 8px; background: #7FD6D6; border-radius: 4px"></span></span><span style="font-size: 13px; color: #F3E6D2">22%</span></span>
+</span>
+</a></sc-if>
+<a href="Tests.dc.html" style="flex: 1 1 320px; min-width: 0; text-decoration: none; background: #FFFFFF; border: 2px solid #22A4A4; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 48px; height: 48px; border-radius: 14px; background: #E3F4F4; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg></span>
+<span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; color: #212D61">Find your starting point</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4A4D5E">A short check that tells you where in a book to begin.</span>
+<span style="margin-top: 4px; font-weight: 700; color: #1A7F7F">Start the check →</span>
+</a>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<section aria-labelledby="mybooks" style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #ECE6DA; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 4px">
+<h2 id="mybooks" style="margin: 0 0 8px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; color: #212D61">My books</h2>
+<sc-for list="{{ books }}" as="b" hint-placeholder-count="4">
+<a href="{{ b.href }}" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #1E1B16; padding: 12px 0; border-top: 1px solid #F1EDE4">
+<span style="flex: none; width: 30px; height: 42px; border-radius: 2px 4px 4px 2px; background: {{ b.color }}"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap"><span style="font-weight: 700">{{ b.title }}</span><span style="font-size: 13px; color: #5A5E72">{{ b.status }}</span></span>
+<span style="height: 8px; background: #EEF0F6; border-radius: 4px"><span style="display: block; width: {{ b.pct }}%; height: 8px; background: #22A4A4; border-radius: 4px"></span></span>
+</span>
+</a>
+</sc-for>
+</section>
+
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<section aria-labelledby="sp" style="background: #FFFFFF; border: 1px solid #ECE6DA; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="sp" style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 18px; color: #212D61">My starting points</h2>
+<sc-for list="{{ starts }}" as="t" hint-placeholder-count="1"><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px"><span>{{ t.book }}</span><span style="font-weight: 700; color: #1A7F7F">{{ t.where }}</span></div></sc-for><sc-if value="{{ noStarts }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #5A5E72">Take the short check to see where to begin.</p></sc-if>
+<a href="Tests.dc.html" style="font-weight: 600; font-size: 14px; text-decoration: none; padding: 6px 0">Find your starting point →</a>
+</section>
+
+
+</aside>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1050}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const SITE = typeof window !== 'undefined' && !!window.WGI_SITE;
+    const load = function (k) { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } };
+    const prog = load('wgi-progress'), start = load('wgi-start');
+    const PF_CH = ['preface', 'ch-01', 'ch-02', 'ch-03', 'ch-04', 'ch-05', 'ch-06', 'ch-07', 'ch-08', 'ch-09', 'ch-10', 'ch-11', 'ch-12', 'ch-13', 'ch-14', 'appendix-a', 'further-reading'];
+    const NAMES = { preface: 'Preface', 'appendix-a': 'Appendix A', 'further-reading': 'Further reading' };
+    const pageName = function (p) { return NAMES[p] || ('Chapter ' + parseInt(p.slice(3), 10)); };
+    const pf = prog['public-finance'] || { done: [], visited: [], last: null };
+    const done = (pf.done || []).filter(function (p) { return PF_CH.indexOf(p) >= 0; }).length;
+    const pct = Math.round(100 * done / PF_CH.length);
+    const started = !!pf.last || (pf.visited || []).length > 0;
+    const pfHref = SITE ? 'books/public-finance/' + (pf.last ? pf.last + '.html' : 'index.html') : 'Course.dc.html';
+    const books = [
+      { title: 'Public Finance', status: started ? (done + ' of ' + PF_CH.length + ' sections done') : 'Not started', pct: pct, color: '#212D61', href: pfHref },
+      { title: 'Intermediate Macroeconomics II', status: 'PDF edition', pct: 0, color: '#6E2F34', href: SITE ? 'books/eco477-macro/ECO477-Intermediate-Macroeconomics-II.pdf' : 'Bookshelf.dc.html' }
+    ];
+    const starts = Object.keys(start).filter(function (k) { return k === 'pf'; }).map(function (k) { return { book: 'Public Finance', where: start[k].title }; });
+    return {
+      books: books,
+      hasContinue: started, noContinue: !started,
+      contTitle: 'Public Finance' + (pf.last ? ' · ' + pageName(pf.last) : ''),
+      contPct: pct, contHref: pfHref,
+      starts: starts, hasStarts: starts.length > 0, noStarts: starts.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -3,11 +3,11 @@
    White Globe Initiative · Education Without Borders
    ===================================================================== */
 :root {
-  --blue: #0B5CAD;
-  --blue-2: #3D67B0;
-  --blue-soft: #E8F0FA;
-  --gold: #C8962E;
-  --gold-soft: #FBF3E3;
+  --blue: #212D61;
+  --blue-2: #1A7F7F;
+  --blue-soft: #E9EBF4;
+  --gold: #1A7F7F;
+  --gold-soft: #E3F4F4;
   --green: #2E7D4F;
   --green-soft: #EAF4EE;
   --red: #C0392B;
@@ -33,10 +33,10 @@
   --font-read: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
 [data-theme="dark"] {
-  --blue: #6EA8F0;
+  --blue: #8FA0E6;
   --blue-2: #8DB5EE;
   --blue-soft: #18263A;
-  --gold: #E2B55A;
+  --gold: #5FCFCF;
   --gold-soft: #2A2416;
   --green: #5FBF86;
   --green-soft: #14281D;
@@ -499,3 +499,10 @@ a:hover > .cover, .cover.lift:hover { transform: translateY(-10px) rotate(-1deg)
   .topbar, .sidebar, .onthispage, .prevnext, .complete-row, .foot, .controls, .presets { display: none !important; }
   .reader-grid { display: block; }
 }
+
+/* ---- WGI Learn brand (2026 redesign) ---- */
+.brand img { height: 30px; width: auto; display: block; }
+.brand b { font-family: "Archivo Black", "Inter", sans-serif; color: #22A4A4; font-size: 21px; font-weight: 400; letter-spacing: -.01em; padding-top: 4px; }
+.topnav a.wgi-ext { margin-left: auto; border: 1.5px solid #22A4A4; color: #1A7F7F; border-radius: 999px; font-weight: 700; font-size: 13.5px; }
+.topnav a.wgi-ext:hover { background: #E3F4F4; color: #1A7F7F; }
+.cover-pub { letter-spacing: .12em; font-size: 9.5px; }

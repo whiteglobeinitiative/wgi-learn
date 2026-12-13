@@ -3,38 +3,698 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#FBF4E6">
 <title>Bookshelf | WGI Learn</title>
-<link rel="icon" href="assets/img/wgi-mark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/wgi.css">
-<script>try{var t=localStorage.getItem('wgi-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<meta name="description" content="Every book on WGI Learn, arranged on shelves by subject.">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;family=Caveat:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#212D61}a:hover{color:#151D42}
+.wgi-walnut{background-color:#5A3920;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 7px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 19px),linear-gradient(90deg,#4E301A,#6A4426 30%,#5C3A20 60%,#4B2E19)}
+.wgi-back{background-color:#2A1A0F;background-image:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 26%),linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 9%,rgba(0,0,0,0) 91%,rgba(0,0,0,.35)),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 64px),radial-gradient(ellipse at 50% 0%,rgba(255,214,160,.10),rgba(0,0,0,0) 60%)}
+.wgi-plank{background-image:linear-gradient(180deg,#D9A574 0,#C08A58 8%,#A8723F 45%,#8E5C31 100%);box-shadow:0 10px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,236,206,.55),inset 0 -2px 0 rgba(0,0,0,.25)}
+.wgi-carve{font-family:'EB Garamond',serif;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:#4A2A12;text-shadow:0 1px 0 rgba(255,228,190,.55),0 -1px 0 rgba(0,0,0,.35)}
+.wgi-cloth{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.28))}
+.wgi-table{background-color:#6E4527;background-image:radial-gradient(ellipse at 50% 42%,rgba(255,214,160,.16),rgba(0,0,0,0) 62%),repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 calc(25% - 2px),rgba(0,0,0,.32) calc(25% - 2px) 25%),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 9px),repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 23px),repeating-linear-gradient(91deg,rgba(0,0,0,.05) 0 3px,transparent 3px 41px)}
+.wgi-books{transition:transform .3s ease}
+.wgi-bay{transition:filter .25s ease}
+.wgi-bay:hover{filter:brightness(1.1)}
+.wgi-bay:hover .wgi-books{transform:translateY(-2px)}
+.wgi-cover{transition:transform .3s ease,box-shadow .3s ease}
+.wgi-cover:hover{transform:translateY(-6px)}
+.wgi-case{transition:opacity .3s ease}
+@keyframes wgiSoftIn{from{opacity:0}to{opacity:1}}
+@keyframes wgiCaseIn{from{opacity:0}to{opacity:1}}
+@keyframes wgiPlace{from{opacity:0;transform:translateY(-1.6cqw) scale(1.015)}to{opacity:1;transform:none}}
+@keyframes wgiFade{from{opacity:0}to{opacity:1}}
+.wgi-soft-in{animation:wgiSoftIn .42s cubic-bezier(.2,.7,.2,1) both}
+.wgi-case-in{animation:wgiCaseIn .42s cubic-bezier(.2,.7,.2,1) both}
+.wgi-place{animation:wgiPlace .55s cubic-bezier(.2,.7,.2,1) both}
+.wgi-fade{animation:wgiFade .35s ease both}
+.wgi-desk-btn{opacity:.55;transition:opacity .2s}
+.wgi-desk-btn:hover,.wgi-desk-btn:focus-visible{opacity:1}
+.wgi-tapable{transition:transform .25s ease}
+.wgi-tapable:hover{transform:translateY(-.3cqw)}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01s !important;transition-duration:.01s !important}}
+</style>
+
+<style>body{margin:0;background:#FBF8F2}#app>noscript{display:block;padding:40px;font-family:sans-serif}</style>
 </head>
-<body class="shelfpage">
-<header class="topbar">
-  <a class="brand" href="index.html"><img src="assets/img/wgi-mark.svg" alt="" width="30" height="30"><span>WGI <b>Learn</b></span></a>
-  <nav class="topnav">
-    <a href="index.html">Home</a>
-    <a href="bookshelf.html">Bookshelf</a>
-    <a href="lab.html">Virtual Lab</a>
-    <a href="my-learning.html">My learning</a>
-    <a href="https://whiteglobeinitiative.org">WGI website</a>
-  </nav>
-  <div class="tools">
-    <button class="tbtn" data-act="theme" title="Dark / light mode" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-    <button class="tbtn menu-btn" data-act="menu" aria-label="Open menu">&#9776;</button>
-  </div>
+<body>
+<div id="app"><noscript>WGI Learn needs JavaScript turned on.</noscript></div>
+<template id="dc-BookPage"><x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; height: 100%; box-sizing: border-box; container-type: inline-size; overflow: hidden; font-family: 'EB Garamond', Georgia, serif; color: #2A241B; background-color: #FFFDF6; background-image: {{ gutter }}; border-radius: {{ radius }}">
+<div style="position: absolute; inset: 0; padding: 9% 10% 11%; box-sizing: border-box; display: flex; flex-direction: column">
+
+<sc-if value="{{ isTitle }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4cqw">
+<span style="font-family: Inter, sans-serif; font-size: 3cqw; font-weight: 700; letter-spacing: 0.16em; color: #7A5232">{{ shelf }}</span>
+<span style="font-weight: 700; font-size: 10cqw; line-height: 1.08">{{ title }}</span>
+<span style="width: 14cqw; height: 0.5cqw; background: #22A4A4"></span>
+<span style="font-style: italic; font-size: 5cqw">{{ author }}</span>
+<img src="assets/img/wgi-logo.png" alt="White Globe Initiative" style="width: 26cqw; height: auto; margin-top: 10cqw">
+</div>
+</sc-if>
+
+<sc-if value="{{ isToc }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 1cqw">
+<span style="font-weight: 700; font-size: 8cqw; margin-bottom: 3cqw">Contents</span>
+<sc-for list="{{ toc }}" as="t" hint-placeholder-count="8">
+<button type="button" onClick="{{ t.go }}" style="display: flex; align-items: baseline; gap: 2.4cqw; border: 0; background: transparent; padding: 1.1cqw 0.6cqw; font-family: 'EB Garamond', serif; font-size: 4.3cqw; color: #2A241B; text-align: left; cursor: pointer; border-radius: 1cqw">
+<span style="font-weight: 700; color: #212D61; min-width: 5cqw">{{ t.num }}</span><span style="flex: 1">{{ t.title }}</span><span style="color: #8A7D68">{{ t.page }}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOpener }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 3.5cqw; padding-top: 18cqw">
+<span style="font-family: Inter, sans-serif; font-size: 3.2cqw; font-weight: 700; letter-spacing: 0.16em; color: #22A4A4">CHAPTER {{ num }}</span>
+<span style="font-weight: 700; font-size: 10cqw; line-height: 1.08">{{ title }}</span>
+<span style="width: 14cqw; height: 0.5cqw; background: #22A4A4"></span>
+<span style="font-style: italic; font-size: 5cqw; line-height: 1.5; color: #4A4337">{{ intro }}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ isText }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 3cqw">
+<span style="font-weight: 700; font-size: 6.4cqw; line-height: 1.2">{{ heading }}</span>
+<sc-for list="{{ paras }}" as="p" hint-placeholder-count="2"><p style="margin: 0; font-size: 4.4cqw; line-height: 1.55; text-align: justify; hyphens: auto">{{ p }}</p></sc-for>
+<sc-if value="{{ hasEq }}" hint-placeholder-val="{{ false }}"><p style="margin: 1cqw 0; text-align: center; font-style: italic; font-size: 5.6cqw; background: #F6EFE2; padding: 2.5cqw; border-radius: 1.5cqw">{{ eq }}</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasLink }}" hint-placeholder-val="{{ false }}">
+<a href="books/public-finance/ch-03.html" style="display: block; margin-top: 3cqw; padding-top: 3cqw; border-top: 1px solid #E2D6C1; font-family: Inter, sans-serif; font-size: 3.6cqw; font-weight: 700; color: #212D61; text-decoration: underline; text-underline-offset: 0.8cqw">Read this chapter in interactive mode →</a>
+</sc-if>
+</div>
+
+<sc-if value="{{ bookmark }}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="position: absolute; top: 0; right: 12%; width: 4.5cqw; height: 18cqw; background: #22A4A4; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%)"></span>
+</sc-if>
+<span style="position: absolute; bottom: 4.5%; left: 0; right: 0; text-align: center; font-size: 3.4cqw; color: #8A7D68">{{ pageNo }}</span>
+</div>
+</x-dc></template>
+<template id="dc-Bookshelf"><x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;family=Caveat:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#212D61}a:hover{color:#151D42}
+.wgi-walnut{background-color:#5A3920;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 7px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 19px),linear-gradient(90deg,#4E301A,#6A4426 30%,#5C3A20 60%,#4B2E19)}
+.wgi-back{background-color:#2A1A0F;background-image:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 26%),linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 9%,rgba(0,0,0,0) 91%,rgba(0,0,0,.35)),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 64px),radial-gradient(ellipse at 50% 0%,rgba(255,214,160,.10),rgba(0,0,0,0) 60%)}
+.wgi-plank{background-image:linear-gradient(180deg,#D9A574 0,#C08A58 8%,#A8723F 45%,#8E5C31 100%);box-shadow:0 10px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,236,206,.55),inset 0 -2px 0 rgba(0,0,0,.25)}
+.wgi-carve{font-family:'EB Garamond',serif;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:#4A2A12;text-shadow:0 1px 0 rgba(255,228,190,.55),0 -1px 0 rgba(0,0,0,.35)}
+.wgi-cloth{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.28))}
+.wgi-table{background-color:#6E4527;background-image:radial-gradient(ellipse at 50% 42%,rgba(255,214,160,.16),rgba(0,0,0,0) 62%),repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 calc(25% - 2px),rgba(0,0,0,.32) calc(25% - 2px) 25%),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 9px),repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 23px),repeating-linear-gradient(91deg,rgba(0,0,0,.05) 0 3px,transparent 3px 41px)}
+.wgi-books{transition:transform .3s ease}
+.wgi-bay{transition:filter .25s ease}
+.wgi-bay:hover{filter:brightness(1.1)}
+.wgi-bay:hover .wgi-books{transform:translateY(-2px)}
+.wgi-cover{transition:transform .3s ease,box-shadow .3s ease}
+.wgi-cover:hover{transform:translateY(-6px)}
+.wgi-case{transition:opacity .3s ease}
+@keyframes wgiSoftIn{from{opacity:0}to{opacity:1}}
+@keyframes wgiCaseIn{from{opacity:0}to{opacity:1}}
+@keyframes wgiPlace{from{opacity:0;transform:translateY(-1.6cqw) scale(1.015)}to{opacity:1;transform:none}}
+@keyframes wgiFade{from{opacity:0}to{opacity:1}}
+.wgi-soft-in{animation:wgiSoftIn .42s cubic-bezier(.2,.7,.2,1) both}
+.wgi-case-in{animation:wgiCaseIn .42s cubic-bezier(.2,.7,.2,1) both}
+.wgi-place{animation:wgiPlace .55s cubic-bezier(.2,.7,.2,1) both}
+.wgi-fade{animation:wgiFade .35s ease both}
+.wgi-desk-btn{opacity:.55;transition:opacity .2s}
+.wgi-desk-btn:hover,.wgi-desk-btn:focus-visible{opacity:1}
+.wgi-tapable{transition:transform .25s ease}
+.wgi-tapable:hover{transform:translateY(-.3cqw)}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01s !important;transition-duration:.01s !important}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1E1B16; background: #FBF5EA; width: 100%; min-height: 100vh">
+
+<header style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #ECE6DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="index.html" aria-label="WGI Learn home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<img src="assets/img/wgi-logo.png" alt="WGI" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.01em; color: #22A4A4; line-height: 1; padding-top: 6px">Learn</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 28px; flex: 1 1 auto; font-size: 16px; font-weight: 500">
+<a href="bookshelf.html" aria-current="page" style="color: #212D61; font-weight: 700; text-decoration: none; padding: 12px 0; border-bottom: 3px solid #22A4A4">Bookshelf</a>
+<a href="lab.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">Virtual Lab</a>
+<a href="my-learning.html" style="color: #3A3F55; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent">My learning</a>
+</nav>
+<a href="https://whiteglobeinitiative.org" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #22A4A4; background: #FFFFFF; color: #1A7F7F; text-decoration: none; font-weight: 700; font-size: 14px">White Globe Initiative<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A7F7F" style="stroke-width: 2.4; stroke-linecap: round"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
 </header>
-<main class="wrap">
-  <div class="page-head">
-    <h1>The bookshelf</h1>
-    <p>Every WGI book, arranged by subject. Pick a shelf, then pick a book.</p>
-  </div>
-  <div id="shelves" data-filter="1" style="margin-top:22px"></div>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 72px; display: flex; flex-direction: column; gap: 18px">
+
+<sc-if value="{{ showCase }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px">
+<h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 40px; line-height: 1.1; color: #212D61">Bookshelf</h1>
+<div style="flex: 0 1 380px; display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1.5px solid #DCCFB8; border-radius: 999px; padding: 0 8px 0 18px">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#4A4337" style="stroke-width: 2.2; flex: none"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<label for="shelf-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search books</label>
+<input id="shelf-q" type="search" value="{{ q }}" onChange="{{ onSearch }}" placeholder="Search a book" style="flex: 1; min-width: 0; height: 46px; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #1E1B16">
+</div>
+</div>
+<sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
+<div class="wgi-fade" style="background: #FFFFFF; border-radius: 18px; padding: 14px; box-shadow: 0 2px 0 #EADFCB; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ results }}" as="r" hint-placeholder-count="3">
+<button type="button" onClick="{{ r.go }}" style="display: flex; align-items: center; gap: 14px; text-align: left; border: 0; background: #FBF5EA; border-radius: 12px; padding: 10px 14px; font: inherit; color: #1E1B16; cursor: pointer; min-height: 52px">
+<span style="flex: none; width: 24px; height: 34px; border-radius: 2px 4px 4px 2px; background: {{ r.color }}"></span>
+<span style="display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 15px">{{ r.title }}</span><span style="font-size: 13px; color: #6B6152">{{ r.shelf }} · {{ r.status }}</span></span>
+</button>
+</sc-for>
+<sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 8px; font-size: 15px; color: #4A4337">No book matches that yet.</p></sc-if>
+</div>
+</sc-if>
+
+<div style="background-color: #E9DCC6; background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.018) 0px, rgba(0,0,0,0.018) 1px, transparent 1px, transparent 4px); border-radius: 18px; padding: 30px 26px 0; overflow: hidden">
+<div class="{{ caseClass }}" style="transform-origin: {{ caseOrigin }}; transform: {{ caseT }}; opacity: {{ caseOp }}">
+<div aria-hidden="true" class="wgi-walnut" style="height: 26px; border-radius: 6px 6px 0 0; box-shadow: inset 0 -6px 0 rgba(0,0,0,0.25), inset 0 2px 0 rgba(255,230,200,0.25)"></div>
+<div aria-hidden="true" class="wgi-walnut" style="height: 10px; margin: 0 -10px; border-radius: 3px; box-shadow: 0 4px 8px rgba(0,0,0,0.35)"></div>
+<div class="wgi-walnut" style="padding: 16px 18px 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25)">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 18px; row-gap: 0">
+<sc-for list="{{ bays }}" as="b" hint-placeholder-count="9">
+<sc-if value="{{ b.has }}" hint-placeholder-val="{{ true }}">
+<button type="button" class="wgi-bay" onClick="{{ b.open }}" aria-label="{{ b.aria }}" style="border: 0; padding: 0; margin: 0 0 18px; background: transparent; display: flex; flex-direction: column; cursor: pointer; font: inherit; text-align: left">
+<div class="wgi-back" style="position: relative; height: 212px; overflow: hidden">
+<div class="wgi-books" style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; gap: 2px; padding: 0 14px">
+<sc-for list="{{ b.spines }}" as="s" hint-placeholder-count="5">
+<span class="wgi-cloth" style="flex: none; position: relative; width: {{ s.w }}px; height: {{ s.h }}px; background-color: {{ s.color }}; transform: {{ s.tilt }}; transform-origin: bottom right; border-radius: 2px 2px 1px 1px; box-shadow: 1px 0 0 rgba(0,0,0,0.35), -1px 0 0 rgba(255,255,255,0.06); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 9px 0 8px; box-sizing: border-box; overflow: hidden">
+<span style="width: 100%; display: flex; flex-direction: column; gap: 2px"><span style="height: 1.5px; background: {{ s.foil }}"></span><span style="height: 1.5px; background: {{ s.foil }}"></span></span>
+<span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'EB Garamond', serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.02em; color: {{ s.foil }}; white-space: nowrap; overflow: hidden; max-height: 80%">{{ s.label }}</span>
+<span style="width: 100%; display: flex; flex-direction: column; gap: 2px"><span style="height: 1.5px; background: {{ s.foil }}"></span><span style="font-family: 'EB Garamond', serif; font-size: 7px; font-weight: 700; color: {{ s.foil }}; text-align: center">{{ s.foot }}</span></span>
+</span>
+</sc-for>
+<sc-if value="{{ b.stack }}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end">
+<span class="wgi-cloth" style="width: 92px; height: 16px; background-color: #3B4A5C; border-radius: 2px"></span>
+<span class="wgi-cloth" style="width: 104px; height: 18px; background-color: #6E2F34; border-radius: 2px"></span>
+<span class="wgi-cloth" style="width: 98px; height: 15px; background-color: #2F4A3E; border-radius: 2px"></span>
+</span>
+</sc-if>
+<sc-if value="{{ b.bookend }}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="margin-left: 3px; width: 7px; height: 92px; background: linear-gradient(90deg, #2B2B2B, #5C5C5C 45%, #222222); border-radius: 2px 2px 0 0"></span>
+</sc-if>
+</div>
+</div>
+<div class="wgi-plank" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 0 10px; position: relative; z-index: 1">
+<span class="wgi-carve" style="font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ b.name }}</span>
+</div>
+</button>
+</sc-if>
+<sc-if value="{{ b.empty }}" hint-placeholder-val="{{ false }}">
+<div style="margin: 0 0 18px; display: flex; flex-direction: column">
+<div class="wgi-back" style="position: relative; height: 212px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 0">
+<span style="margin-bottom: -1px; background: #F3EAD8; color: #5A3A1E; border-radius: 3px; padding: 10px 16px; box-shadow: 0 6px 12px rgba(0,0,0,0.45); font-family: 'EB Garamond', serif; font-weight: 700; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; transform: rotate(-2deg)">Coming soon</span>
+</div>
+<div class="wgi-plank" style="height: 40px; display: flex; align-items: center; justify-content: center; padding: 0 10px; position: relative; z-index: 1">
+<span class="wgi-carve" style="font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ b.name }}</span>
+</div>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</div>
+<div aria-hidden="true" class="wgi-walnut" style="height: 34px; margin: 0 -6px; box-shadow: inset 0 3px 0 rgba(255,230,200,0.2), 0 -2px 6px rgba(0,0,0,0.3)"></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showShelf }}" hint-placeholder-val="{{ false }}">
+<div class="{{ shelfClass }}" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" onClick="{{ backToCase }}" aria-label="Back to the bookcase" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #DCCFB8; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#212D61" style="stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<span style="font-size: 15px; color: #4A4337">Bookshelf</span>
+</div>
+<div style="background-color: #E9DCC6; border-radius: 18px; padding: 26px 26px 0; overflow: hidden">
+<div class="wgi-walnut" style="padding: 18px 18px 0; border-radius: 8px 8px 0 0">
+<div class="wgi-back" style="position: relative; min-height: 330px; padding: 44px 30px 0; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; justify-content: center">
+<sc-for list="{{ shelfBooks }}" as="c" hint-placeholder-count="4">
+<sc-if value="{{ c.ready }}" hint-placeholder-val="{{ true }}">
+<button type="button" class="wgi-cover wgi-cloth" onClick="{{ c.pick }}" aria-label="{{ c.aria }}" style="position: relative; border: 0; padding: 18px 16px 14px 24px; width: 176px; height: 246px; box-sizing: border-box; border-radius: 2px 8px 8px 2px; background-color: {{ c.color }}; box-shadow: inset 7px 0 0 rgba(0,0,0,0.22), inset 8px 0 0 rgba(255,255,255,0.08), 12px 12px 20px rgba(0,0,0,0.55); display: flex; flex-direction: column; gap: 8px; text-align: left; cursor: pointer; font: inherit; color: {{ c.foil }}">
+<span style="height: 1.5px; background: {{ c.foil }}; opacity: 0.8"></span>
+<span style="font-family: 'EB Garamond', serif; font-weight: 700; font-size: 21px; line-height: 1.1; text-shadow: 0 1px 0 rgba(0,0,0,0.35)">{{ c.title }}</span>
+<span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 13px; opacity: 0.9">{{ c.level }}</span>
+<span style="margin-top: auto; height: 1.5px; background: {{ c.foil }}; opacity: 0.8"></span>
+<span style="font-family: 'EB Garamond', serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em">WHITE GLOBE INITIATIVE</span>
+</button>
+</sc-if>
+<sc-if value="{{ c.other }}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; width: 176px; height: 246px; box-sizing: border-box; border-radius: 2px 6px 6px 2px; background-color: {{ c.paper }}; box-shadow: inset 5px 0 0 rgba(0,0,0,0.1), 10px 10px 18px rgba(0,0,0,0.5); padding: 30px 14px 12px 18px; display: flex; flex-direction: column; gap: 6px; color: {{ c.ink }}">
+<span style="position: absolute; top: 0; left: 0; right: 0; background: #1E1B16; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-align: center; padding: 5px 4px; border-radius: 2px 6px 0 0">NOT A WGI BOOK</span>
+<span style="font-family: Inter, sans-serif; font-weight: 800; font-size: 16px; line-height: 1.15">{{ c.title }}</span>
+<span style="font-family: Inter, sans-serif; font-size: 11.5px; line-height: 1.3; color: #3A3F55">{{ c.by }}</span>
+<span style="margin-top: auto; font-family: Inter, sans-serif; font-size: 10.5px; color: #5A5D6E">Free from {{ c.from }}</span>
+<a href="{{ c.url }}" target="_blank" rel="noopener" aria-label="{{ c.getAria }}" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 36px; border-radius: 999px; background: #212D61; color: #FFFFFF; text-decoration: none; font-family: Inter, sans-serif; font-weight: 700; font-size: 12.5px"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>{{ c.getLabel }}</a>
+</div>
+</sc-if>
+<sc-if value="{{ c.soon }}" hint-placeholder-val="{{ false }}">
+<div style="width: 176px; height: 246px; box-sizing: border-box; border-radius: 2px 8px 8px 2px; border: 2px dashed #7A6150; background: rgba(255,255,255,0.03); padding: 18px; display: flex; flex-direction: column; gap: 8px; color: #D9C7AE">
+<span style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em">COMING SOON</span>
+<span style="font-family: 'EB Garamond', serif; font-weight: 700; font-size: 21px; line-height: 1.1">{{ c.title }}</span>
+</div>
+</sc-if>
+</sc-for>
+</div>
+<div class="wgi-plank" style="height: 64px; margin: 0 -18px; display: flex; align-items: center; justify-content: center">
+<h1 class="wgi-carve" style="margin: 0; font-size: 26px">{{ shelfName }}</h1>
+</div>
+</div>
+<div aria-hidden="true" class="wgi-walnut" style="height: 26px; margin: 0 -6px"></div>
+</div>
+<sc-if value="{{ shelfHasOther }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; color: #4A4337">Books marked “Not a WGI book” are free books from other publishers. The button takes you to the publisher’s own copy.</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ showDesk }}" hint-placeholder-val="{{ false }}">
+<h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{ bookTitle }}</h1>
+<div class="wgi-fade" style="{{ deskFrame }}">
+<div class="wgi-table" style="{{ deskView }}">
+<div style="position: absolute; left: 50%; top: 50%; width: min(100cqw, 160cqh); aspect-ratio: 16 / 10; transform: translate(-50%, -50%) scale({{ zoom }}); transform-origin: 50% 50%; transition: transform .25s ease; container-type: inline-size">
+
+<button type="button" class="wgi-tapable" onClick="{{ openDonate }}" aria-label="Support White Globe Initiative" style="position: absolute; left: 78cqw; top: 3cqw; width: 18cqw; height: 15cqw; transform: rotate(5deg); border: 0; padding: 1.6cqw 1.6cqw; box-sizing: border-box; background: #FFFDF4; box-shadow: 0.3cqw 0.5cqw 1cqw rgba(0,0,0,0.35); text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.5cqw; font: inherit">
+<span style="font-family: Caveat, cursive; font-size: 1.75cqw; line-height: 1.1; color: #212D61; max-width: 9.5cqw">Learning here is free.</span>
+<span style="font-family: Caveat, cursive; font-size: 1.75cqw; line-height: 1.1; color: #212D61; max-width: 9.5cqw">Help keep it that way — buy us a coffee</span>
+<span style="font-family: Inter, sans-serif; font-size: 0.95cqw; font-weight: 700; color: #22A4A4; letter-spacing: 0.04em">SUPPORT WGI →</span>
+</button>
+<div aria-hidden="true" style="position: absolute; left: 87cqw; top: 1.2cqw; width: 9cqw; height: 9cqw; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #3A1F0E 0%, #4B2812 52%, #2B160A 58%, #F3EEE6 60%, #E2DBD0 78%, #CFC6B8 100%); box-shadow: 0.6cqw 0.9cqw 1.4cqw rgba(0,0,0,0.45)"></div>
+<div aria-hidden="true" style="position: absolute; left: 85cqw; top: 4.6cqw; width: 2.6cqw; height: 2.2cqw; border: 0.7cqw solid #E2DBD0; border-right: 0; border-radius: 1.4cqw 0 0 1.4cqw; box-sizing: border-box"></div>
+<div aria-hidden="true" style="position: absolute; left: 89.5cqw; top: 3.6cqw; width: 2.5cqw; height: 1.2cqw; border-radius: 50%; background: rgba(255,240,220,0.16)"></div>
+
+<button type="button" class="wgi-tapable" onClick="{{ openNotebook }}" aria-label="{{ notebookAria }}" style="position: absolute; left: 2.5cqw; top: 33cqw; width: 17cqw; height: 22cqw; transform: rotate(-6deg); border: 0; padding: 0; cursor: pointer; background: transparent; font: inherit">
+<span style="position: absolute; inset: 0; background-color: #FFFDF6; background-image: linear-gradient(90deg, transparent 0, transparent 2.9cqw, rgba(196,74,74,0.35) 2.9cqw, rgba(196,74,74,0.35) 3.05cqw, transparent 3.05cqw), repeating-linear-gradient(0deg, transparent 0, transparent 1.85cqw, #CFDCEB 1.85cqw, #CFDCEB 1.95cqw); border-radius: 0.4cqw 0.8cqw 0.8cqw 0.4cqw; box-shadow: 0.4cqw 0.6cqw 1.2cqw rgba(0,0,0,0.4)"></span>
+<span style="position: absolute; left: -0.6cqw; top: 1.2cqw; bottom: 1.2cqw; width: 1.4cqw; background-image: repeating-linear-gradient(0deg, transparent 0, transparent 0.9cqw, #9A9A9A 0.9cqw, #C9C9C9 1.3cqw, transparent 1.3cqw, transparent 1.85cqw)"></span>
+<span style="position: absolute; left: 3.6cqw; right: 1.2cqw; top: 2.2cqw; bottom: 1.4cqw; display: flex; flex-direction: column; text-align: left; font-family: Caveat, cursive; color: #1F2A5C; font-size: 1.7cqw; line-height: 1.95cqw; overflow: hidden">
+<sc-if value="{{ hasNotes }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ notes }}" as="n" hint-placeholder-count="2"><span style="display: block; margin-bottom: 1.95cqw; white-space: pre-line">{{ n }}</span></sc-for>
+</sc-if>
+<sc-if value="{{ noNotes }}" hint-placeholder-val="{{ true }}">
+<span style="display: block">Last time I read</span>
+<span style="display: block; font-weight: 700">{{ bmTitle }}</span>
+<span style="display: block">up to page {{ bmPage }}.</span>
+<span style="display: block; color: #22A4A4; font-weight: 700; margin-top: 1.95cqw">Continue reading →</span>
+</sc-if>
+</span>
+</button>
+
+<button type="button" onClick="{{ startWriting }}" aria-label="Pick up the pen to write a note" style="position: absolute; left: 6cqw; top: 54.5cqw; width: 24cqw; height: 1.7cqw; transform: rotate(-14deg); border: 0; padding: 0; background: transparent; cursor: pointer">
+<span style="position: absolute; left: 0; top: 0; width: 2.4cqw; height: 1.7cqw; background: linear-gradient(180deg, #E9D9B0, #B79A5B); clip-path: polygon(0 50%, 100% 0, 100% 100%)"></span>
+<span style="position: absolute; left: 2.3cqw; top: 0; right: 0; height: 1.7cqw; border-radius: 0 0.9cqw 0.9cqw 0; background: linear-gradient(180deg, #2E3B7A 0%, #212D61 45%, #141B3D 100%); box-shadow: 0.3cqw 0.5cqw 0.8cqw rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; overflow: hidden">
+<span style="font-family: 'EB Garamond', serif; font-size: 0.95cqw; font-weight: 700; letter-spacing: 0.14em; color: #D9C38A; white-space: nowrap">WHITE GLOBE INITIATIVE</span>
+</span>
+<span style="position: absolute; right: 2cqw; top: -0.5cqw; width: 6cqw; height: 0.6cqw; border-radius: 0.3cqw; background: linear-gradient(180deg, #E5E5E5, #9C9C9C)"></span>
+</button>
+
+<sc-if value="{{ writing }}" hint-placeholder-val="{{ false }}">
+<div class="wgi-fade" style="position: absolute; left: 21cqw; top: 33cqw; width: 22cqw; background: #FFFDF6; border-radius: 0.8cqw; box-shadow: 0 1cqw 2.4cqw rgba(0,0,0,0.45); padding: 1.4cqw; display: flex; flex-direction: column; gap: 1cqw; z-index: 5">
+<label for="desk-note" style="font-family: Caveat, cursive; font-size: 1.8cqw; color: #212D61">A note for my notebook</label>
+<textarea id="desk-note" value="{{ draft }}" onChange="{{ onDraft }}" style="min-height: 9cqw; border: 1px solid #E2D6C1; border-radius: 0.6cqw; padding: 0.8cqw; font-family: Caveat, cursive; font-size: 1.9cqw; line-height: 1.2; color: #1F2A5C; background: #FFFFFF; resize: none"></textarea>
+<div style="display: flex; gap: 0.8cqw; justify-content: flex-end">
+<button type="button" onClick="{{ cancelWriting }}" style="height: 3.2cqw; min-height: 34px; padding: 0 1.4cqw; border-radius: 999px; border: 1px solid #DCCFB8; background: #FFFFFF; font: inherit; font-size: 1.1cqw; font-weight: 600; color: #1E1B16; cursor: pointer">Cancel</button>
+<button type="button" onClick="{{ saveNote }}" style="height: 3.2cqw; min-height: 34px; padding: 0 1.6cqw; border-radius: 999px; border: 0; background: #212D61; font: inherit; font-size: 1.1cqw; font-weight: 700; color: #FFFFFF; cursor: pointer">Save</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ closedBook }}" hint-placeholder-val="{{ true }}">
+<div class="wgi-place" style="position: absolute; left: 38cqw; top: 13cqw; width: 24cqw; height: 34cqw">
+<div aria-hidden="true" style="position: absolute; inset: 0; transform: translate(0.8cqw, 1cqw); border-radius: 0.6cqw; background: rgba(0,0,0,0.42); filter: blur(1.2cqw)"></div>
+<div aria-hidden="true" style="position: absolute; top: 0.5cqw; bottom: -0.2cqw; left: 0.6cqw; right: -0.55cqw; border-radius: 0 0.6cqw 0.6cqw 0; background-color: #F4EDE0; background-image: repeating-linear-gradient(90deg, transparent 0, transparent 0.12cqw, rgba(0,0,0,0.08) 0.12cqw, rgba(0,0,0,0.08) 0.18cqw)"></div>
+<button type="button" class="wgi-cloth" onClick="{{ openBook }}" aria-label="Open {{ bookTitle }}" style="position: absolute; inset: 0; border: 0; border-radius: 0.3cqw 0.8cqw 0.8cqw 0.3cqw; background-color: {{ bookColor }}; box-shadow: inset 1.4cqw 0 0 rgba(0,0,0,0.2), inset 1.55cqw 0 0 rgba(255,255,255,0.07); padding: 2.6cqw 2.2cqw 2.2cqw 3.4cqw; box-sizing: border-box; display: flex; flex-direction: column; gap: 1.1cqw; text-align: left; cursor: pointer; color: {{ bookFoil }}">
+<span style="height: 0.15cqw; background: {{ bookFoil }}; opacity: 0.8"></span>
+<span style="font-family: 'EB Garamond', serif; font-weight: 700; font-size: 2.9cqw; line-height: 1.06; text-shadow: 0 0.1cqw 0 rgba(0,0,0,0.35)">{{ bookTitle }}</span>
+<span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 1.3cqw; opacity: 0.9">{{ bookShelf }}</span>
+<span style="margin-top: auto; height: 0.15cqw; background: {{ bookFoil }}; opacity: 0.8"></span>
+<span style="font-family: 'EB Garamond', serif; font-size: 0.95cqw; font-weight: 700; letter-spacing: 0.14em">WHITE GLOBE INITIATIVE</span>
+</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ openBookView }}" hint-placeholder-val="{{ false }}">
+<div class="wgi-soft-in" style="position: absolute; left: 20cqw; top: 11cqw; width: 60cqw; height: 40cqw">
+<div aria-hidden="true" style="position: absolute; inset: 0; transform: translate(0.6cqw, 1.1cqw); border-radius: 0.6cqw; background: rgba(0,0,0,0.45); filter: blur(1.4cqw)"></div>
+<div onPointerDown="{{ pDown }}" onPointerMove="{{ pMove }}" onPointerUp="{{ pUp }}" onPointerCancel="{{ pUp }}" style="position: absolute; inset: 0; display: flex; perspective: 260cqw; touch-action: none; cursor: grab; user-select: none">
+<div style="position: relative; flex: 1 1 0; height: 100%"><dc-import name="BookPage" page="{{ baseL }}" side="left" hint-size="100%,100%"></dc-import>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to left, rgba(0,0,0,0.28), rgba(0,0,0,0) 60%); opacity: {{ shadeL }}; border-radius: 6px 0 0 6px"></div></div>
+<div style="position: relative; flex: 1 1 0; height: 100%"><dc-import name="BookPage" page="{{ baseR }}" side="right" hint-size="100%,100%"></dc-import>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, rgba(0,0,0,0.28), rgba(0,0,0,0) 60%); opacity: {{ shadeR }}; border-radius: 0 6px 6px 0"></div></div>
+<sc-if value="{{ leafOn }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 0; height: 100%; width: 50%; left: {{ leafLeft }}; transform-origin: {{ leafOrigin }}; transform: {{ leafT }}; transition: {{ leafTrans }}; transform-style: preserve-3d; pointer-events: none">
+<div style="position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden"><dc-import name="BookPage" page="{{ leafFront }}" side="{{ leafFrontSide }}" hint-size="100%,100%"></dc-import><div style="position: absolute; inset: 0; background: {{ frontShade }}; opacity: {{ frontShadeOp }}"></div></div>
+<div style="position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(180deg)"><dc-import name="BookPage" page="{{ leafBack }}" side="{{ leafBackSide }}" hint-size="100%,100%"></dc-import><div style="position: absolute; inset: 0; background: {{ backShade }}; opacity: {{ backShadeOp }}"></div></div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+</div>
+
+<div style="position: absolute; top: 14px; left: 14px; display: flex; gap: 8px; z-index: 6">
+<button type="button" class="wgi-desk-btn" onClick="{{ deskBack }}" aria-label="{{ deskBackLabel }}" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(20,14,8,0.55); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+</div>
+<div style="position: absolute; top: 14px; right: 14px; z-index: 6; display: flex; gap: 8px; align-items: center">
+<a href="books/public-finance/ch-03.html" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(20,14,8,0.7); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18"></path></svg>Web version</a>
+<button type="button" class="wgi-desk-btn" onClick="{{ toggleFull }}" aria-label="{{ fullLabel }}" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(20,14,8,0.55); cursor: pointer; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ notFull }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 9V4h5"></path><path d="M20 9V4h-5"></path><path d="M4 15v5h5"></path><path d="M20 15v5h-5"></path></svg></sc-if>
+<sc-if value="{{ full }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M9 4v5H4"></path><path d="M15 4v5h5"></path><path d="M9 20v-5H4"></path><path d="M15 20v-5h5"></path></svg></sc-if>
+</button>
+</div>
+<sc-if value="{{ full }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(320px, 70%); z-index: 6">
+<label for="zoom-full" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Zoom the desk</label>
+<input id="zoom-full" type="range" min="0.6" max="1.8" step="0.01" value="{{ zoom }}" onChange="{{ onZoom }}" style="width: 100%; height: 28px; accent-color: #22A4A4">
+</div>
+</sc-if>
+
+<sc-if value="{{ donate }}" hint-placeholder-val="{{ false }}">
+<div class="wgi-fade" style="position: absolute; inset: 0; background: rgba(15,10,5,0.55); display: flex; align-items: center; justify-content: center; z-index: 8; padding: 20px">
+<div role="dialog" aria-modal="true" aria-labelledby="don-h" style="width: min(440px, 100%); background: #FFFDF8; border-radius: 22px; padding: 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
+<img src="assets/img/wgi-logo.png" alt="White Globe Initiative" style="height: 42px; width: auto">
+<button type="button" onClick="{{ closeDonate }}" aria-label="Close" style="width: 40px; height: 40px; border-radius: 50%; border: 0; background: #F4EADA; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E1B16" style="stroke-width: 2.4; stroke-linecap: round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
+</div>
+<h2 id="don-h" style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; color: #212D61">Help keep learning free</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A4337">Every book on WGI Learn is free to read. If they’ve helped you, a small contribution helps us write the next one — <span style="font-style: italic; font-family: 'EB Garamond', serif; font-size: 17px">Education Without Borders.</span></p>
+<div role="radiogroup" aria-label="Amount" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ amounts }}" as="a" hint-placeholder-count="4">
+<button type="button" role="radio" aria-checked="{{ a.on }}" onClick="{{ a.pick }}" style="height: 48px; border-radius: 12px; border: {{ a.border }}; background: {{ a.bg }}; color: {{ a.fg }}; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer">{{ a.label }}</button>
+</sc-for>
+</div>
+<a href="https://whiteglobeinitiative.org" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 999px; background: #1A7F7F; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 16px">{{ donateLabel }}</a>
+<p style="margin: 0; font-size: 13px; color: #6B6152; text-align: center">You’ll complete your donation on the White Globe Initiative website.</p>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{ notFull }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: center; padding-top: 4px">
+<label for="zoom" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Zoom the desk</label>
+<input id="zoom" type="range" min="0.6" max="1.8" step="0.01" value="{{ zoom }}" onChange="{{ onZoom }}" style="width: min(360px, 80%); height: 28px; accent-color: #22A4A4">
+</div>
+</sc-if>
+</sc-if>
+
 </main>
-<footer class="foot"><div>&copy; 2026 White Globe Initiative &middot; <i>Education Without Borders</i></div><div><a href="https://whiteglobeinitiative.org">whiteglobeinitiative.org</a></div></footer>
-<script src="assets/js/catalog.js"></script>
-<script src="assets/js/wgi.js"></script>
+</div>
+</x-dc></template>
+<script>window.WGI_SITE = true;</script>
+<script src="assets/js/dc-lite.js"></script>
+<script>
+DC.def('BookPage', (function () {
+
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props.page || { kind: 'title', title: 'Principles of Microeconomics', shelf: 'MICROECONOMICS', author: '[Author name]' };
+    const side = this.props.side || 'right';
+    const k = p.kind;
+    return {
+      isTitle: k === 'title', isToc: k === 'toc', isOpener: k === 'opener', isText: k === 'text',
+      title: p.title || '', shelf: p.shelf || '', author: p.author || '', num: p.num || '', intro: p.intro || '',
+      heading: p.heading || '', paras: p.paras || [], eq: p.eq || '', hasEq: !!p.eq,
+      toc: p.toc || [],
+      hasLink: !!p.link,
+      bookmark: !!p.bookmark,
+      pageNo: p.pageNo || '',
+      gutter: side === 'left'
+        ? 'linear-gradient(to left, rgba(60,40,20,0.20), rgba(60,40,20,0.04) 7%, rgba(60,40,20,0) 14%)'
+        : 'linear-gradient(to right, rgba(60,40,20,0.20), rgba(60,40,20,0.04) 7%, rgba(60,40,20,0) 14%)',
+      radius: side === 'left' ? '6px 0 0 6px' : '0 6px 6px 0'
+    };
+  }
+}
+
+return Component;
+})());
+DC.def('Bookshelf', (function () {
+
+class Component extends DCLogic {
+  renderVals() {
+    const self = this;
+    const st = this.state || {};
+    const phase = st.phase || 'case';
+    const sel0 = st.sel == null ? 2 : st.sel;
+    const bookIdx = st.book == null ? 0 : st.book;
+    const spread = st.spread || 0;
+    const q = st.q || '';
+    const zoom = st.zoom == null ? 1 : st.zoom;
+    const full = !!st.full;
+    const notes = st.notes || [];
+    const bm = st.bm || { sel: 2, book: 0, page: 5 };
+    const drag = st.drag || null;
+
+    const B = 'Beginner', I = 'Intermediate', A = 'Advanced';
+    const X = function (t, by, from, url, pdf) { return [t, '', false, { by: by, from: from, url: url, pdf: pdf }]; };
+    const shelves = [
+      { name: 'Microeconomics', books: [X('Principles of Microeconomics 3e', 'Greenlaw, Shapiro & MacDonald', 'OpenStax', 'https://openstax.org/details/books/principles-microeconomics-3e', true), X('The Economy 2.0: Microeconomics', 'The CORE Team', 'CORE Econ', 'https://www.core-econ.org/the-economy/', false)] },
+      { name: 'Macroeconomics', books: [['Intermediate Macroeconomics II', 'Macroeconomics'], X('Principles of Macroeconomics 3e', 'Greenlaw, Shapiro & MacDonald', 'OpenStax', 'https://openstax.org/details/books/principles-macroeconomics-3e', true), X('The Economy 2.0: Macroeconomics', 'The CORE Team', 'CORE Econ', 'https://www.core-econ.org/the-economy/', false)] },
+      { name: 'Public Economics', books: [['Public Finance', 'Public Economics']] },
+      { name: 'Development', books: [X('World Development Report 2024: The Middle-Income Trap', 'World Bank', 'World Bank', 'https://www.worldbank.org/en/publication/wdr2024', true)] },
+      { name: 'International', books: [X('International Trade: Theory and Policy', 'Steve Suranovic', 'Saylor Foundation', 'https://open.umn.edu/opentextbooks/textbooks/19', true), X('International Finance: Theory and Policy', 'Steve Suranovic', 'Saylor Foundation', 'https://open.umn.edu/opentextbooks/textbooks/international-finance-theory-and-policy', true)] },
+      { name: 'Mathematics', books: [X('Calculus Volume 1', 'Strang & Herman', 'OpenStax', 'https://openstax.org/details/books/calculus-volume-1', true), X('Active Calculus', 'Matthew Boelkins', 'Grand Valley State University', 'https://activecalculus.org/', true), X('Linear Algebra', 'Jim Hefferon', 'Saint Michael’s College', 'https://hefferon.net/linearalgebra/', true)] },
+      { name: 'Statistics', books: [X('Introductory Statistics 2e', 'Illowsky & Dean', 'OpenStax', 'https://openstax.org/details/books/introductory-statistics-2e', true), X('OpenIntro Statistics', 'Diez, Çetinkaya-Rundel & Barr', 'OpenIntro', 'https://www.openintro.org/book/os/', true)] },
+      { name: 'Econometrics', books: [X('Introduction to Econometrics with R', 'Hanck, Arnold, Gerber & Schmelzer', 'Universität Duisburg-Essen', 'https://www.econometrics-with-r.org/', false), X('Causal Inference: The Mixtape', 'Scott Cunningham', 'Yale University Press', 'https://mixtape.scunning.com/', false), X('The Effect', 'Nick Huntington-Klein', 'Chapman & Hall', 'https://theeffectbook.net/', false)] },
+      { name: 'Programming & Skills', books: [['STATA', 'Programming & Skills', true], X('R for Data Science 2e', 'Wickham, Çetinkaya-Rundel & Grolemund', 'O’Reilly', 'https://r4ds.hadley.nz/', false), X('Python for Data Analysis 3e', 'Wes McKinney', 'O’Reilly', 'https://wesmckinney.com/book/', false)] }
+    ];
+    const SITE = typeof window !== 'undefined' && !!window.WGI_SITE;
+    const OWN_HREF = { 'Public Finance': 'books/public-finance/index.html', 'Intermediate Macroeconomics II': 'books/eco477-macro/ECO477-Intermediate-Macroeconomics-II.pdf' };
+    const goOwn = function (title) { if (SITE && OWN_HREF[title]) { window.location.href = OWN_HREF[title]; return true; } return false; };
+    const sel = shelves[sel0] && shelves[sel0].books.length ? sel0 : 2;
+    const CLOTH = ['#212D61', '#1D7C7C', '#6E2F34', '#2F4A3E', '#8A5A1E', '#3B4A5C', '#5B3A63', '#7A3B22', '#2B5D6B', '#4A3A2A'];
+    const FOIL = ['#E5D09A', '#F2E6C4', '#E5D09A', '#E9DDB8', '#F6EBCF', '#E5D09A', '#EAD9A8', '#F2E6C4', '#E9DDB8', '#E5D09A'];
+    const ci = function (si, bi) { return (si * 3 + bi * 7) % CLOTH.length; };
+    const H = [176, 160, 186, 152, 170, 164];
+    const W = [34, 28, 40, 30, 36, 32];
+
+    // ---------- bookcase ----------
+    const SHORT = { 'Principles of Microeconomics 3e': 'Principles of Micro', 'Principles of Macroeconomics 3e': 'Principles of Macro', 'The Economy 2.0: Microeconomics': 'The Economy: Micro', 'The Economy 2.0: Macroeconomics': 'The Economy: Macro', 'World Development Report 2024: The Middle-Income Trap': 'World Dev. Report 2024', 'International Trade: Theory and Policy': 'International Trade', 'International Finance: Theory and Policy': 'International Finance', 'Introductory Statistics 2e': 'Introductory Statistics', 'Introduction to Econometrics with R': 'Econometrics with R', 'Causal Inference: The Mixtape': 'The Mixtape', 'R for Data Science 2e': 'R for Data Science', 'Python for Data Analysis 3e': 'Python for Data Analysis', 'Intermediate Macroeconomics II': 'Interm. Macro II' };
+    const spineLabel = function (t) { const x = SHORT[t] || t; return x.length > 24 ? x.slice(0, 23) + '…' : x; };
+    const leave = function (si) {
+      self.setState({ phase: 'leaving', sel: si, q: '' });
+      setTimeout(function () { self.setState({ phase: 'shelf' }); }, 300);
+    };
+    const bays = shelves.map(function (g, si) {
+      const spines = g.books.map(function (bk, bi) {
+        const c = ci(si, bi);
+        return { w: Math.round(W[(si + bi) % W.length] * (g.books.length <= 2 ? 1.45 : 1.15)), h: H[(si * 2 + bi) % H.length], color: bk[3] ? ['#E9E2D3', '#DCE6EA', '#EDE0CB', '#E2E8DD'][(si + bi) % 4] : CLOTH[c], foil: bk[3] ? '#3A3F55' : FOIL[c], label: spineLabel(bk[0]), foot: bk[3] ? '' : 'WGI', tilt: 'none' };
+      });
+      if (spines.length && si % 3 !== 1) spines[spines.length - 1].tilt = 'rotate(-6deg) translateX(-2px)';
+      return { name: g.name, aria: 'Open the ' + g.name + ' shelf', spines: spines, has: g.books.length > 0, empty: g.books.length === 0, stack: g.books.length > 0 && si % 3 === 1, bookend: g.books.length > 0 && si % 3 !== 1, open: function () { leave(si); } };
+    });
+    const c = sel % 3, r = Math.floor(sel / 3);
+    const origin = ((c + 0.5) * 33.3) + '% ' + ((r + 0.5) * 30 + 6) + '%';
+
+    // ---------- shelf ----------
+    const shelf = shelves[sel];
+    const PAPER = ['#F1ECE2', '#E4ECEF', '#F3E6D3', '#E7EDE4', '#ECE6F0'];
+    const INK = ['#7A3B22', '#2B5D6B', '#5B3A63', '#2F4A3E', '#4A3A2A'];
+    const shelfBooks = shelf.books.map(function (bk, bi) {
+      const cc = ci(sel, bi), ext = bk[3];
+      return { title: bk[0], level: bk[1], color: CLOTH[cc], foil: FOIL[cc], ready: !ext && !bk[2], soon: !!bk[2], other: !!ext, aria: 'Take ' + bk[0] + ' to the desk',
+        by: ext ? ext.by : '', from: ext ? ext.from : '', url: ext ? ext.url : '', paper: PAPER[(sel + bi) % PAPER.length], ink: INK[(sel + bi) % INK.length],
+        getLabel: ext ? (ext.pdf ? 'Download PDF' : 'Read free online') : '', getAria: ext ? (ext.pdf ? 'Download the PDF of ' : 'Read online: ') + bk[0] + ' (opens the publisher’s site)' : '',
+        pick: function () { if (goOwn(bk[0])) return; self.setState({ phase: 'desk', book: bi, open: false, spread: 0, drag: null, zoom: 1 }); } };
+    });
+    // ---------- book pages ----------
+    const TOCS = {};
+    const CONTENT = {};
+    const buildPages = function (si, bi) {
+      const bk = shelves[si].books[bi];
+      const title = bk[0];
+      const toc = TOCS[title] || ['[Chapter 1 title]', '[Chapter 2 title]', '[Chapter 3 title]', '[Chapter 4 title]'];
+      const content = CONTENT[title] || { intros: {}, pages: {} };
+      const pages = [{ kind: 'title', title: title, shelf: shelves[si].name.toUpperCase(), author: '[Author name]' }, { kind: 'toc' }];
+      const entries = [];
+      toc.forEach(function (t, k) {
+        const n = k + 1;
+        entries.push({ num: n, title: t, start: pages.length });
+        pages.push({ kind: 'opener', num: n, title: t, intro: content.intros[n] || '', link: true });
+        (content.pages[n] || [{ heading: t, paras: ['[The text of this chapter from the book appears here.]'] }, { heading: '', paras: ['[The chapter continues here.]'] }]).forEach(function (p) { pages.push(Object.assign({ kind: 'text' }, p)); });
+      });
+      if (pages.length % 2) pages.push({ kind: 'blank' });
+      pages.forEach(function (p, k) { p.pageNo = (p.kind === 'title' || p.kind === 'blank') ? '' : String(k + 1); });
+      return { pages: pages, entries: entries };
+    };
+    const ownIdx = shelf.books[bookIdx] && !shelf.books[bookIdx][3] ? bookIdx : Math.max(0, shelf.books.findIndex(function (b3) { return !b3[3]; }));
+    const built = buildPages(sel, ownIdx);
+    const pages = built.pages;
+    const maxSpread = pages.length / 2 - 1;
+    const sp = Math.min(spread, maxSpread);
+    const isBmBook = bm.sel === sel && bm.book === bookIdx;
+    const pageAt = function (k) {
+      const p = pages[k] || { kind: 'blank', pageNo: '' };
+      const out = Object.assign({}, p);
+      if (p.kind === 'toc') out.toc = built.entries.map(function (t) { return { num: t.num, title: t.title, page: t.start + 1, go: function () { self.setState({ spread: Math.floor(t.start / 2), drag: null }); } }; });
+      if (isBmBook && k === bm.page - 1) { out.bookmark = true; out.link = true; }
+      return out;
+    };
+
+    // ---------- page turning ----------
+    const finish = function (dir, target) {
+      const cur = self.state || {};
+      self.setState({ drag: { dir: dir, p: target, gy: (cur.drag && cur.drag.gy) || 0.5, anim: true } });
+      setTimeout(function () {
+        const s2 = self.state || {};
+        if (target >= 1) self.setState({ spread: (s2.spread || 0) + (dir === 'next' ? 1 : -1), drag: null });
+        else self.setState({ drag: null });
+      }, 430);
+    };
+    let baseL = pageAt(sp * 2), baseR = pageAt(sp * 2 + 1);
+    let leafOn = false, leafLeft = '50%', leafOrigin = 'left center', leafT = 'none', leafFront = baseR, leafBack = baseR, leafFrontSide = 'right', leafBackSide = 'left';
+    let shadeL = 0, shadeR = 0, frontShade = 'none', backShade = 'none', frontShadeOp = 0, backShadeOp = 0;
+    if (drag) {
+      const p = Math.max(0, Math.min(1, drag.p)); const bend = Math.sin(Math.PI * p);
+      const tilt = (drag.gy - 0.5) * 7 * bend;
+      leafOn = true;
+      if (drag.dir === 'next') {
+        baseR = pageAt(sp * 2 + 3);
+        leafLeft = '50%'; leafOrigin = 'left center';
+        leafT = 'rotateY(' + (-180 * p).toFixed(2) + 'deg) rotateZ(' + tilt.toFixed(2) + 'deg)';
+        leafFront = pageAt(sp * 2 + 1); leafFrontSide = 'right';
+        leafBack = pageAt(sp * 2 + 2); leafBackSide = 'left';
+        shadeR = 0.9 * bend; shadeL = p > 0.5 ? 0.6 * bend : 0;
+        frontShade = 'linear-gradient(to left, rgba(0,0,0,0.25), rgba(0,0,0,0) 70%)'; frontShadeOp = p;
+        backShade = 'linear-gradient(to left, rgba(0,0,0,0.2), rgba(255,255,255,0) 60%)'; backShadeOp = 1 - p;
+      } else {
+        baseL = pageAt(sp * 2 - 2);
+        leafLeft = '0%'; leafOrigin = 'right center';
+        leafT = 'rotateY(' + (180 * p).toFixed(2) + 'deg) rotateZ(' + (-tilt).toFixed(2) + 'deg)';
+        leafFront = pageAt(sp * 2); leafFrontSide = 'left';
+        leafBack = pageAt(sp * 2 - 1); leafBackSide = 'right';
+        shadeL = 0.9 * bend; shadeR = p > 0.5 ? 0.6 * bend : 0;
+        frontShade = 'linear-gradient(to right, rgba(0,0,0,0.25), rgba(0,0,0,0) 70%)'; frontShadeOp = p;
+        backShade = 'linear-gradient(to right, rgba(0,0,0,0.2), rgba(255,255,255,0) 60%)'; backShadeOp = 1 - p;
+      }
+    }
+
+    // ---------- search ----------
+    const needle = q.trim().toLowerCase();
+    const results = [];
+    if (needle) {
+      shelves.forEach(function (g, si) {
+        g.books.forEach(function (b2, bi) {
+          if (b2[0].toLowerCase().indexOf(needle) >= 0 || g.name.toLowerCase().indexOf(needle) >= 0) {
+            results.push({ title: b2[0], shelf: g.name, status: b2[3] ? 'Not a WGI book · ' + (b2[3].pdf ? 'PDF' : 'online') : 'Ready to read', color: b2[2] ? '#4A3A2E' : CLOTH[ci(si, bi)],
+              go: function () { if (!b2[2] && !b2[3] && goOwn(b2[0])) return; if (!b2[2] && !b2[3]) self.setState({ sel: si, book: bi, phase: 'desk', open: false, spread: 0, q: '', zoom: 1 }); else self.setState({ sel: si, phase: 'shelf', q: '' }); } });
+          }
+        });
+      });
+    }
+
+    const bk = shelf.books[ownIdx];
+    const bcc = ci(sel, bookIdx);
+    const AMTS = ['৳100', '৳500', '৳1,000', 'Other'];
+    const amt = st.amt == null ? 1 : st.amt;
+    const isOpen = !!st.open;
+
+    return {
+      showCase: phase === 'case' || phase === 'leaving' || phase === 'returning',
+      showShelf: phase === 'shelf' || phase === 'shelfOut',
+      showDesk: phase === 'desk',
+      caseClass: phase === 'returning' ? 'wgi-case wgi-case-in' : 'wgi-case',
+      caseOrigin: origin,
+      caseT: 'none',
+      caseOp: phase === 'leaving' ? 0 : 1,
+      shelfClass: phase === 'shelfOut' ? 'wgi-fade' : 'wgi-soft-in',
+      bays: bays,
+      q: q,
+      onSearch: function (e) { self.setState({ q: e.target.value }); },
+      hasQuery: !!needle, results: results, noResults: !!needle && results.length === 0,
+      shelfName: shelf.name,
+      shelfBooks: shelfBooks,
+      shelfHasOther: shelfBooks.some(function (b4) { return b4.other; }),
+      backToCase: function () { self.setState({ phase: 'returning' }); setTimeout(function () { if ((self.state || {}).phase === 'returning') self.setState({ phase: 'case' }); }, 450); },
+
+      deskFrame: full ? 'position: fixed; inset: 0; z-index: 100; background: #3A2414' : 'position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(46,28,14,0.25)',
+      deskView: full ? 'position: absolute; inset: 0; overflow: hidden; container-type: size' : 'position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; container-type: size',
+      zoom: zoom,
+      onZoom: function (e) { self.setState({ zoom: parseFloat(e.target.value) }); },
+      full: full, notFull: !full,
+      fullLabel: full ? 'Exit full screen' : 'Full screen',
+      toggleFull: function () {
+        const on = !full;
+        self.setState({ full: on });
+        try { if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () { }); else if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () { }); } catch (err) { }
+      },
+      deskBack: function () { if (isOpen) self.setState({ open: false, drag: null }); else self.setState({ phase: 'shelf', full: false }); },
+      deskBackLabel: isOpen ? 'Close the book' : 'Back to the shelf',
+      bookTitle: bk[0], bookShelf: shelf.name, bookColor: CLOTH[bcc], bookFoil: FOIL[bcc],
+      closedBook: !isOpen, openBookView: isOpen,
+      openBook: function () { self.setState({ open: true, spread: 0, drag: null }); },
+      baseL: baseL, baseR: baseR,
+      leafOn: leafOn, leafLeft: leafLeft, leafOrigin: leafOrigin, leafT: leafT,
+      leafTrans: drag && drag.anim ? 'transform .43s cubic-bezier(.3,.6,.25,1)' : 'none',
+      leafFront: leafFront, leafBack: leafBack, leafFrontSide: leafFrontSide, leafBackSide: leafBackSide,
+      shadeL: shadeL.toFixed(3), shadeR: shadeR.toFixed(3),
+      frontShade: frontShade, backShade: backShade, frontShadeOp: frontShadeOp.toFixed(3), backShadeOp: backShadeOp.toFixed(3),
+      pDown: function (e) {
+        if (e.target && e.target.closest && e.target.closest('a,button')) return;
+        if ((self.state || {}).drag) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const rx = (e.clientX - rect.left) / rect.width, gy = (e.clientY - rect.top) / rect.height;
+        const cur = (self.state && self.state.spread) || 0;
+        let dir = null;
+        if (rx >= 0.5 && cur < maxSpread) dir = 'next';
+        if (rx < 0.5 && cur > 0) dir = 'prev';
+        if (!dir) return;
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) { }
+        self._drag = { dir: dir, x0: e.clientX, w: rect.width, moved: false };
+        self.setState({ drag: { dir: dir, p: 0.015, gy: gy, anim: false } });
+      },
+      pMove: function (e) {
+        const d = self._drag; if (!d) return;
+        const dx = d.dir === 'next' ? d.x0 - e.clientX : e.clientX - d.x0;
+        if (Math.abs(dx) > 6) d.moved = true;
+        const p = Math.max(0.015, Math.min(1, dx / (d.w * 0.8)));
+        const g = (self.state && self.state.drag) || {};
+        self.setState({ drag: { dir: d.dir, p: p, gy: g.gy == null ? 0.5 : g.gy, anim: false } });
+      },
+      pUp: function () {
+        const d = self._drag; if (!d) return; self._drag = null;
+        const p = ((self.state && self.state.drag) || {}).p || 0;
+        if (!d.moved) finish(d.dir, 1); else finish(d.dir, p > 0.3 ? 1 : 0);
+      },
+
+      openDonate: function () { self.setState({ donate: true }); },
+      closeDonate: function () { self.setState({ donate: false }); },
+      donate: !!st.donate,
+      amounts: AMTS.map(function (a, i) { const on = i === amt; return { label: a, on: on ? 'true' : 'false', bg: on ? '#212D61' : '#FFFFFF', fg: on ? '#FFFFFF' : '#212D61', border: on ? '0' : '1.5px solid #D5D9E8', pick: function () { self.setState({ amt: i }); } }; }),
+      donateLabel: amt === 3 ? 'Choose an amount on our website' : 'Donate ' + AMTS[amt],
+
+      hasNotes: notes.length > 0, noNotes: notes.length === 0,
+      notes: notes.slice(0, 4),
+      bmTitle: shelves[bm.sel].books[bm.book][0], bmPage: bm.page,
+      notebookAria: notes.length ? 'My notebook — continue reading where I stopped' : 'Continue reading from page ' + bm.page,
+      openNotebook: function () { self.setState({ sel: bm.sel, book: bm.book, open: true, spread: Math.floor((bm.page - 1) / 2), drag: null }); },
+      writing: !!st.writing,
+      draft: st.draft || '',
+      startWriting: function () { self.setState({ writing: true }); },
+      cancelWriting: function () { self.setState({ writing: false, draft: '' }); },
+      onDraft: function (e) { self.setState({ draft: e.target.value }); },
+      saveNote: function () { const t = (st.draft || '').trim(); if (!t) return self.setState({ writing: false }); self.setState({ notes: [t].concat(notes), writing: false, draft: '' }); }
+    };
+  }
+}
+
+return Component;
+})());
+DC.mount('Bookshelf', document.getElementById('app'));
+</script>
 </body>
 </html>

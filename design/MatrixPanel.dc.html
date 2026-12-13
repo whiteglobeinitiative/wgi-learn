@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Matrix calculator panel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1E1B16; width: 100%; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<section aria-label="Matrices" style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border-radius: 22px; border: 1px solid #ECE6DA; padding: 18px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<div role="tablist" aria-label="Saved matrices" style="display: flex; gap: 6px">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{ s.on }}" aria-label="Matrix {{ s.name }}, {{ s.dim }}" onClick="{{ s.pick }}" style="width: 52px; height: 52px; border-radius: 14px; border: {{ s.border }}; background: {{ s.bg }}; color: {{ s.fg }}; font-family: 'Archivo Black', sans-serif; font-size: 20px; cursor: pointer">{{ s.name }}</button>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 600">
+<button type="button" onClick="{{ rowsDown }}" aria-label="Fewer rows" style="width: 38px; height: 38px; border-radius: 10px; border: 1px solid #DDE0EA; background: #FFFFFF; font-size: 18px; color: #212D61; cursor: pointer">−</button>
+<span aria-label="{{ rows }} rows">{{ rows }}</span>
+<button type="button" onClick="{{ rowsUp }}" aria-label="More rows" style="width: 38px; height: 38px; border-radius: 10px; border: 1px solid #DDE0EA; background: #FFFFFF; font-size: 18px; color: #212D61; cursor: pointer">+</button>
+<span style="color: #8A8FA8; padding: 0 4px">×</span>
+<button type="button" onClick="{{ colsDown }}" aria-label="Fewer columns" style="width: 38px; height: 38px; border-radius: 10px; border: 1px solid #DDE0EA; background: #FFFFFF; font-size: 18px; color: #212D61; cursor: pointer">−</button>
+<span aria-label="{{ cols }} columns">{{ cols }}</span>
+<button type="button" onClick="{{ colsUp }}" aria-label="More columns" style="width: 38px; height: 38px; border-radius: 10px; border: 1px solid #DDE0EA; background: #FFFFFF; font-size: 18px; color: #212D61; cursor: pointer">+</button>
+</div>
+</div>
+<div style="display: flex; justify-content: center; overflow-x: auto; padding: 6px 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 26px; color: #212D61">{{ selName }} =</span>
+<div style="display: flex; align-items: stretch">
+<span aria-hidden="true" style="width: 10px; border: 3px solid #212D61; border-right: 0; border-radius: 6px 0 0 6px"></span>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 12px">
+<sc-for list="{{ grid }}" as="row" hint-placeholder-count="2">
+<div style="display: flex; gap: 8px">
+<sc-for list="{{ row.cells }}" as="c" hint-placeholder-count="2">
+<label for="{{ c.id }}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{ c.label }}</label>
+<input id="{{ c.id }}" type="text" inputmode="decimal" value="{{ c.val }}" onChange="{{ c.on }}" style="width: 66px; height: 52px; box-sizing: border-box; border: 1.5px solid {{ c.border }}; border-radius: 10px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #1E1B16; background: #FBFAF6">
+</sc-for>
+</div>
+</sc-for>
+</div>
+<span aria-hidden="true" style="width: 10px; border: 3px solid #212D61; border-left: 0; border-radius: 0 6px 6px 0"></span>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap">
+<button type="button" onClick="{{ fillIdentity }}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #DDE0EA; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: #212D61; cursor: pointer">Identity</button>
+<button type="button" onClick="{{ fillRandom }}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #DDE0EA; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: #212D61; cursor: pointer">Random</button>
+<button type="button" onClick="{{ fillZero }}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #DDE0EA; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: #212D61; cursor: pointer">Clear</button>
+</div>
+<sc-if value="{{ badCells }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #B42318; text-align: center">Use numbers like 2, −0.5 or 1/3.</p></sc-if>
+</section>
+
+<section aria-label="Calculate" style="flex: 1 1 380px; max-width: 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #FFFFFF; border-radius: 22px; border: 1px solid #ECE6DA; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div role="radiogroup" aria-label="Operation" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ ops }}" as="o" hint-placeholder-count="12">
+<button type="button" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="height: 44px; border-radius: 10px; border: {{ o.border }}; background: {{ o.bg }}; color: {{ o.fg }}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ o.label }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<label for="opx" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">First matrix</label>
+<select id="opx" value="{{ x }}" onChange="{{ onX }}" style="height: 44px; border-radius: 10px; border: 1px solid #DDE0EA; background: #FFFFFF; font-family: 'Archivo Black', sans-serif; font-size: 16px; padding: 0 10px; color: #212D61">
+<option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+</select>
+<sc-if value="{{ needsY }}" hint-placeholder-val="{{ true }}">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #4A4D5E">{{ opSym }}</span>
+<label for="opy" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Second matrix</label>
+<select id="opy" value="{{ y }}" onChange="{{ onY }}" style="height: 44px; border-radius: 10px; border: 1px solid #DDE0EA; background: #FFFFFF; font-family: 'Archivo Black', sans-serif; font-size: 16px; padding: 0 10px; color: #212D61">
+<option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+</select>
+</sc-if>
+<sc-if value="{{ needsK }}" hint-placeholder-val="{{ false }}">
+<label for="opk" style="font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #4A4D5E">{{ kLabel }}</label>
+<input id="opk" type="text" inputmode="decimal" value="{{ k }}" onChange="{{ onK }}" style="width: 70px; height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid #DDE0EA; background: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 16px; text-align: center; color: #1E1B16">
+</sc-if>
+</div>
+</div>
+
+<div style="background: #1A2350; color: #FFFFFF; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-height: 170px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #CBD1E6">{{ exprTxt }}</p>
+<sc-if value="{{ isErr }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #FFB4A8">{{ errTxt }}</p></sc-if>
+<sc-if value="{{ isScalar }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 44px; color: #7FD6D6">{{ scalarTxt }}</p></sc-if>
+<sc-if value="{{ isMatrix }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; overflow-x: auto">
+<div style="display: flex; align-items: stretch">
+<span aria-hidden="true" style="width: 10px; border: 2.5px solid #7FD6D6; border-right: 0; border-radius: 6px 0 0 6px"></span>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 8px 12px">
+<sc-for list="{{ resRows }}" as="row" hint-placeholder-count="2">
+<div style="display: flex; gap: 6px">
+<sc-for list="{{ row }}" as="v" hint-placeholder-count="2"><span style="min-width: 60px; height: 40px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 600">{{ v }}</span></sc-for>
+</div>
+</sc-for>
+</div>
+<span aria-hidden="true" style="width: 10px; border: 2.5px solid #7FD6D6; border-left: 0; border-radius: 0 6px 6px 0"></span>
+</div>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; border-top: 1px solid #33407A; padding-top: 12px">
+<label for="saveto" style="font-size: 14px; color: #CBD1E6">Save as</label>
+<select id="saveto" value="{{ saveTo }}" onChange="{{ onSaveTo }}" style="height: 40px; border-radius: 10px; border: 0; background: #26336E; color: #FFFFFF; font-family: 'Archivo Black', sans-serif; font-size: 15px; padding: 0 10px">
+<option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+</select>
+<button type="button" onClick="{{ saveResult }}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: #22A4A4; color: #10163A; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">Save</button>
+<sc-if value="{{ savedMsg }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #9EDBDB">Saved</span></sc-if>
+</div>
+</sc-if>
+</div>
+</section>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const self = this;
+    const st = this.state || {};
+    const NAMES = ['A', 'B', 'C', 'D'];
+    const CHIP = { A: '#212D61', B: '#1E7A4F', C: '#C2570C', D: '#6B4FA0', E: '#9C2F4A' };
+    const DEFAULT = {
+      A: { r: 2, c: 2, v: [['2', '1'], ['1', '3']] },
+      B: { r: 2, c: 2, v: [['1', '0'], ['4', '2']] },
+      C: { r: 3, c: 3, v: [['1', '2', '3'], ['0', '1', '4'], ['5', '6', '0']] },
+      D: { r: 2, c: 1, v: [['5'], ['10']] },
+      E: { r: 2, c: 3, v: [['1', '2', '0'], ['0', '1', '3']] }
+    };
+    const mats = st.mats || DEFAULT;
+    const sel = st.sel || 'A';
+    const op = st.op || 'mul';
+    const x = st.x || 'A', y = st.y || 'B';
+    const k = st.k == null ? '2' : st.k;
+
+    // ---------- number helpers ----------
+    const num = function (s) {
+      s = String(s).trim(); if (s === '') return 0;
+      const m = s.match(/^(-?\d*\.?\d+)\s*\/\s*(-?\d*\.?\d+)$/);
+      if (m) return parseFloat(m[1]) / parseFloat(m[2]);
+      if (!/^-?\d*\.?\d+(e-?\d+)?$/i.test(s)) return NaN;
+      return parseFloat(s);
+    };
+    const frac = function (v) {
+      if (!isFinite(v)) return 'undefined';
+      if (Math.abs(v) < 1e-10) return '0';
+      if (Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v)).replace('-', '−');
+      for (let d = 2; d <= 64; d++) { const n = v * d; if (Math.abs(n - Math.round(n)) < 1e-8) return (Math.round(n) < 0 ? '−' : '') + Math.abs(Math.round(n)) + '/' + d; }
+      return String(parseFloat(v.toFixed(4))).replace('-', '−');
+    };
+    const toNum = function (m) { return m.v.map(function (row) { return row.map(num); }); };
+    const resize = function (m, r, c) {
+      const v = [];
+      for (let i = 0; i < r; i++) { const row = []; for (let j = 0; j < c; j++) row.push(m.v[i] && m.v[i][j] != null ? m.v[i][j] : '0'); v.push(row); }
+      return { r: r, c: c, v: v };
+    };
+    const setMat = function (name, m) { const nm = Object.assign({}, mats); nm[name] = m; self.setState({ mats: nm, savedMsg: false }); };
+
+    // ---------- linear algebra ----------
+    const dims = function (a) { return a.length + '×' + a[0].length; };
+    const add = function (a, b, s) { return a.map(function (row, i) { return row.map(function (v, j) { return v + s * b[i][j]; }); }); };
+    const mul = function (a, b) { const out = []; for (let i = 0; i < a.length; i++) { const row = []; for (let j = 0; j < b[0].length; j++) { let s = 0; for (let t = 0; t < b.length; t++) s += a[i][t] * b[t][j]; row.push(s); } out.push(row); } return out; };
+    const tr = function (a) { return a[0].map(function (_, j) { return a.map(function (row) { return row[j]; }); }); };
+    const rref = function (a) {
+      const m = a.map(function (r) { return r.slice(); }); let lead = 0; const R = m.length, C = m[0].length; let rank = 0, swaps = 0, detMul = 1;
+      for (let r = 0; r < R; r++) {
+        if (lead >= C) break;
+        let i = r;
+        while (Math.abs(m[i][lead]) < 1e-12) { i++; if (i === R) { i = r; lead++; if (lead === C) return { m: m, rank: rank, swaps: swaps, detMul: detMul }; } }
+        if (i !== r) { const t = m[i]; m[i] = m[r]; m[r] = t; swaps++; }
+        const lv = m[r][lead]; detMul *= lv;
+        m[r] = m[r].map(function (v) { return v / lv; });
+        for (let j = 0; j < R; j++) { if (j !== r) { const f = m[j][lead]; m[j] = m[j].map(function (v, t) { return v - f * m[r][t]; }); } }
+        lead++; rank++;
+      }
+      return { m: m, rank: rank, swaps: swaps, detMul: detMul };
+    };
+    const det = function (a) { const n = a.length; const res = rref(a); if (res.rank < n) return 0; return (res.swaps % 2 ? -1 : 1) * res.detMul; };
+    const inv = function (a) { const n = a.length; const aug = a.map(function (row, i) { return row.concat(a.map(function (_, j) { return i === j ? 1 : 0; })); }); const res = rref(aug); for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (Math.abs(res.m[i][j] - (i === j ? 1 : 0)) > 1e-9) return null; return res.m.map(function (row) { return row.slice(n); }); };
+
+    const OPS = [
+      { id: 'add', label: 'Add', title: 'Add', y: true, desc: 'Adds matching entries. Both matrices must have the same size.' },
+      { id: 'sub', label: 'Subtract', title: 'Subtract', y: true, desc: 'Subtracts matching entries. Both matrices must have the same size.' },
+      { id: 'mul', label: 'Multiply', title: 'Multiply', y: true, desc: 'Row-by-column multiplication. Columns of X must equal rows of Y.' },
+      { id: 'scale', label: 'Scale', title: 'Scalar multiple', k: true, desc: 'Multiplies every entry by the number k.' },
+      { id: 'tr', label: 'Transpose', title: 'Transpose', desc: 'Turns rows into columns.' },
+      { id: 'det', label: 'Determinant', title: 'Determinant', desc: 'A single number for a square matrix. If it is 0, the matrix has no inverse.' },
+      { id: 'inv', label: 'Inverse', title: 'Inverse', desc: 'The matrix that multiplies with X to give the identity. Needs a square matrix with det ≠ 0.' },
+      { id: 'pow', label: 'Power', title: 'Power', k: true, desc: 'Multiplies X by itself n times. Needs a square matrix.' },
+      { id: 'rank', label: 'Rank', title: 'Rank', desc: 'The number of independent rows (or columns).' },
+      { id: 'rref', label: 'Row reduce', title: 'Reduced row echelon form', desc: 'Row-reduces X — the basis of Gauss–Jordan elimination.' },
+      { id: 'trace', label: 'Trace', title: 'Trace', desc: 'The sum of the diagonal entries of a square matrix.' },
+      { id: 'solve', label: 'Solve', title: 'Solve a linear system', y: true, desc: 'Finds v so that X·v = Y. Put the coefficients in X and the right-hand side in Y (one column).' }
+    ];
+    const O = OPS.filter(function (o) { return o.id === op; })[0];
+
+    // ---------- compute ----------
+    let res = null, scalar = null, err = '', note = '';
+    const X = toNum(mats[x]), Y = toNum(mats[y]);
+    const bad = function (a) { return a.some(function (r) { return r.some(function (v) { return !isFinite(v); }); }); };
+    const sq = function (a) { return a.length === a[0].length; };
+    const xn = 'Matrix ' + x + ' (' + dims(X) + ')', yn = 'matrix ' + y + ' (' + dims(Y) + ')';
+    let expr = '';
+    try {
+      if (bad(X) || (O.y && bad(Y))) throw new Error('One of the matrices has a box that isn’t a number. Fix it on the left.');
+      switch (op) {
+        case 'add': case 'sub': expr = x + (op === 'add' ? ' + ' : ' − ') + y;
+          if (dims(X) !== dims(Y)) throw new Error(xn + ' and ' + yn + ' have different sizes, so they can’t be ' + (op === 'add' ? 'added' : 'subtracted') + '.');
+          res = add(X, Y, op === 'add' ? 1 : -1); break;
+        case 'mul': expr = x + ' × ' + y;
+          if (X[0].length !== Y.length) throw new Error(xn + ' has ' + X[0].length + ' columns but ' + yn + ' has ' + Y.length + ' rows. For X × Y they must match.');
+          res = mul(X, Y); note = 'Result size: ' + X.length + '×' + Y[0].length + ' (rows of ' + x + ' × columns of ' + y + ').'; break;
+        case 'scale': { const kv = num(k); if (!isFinite(kv)) throw new Error('k must be a number.'); expr = frac(kv) + ' × ' + x; res = X.map(function (r) { return r.map(function (v) { return v * kv; }); }); break; }
+        case 'tr': expr = x + 'ᵀ'; res = tr(X); break;
+        case 'det': expr = 'det(' + x + ')'; if (!sq(X)) throw new Error(xn + ' is not square, so it has no determinant.'); scalar = det(X);
+          if (X.length === 2) note = 'For a 2×2 matrix: ad − bc = (' + frac(X[0][0]) + ')(' + frac(X[1][1]) + ') − (' + frac(X[0][1]) + ')(' + frac(X[1][0]) + ').';
+          else note = Math.abs(scalar) < 1e-10 ? 'The determinant is 0, so this matrix has no inverse.' : 'Computed by row reduction.'; break;
+        case 'inv': expr = x + '⁻¹'; if (!sq(X)) throw new Error(xn + ' is not square, so it has no inverse.');
+          res = inv(X); if (!res) throw new Error('det(' + x + ') = 0, so ' + x + ' has no inverse (it is singular).');
+          note = 'Check: ' + x + ' × ' + x + '⁻¹ gives the identity matrix.'; break;
+        case 'pow': { const n = num(k); expr = x + '^' + k; if (!sq(X)) throw new Error(xn + ' is not square, so it can’t be raised to a power.');
+          if (!Number.isInteger(n) || n < 0 || n > 20) throw new Error('Use a whole number n between 0 and 20.');
+          let p = X.map(function (r, i) { return r.map(function (_, j) { return i === j ? 1 : 0; }); }); for (let t = 0; t < n; t++) p = mul(p, X); res = p; break; }
+        case 'rank': expr = 'rank(' + x + ')'; scalar = rref(X).rank; note = scalar === Math.min(X.length, X[0].length) ? 'Full rank.' : 'Not full rank: some rows depend on others.'; break;
+        case 'rref': expr = 'rref(' + x + ')'; res = rref(X).m; break;
+        case 'trace': expr = 'trace(' + x + ')'; if (!sq(X)) throw new Error(xn + ' is not square, so it has no trace.'); scalar = X.reduce(function (s, r, i) { return s + r[i]; }, 0); break;
+        case 'solve': { expr = 'Solve ' + x + '·v = ' + y; if (!sq(X)) throw new Error('The coefficient matrix ' + x + ' must be square.');
+          if (Y.length !== X.length) throw new Error(yn + ' must have ' + X.length + ' rows to match ' + x + '.');
+          const iv = inv(X); if (!iv) throw new Error('det(' + x + ') = 0, so the system has no unique solution.');
+          res = mul(iv, Y); note = 'v = ' + x + '⁻¹ · ' + y + '. Each row of the answer is one unknown.'; break; }
+      }
+    } catch (e) { err = e.message; res = null; scalar = null; }
+
+    const M = mats[sel];
+    const grid = M.v.map(function (row, i) {
+      return { cells: row.map(function (val, j) {
+        const okv = isFinite(num(val));
+        return { id: 'cell-' + sel + '-' + i + '-' + j, label: 'Row ' + (i + 1) + ', column ' + (j + 1), val: val, border: okv ? '#DCCFB8' : '#B42318',
+          on: function (e) { const nv = M.v.map(function (r) { return r.slice(); }); nv[i][j] = e.target.value; setMat(sel, { r: M.r, c: M.c, v: nv }); } };
+      }) };
+    });
+    const saveTo = st.saveTo || 'C';
+    return {
+      slots: NAMES.map(function (n) { const on = n === sel; const m = mats[n]; return { name: n, dim: m.r + ' × ' + m.c, on: on ? 'true' : 'false', chip: CHIP[n], fg: on ? '#FFFFFF' : '#212D61', bg: on ? '#212D61' : '#FFFFFF', border: on ? '0' : '1.5px solid #DDE0EA', pick: function () { self.setState({ sel: n }); } }; }),
+      selName: sel, rows: M.r, cols: M.c,
+      rowsUp: function () { if (M.r < 6) setMat(sel, resize(M, M.r + 1, M.c)); },
+      rowsDown: function () { if (M.r > 1) setMat(sel, resize(M, M.r - 1, M.c)); },
+      colsUp: function () { if (M.c < 6) setMat(sel, resize(M, M.r, M.c + 1)); },
+      colsDown: function () { if (M.c > 1) setMat(sel, resize(M, M.r, M.c - 1)); },
+      fillIdentity: function () { setMat(sel, { r: M.r, c: M.c, v: M.v.map(function (r, i) { return r.map(function (_, j) { return i === j ? '1' : '0'; }); }) }); },
+      fillRandom: function () { setMat(sel, { r: M.r, c: M.c, v: M.v.map(function (r) { return r.map(function () { return String(Math.floor(Math.random() * 19) - 9); }); }) }); },
+      fillZero: function () { setMat(sel, { r: M.r, c: M.c, v: M.v.map(function (r) { return r.map(function () { return '0'; }); }) }); },
+      grid: grid,
+      badCells: M.v.some(function (r) { return r.some(function (v) { return !isFinite(num(v)); }); }),
+      ops: OPS.map(function (o) { const on = o.id === op; return { label: o.label, title: o.title, on: on ? 'true' : 'false', bg: on ? '#212D61' : '#FFFFFF', fg: on ? '#FFFFFF' : '#212D61', border: on ? '0' : '1px solid #DDE0EA', pick: function () { self.setState({ op: o.id, savedMsg: false }); } }; }),
+      opSym: { add: '+', sub: '−', mul: '×', solve: '· v =' }[op] || '',
+      x: x, y: y, k: k,
+      xLabel: op === 'solve' ? 'Coefficients X =' : 'X =',
+      yLabel: op === 'solve' ? 'Right-hand side Y =' : 'Y =',
+      kLabel: op === 'pow' ? 'n =' : 'k =',
+      needsY: !!O.y, needsK: !!O.k,
+      onX: function (e) { self.setState({ x: e.target.value, savedMsg: false }); },
+      onY: function (e) { self.setState({ y: e.target.value, savedMsg: false }); },
+      onK: function (e) { self.setState({ k: e.target.value, savedMsg: false }); },
+      exprTxt: expr || O.title,
+      isErr: !!err, errTxt: err,
+      isScalar: scalar !== null && !err, scalarTxt: scalar !== null ? frac(scalar) : '',
+      isMatrix: !!res && !err,
+      resRows: res ? res.map(function (r) { return r.map(frac); }) : [],
+      hasNote: !!note && !err, noteTxt: note,
+      saveTo: saveTo,
+      onSaveTo: function (e) { self.setState({ saveTo: e.target.value, savedMsg: false }); },
+      saveResult: function () { if (!res) return; const nm = Object.assign({}, mats); nm[saveTo] = { r: res.length, c: res[0].length, v: res.map(function (r) { return r.map(function (v) { return frac(v).replace('−', '-'); }); }) }; self.setState({ mats: nm, savedMsg: true }); },
+      savedMsg: !!st.savedMsg
+    };
+  }
+}
+</script>
+</body>
+</html>

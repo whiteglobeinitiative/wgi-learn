@@ -25,8 +25,8 @@ consumer choosing between two goods: \emph{fried rice} ($F$) and \emph{dessert} 
 % ---------------------------------------------------------------------
 
 \begin{definition}[Budget constraint]
-The \textbf{budget constraint} is the economic limit on the goods and services a consumer can afford, given
-income and current prices. With prices $P_F$ and $P_D$ and income $m$, the \textbf{budget line} is the set of
+The \textbf{budget constraint}\index{budget constraint} is the economic limit on the goods and services a consumer can afford, given
+income and current prices. With prices $P_F$ and $P_D$ and income $m$, the \textbf{budget line}\index{budget line} is the set of
 bundles that exactly exhaust income:
 \begin{equation}\label{eq:tools-bl}
   P_F F + P_D D = m .
@@ -66,7 +66,7 @@ fried rice.
 \subsection{Kinked budget constraints}
 
 Discounts, quotas, taxes and subsidies that apply to only some units of a good create \emph{kinks} in the
-budget constraint. Kinked constraints appear repeatedly in public finance---in income tax schedules, in
+budget constraint. Kinked constraints appear repeatedly in public finance: in income tax schedules, in
 transfer programmes and in subsidised rations.
 
 \begin{example}[A quantity discount]
@@ -117,7 +117,7 @@ on a good (the line rotates inward) and a subsidy (the line rotates outward).
 \subsection{The numeraire}
 
 \begin{definition}[Numeraire]
-A \textbf{numeraire} is a good whose price is set equal to one, so that it serves as the unit of account in
+A \textbf{numeraire}\index{numeraire} is a good whose price is set equal to one, so that it serves as the unit of account in
 which all other prices and income are measured.
 \end{definition}
 
@@ -138,24 +138,24 @@ the consumer ranks bundles.
 
 \begin{definition}[Preference relations]
 \begin{itemize}
-  \item \textbf{Strict preference}: $(F_1,D_1)\succ(F_2,D_2)$, bundle 1 is strictly preferred to bundle 2.
+  \item \textbf{Strict preference}\index{preferences!strict}: $(F_1,D_1)\succ(F_2,D_2)$, bundle 1 is strictly preferred to bundle 2.
   \item \textbf{Indifference}: $(F_1,D_1)\sim(F_2,D_2)$, the two bundles are equally good.
-  \item \textbf{Weak preference}: $(F_1,D_1)\succeq(F_2,D_2)$, bundle 1 is at least as good as bundle 2.
+  \item \textbf{Weak preference}\index{preferences!weak}: $(F_1,D_1)\succeq(F_2,D_2)$, bundle 1 is at least as good as bundle 2.
 \end{itemize}
 \end{definition}
 
-\begin{assumption}[Rational preferences]
+\begin{assumption}[Rational preferences]\index{preferences!rational}
 \begin{enumerate}
   \item \textbf{Completeness.} Any two bundles can be compared: for all $x,y$, either $x\succeq y$ or
         $y\succeq x$, or both.
   \item \textbf{Reflexivity.} Every bundle is at least as good as itself: $x\succeq x$.
   \item \textbf{Transitivity.} If $x\succeq y$ and $y\succeq z$, then $x\succeq z$.
 \end{enumerate}
-We also assume \textbf{monotonicity} (non-satiation): more of a good is preferred to less.
+We also assume \textbf{monotonicity}\index{monotonicity} (non-satiation): more of a good is preferred to less.
 \end{assumption}
 
 Preferences satisfying these axioms (and a continuity condition) can be represented by a \textbf{utility
-function} $U(F,D)$, in the sense that
+function}\index{utility function} $U(F,D)$, in the sense that
 \[
   (F_1,D_1)\succeq(F_2,D_2) \quad\text{if and only if}\quad U(F_1,D_1)\ge U(F_2,D_2).
 \]
@@ -163,8 +163,8 @@ function} $U(F,D)$, in the sense that
 \subsection{Indifference curves}
 
 \begin{definition}[Indifference curve and map]
-An \textbf{indifference curve} (IC) is the set of bundles between which the consumer is indifferent, i.e.\ all
-bundles giving the same utility. A family of indifference curves is an \textbf{indifference map}; curves further
+An \textbf{indifference curve}\index{indifference curve} (IC) is the set of bundles between which the consumer is indifferent, i.e.\ all
+bundles giving the same utility. A family of indifference curves is an \textbf{indifference map}\index{indifference map}; curves further
 from the origin represent higher utility.
 \end{definition}
 
@@ -195,12 +195,12 @@ from the origin represent higher utility.
         preferred, so the two cannot lie on the same indifference curve.
   \item \textbf{They cannot intersect.} Suppose $IC_1$ and $IC_2$ crossed at a point $X$. Take $A$ on $IC_1$ and
         $C$ on $IC_2$ with $A$ above and to the right of $C$, so $A\succ C$. Since $A\sim X$ and $X\sim C$,
-        transitivity requires $A\sim C$---a contradiction.
+        transitivity requires $A\sim C$, which is a contradiction.
   \item \textbf{They are convex to the origin} (for typical preferences). As the consumer has more fried rice
         and less dessert, she is willing to give up less and less dessert for an extra plate of fried rice.
 \end{enumerate}
 
-The (absolute) slope of an indifference curve is the \textbf{marginal rate of substitution},
+The (absolute) slope of an indifference curve is the \textbf{marginal rate of substitution}\index{marginal rate of substitution},
 \[
   MRS = -\frac{\dd D}{\dd F}\bigg|_{U\ \text{const}} = \frac{MU_F}{MU_D},
 \]
@@ -241,13 +241,13 @@ curve; $IC_3$ is unattainable.}
 \label{fig:tools-eq}
 \end{figure}
 
-The second form of \eqref{eq:tools-tangency} is the \textbf{equimarginal principle}: at the optimum the last taka
+The second form of \eqref{eq:tools-tangency} is the \textbf{equimarginal principle}\index{equimarginal principle}: at the optimum the last taka
 spent on each good yields the same marginal utility. If $MU_F/P_F > MU_D/P_D$, shifting a taka from dessert to
 fried rice would raise utility.
 
 \subsection{The Lagrange method: Cobb--Douglas preferences}
 
-\begin{assumption}[Cobb--Douglas utility]
+\begin{assumption}[Cobb--Douglas utility]\index{Cobb--Douglas utility}
 \[
   U(F,D) = F^{\alpha}D^{\beta}, \qquad \alpha,\beta>0 .
 \]
@@ -313,19 +313,19 @@ Figure~\ref{fig:tools-eq}.)
 
 When the price of a good changes, the consumer's choice changes for two reasons.
 \begin{itemize}
-  \item \textbf{Substitution effect (SE).} The good becomes relatively more (or less) expensive, so the consumer
+  \item \textbf{Substitution effect (SE).}\index{substitution effect} The good becomes relatively more (or less) expensive, so the consumer
         substitutes away from (or towards) it, holding her standard of living constant.
-  \item \textbf{Income effect (IE).} A higher price reduces the purchasing power of a given income, making the
+  \item \textbf{Income effect (IE).}\index{income effect} A higher price reduces the purchasing power of a given income, making the
         consumer effectively poorer (or richer).
 \end{itemize}
-The total \textbf{price effect} is the sum of the two.
+The total \textbf{price effect}\index{price effect} is the sum of the two.
 
 There are two standard ways of holding the standard of living constant.
 \begin{definition}[Hicks and Slutsky compensation]
 \begin{itemize}
-  \item \textbf{Hicksian} compensation adjusts income so that the consumer can just reach her \emph{original
+  \item \textbf{Hicksian}\index{compensation!Hicksian} compensation adjusts income so that the consumer can just reach her \emph{original
         level of utility} at the new prices.
-  \item \textbf{Slutsky} compensation adjusts income so that the consumer can just afford her \emph{original
+  \item \textbf{Slutsky}\index{compensation!Slutsky} compensation adjusts income so that the consumer can just afford her \emph{original
         bundle} at the new prices.
 \end{itemize}
 \end{definition}
@@ -373,10 +373,10 @@ the original indifference curve; its tangency $E_3$ separates the two effects:
 \begin{keyresult}[Signs of the effects for a price rise]
 \begin{itemize}
   \item The substitution effect always reduces consumption of the good whose price has risen.
-  \item \textbf{Normal good}: the income effect also reduces consumption; both effects reinforce each other.
-  \item \textbf{Inferior good}: the income effect increases consumption, but it is smaller in absolute value than
+  \item \textbf{Normal good}\index{normal good}: the income effect also reduces consumption; both effects reinforce each other.
+  \item \textbf{Inferior good}\index{inferior good}: the income effect increases consumption, but it is smaller in absolute value than
         the substitution effect ($|IE|<|SE|$), so demand still falls.
-  \item \textbf{Giffen good}: the income effect increases consumption and outweighs the substitution effect
+  \item \textbf{Giffen good}\index{Giffen good}: the income effect increases consumption and outweighs the substitution effect
         ($|IE|>|SE|$), so demand rises with price.
 \end{itemize}
 \end{keyresult}
@@ -388,7 +388,7 @@ This decomposition is the central tool of Part~III: a tax on wages or on interes
 \section{Elasticities}
 % ---------------------------------------------------------------------
 
-\begin{definition}[Elasticities]
+\begin{definition}[Elasticities]\index{elasticity}
 \begin{align*}
   \text{Price elasticity of demand (supply)} &= \frac{\%\Delta Q_{D}\ (\%\Delta Q_S)}{\%\Delta P},\\[1mm]
   \text{Income elasticity of demand} &= \frac{\%\Delta Q_D}{\%\Delta I},\\[1mm]
@@ -398,11 +398,11 @@ This decomposition is the central tool of Part~III: a tax on wages or on interes
 
 \begin{itemize}
   \item The \emph{price elasticity} measures how strongly quantity demanded or supplied reacts to a change in
-        price. Demand is \textbf{elastic} if $|\varepsilon|>1$ and \textbf{inelastic} if $|\varepsilon|<1$.
+        price. Demand is \textbf{elastic}\index{elasticity!elastic and inelastic} if $|\varepsilon|>1$ and \textbf{inelastic} if $|\varepsilon|<1$.
   \item The \emph{income elasticity} is positive for normal goods and negative for inferior goods; normal goods
         with income elasticity above one are luxuries.
-  \item The \emph{cross-price elasticity} tells us whether two goods are \textbf{substitutes} (positive) or
-        \textbf{complements} (negative). Tea and sugar, for instance, are complements: a rise in the price of
+  \item The \emph{cross-price elasticity} tells us whether two goods are \textbf{substitutes}\index{substitutes} (positive) or
+        \textbf{complements}\index{complements} (negative). Tea and sugar, for instance, are complements: a rise in the price of
         tea reduces the demand for sugar.
 \end{itemize}
 
@@ -443,7 +443,7 @@ For a linear demand curve $Q=a-bP$, the point elasticity is $\varepsilon = -bP/Q
 intercept, $-1$ at the midpoint and $0$ at the quantity intercept: the upper half of a linear demand curve is
 elastic and the lower half inelastic.
 
-A \textbf{constant-elasticity} demand curve has the form $Q_D = aP^{-c}$, whose elasticity is $-c$ at every
+A \textbf{constant-elasticity}\index{elasticity!constant} demand curve has the form $Q_D = aP^{-c}$, whose elasticity is $-c$ at every
 point; a constant-elasticity supply curve is $Q_S=bP^{d}$, with elasticity $d$. For a linear supply curve, a line
 that meets the price axis is elastic, one that meets the quantity axis is inelastic, and one through the origin
 has unit elasticity.
@@ -469,11 +469,11 @@ has unit elasticity.
 \section{Consumer and producer surplus}
 % ---------------------------------------------------------------------
 
-\begin{definition}[Surplus]
-\textbf{Consumer surplus} is the difference between what consumers are willing to pay for each unit (the height
+\begin{definition}[Surplus]\index{surplus}
+\textbf{Consumer surplus}\index{consumer surplus} is the difference between what consumers are willing to pay for each unit (the height
 of the demand curve) and what they actually pay, summed over all units bought: the area below the demand curve
-and above the price. \textbf{Producer surplus} is the area above the supply curve and below the price.
-\textbf{Total surplus} is their sum.
+and above the price. \textbf{Producer surplus}\index{producer surplus} is the area above the supply curve and below the price.
+\textbf{Total surplus}\index{total surplus} is their sum.
 \end{definition}
 
 In a competitive market without distortions, equilibrium maximises total surplus. Taxes, as we shall see in

@@ -1,9 +1,36 @@
-\input{glyphtounicode}\pdfgentounicode=1
-\RequirePackage{cmap}
+% Public Finance: Theory and Policy -- compile with XeLaTeX (twice, then once more for the index)
 \documentclass[11pt,twoside,openright]{book}
-\input{preamble}
+\usepackage{wgibook}
+
+\wgisetup{
+  title    = {Public\\Finance},
+  subtitle = {Theory and Policy},
+  tagline  = {Taxation, Behaviour, Deficits and Public Debt},
+  authors  = {Biplob Kumar Nandi\\Gazi Quamrul Hasan},
+  prepared = {Atikur Rahman\enspace\textperiodcentered\enspace Anisur Rahman},
+  edition  = {First edition},
+  year     = {2026},
+  series   = {WGI Textbooks in Economics},
+  blurb    = {Every government taxes, spends and borrows. \emph{Public Finance: Theory and Policy} explains
+              who really bears the burden of taxes, why taxes cost society more than the revenue they raise,
+              how taxes change the decisions to work, save and invest, and when public debt becomes
+              unsustainable. The analysis is built from simple diagrams, algebra and numerical examples, and
+              is applied throughout to the tax system and public finances of a developing economy, with
+              particular reference to Bangladesh.},
+  highlights = {{\wgidisplay\scshape\color{wgiteal}\addfontfeature{LetterSpace=8}inside the book}\par\vspace{1mm}
+              \begin{itemize}[leftmargin=5mm,itemsep=0pt]
+                \item tax incidence, deadweight loss and optimal taxation
+                \item taxes and labour supply, saving and investment
+                \item income tax, customs duty, VAT, evasion and tax reform
+                \item deficit financing and debt dynamics
+                \item worked examples and review questions in every chapter
+              \end{itemize}},
+}
+
 \hypersetup{pdftitle={Public Finance: Theory and Policy},
-            pdfauthor={Biplob Kumar Nandi and Gazi Quamrul Hasan; prepared by Atikur Rahman and Anisur Rahman}}
+            pdfauthor={Biplob Kumar Nandi and Gazi Quamrul Hasan},
+            pdfsubject={Public finance textbook, White Globe Initiative},
+            pdfkeywords={public finance, taxation, tax incidence, optimal taxation, public debt, Bangladesh}}
 
 \begin{document}
 \frontmatter
@@ -35,4 +62,6 @@
 
 \backmatter
 \input{back}
+\printindex
+\wgimakebackcover
 \end{document}
