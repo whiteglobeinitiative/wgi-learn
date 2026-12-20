@@ -273,12 +273,7 @@ a{color:#212D61}a:hover{color:#151D42}
 <sc-if value="{{ full }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M9 4v5H4"></path><path d="M15 4v5h5"></path><path d="M9 20v-5H4"></path><path d="M15 20v-5h5"></path></svg></sc-if>
 </button>
 </div>
-<sc-if value="{{ full }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(320px, 70%); z-index: 6">
-<label for="zoom-full" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Zoom the desk</label>
-<input id="zoom-full" type="range" min="0.6" max="1.8" step="0.01" value="{{ zoom }}" onChange="{{ onZoom }}" style="width: 100%; height: 28px; accent-color: #22A4A4">
-</div>
-</sc-if>
+
 
 <sc-if value="{{ donate }}" hint-placeholder-val="{{ false }}">
 <div class="wgi-fade" style="position: absolute; inset: 0; background: rgba(15,10,5,0.55); display: flex; align-items: center; justify-content: center; z-index: 8; padding: 20px">
@@ -301,12 +296,7 @@ a{color:#212D61}a:hover{color:#151D42}
 </sc-if>
 </div>
 </div>
-<sc-if value="{{ notFull }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; justify-content: center; padding-top: 4px">
-<label for="zoom" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Zoom the desk</label>
-<input id="zoom" type="range" min="0.6" max="1.8" step="0.01" value="{{ zoom }}" onChange="{{ onZoom }}" style="width: min(360px, 80%); height: 28px; accent-color: #22A4A4">
-</div>
-</sc-if>
+
 </sc-if>
 
 </main>

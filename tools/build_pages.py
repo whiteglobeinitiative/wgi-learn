@@ -37,6 +37,7 @@ COVERS = {  # book covers uploaded to the design canvas -> the same images on th
     "/_blob/183ac78834f7ea052cfad779100f4325": "books/data-starts-with-a-question/cover.jpg",
     "/_blob/c890d43067ad5b5e8b0b0a867f911b9a": "books/complete-latex-guide/cover.jpg",
 }
+FLOAT_LAB = {"bookshelf.html"}  # pages that show the floating Virtual Lab button
 BOOK_ORDER = ["public-finance", "intermediate-macroeconomics", "data-starts-with-a-question", "complete-latex-guide"]
 COLORS = {"public-finance": "#212D61", "intermediate-macroeconomics": "#6E2F34", "data-starts-with-a-question": "#2F4A3E", "complete-latex-guide": "#0F2340"}
 
@@ -96,6 +97,8 @@ def build(out, main, title, desc):
 <title>%s</title>
 <meta name="description" content="%s">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("wgi-embed");</script>
+<style>.wgi-embed header,.wgi-embed nav[aria-label="Virtual Lab tools"]{display:none!important}.wgi-embed body{background:#FBF8F2}</style>
 %s
 <style>body{margin:0;background:#FBF8F2;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1E1B16}#app>noscript{display:block;padding:40px;font-family:sans-serif}</style>
 </head>
@@ -108,10 +111,11 @@ def build(out, main, title, desc):
 <script>
 %s
 DC.mount(%r, document.getElementById('app'));
-</script>
+</script>%s
 </body>
 </html>
-""" % (html.escape(title), html.escape(desc), "\n".join(dict.fromkeys(heads)), tpl, defs, main)
+""" % (html.escape(title), html.escape(desc), "\n".join(dict.fromkeys(heads)), tpl, defs, main,
+       '\n<script src="assets/js/lab-float.js"></script>' if out in FLOAT_LAB else "")
     (ROOT / out).write_text(fix(page), encoding="utf-8")
     print("wrote", out)
 

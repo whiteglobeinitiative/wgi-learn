@@ -202,3 +202,11 @@ body.reader, body.landing { background: var(--paper); color: var(--ink); }
 .chapter table.code-col-1 td:first-child strong { color: #1F4FA8; font-weight: 600; }
 .chapter table.code-col-1 th { font-family: Inter, sans-serif; }
 .chapter table.code-col-1 td:first-child { width: 44%; }
+
+/* ---------- reading with the Virtual Lab docked at the side ---------- */
+html.wlf-docked .reader-grid { grid-template-columns: 240px minmax(0, 1fr); }
+html.wlf-docked .onthispage { display: none; }
+html.wlf-docked.wlf-narrow .reader-grid { grid-template-columns: minmax(0, 1fr); }
+html.wlf-docked.wlf-narrow .sidebar { display: none; }
+html.wlf-docked .read-progress { display: none !important; }
+html.wlf-docked .content { padding-left: 28px; padding-right: 28px; }
