@@ -47,7 +47,7 @@
   // ---------- build a fresh DOM tree from the template ----------
   var EVENTS = { onclick: 'click', onchange: 'change', onkeydown: 'keydown', oninput: 'input', onfocus: 'focus', onblur: 'blur',
     onpointerdown: 'pointerdown', onpointermove: 'pointermove', onpointerup: 'pointerup', onpointercancel: 'pointercancel',
-    onmouseenter: 'mouseenter', onmouseleave: 'mouseleave', onsubmit: 'submit' };
+    onmouseenter: 'mouseenter', onmouseleave: 'mouseleave', onsubmit: 'submit', onwheel: 'wheel' };
   var BOOL = { disabled: 1, checked: 1, hidden: 1, selected: 1, readonly: 1, required: 1 };
 
   function build(node, scope, inst, out) {
@@ -134,7 +134,7 @@
         }
         n = n.parentNode;
       }
-    }, capture);
+    }, type === 'wheel' ? { passive: false } : capture);
   }
 
   // ---------- patch old DOM to match new DOM ----------

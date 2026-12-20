@@ -288,7 +288,7 @@ a{color:#212D61}a:hover{color:#151D42}
 <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{ bookTitle }}</h1>
 <div class="wgi-fade" style="{{ deskFrame }}">
 <div class="wgi-table" style="{{ deskView }}">
-<div style="position: absolute; left: 50%; top: 50%; width: min(100cqw, 160cqh); aspect-ratio: 16 / 10; transform: translate(-50%, -50%) scale({{ zoom }}); transform-origin: 50% 50%; transition: transform .25s ease; container-type: inline-size">
+<div style="position: absolute; left: 50%; top: 50%; width: min(100cqw, 160cqh); aspect-ratio: 16 / 10; transform: {{ sceneT }}; transform-origin: 50% 50%; transition: transform .45s cubic-bezier(.3,.6,.25,1); container-type: inline-size">
 
 <button type="button" class="wgi-tapable" onClick="{{ openDonate }}" aria-label="Support White Globe Initiative" style="position: absolute; left: 78cqw; top: 9.0cqw; width: 18cqw; height: 15cqw; transform: rotate(5deg); border: 0; padding: 1.6cqw 1.6cqw; box-sizing: border-box; background: #FFFDF4; box-shadow: 0.3cqw 0.5cqw 1cqw rgba(0,0,0,0.35); text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.5cqw; font: inherit">
 <span style="font-family: Caveat, cursive; font-size: 1.75cqw; line-height: 1.1; color: #212D61; max-width: 9.5cqw">Learning here is free.</span>
@@ -351,7 +351,7 @@ a{color:#212D61}a:hover{color:#151D42}
 <sc-if value="{{ openBookView }}" hint-placeholder-val="{{ false }}">
 <div class="wgi-soft-in" style="position: absolute; left: 20cqw; top: 11cqw; width: 60cqw; height: 40cqw">
 <div aria-hidden="true" style="position: absolute; inset: 0; transform: translate(0.6cqw, 1.1cqw); border-radius: 0.6cqw; background: rgba(0,0,0,0.45); filter: blur(1.4cqw)"></div>
-<div onPointerDown="{{ pDown }}" onPointerMove="{{ pMove }}" onPointerUp="{{ pUp }}" onPointerCancel="{{ pUp }}" style="position: absolute; inset: 0; display: flex; perspective: 260cqw; touch-action: none; cursor: grab; user-select: none">
+<div onPointerDown="{{ pDown }}" onPointerMove="{{ pMove }}" onPointerUp="{{ pUp }}" onPointerCancel="{{ pUp }}" onWheel="{{ onWheel }}" style="position: absolute; inset: 0; display: flex; perspective: 260cqw; touch-action: none; cursor: grab; user-select: none">
 <div style="position: relative; flex: 1 1 0; height: 100%"><dc-import name="BookPage" page="{{ baseL }}" side="left" hint-size="100%,100%"></dc-import>
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to left, rgba(0,0,0,0.28), rgba(0,0,0,0) 60%); opacity: {{ shadeL }}; border-radius: 6px 0 0 6px"></div></div>
 <div style="position: relative; flex: 1 1 0; height: 100%"><dc-import name="BookPage" page="{{ baseR }}" side="right" hint-size="100%,100%"></dc-import>
@@ -371,6 +371,19 @@ a{color:#212D61}a:hover{color:#151D42}
 <div style="position: absolute; top: 14px; left: 14px; display: flex; gap: 8px; z-index: 6">
 <button type="button" class="wgi-desk-btn" onClick="{{ deskBack }}" aria-label="{{ deskBackLabel }}" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(20,14,8,0.55); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M15 6l-6 6 6 6"></path></svg></button>
 </div>
+<sc-if value="{{ openBookView }}" hint-placeholder-val="{{ false }}">
+<div role="radiogroup" aria-label="How close to read" style="position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(20,14,8,0.72); box-shadow: 0 6px 18px rgba(0,0,0,0.35)">
+<button type="button" onClick="{{ pagePrev }}" aria-label="Previous page" style="width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: #FFFFFF; cursor: pointer; font-size: 22px; line-height: 1">‹</button>
+<sc-for list="{{ views }}" as="v" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{ v.on }}" onClick="{{ v.pick }}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: {{ v.bg }}; color: {{ v.fg }}; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap">{{ v.name }}</button></sc-for>
+<button type="button" onClick="{{ pageNext }}" aria-label="Next page" style="width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: #FFFFFF; cursor: pointer; font-size: 22px; line-height: 1">›</button>
+</div>
+<sc-if value="{{ pageView }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); z-index: 6; display: flex; flex-direction: column; gap: 8px">
+<button type="button" class="wgi-desk-btn" onClick="{{ panUp }}" aria-label="Scroll up the page" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(20,14,8,0.6); color: #FFFFFF; cursor: pointer; font-size: 18px">▲</button>
+<button type="button" class="wgi-desk-btn" onClick="{{ panDown }}" aria-label="Scroll down the page" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(20,14,8,0.6); color: #FFFFFF; cursor: pointer; font-size: 18px">▼</button>
+</div>
+</sc-if>
+</sc-if>
 <div style="position: absolute; top: 14px; right: 14px; z-index: 6; display: flex; gap: 8px; align-items: center">
 <sc-if value="{{ hasWeb }}" hint-placeholder-val="{{ true }}"><a href="{{ webHref }}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(20,14,8,0.7); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18"></path></svg>Web version</a></sc-if><sc-if value="{{ hasPdf }}" hint-placeholder-val="{{ false }}"><a href="{{ pdfHref }}" download style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(20,14,8,0.7); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>PDF</a></sc-if><sc-if value="{{ hasBuy }}" hint-placeholder-val="{{ false }}"><a href="{{ buyHref }}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(20,14,8,0.7); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 19V6a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2"></path><path d="M8 8h7"></path></svg>Buy print</a></sc-if>
 <button type="button" class="wgi-desk-btn" onClick="{{ toggleFull }}" aria-label="{{ fullLabel }}" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(20,14,8,0.55); cursor: pointer; display: flex; align-items: center; justify-content: center">
@@ -440,6 +453,19 @@ DC.def('Bookshelf', (function () {
 
 class Component extends DCLogic {
   renderVals() {
+    if (!this._keys && typeof document !== 'undefined') {
+      this._keys = true; const me = this;
+      document.addEventListener('keydown', function (e) {
+        const c = me.state || {};
+        if (c.phase !== 'desk' || !c.open || e.altKey || e.ctrlKey || e.metaKey) return;
+        const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+        const v = me.renderVals();
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); v.pageNext(); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); v.pagePrev(); }
+        else if (e.key === 'ArrowDown' && v.pageView) { e.preventDefault(); v.panDown(); }
+        else if (e.key === 'ArrowUp' && v.pageView) { e.preventDefault(); v.panUp(); }
+      });
+    }
     const self = this;
     if (!this.state && typeof window !== 'undefined' && window.WGI_SITE && window.location) {
       const hm = /desk=([\w-]+)/.exec(window.location.hash || '');
@@ -453,6 +479,11 @@ class Component extends DCLogic {
     const spread = st.spread || 0;
     const q = st.q || '';
     const zoom = st.zoom == null ? 1 : st.zoom;
+    let savedView = 'book';
+    try { savedView = localStorage.getItem('wgi-desk-view') || 'book'; } catch (e) { }
+    const view = st.view || savedView;
+    const side = st.side || 'L';
+    const pan = st.pan == null ? 0 : st.pan;
     const full = !!st.full;
     const notes = st.notes || [];
     const bm = st.bm || { sel: 2, book: 0, page: 5 };
@@ -644,6 +675,46 @@ class Component extends DCLogic {
       deskFrame: full ? 'position: fixed; inset: 0; z-index: 100; background: #3A2414' : 'position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(46,28,14,0.25)',
       deskView: full ? 'position: absolute; inset: 0; overflow: hidden; container-type: size' : 'position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; container-type: size',
       zoom: zoom,
+      sceneT: (function () {
+        if (!isOpen || view === 'desk') return 'translate(-50%, -50%)';
+        if (view === 'book') return 'translate(-50%, -50%) scale(1.42)';
+        // one page: 2.2x, page centre x at 35 (left) or 65 (right) of 100; scene height 62.5; page spans 11..51
+        const Z = 2.2, vis = 62.5 / Z, cy = 11 + vis / 2 + pan * (40 - vis);
+        const tx = side === 'L' ? 15 : -15, ty = -(cy - 31.25) / 62.5 * 100;
+        return 'translate(-50%, -50%) scale(' + Z + ') translate(' + tx + '%, ' + ty.toFixed(2) + '%)';
+      })(),
+      pageView: isOpen && view === 'page',
+      views: [['desk', 'Desk'], ['book', 'Book'], ['page', 'One page']].map(function (v) {
+        const on = view === v[0];
+        return { name: v[1], on: on ? 'true' : 'false', bg: on ? '#22A4A4' : 'transparent', fg: on ? '#10163A' : '#FFFFFF',
+          pick: function () { try { localStorage.setItem('wgi-desk-view', v[0]); } catch (e) { } self.setState({ view: v[0], pan: 0 }); } };
+      }),
+      pageNext: function () {
+        const c = self.state || {}; if (c.drag) return;
+        const v = c.view || savedView, sd = c.side || 'L', cur = c.spread || 0;
+        if (v === 'page' && sd === 'L') { self.setState({ side: 'R', pan: 0 }); return; }
+        if (cur >= maxSpread) return;
+        if (v === 'page') self.setState({ side: 'L', pan: 0 });
+        finish('next', 1);
+      },
+      pagePrev: function () {
+        const c = self.state || {}; if (c.drag) return;
+        const v = c.view || savedView, sd = c.side || 'L', cur = c.spread || 0;
+        if (v === 'page' && sd === 'R') { self.setState({ side: 'L', pan: 0 }); return; }
+        if (cur <= 0) return;
+        if (v === 'page') self.setState({ side: 'R', pan: 0 });
+        finish('prev', 1);
+      },
+      panUp: function () { const c = self.state || {}; self.setState({ pan: Math.max(0, (c.pan || 0) - 0.34) }); },
+      panDown: function () { const c = self.state || {}; self.setState({ pan: Math.min(1, (c.pan || 0) + 0.34) }); },
+      onWheel: function (e) {
+        const c = self.state || {}; if ((c.view || savedView) !== 'page') return;
+        e.preventDefault();
+        const now = Date.now(); const p0 = c.pan || 0; const dy = e.deltaY || 0;
+        if (dy > 0 && p0 >= 1) { if (!self._wt || now - self._wt > 700) { self._wt = now; self.renderVals().pageNext(); } return; }
+        if (dy < 0 && p0 <= 0) { if (!self._wt || now - self._wt > 700) { self._wt = now; self.renderVals().pagePrev(); } return; }
+        self.setState({ pan: Math.max(0, Math.min(1, p0 + dy / 900)) });
+      },
       onZoom: function (e) { self.setState({ zoom: parseFloat(e.target.value) }); },
       full: full, notFull: !full,
       fullLabel: full ? 'Exit full screen' : 'Full screen',
@@ -657,7 +728,7 @@ class Component extends DCLogic {
       bookTitle: bk[0], bookShelf: shelf.name, bookColor: CLOTH[bcc], bookFoil: FOIL[bcc], bookImg: COVER[bk[0]] || '', bookCloth: !COVER[bk[0]],
       webHref: WEB[bk[0]] || '', hasWeb: !!WEB[bk[0]], pdfHref: PDF[bk[0]] || '', hasPdf: SITE && !!PDF[bk[0]], buyHref: BUY[bk[0]] || '', hasBuy: !!BUY[bk[0]],
       closedBook: !isOpen, openBookView: isOpen,
-      openBook: function () { self.setState({ open: true, spread: 0, drag: null }); },
+      openBook: function () { self.setState({ open: true, spread: 0, drag: null, side: 'L', pan: 0 }); },
       baseL: baseL, baseR: baseR,
       leafOn: leafOn, leafLeft: leafLeft, leafOrigin: leafOrigin, leafT: leafT,
       leafTrans: drag && drag.anim ? 'transform .43s cubic-bezier(.3,.6,.25,1)' : 'none',
@@ -667,6 +738,12 @@ class Component extends DCLogic {
       pDown: function (e) {
         if (e.target && e.target.closest && e.target.closest('a,button')) return;
         if ((self.state || {}).drag) return;
+        if (((self.state || {}).view || savedView) === 'page') {
+          const box = e.currentTarget.closest('.wgi-table').getBoundingClientRect();
+          const vv = self.renderVals();
+          if (e.clientX > box.left + box.width / 2) vv.pageNext(); else vv.pagePrev();
+          return;
+        }
         const rect = e.currentTarget.getBoundingClientRect();
         const rx = (e.clientX - rect.left) / rect.width, gy = (e.clientY - rect.top) / rect.height;
         const cur = (self.state && self.state.spread) || 0;
