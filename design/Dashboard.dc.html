@@ -110,7 +110,8 @@ class Component extends DCLogic {
     });
     const going = books.filter(function (b) { return b.started; }).sort(function (a, b) { return (b.lastAt || 0) - (a.lastAt || 0); });
     const cur = going[0];
-    const starts = Object.keys(start).filter(function (k) { return k === 'pf'; }).map(function (k) { return { book: 'Public Finance', where: start[k].title }; });
+    const SN = { pf: 'Public Finance', mac: 'Intermediate Macroeconomics', st: 'Data Starts with a Question', lx: 'From \\begin to \\end' };
+    const starts = Object.keys(start).filter(function (k) { return SN[k] && start[k] && start[k].title; }).sort(function (a, b) { return (start[b].at || 0) - (start[a].at || 0); }).map(function (k) { return { book: SN[k], where: start[k].title }; });
     return {
       books: books,
       hasContinue: !!cur, noContinue: !cur,
