@@ -51,14 +51,14 @@ a{color:#212D61}a:hover{color:#151D42}
 
 <div style="display: flex; flex-wrap: wrap; gap: 18px">
 <sc-if value="{{ hasContinue }}" hint-placeholder-val="{{ true }}"><a href="{{ contHref }}" style="flex: 999 1 460px; min-width: 0; text-decoration: none; color: #FFFFFF; background-color: #6E4527; background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 1px, transparent 1px, transparent 23px); border-radius: 22px; padding: 24px; display: flex; gap: 20px; align-items: center">
-<span class="wgi-cloth" style="flex: none; width: 86px; height: 118px; border-radius: 2px 6px 6px 2px; background-color: #212D61; box-shadow: inset 5px 0 0 rgba(0,0,0,0.22), 6px 8px 14px rgba(0,0,0,0.4); padding: 10px 8px 8px 12px; box-sizing: border-box; font-family: 'EB Garamond', serif; font-weight: 700; font-size: 13px; line-height: 1.1; color: #F2E6C4">Public Finance</span>
+<img src="{{ contCover }}" alt="" style="flex: none; width: 92px; height: auto; border-radius: 2px 6px 6px 2px; box-shadow: inset 5px 0 0 rgba(0,0,0,0.22), 6px 8px 14px rgba(0,0,0,0.4)">
 <span style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
 <span style="font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: #F3D9B4">CONTINUE READING</span>
 <span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px">{{ contTitle }}</span>
 <span style="display: flex; align-items: center; gap: 10px"><span style="width: 180px; height: 8px; background: rgba(255,255,255,0.25); border-radius: 4px"><span style="display: block; width: {{ contPct }}%; height: 8px; background: #7FD6D6; border-radius: 4px"></span></span><span style="font-size: 13px; color: #F3E6D2">{{ contPct }}%</span></span>
 </span>
 </a></sc-if><sc-if value="{{ noContinue }}" hint-placeholder-val="{{ false }}"><a href="bookshelf.html" style="flex: 999 1 460px; min-width: 0; text-decoration: none; color: #FFFFFF; background-color: #6E4527; background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 1px, transparent 1px, transparent 23px); border-radius: 22px; padding: 24px; display: flex; gap: 20px; align-items: center">
-<span class="wgi-cloth" style="flex: none; width: 86px; height: 118px; border-radius: 2px 6px 6px 2px; background-color: #212D61; box-shadow: inset 5px 0 0 rgba(0,0,0,0.22), 6px 8px 14px rgba(0,0,0,0.4); padding: 10px 8px 8px 12px; box-sizing: border-box; font-family: 'EB Garamond', serif; font-weight: 700; font-size: 13px; line-height: 1.1; color: #F2E6C4">Public Finance</span>
+<img src="books/public-finance/cover.jpg" alt="" style="flex: none; width: 92px; height: auto; border-radius: 2px 6px 6px 2px; box-shadow: inset 5px 0 0 rgba(0,0,0,0.22), 6px 8px 14px rgba(0,0,0,0.4)">
 <span style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
 <span style="font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: #F3D9B4">START READING</span>
 <span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px">Pick a book from the shelf</span>
@@ -76,15 +76,15 @@ a{color:#212D61}a:hover{color:#151D42}
 <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
 <section aria-labelledby="mybooks" style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #ECE6DA; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 4px">
 <h2 id="mybooks" style="margin: 0 0 8px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; color: #212D61">My books</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 22px 18px">
 <sc-for list="{{ books }}" as="b" hint-placeholder-count="4">
-<a href="{{ b.href }}" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #1E1B16; padding: 12px 0; border-top: 1px solid #F1EDE4">
-<span style="flex: none; width: 30px; height: 42px; border-radius: 2px 4px 4px 2px; background: {{ b.color }}"></span>
-<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<span style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap"><span style="font-weight: 700">{{ b.title }}</span><span style="font-size: 13px; color: #5A5E72">{{ b.status }}</span></span>
-<span style="height: 8px; background: #EEF0F6; border-radius: 4px"><span style="display: block; width: {{ b.pct }}%; height: 8px; background: #22A4A4; border-radius: 4px"></span></span>
-</span>
+<a href="{{ b.href }}" aria-label="{{ b.title }}: {{ b.status }}" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1E1B16">
+<img src="{{ b.cover }}" alt="Cover of {{ b.title }}" style="display: block; width: 100%; aspect-ratio: 692 / 900; object-fit: cover; border-radius: 2px 6px 6px 2px; box-shadow: inset 5px 0 0 rgba(0,0,0,0.2), 6px 8px 16px rgba(20,25,50,0.22)">
+<span style="height: 7px; background: #EEF0F6; border-radius: 4px"><span style="display: block; width: {{ b.pct }}%; height: 7px; background: #22A4A4; border-radius: 4px"></span></span>
+<span style="font-size: 13px; color: #5A5E72">{{ b.status }}</span>
 </a>
 </sc-for>
+</div>
 </section>
 
 <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
@@ -113,17 +113,17 @@ class Component extends DCLogic {
     const prog = load('wgi-progress'), start = load('wgi-start');
     // on the site the catalogue comes from the built books; the design shows the same four books
     const CAT = (SITE && window.WGI_CATALOG && window.WGI_CATALOG.books) || [
-      { slug: 'public-finance', title: 'Public Finance', color: '#212D61', chapters: ['preface', 'ch-01', 'ch-02', 'ch-03', 'ch-04', 'ch-05', 'ch-06', 'ch-07', 'ch-08', 'ch-09', 'ch-10', 'ch-11', 'ch-12', 'ch-13', 'ch-14', 'appendix-a', 'further-reading'], names: {} },
-      { slug: 'intermediate-macroeconomics', title: 'Intermediate Macroeconomics', color: '#6E2F34', chapters: ['preface', 'ch-01', 'ch-02', 'ch-03', 'ch-04', 'ch-05', 'ch-06', 'ch-07', 'appendix-a', 'further-reading'], names: {} },
-      { slug: 'data-starts-with-a-question', title: 'Data Starts with a Question', color: '#2F4A3E', chapters: new Array(45).fill('x'), names: {} },
-      { slug: 'complete-latex-guide', title: 'From \\begin to \\end', color: '#0F2340', chapters: new Array(20).fill('x'), names: {} }
+      { slug: 'public-finance', title: 'Public Finance', color: '#212D61', cover: 'books/public-finance/cover.jpg', chapters: ['preface', 'ch-01', 'ch-02', 'ch-03', 'ch-04', 'ch-05', 'ch-06', 'ch-07', 'ch-08', 'ch-09', 'ch-10', 'ch-11', 'ch-12', 'ch-13', 'ch-14', 'appendix-a', 'further-reading'], names: {} },
+      { slug: 'intermediate-macroeconomics', title: 'Intermediate Macroeconomics', color: '#6E2F34', cover: 'books/intermediate-macroeconomics/cover.jpg', chapters: ['preface', 'ch-01', 'ch-02', 'ch-03', 'ch-04', 'ch-05', 'ch-06', 'ch-07', 'appendix-a', 'further-reading'], names: {} },
+      { slug: 'data-starts-with-a-question', title: 'Data Starts with a Question', color: '#2F4A3E', cover: 'books/data-starts-with-a-question/cover.jpg', chapters: new Array(45).fill('x'), names: {} },
+      { slug: 'complete-latex-guide', title: 'From \\begin to \\end', color: '#0F2340', cover: 'books/complete-latex-guide/cover.jpg', chapters: new Array(20).fill('x'), names: {} }
     ];
     const books = CAT.map(function (b) {
       const p = prog[b.slug] || { done: [], visited: [], last: null };
       const done = (p.done || []).filter(function (x) { return b.chapters.indexOf(x) >= 0; }).length;
       const started = !!p.last || (p.visited || []).length > 0;
       const href = SITE ? 'books/' + b.slug + '/' + (p.last ? p.last + '.html' : 'index.html') : 'books/public-finance/index.html';
-      return { slug: b.slug, title: b.title, color: b.color || '#212D61', pct: Math.round(100 * done / b.chapters.length), started: started,
+      return { slug: b.slug, title: b.title, cover: b.cover || '', color: b.color || '#212D61', pct: Math.round(100 * done / b.chapters.length), started: started,
         status: started ? (done + ' of ' + b.chapters.length + ' sections done') : 'Not started', href: href, last: p.last, lastAt: p.at || 0,
         lastName: p.last ? ((b.names && b.names[p.last]) || p.last) : '' };
     });
@@ -134,7 +134,7 @@ class Component extends DCLogic {
       books: books,
       hasContinue: !!cur, noContinue: !cur,
       contTitle: cur ? cur.title + (cur.lastName ? ' · ' + cur.lastName : '') : '',
-      contPct: cur ? cur.pct : 0, contHref: cur ? cur.href : 'bookshelf.html',
+      contPct: cur ? cur.pct : 0, contCover: cur ? cur.cover : '', contHref: cur ? cur.href : 'bookshelf.html',
       starts: starts, hasStarts: starts.length > 0, noStarts: starts.length === 0
     };
   }
